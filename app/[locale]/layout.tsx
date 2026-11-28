@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getDictionary } from "@/lib/dictionaries";
-import { dirOf, isLocale, locales } from "@/lib/i18n";
+import { dirOf, isLocale, locales } from "@/lib/i18n";\nimport { getSiteUrl } from "@/lib/site-url";
 import "../globals.css";
 
 // One family covers Arabic and Latin, so both languages share the same voice.
@@ -33,7 +33,7 @@ export async function generateMetadata({
     en: "/en",
   };
   return {
-    metadataBase: new URL("https://real-estate-masterplan-cdn8.vercel.app"),
+    metadataBase: new URL(getSiteUrl()),
     icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
     title: { default: meta.title, template: `%s | ${locale === "ar" ? "مخطط وليد" : "Waleed Masterplan"}` },
     description: meta.description,
