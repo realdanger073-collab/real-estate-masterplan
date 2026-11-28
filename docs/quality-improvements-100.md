@@ -28,8 +28,8 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [ ] 21. Add optional plot reference to inquiry submission.
 - [ ] 22. Add a clear success confirmation focus target.
 - [ ] 23. Add accessible character limits for long messages.
-- [ ] 24. Add export filtering by inquiry status.
-- [ ] 25. Add inquiry pagination.
+- [x] 24. Add export filtering by inquiry status.
+- [x] 25. Add inquiry pagination.
 
 ## Admin dashboard
 - [x] 26. Add published real-plot count.
@@ -39,9 +39,9 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 30. Show Riyadh-local timestamps.
 - [x] 31. Harden CSV formula handling.
 - [x] 32. Add no-store and content security response headers to CSV export.
-- [ ] 33. Add pagination for plot records.
-- [ ] 34. Add pagination for inquiry records.
-- [ ] 35. Add CSV export result summary.
+- [x] 33. Add pagination for plot records.
+- [x] 34. Add pagination for inquiry records.
+- [x] 35. Add CSV export result summary.
 - [ ] 36. Add inquiry details view.
 - [ ] 37. Add copy-email action.
 - [ ] 38. Add copy-phone action.
@@ -74,13 +74,13 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 61. Add updated_at database triggers.
 - [x] 62. Add migration version tracking.
 - [x] 63. Add SQL constraints for normalized email shape.
-- [ ] 64. Add inquiry update audit log.
-- [ ] 65. Add plot update audit log.
-- [ ] 66. Add storage upload size policy guidance.
-- [ ] 67. Restrict media storage paths by project key.
+- [x] 64. Add inquiry update audit log.
+- [x] 65. Add plot update audit log.
+- [x] 66. Add storage upload size policy guidance.
+- [x] 67. Restrict media storage paths by project key.
 - [ ] 68. Add explicit admin-only policy tests.
 - [ ] 69. Add anon access policy tests.
-- [ ] 70. Add database backup/restore runbook.
+- [x] 70. Add database backup/restore runbook.
 
 ## Performance and reliability
 - [ ] 71. Add loading states for route transitions where needed.
@@ -102,7 +102,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 85. Improve name and email autocomplete behavior.
 - [x] 86. Add skip-to-content link.
 - [ ] 87. Verify contrast for every status color.
-- [ ] 88. Add focus management after inquiry submission.
+- [x] 88. Add focus management after inquiry submission.
 - [ ] 89. Add reduced-motion coverage for all transitions.
 - [ ] 90. Verify full keyboard-only inquiry flow.
 
@@ -120,6 +120,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 
 
 ## Progress note
+The latest code batch adds pagination to the admin plot and inquiry lists (inquiries remain bounded to the latest 100 loaded records), status-filtered CSV export, inquiry status counts, inquiry-form character count and focus management, and database audit triggers for plot changes and inquiry status transitions. Additional Supabase migrations apply media size/type/path restrictions, with backup and storage-policy runbooks.
 The latest UX and operations batch adds a localized live zoom indicator for the map, preserves keyboard plot activation and selection announcements, and adds production smoke-test, rollback, security incident, accessibility, and real-data acceptance runbooks. The backlog remains in progress; unimplemented items stay unchecked.
 The latest maintenance batch also adds a migration ledger, a forward-looking normalized-email database constraint, and operational guides for applying Supabase migrations and onboarding administrators. Four additional checklist items are now complete; remaining items are still open.
 The checklist is a staged backlog, not a claim that all 100 items are complete. The map geometry and all 24 demo plot records remain unchanged. No production deployment has been performed.
