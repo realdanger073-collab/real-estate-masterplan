@@ -1,3 +1,9 @@
+-- Ensure the migration ledger exists regardless of application order.
+create table if not exists public.schema_migrations (
+  version text primary key,
+  applied_at timestamptz not null default now()
+);
+
 -- Audit administrative changes without copying inquiry PII into the audit log.
 create table if not exists public.admin_audit_logs (
   id bigint generated always as identity primary key,
