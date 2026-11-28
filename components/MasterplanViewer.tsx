@@ -100,6 +100,7 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
             controlsLabels={t.mapControls}
           />
         </div>
+        <p className="mt-2 px-1 text-xs text-ink-soft">{t.mapInteractionHint}</p>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label={t.legend}>
