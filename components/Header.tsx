@@ -6,6 +6,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const links = [
     { href: `/${locale}`, label: dict.nav.home },
+    { href: `/${locale}/project`, label: dict.nav.project },
     { href: `/${locale}/masterplan`, label: dict.nav.masterplan },
     { href: `/${locale}#contact`, label: dict.nav.contact },
   ];
