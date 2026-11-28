@@ -31,7 +31,7 @@ export async function submitInquiry(
     fieldErrors.name = "الاسم يجب أن يكون بين حرفين و120 حرفًا ولا يحتوي على محارف غير مسموحة.";
   }
   if (!emailPattern.test(email) || email.length > 254) fieldErrors.email = "أدخل بريدًا إلكترونيًا صحيحًا."; 
-  if (phone.length > 40 || (phone.length > 0 && !/^[0-9+().\\-\\s]+$/.test(phone))) fieldErrors.phone = "تحقق من رقم الجوال."; 
+  if (phone.length > 40 || (phone.length > 0 && !/^[0-9+().\-\s]+$/.test(phone))) fieldErrors.phone = "تحقق من رقم الجوال."; 
   if (message.length < 5 || message.length > 5000 || controlCharacters.test(message)) {
     fieldErrors.message = "نص الاستفسار يجب أن يكون بين 5 و5000 حرف ولا يحتوي على محارف غير مسموحة."; 
   }
