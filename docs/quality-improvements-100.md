@@ -72,8 +72,8 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 
 ## Database and security
 - [x] 61. Add updated_at database triggers.
-- [ ] 62. Add migration version tracking.
-- [ ] 63. Add SQL constraints for normalized email shape.
+- [x] 62. Add migration version tracking.
+- [x] 63. Add SQL constraints for normalized email shape.
 - [ ] 64. Add inquiry update audit log.
 - [ ] 65. Add plot update audit log.
 - [ ] 66. Add storage upload size policy guidance.
@@ -108,8 +108,8 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 
 ## Documentation and release readiness
 - [x] 91. Add deployment environment checklist.
-- [ ] 92. Add Supabase migration application guide.
-- [ ] 93. Add admin onboarding checklist.
+- [x] 92. Add Supabase migration application guide.
+- [x] 93. Add admin onboarding checklist.
 - [ ] 94. Add verified domain configuration notes.
 - [ ] 95. Add production smoke-test checklist.
 - [ ] 96. Add rollback instructions.
@@ -120,4 +120,5 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 
 
 ## Progress note
+The latest maintenance batch also adds a migration ledger, a forward-looking normalized-email database constraint, and operational guides for applying Supabase migrations and onboarding administrators. Four additional checklist items are now complete; remaining items are still open.
 The checklist is a staged backlog, not a claim that all 100 items are complete. The map geometry and all 24 demo plot records remain unchanged. No production deployment has been performed.
