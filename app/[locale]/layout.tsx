@@ -34,6 +34,7 @@ export async function generateMetadata({
   };
   return {
     metadataBase: new URL("https://real-estate-masterplan-cdn8.vercel.app"),
+    icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
     title: { default: meta.title, template: `%s | ${locale === "ar" ? "مخطط وليد" : "Waleed Masterplan"}` },
     description: meta.description,
     alternates: {
