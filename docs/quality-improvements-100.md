@@ -155,3 +155,5 @@ The latest branding pass adds a project-specific SVG favicon and references it f
 
 
 The structured-data pass adds a locale-aware WebSite JSON-LD object using only the existing verified brand name and localized meta description; it intentionally omits unverified address, coordinates, pricing, and project facts. Inquiry submissions now accept an optional plot UUID via the `plotId` query parameter, re-check that the referenced record exists and is both published and non-demo on the server, then store the verified `plot_id`; absent references remain null. The production origin is now centralized behind `NEXT_PUBLIC_SITE_URL` and documented, but the final custom domain remains unconfirmed. No lockfile has been generated, and keyboard-only/browser plus typecheck/build/E2E verification remain unexecuted.
+
+The final production-domain verification (item 10) is intentionally deferred at the project owner's request. Keep it unchecked until the production hostname is confirmed; this does not block work on the other outstanding checks.
