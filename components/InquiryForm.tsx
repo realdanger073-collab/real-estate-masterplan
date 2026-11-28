@@ -35,6 +35,7 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
     if (state.status === "success") {
       formRef.current?.reset();
       setMessageLength(0);
+      setStartedAt(Date.now());
     }
     if (state.status === "success" || state.status === "error") feedbackRef.current?.focus();
   }, [state]);
