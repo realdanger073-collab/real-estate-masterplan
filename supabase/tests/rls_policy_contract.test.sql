@@ -1,6 +1,6 @@
 begin;
 
-select plan(9);
+select plan(13);
 
 select ok(
   exists (
@@ -93,6 +93,26 @@ select ok(
       and roles @> array['anon']::name[]
   ),
   'anonymous visitors cannot mutate audit logs'
+);
+
+select ok(
+  has_function_privilege('authenticated', 'public.is_admin()', 'EXECUTE'),
+  'authenticated role can evaluate the admin predicate used by RLS'
+);
+
+select ok(
+  not has_function_privilege('anon', 'public.is_admin()', 'EXECUTE'),
+  'anonymous role cannot directly execute the admin predicate'
+);
+
+select ok(
+  not has_function_privilege('authenticated', 'public.log_admin_record_update()', 'EXECUTE'),
+  'clients cannot directly execute the audit trigger function'
+);
+
+select ok(
+  not has_function_privilege('anon', 'public.handle_new_auth_user()', 'EXECUTE'),
+  'anonymous role cannot directly execute the auth trigger function'
 );
 
 select * from finish();
