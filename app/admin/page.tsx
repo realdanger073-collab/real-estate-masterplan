@@ -245,7 +245,7 @@ export default async function AdminDashboard({
               </div>
               <details className="mt-3 rounded-lg border border-ink/10 p-3"><summary className="cursor-pointer text-sm font-semibold">عرض تفاصيل الاستفسار</summary><p className="mt-3 whitespace-pre-wrap text-sm">{inquiry.message}</p></details>
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                <a href={`mailto:${inquiry.email}?subject=${encodeURIComponent("استفسار مخطط وليد")}`} className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white hover:bg-ink">الرد عبر البريد</a>
+                <a href={`mailto:${inquiry.email}?subject=${encodeURIComponent("استفسار مخطط عوائد")}`} className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white hover:bg-ink">الرد عبر البريد</a>
                 {inquiry.phone && <a href={`tel:${inquiry.phone}`} className="rounded-lg border border-ink/20 px-3 py-2 text-sm font-semibold hover:bg-stone">اتصال هاتفي</a>}
               </div>
               <form action={updateInquiryStatus} className="mt-4 flex flex-wrap items-center gap-2">
