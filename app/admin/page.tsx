@@ -28,14 +28,16 @@ const statusText = { available: "متاحة", reserved: "محجوزة", sold: "�
 export default async function AdminDashboard({
   searchParams,
 }: {
-  searchParams: Promise<{ plot_q?: string; inquiry_q?: string; inquiry_status?: string }>;
+  searchParams: Promise<{ plot_q?: string; plot_status?: string; inquiry_q?: string; inquiry_status?: string }>;
 }) {
-  const [{ plot_q, inquiry_q, inquiry_status }, { supabase, user }] = await Promise.all([
+  const [{ plot_q, plot_status, inquiry_q, inquiry_status }, { supabase, user }] = await Promise.all([
     searchParams,
     requireAdmin(),
   ]);
   const plotQuery = (plot_q ?? "").trim().slice(0, 80).toLocaleLowerCase("ar");
   const inquiryQuery = (inquiry_q ?? "").trim().slice(0, 120).toLocaleLowerCase("ar");
+  const validPlotStatuses = ["available", "reserved", "sold"];
+  const selectedPlotStatus = validPlotStatuses.includes(plot_status ?? "") ? plot_status : "all";
   const validInquiryStatuses = ["new", "contacted", "closed"];
   const selectedInquiryStatus = validInquiryStatuses.includes(inquiry_status ?? "")
     ? inquiry_status
@@ -47,9 +49,10 @@ export default async function AdminDashboard({
   const plots = (plotsData ?? []) as PlotRow[];
   const inquiries = (inquiriesData ?? []) as InquiryRow[];
   const visiblePlots = plots.filter((plot) =>
-    !plotQuery ||
-    plot.plot_number.toLocaleLowerCase("ar").includes(plotQuery) ||
-    plot.block_number.toLocaleLowerCase("ar").includes(plotQuery),
+    (selectedPlotStatus === "all" || plot.status === selectedPlotStatus) &&
+    (!plotQuery ||
+      plot.plot_number.toLocaleLowerCase("ar").includes(plotQuery) ||
+      plot.block_number.toLocaleLowerCase("ar").includes(plotQuery)),
   );
   const visibleInquiries = inquiries.filter((inquiry) =>
     (selectedInquiryStatus === "all" || inquiry.status === selectedInquiryStatus) &&
@@ -110,6 +113,12 @@ export default async function AdminDashboard({
         </div>
         <form method="get" className="mt-4 flex flex-wrap gap-2">
           <input name="plot_q" defaultValue={plot_q ?? ""} placeholder="ابحث برقم القطعة أو البلوك" className="min-w-0 flex-1 rounded-lg border border-ink/20 px-3 py-2" />
+          <select name="plot_status" defaultValue={selectedPlotStatus} className="rounded-lg border border-ink/20 px-3 py-2 text-sm">
+            <option value="all">كل الحالات</option>
+            <option value="available">متاحة</option>
+            <option value="reserved">محجوزة</option>
+            <option value="sold">مباعة</option>
+          </select>
           <button className="rounded-lg border border-ink/20 px-4 py-2 text-sm font-semibold">بحث</button>
           <a href="/admin#plots" className="rounded-lg border border-ink/20 px-4 py-2 text-sm">مسح</a>
         </form>
