@@ -50,7 +50,7 @@ async function checkRateLimit(policy: RateLimitPolicy): Promise<RateLimitResult>
   }
 
   const digest = createHash("sha256").update(address).digest("hex");
-  const key = "waleed-masterplan:" + policy.scope + "-rate:" + digest;
+  const key = "awaed-real-estate:" + policy.scope + "-rate:" + digest;
   const response = await fetch(url, {
     method: "POST",
     headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
