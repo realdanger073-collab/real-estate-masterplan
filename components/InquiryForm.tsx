@@ -27,7 +27,7 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
 
   useEffect(() => {
     if (state.status === "success") formRef.current?.reset();
-  }, [state.status]);
+  }, [state]);
 
   return (
     <form
