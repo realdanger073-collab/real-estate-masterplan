@@ -39,7 +39,8 @@ export function PlotMap({
   };
   const [view, setView] = useState(initialView);
   const zoomPercent = Math.round((MAP_VIEWBOX.width / view.width) * 100);
-  const dragRef = useRef<{ pointerId: number; x: number; y: number; viewX: number; viewY: number } | null>(null);
+  const dragRef = useRef<{ pointerId: number; x: number; y: number; viewX: number; viewY: number; moved: boolean } | null>(null);
+  const suppressClickRef = useRef(false);
 
   function zoom(factor: number, anchorX = view.x + view.width / 2, anchorY = view.y + view.height / 2) {
     setView((current) => {
@@ -67,7 +68,7 @@ export function PlotMap({
 
   function handlePointerDown(event: PointerEvent<SVGSVGElement>) {
     if (event.button !== 0) return;
-    dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, viewX: view.x, viewY: view.y };
+    dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, viewX: view.x, viewY: view.y, moved: false };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
@@ -75,6 +76,9 @@ export function PlotMap({
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
     const bounds = event.currentTarget.getBoundingClientRect();
+    const pixelDistance = Math.hypot(event.clientX - drag.x, event.clientY - drag.y);
+    if (pixelDistance > 5) drag.moved = true;
+    if (!drag.moved) return;
     const dx = ((event.clientX - drag.x) / bounds.width) * view.width;
     const dy = ((event.clientY - drag.y) / bounds.height) * view.height;
     setView((current) => ({
@@ -85,7 +89,10 @@ export function PlotMap({
   }
 
   function handlePointerUp(event: PointerEvent<SVGSVGElement>) {
-    if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null;
+    const drag = dragRef.current;
+    if (drag?.pointerId !== event.pointerId) return;
+    if (drag.moved) suppressClickRef.current = true;
+    dragRef.current = null;
   }
 
   return (
@@ -152,7 +159,7 @@ export function PlotMap({
           />
         );
       })}
-      <rect x="0" y="0" width="1000" height="640" rx="18" fill="none" stroke="rgba(40,55,45,.18)" />
+      <rect x="0" y="0" width="1000" height="640" rx="18" fill="none" stroke="rgba(40,55,45,.22)" strokeWidth="2" pointerEvents="none" />
 
       {plots.map((p) => {
         const dimmed = activeStatus !== "all" && p.status !== activeStatus;
@@ -177,7 +184,13 @@ export function PlotMap({
             aria-label={interactive ? `${p.label}, ${statusLabels[p.status]}` : undefined}
             aria-pressed={interactive ? selected : undefined}
             aria-disabled={interactive && dimmed ? true : undefined}
-            onClick={canInteract ? select : undefined}
+            onClick={canInteract ? () => {
+              if (suppressClickRef.current) {
+                suppressClickRef.current = false;
+                return;
+              }
+              select();
+            } : undefined}
             onKeyDown={canInteract ? onKey : undefined}
             style={{ cursor: canInteract ? "pointer" : "default" }}
           >
@@ -203,6 +216,9 @@ export function PlotMap({
               fontSize="21"
               fontWeight="600"
               fill="#fff"
+              stroke="rgba(0,0,0,.38)"
+              strokeWidth="1.5"
+              paintOrder="stroke"
               style={{ pointerEvents: "none" }}
             >
               {p.label}
