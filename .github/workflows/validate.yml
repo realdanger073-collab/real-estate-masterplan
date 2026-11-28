@@ -28,12 +28,12 @@ jobs:
       NEXT_PUBLIC_SITE_URL: https://example.com
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Set up npm 10.8.2
         run: npm install --global npm@10.8.2
