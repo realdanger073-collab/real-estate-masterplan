@@ -24,7 +24,7 @@ begin
   end if;
   if not exists (select 1 from pg_constraint where conname = 'plots_google_maps_url_check' and conrelid = 'public.plots'::regclass) then
     alter table public.plots add constraint plots_google_maps_url_check
-      check (google_maps_url is null or google_maps_url ~ '^https://(maps\\.app\\.goo\\.gl|([a-z0-9-]+\\.)*google\\.(com|sa))(/|$)');
+      check (google_maps_url is null or google_maps_url ~ '^https://(maps[.]app[.]goo[.]gl|([a-z0-9-]+[.])*google[.](com|sa))(/|$)');
   end if;
   if not exists (select 1 from pg_constraint where conname = 'plots_cover_image_url_check' and conrelid = 'public.plots'::regclass) then
     alter table public.plots add constraint plots_cover_image_url_check
