@@ -23,6 +23,9 @@ Do not run `VALIDATE CONSTRAINT` until existing records have been reviewed and a
 ### 20261128 — admin audit logs
 Creates an admin-readable audit table and triggers. Plot updates record only the changed business fields; inquiry updates record only status transitions. The log deliberately excludes names, email addresses, phone numbers, and message bodies.
 
+### 20261128 — plot geometry validation and version history
+Adds a geometry version counter and an admin-readable history table. New or changed geometry must be a JSON object or null. When geometry changes, the prior geometry and version are retained with the actor and timestamp. This migration does not alter the existing SVG map or the 24 demo plot source records.
+
 ### 20261128 — project media restrictions
 Sets a 10 MiB upload limit, allows JPEG/PNG/WebP/AVIF, and restricts administrator writes to object keys under `waleed-masterplan/`. Existing objects are not moved automatically. Review existing bucket contents before applying this migration.
 
