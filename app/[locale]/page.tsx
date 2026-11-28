@@ -82,7 +82,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="contact" className="mx-auto max-w-[1280px] scroll-mt-28 px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="grid gap-10 rounded-[2rem] bg-[#102c2a] p-6 text-white sm:p-10 lg:grid-cols-[.8fr_1.2fr] lg:p-14">
           <div><p className="text-xs font-bold tracking-[.18em] text-[#d2b783]">{ar ? "تواصل معنا" : "GET IN TOUCH"}</p><h2 className="mt-4 text-3xl font-bold">{t.contactTitle}</h2><p className="mt-4 leading-8 text-white/65">{t.contactText}</p></div>
-          <div className="rounded-2xl bg-white p-5 text-[#173d38] sm:p-8"><h3 className="text-lg font-bold">{t.inquiryForm.title}</h3><InquiryForm labels={t.inquiryForm} /></div>
+          <div className="rounded-2xl bg-white p-5 text-[#173d38] sm:p-8"><h3 className="text-lg font-bold">{t.inquiryForm.title}</h3><InquiryForm labels={t.inquiryForm} locale={locale} /></div>
         </div>
       </section>
     </main>
