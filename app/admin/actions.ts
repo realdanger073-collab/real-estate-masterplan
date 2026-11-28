@@ -30,17 +30,18 @@ export async function signIn(formData: FormData) {
   const password = String(formData.get("password") ?? "");
   if (!email || !password) redirect("/admin/login?error=missing-fields");
 
-  let loginRateLimit;
+  let loginRateLimited = false;
   try {
-    loginRateLimit = await checkAdminLoginRateLimit();
+    const rateLimit = await checkAdminLoginRateLimit();
+    loginRateLimited = !rateLimit.allowed;
+    if (!rateLimit.configured) {
+      console.warn("Admin login rate limiting is inactive: Upstash Redis is not configured.");
+    }
   } catch {
     // Do not allow an unavailable configured limiter to silently disable login protection.
     redirect("/admin/login?error=temporarily-unavailable");
   }
-  if (!loginRateLimit.configured) {
-    console.warn("Admin login rate limiting is inactive: Upstash Redis is not configured.");
-  }
-  if (!loginRateLimit.allowed) redirect("/admin/login?error=rate-limited");
+  if (loginRateLimited) redirect("/admin/login?error=rate-limited");
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
