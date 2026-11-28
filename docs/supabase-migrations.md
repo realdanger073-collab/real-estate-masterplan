@@ -20,6 +20,9 @@ This migration adds a `NOT VALID` check constraint requiring newly inserted or u
 
 Do not run `VALIDATE CONSTRAINT` until existing records have been reviewed and any legacy values corrected.
 
+### 20261128 — function execution privileges
+Restricts direct client execution of `SECURITY DEFINER` trigger helpers. The authenticated role retains execute permission on `public.is_admin()` because row-level security policies use it; anonymous users cannot call it directly. Trigger-only functions are not executable directly by API roles.
+
 ### 20261128 — admin audit logs
 Creates an admin-readable audit table and triggers. Plot updates record only the changed business fields; inquiry updates record only status transitions. The log deliberately excludes names, email addresses, phone numbers, and message bodies.
 
