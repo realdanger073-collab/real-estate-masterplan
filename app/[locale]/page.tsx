@@ -107,6 +107,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="mt-8 max-w-2xl rounded-2xl bg-white p-5 text-ink sm:p-7">
             <h3 className="text-lg font-bold">{t.inquiryForm.title}</h3>
             <form action={submitInquiry} className="mt-5 grid gap-4 sm:grid-cols-2">
+              <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <label className="text-sm font-medium">{t.inquiryForm.name}
                 <input name="name" required minLength={2} maxLength={120} autoComplete="name" className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5" />
               </label>
