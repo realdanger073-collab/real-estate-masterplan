@@ -2,14 +2,6 @@ name: Deploy Awaed preview to Cloudflare
 
 on:
   workflow_dispatch:
-    inputs:
-      confirm_preview_deployment:
-        description: Type yes to publish the preview Worker to workers.dev
-        required: true
-        type: choice
-        options:
-          - no
-          - yes
 
 permissions:
   contents: read
@@ -20,7 +12,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ inputs.confirm_preview_deployment == 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: cloudflare-preview
