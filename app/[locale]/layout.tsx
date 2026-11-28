@@ -36,7 +36,7 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(getSiteUrl()),
     icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
-    title: { default: meta.title, template: `%s | ${locale === "ar" ? "مخطط وليد" : "Waleed Masterplan"}` },
+    title: { default: meta.title, template: `%s | ${locale === "ar" ? "عوائد" : "Awaed"}` },
     description: meta.description,
     alternates: {
       canonical: canonicalPath,
