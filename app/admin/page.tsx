@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/supabase/admin";
 import { AdminSubmitButton, ConfirmSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
 import { ConfirmPublishCheckbox } from "@/components/ConfirmPublishCheckbox";
-import { bulkUpdateInquiryStatus, createOffer, createPlot, createService, deleteOffer, deletePlot, deleteService, signOut, updateInquiryStatus, updateOffer, updatePlot, updateService } from "./actions";
+import { bulkUpdateInquiryStatus, createOffer, createPlot, createService, deleteOffer, deletePlot, deleteService, signOut, updateInquiryStatus, updateOffer, updatePlot, updateService, updateSiteProfile } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -59,18 +59,20 @@ export default async function AdminDashboard({
   const selectedInquiryStatus: string = validInquiryStatuses.includes(inquiry_status ?? "")
     ? (inquiry_status ?? "all")
     : "all";
-  const [{ data: plotsData, error: plotsError }, { data: inquiriesData, error: inquiriesError }, { data: auditData, error: auditError }, { data: servicesData, error: servicesError }, { data: offersData, error: offersError }] = await Promise.all([
+  const [{ data: plotsData, error: plotsError }, { data: inquiriesData, error: inquiriesError }, { data: auditData, error: auditError }, { data: servicesData, error: servicesError }, { data: offersData, error: offersError }, { data: siteProfileData, error: siteProfileError }] = await Promise.all([
     supabase.from("plots").select("id,plot_number,block_number,area_m2,price,status,is_demo,is_published,title,description,location_label,google_maps_url,cover_image_url,gallery_images").order("block_number").order("plot_number"),
     supabase.from("inquiries").select("id,name,email,phone,message,status,created_at").order("created_at", { ascending: false }).limit(100),
     supabase.from("admin_audit_logs").select("id,table_name,record_id,changed_fields,created_at").order("created_at", { ascending: false }).limit(30),
     supabase.from("services").select("id,title,description,sort_order,is_published").order("sort_order").order("created_at", { ascending: false }),
     supabase.from("offers").select("id,title,description,image_url,starts_at,ends_at,is_published").order("created_at", { ascending: false }),
+    supabase.from("project_content").select("value").eq("key", "site_profile").maybeSingle(),
   ]);
   const plots = (plotsData ?? []) as PlotRow[];
   const inquiries = (inquiriesData ?? []) as InquiryRow[];
   const auditLogs = (auditData ?? []) as AuditRow[];
   const services = (servicesData ?? []) as ServiceRow[];
   const offers = (offersData ?? []) as OfferRow[];
+  const siteProfile = (siteProfileData?.value ?? {}) as Record<string, string>;\n  const profileValue = (key: string) => siteProfile[key] ?? "";
   const visiblePlots = plots.filter((plot) =>
     (selectedPlotStatus === "all" || plot.status === selectedPlotStatus) &&
     (!plotQuery ||
@@ -130,9 +132,9 @@ export default async function AdminDashboard({
         <form action={signOut}><button className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:bg-stone">تسجيل الخروج</button></form>
       </header>
 
-      {(plotsError || inquiriesError || auditError || servicesError || offersError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
+      {(plotsError || inquiriesError || auditError || servicesError || offersError || siteProfileError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
 
-      <nav aria-label="التنقل السريع في لوحة الإدارة" className="mt-6 flex flex-wrap gap-3 text-sm"><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#plots">قطع الأراضي</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#services">الخدمات</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#offers">العروض</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#inquiries">الاستفسارات</a></nav>
+      <nav aria-label="التنقل السريع في لوحة الإدارة" className="mt-6 flex flex-wrap gap-3 text-sm"><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#plots">قطع الأراضي</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#site-profile">بيانات الموقع</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#services">الخدمات</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#offers">العروض</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#inquiries">الاستفسارات</a></nav>
       <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="ملخص المشروع">
         <article className="rounded-2xl border border-ink/10 bg-white p-5">
           <p className="text-sm text-ink-soft">استفسارات جديدة (ضمن آخر 100)</p>
@@ -231,6 +233,27 @@ export default async function AdminDashboard({
           {visiblePlots.length === 0 && <div className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft"><p>{plots.length === 0 ? "لا توجد قطع في قاعدة البيانات حتى الآن." : "لا توجد قطع تطابق البحث."}</p>{plots.length === 0 && <a href="#add-plot" className="mt-3 inline-block rounded-lg bg-ink px-4 py-2 font-semibold text-white">إضافة أول قطعة</a>}</div>}
         </div>
         {visiblePlots.length > pageSize && <nav aria-label="صفحات قطع الأراضي" className="mt-4 flex items-center justify-between gap-3 text-sm"><span className="text-ink-soft">صفحة {currentPlotPage} من {plotPageCount}</span><div className="flex gap-2"><a aria-disabled={currentPlotPage === 1} className={`rounded-lg border px-3 py-2 ${currentPlotPage === 1 ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("plots", Math.max(1, currentPlotPage - 1))}>السابق</a><a aria-disabled={currentPlotPage === plotPageCount} className={`rounded-lg border px-3 py-2 ${currentPlotPage === plotPageCount ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("plots", Math.min(plotPageCount, currentPlotPage + 1))}>التالي</a></div></nav>}
+      </section>
+
+      <section id="site-profile" className="mt-10 rounded-2xl border border-ink/10 bg-white p-5" aria-labelledby="site-profile-heading">
+        <h2 id="site-profile-heading" className="text-xl font-bold">بيانات الشركة والتواصل</h2>
+        <p className="mt-2 text-sm text-ink-soft">تظهر البيانات المعتمدة في واجهة الموقع. اترك الحقول غير المتوفرة فارغة بدل إدخال بيانات غير مؤكدة.</p>
+        <form action={updateSiteProfile} className="mt-5 grid gap-3 sm:grid-cols-2">
+          <label className="text-sm">اسم الشركة بالعربية<input name="company_name_ar" maxLength={160} defaultValue={profileValue("company_name_ar")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">اسم الشركة بالإنجليزية<input name="company_name_en" maxLength={160} defaultValue={profileValue("company_name_en")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm sm:col-span-2">نبذة بالعربية<textarea name="about_ar" maxLength={2000} rows={3} defaultValue={profileValue("about_ar")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm sm:col-span-2">About in English<textarea name="about_en" maxLength={2000} rows={3} defaultValue={profileValue("about_en")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">رقم الهاتف<input name="phone" type="tel" maxLength={40} defaultValue={profileValue("phone")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">البريد الإلكتروني<input name="email" type="email" maxLength={254} defaultValue={profileValue("email")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">رقم WhatsApp بصيغة دولية<input name="whatsapp" type="tel" maxLength={40} defaultValue={profileValue("whatsapp")} placeholder="+9665..." className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">العنوان بالعربية<input name="address_ar" maxLength={240} defaultValue={profileValue("address_ar")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm sm:col-span-2">Address in English<input name="address_en" maxLength={240} defaultValue={profileValue("address_en")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">Instagram URL<input name="instagram" type="url" defaultValue={profileValue("instagram")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">X URL<input name="x" type="url" defaultValue={profileValue("x")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">Snapchat URL<input name="snapchat" type="url" defaultValue={profileValue("snapchat")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">LinkedIn URL<input name="linkedin" type="url" defaultValue={profileValue("linkedin")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <AdminSubmitButton label="حفظ بيانات الموقع" pendingLabel="جارٍ الحفظ…" className="rounded-lg bg-ink px-4 py-3 font-semibold text-white sm:col-span-2"/>
+        </form>
       </section>
 
       <section id="services" className="mt-10" aria-labelledby="services-heading">
