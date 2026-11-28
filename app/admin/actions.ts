@@ -57,7 +57,7 @@ export async function createPlot(formData: FormData) {
   const area_m2 = Number(text(formData, "area_m2"));
   const priceRaw = text(formData, "price");
   const status = text(formData, "status") as Status;
-  if (!plot_number || !block_number || !Number.isFinite(area_m2) || area_m2 <= 0 || !statuses.includes(status)) {
+  if (!plot_number || plot_number.length > 40 || !block_number || block_number.length > 40 || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
     throw new Error("Invalid plot details.");
   }
   const price = priceRaw ? Number(priceRaw) : null;
@@ -78,7 +78,7 @@ export async function updatePlot(formData: FormData) {
   const area_m2 = Number(text(formData, "area_m2"));
   const priceRaw = text(formData, "price");
   const status = text(formData, "status") as Status;
-  if (!id || !plot_number || !block_number || !Number.isFinite(area_m2) || area_m2 <= 0 || !statuses.includes(status)) {
+  if (!id || !plot_number || plot_number.length > 40 || !block_number || block_number.length > 40 || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
     throw new Error("Invalid plot details.");
   }
   const price = priceRaw ? Number(priceRaw) : null;
@@ -95,7 +95,8 @@ export async function deletePlot(formData: FormData) {
   const supabase = await requireAdminClient();
   const id = text(formData, "id");
   if (!id) throw new Error("Missing plot id.");
-  const { error } = await supabase.from("plots").delete().eq("id", id);
+  // Demo records are protected from accidental deletion in the admin UI.
+  const { error } = await supabase.from("plots").delete().eq("id", id).eq("is_demo", false);
   if (error) throw new Error("Could not delete plot.");
   revalidatePath("/admin");
 }
