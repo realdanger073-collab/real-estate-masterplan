@@ -64,6 +64,16 @@ export default async function AdminDashboard({
   );
   const count = (status: PlotRow["status"]) => plots.filter((plot) => plot.status === status).length;
   const newInquiriesCount = inquiries.filter((inquiry) => inquiry.status === "new").length;
+  const publishedRealPlotsCount = plots.filter((plot) => plot.is_published && !plot.is_demo).length;
+  const demoPlotsCount = plots.filter((plot) => plot.is_demo).length;
+  const plotResetHref = `/admin?${new URLSearchParams({
+    ...(inquiry_q ? { inquiry_q } : {}),
+    ...(selectedInquiryStatus !== "all" ? { inquiry_status: selectedInquiryStatus } : {}),
+  }).toString()}#plots`;
+  const inquiryResetHref = `/admin?${new URLSearchParams({
+    ...(plot_q ? { plot_q } : {}),
+    ...(selectedPlotStatus !== "all" ? { plot_status: selectedPlotStatus } : {}),
+  }).toString()}#inquiries`;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
@@ -78,10 +88,18 @@ export default async function AdminDashboard({
 
       {(plotsError || inquiriesError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
 
-      <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="ملخص المشروع">
+      <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="ملخص المشروع">
         <article className="rounded-2xl border border-ink/10 bg-white p-5">
           <p className="text-sm text-ink-soft">استفسارات جديدة (ضمن آخر 100)</p>
           <p className="mt-2 text-3xl font-bold tabular-nums">{newInquiriesCount}</p>
+        </article>
+        <article className="rounded-2xl border border-ink/10 bg-white p-5">
+          <p className="text-sm text-ink-soft">قطع منشورة للعامة (غير تجريبية)</p>
+          <p className="mt-2 text-3xl font-bold tabular-nums">{publishedRealPlotsCount}</p>
+        </article>
+        <article className="rounded-2xl border border-ink/10 bg-white p-5">
+          <p className="text-sm text-ink-soft">سجلات تجريبية محفوظة</p>
+          <p className="mt-2 text-3xl font-bold tabular-nums">{demoPlotsCount}</p>
         </article>
         {(["available", "reserved", "sold"] as const).map((status) => (
           <article key={status} className="rounded-2xl border border-ink/10 bg-white p-5">
@@ -94,10 +112,10 @@ export default async function AdminDashboard({
       <section className="mt-10 rounded-2xl border border-ink/10 bg-white p-5">
         <h2 className="text-xl font-bold">إضافة قطعة أرض</h2>
         <form action={createPlot} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <input name="plot_number" required placeholder="رقم القطعة" className="rounded-lg border border-ink/20 px-3 py-2" />
-          <input name="block_number" required placeholder="رقم البلوك" className="rounded-lg border border-ink/20 px-3 py-2" />
-          <input name="area_m2" type="number" min="0.01" step="0.01" required placeholder="المساحة م²" className="rounded-lg border border-ink/20 px-3 py-2" />
-          <input name="price" type="number" min="0" step="0.01" placeholder="السعر (اختياري)" className="rounded-lg border border-ink/20 px-3 py-2" />
+          <input aria-label="رقم القطعة" name="plot_number" maxLength={40} required placeholder="رقم القطعة" className="rounded-lg border border-ink/20 px-3 py-2" />
+          <input aria-label="رقم البلوك" name="block_number" maxLength={40} required placeholder="رقم البلوك" className="rounded-lg border border-ink/20 px-3 py-2" />
+          <input aria-label="المساحة بالمتر المربع" name="area_m2" type="number" min="0.01" max="1000000" step="0.01" required placeholder="المساحة م²" className="rounded-lg border border-ink/20 px-3 py-2" />
+          <input aria-label="السعر بالريال السعودي، اختياري" name="price" type="number" min="0" step="0.01" placeholder="السعر (اختياري)" className="rounded-lg border border-ink/20 px-3 py-2" />
           <select name="status" defaultValue="available" className="rounded-lg border border-ink/20 px-3 py-2">
             <option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option>
           </select>
@@ -112,7 +130,9 @@ export default async function AdminDashboard({
           <p className="text-sm text-ink-soft">عرض {visiblePlots.length} من أصل {plots.length} قطعة</p>
         </div>
         <form method="get" className="mt-4 flex flex-wrap gap-2">
-          <input name="plot_q" defaultValue={plot_q ?? ""} placeholder="ابحث برقم القطعة أو البلوك" className="min-w-0 flex-1 rounded-lg border border-ink/20 px-3 py-2" />
+          <input type="hidden" name="inquiry_q" value={inquiry_q ?? ""} />
+          <input type="hidden" name="inquiry_status" value={selectedInquiryStatus} />
+          <input name="plot_q" maxLength={80} defaultValue={plot_q ?? ""} placeholder="ابحث برقم القطعة أو البلوك" className="min-w-0 flex-1 rounded-lg border border-ink/20 px-3 py-2" />
           <select name="plot_status" defaultValue={selectedPlotStatus} className="rounded-lg border border-ink/20 px-3 py-2 text-sm">
             <option value="all">كل الحالات</option>
             <option value="available">متاحة</option>
@@ -120,21 +140,21 @@ export default async function AdminDashboard({
             <option value="sold">مباعة</option>
           </select>
           <button className="rounded-lg border border-ink/20 px-4 py-2 text-sm font-semibold">بحث</button>
-          <a href="/admin#plots" className="rounded-lg border border-ink/20 px-4 py-2 text-sm">مسح</a>
+          <a href={plotResetHref} className="rounded-lg border border-ink/20 px-4 py-2 text-sm">مسح</a>
         </form>
         <div id="plots" className="mt-4 space-y-3">
           {visiblePlots.map((plot) => (
             <article key={plot.id} className="rounded-2xl border border-ink/10 bg-white p-4">
               <form action={updatePlot} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
                 <input type="hidden" name="id" value={plot.id} />
-                <label className="text-xs text-ink-soft">رقم القطعة<input name="plot_number" required defaultValue={plot.plot_number} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink" /></label>
-                <label className="text-xs text-ink-soft">البلوك<input name="block_number" required defaultValue={plot.block_number} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink" /></label>
-                <label className="text-xs text-ink-soft">المساحة م²<input name="area_m2" type="number" min="0.01" step="0.01" required defaultValue={plot.area_m2} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink" /></label>
-                <label className="text-xs text-ink-soft">السعر<input name="price" type="number" min="0" step="0.01" defaultValue={plot.price ?? ""} placeholder="غير محدد" className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink" /></label>
-                <label className="text-xs text-ink-soft">الحالة<select name="status" defaultValue={plot.status} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink"><option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option></select></label>
+                <label className="text-xs text-ink-soft">رقم القطعة<input name="plot_number" maxLength={40} required disabled={plot.is_demo} defaultValue={plot.plot_number} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:cursor-not-allowed disabled:bg-stone" /></label>
+                <label className="text-xs text-ink-soft">البلوك<input name="block_number" maxLength={40} required disabled={plot.is_demo} defaultValue={plot.block_number} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:cursor-not-allowed disabled:bg-stone" /></label>
+                <label className="text-xs text-ink-soft">المساحة م²<input name="area_m2" type="number" min="0.01" max="1000000" step="0.01" required disabled={plot.is_demo} defaultValue={plot.area_m2} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:cursor-not-allowed disabled:bg-stone" /></label>
+                <label className="text-xs text-ink-soft">السعر<input name="price" type="number" min="0" step="0.01" disabled={plot.is_demo} defaultValue={plot.price ?? ""} placeholder="غير محدد" className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:cursor-not-allowed disabled:bg-stone" /></label>
+                <label className="text-xs text-ink-soft">الحالة<select name="status" disabled={plot.is_demo} defaultValue={plot.status} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:cursor-not-allowed disabled:bg-stone"><option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option></select></label>
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="flex items-center gap-1 text-xs text-ink-soft"><input name="is_published" type="checkbox" defaultChecked={plot.is_published} /> منشورة</label>
-                  <button className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white">حفظ</button>
+                  <label className="flex items-center gap-1 text-xs text-ink-soft"><input name="is_published" type="checkbox" disabled={plot.is_demo} defaultChecked={plot.is_published} /> منشورة</label>
+                  {!plot.is_demo && <button className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white">حفظ</button>}
                 </div>
               </form>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
@@ -163,7 +183,9 @@ export default async function AdminDashboard({
           </div>
         </div>
         <form method="get" className="mt-4 grid gap-2 sm:grid-cols-[1fr_12rem_auto_auto]">
-          <input name="inquiry_q" defaultValue={inquiry_q ?? ""} placeholder="ابحث بالاسم أو البريد أو الجوال أو الرسالة" className="min-w-0 rounded-lg border border-ink/20 px-3 py-2" />
+          <input type="hidden" name="plot_q" value={plot_q ?? ""} />
+          <input type="hidden" name="plot_status" value={selectedPlotStatus} />
+          <input name="inquiry_q" maxLength={120} defaultValue={inquiry_q ?? ""} placeholder="ابحث بالاسم أو البريد أو الجوال أو الرسالة" className="min-w-0 rounded-lg border border-ink/20 px-3 py-2" />
           <select name="inquiry_status" defaultValue={selectedInquiryStatus} className="rounded-lg border border-ink/20 px-3 py-2 text-sm">
             <option value="all">كل الحالات</option>
             <option value="new">جديد</option>
@@ -171,14 +193,14 @@ export default async function AdminDashboard({
             <option value="closed">مغلق</option>
           </select>
           <button className="rounded-lg border border-ink/20 px-4 py-2 text-sm font-semibold">تصفية</button>
-          <a href="/admin#inquiries" className="rounded-lg border border-ink/20 px-4 py-2 text-sm">مسح</a>
+          <a href={inquiryResetHref} className="rounded-lg border border-ink/20 px-4 py-2 text-sm">مسح</a>
         </form>
         <div id="inquiries" className="mt-4 space-y-3">
           {visibleInquiries.map((inquiry) => (
             <article key={inquiry.id} className="rounded-2xl border border-ink/10 bg-white p-5">
               <div className="flex flex-wrap justify-between gap-2">
                 <h3 className="font-bold">{inquiry.name}</h3>
-                <time className="text-xs text-ink-soft">{new Date(inquiry.created_at).toLocaleString("ar-SA")}</time>
+                <time dateTime={inquiry.created_at} className="text-xs text-ink-soft">{new Date(inquiry.created_at).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" })}</time>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-soft" dir="ltr">
                 <a href={`mailto:${inquiry.email}`} className="font-medium text-sea underline-offset-4 hover:underline">{inquiry.email}</a>
