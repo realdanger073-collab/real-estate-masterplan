@@ -104,6 +104,8 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - `docs/security-incident-runbook.md` — incident containment and recovery.
 - `docs/accessibility-checklist.md` — manual accessibility verification.
 - `docs/real-data-acceptance.md` — approval gates before replacing demo data.
+- `docs/database-backup-restore.md` — database recovery procedure.
+- `docs/storage-media-policy.md` — upload limits, allowed image types, and object path convention.
 
 ## Current project status
 
