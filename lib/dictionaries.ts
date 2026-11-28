@@ -27,7 +27,7 @@ const en = {
     mapCaption: "Original aerial masterplan image supplied for the project.",
     overviewTitle: "About the project",
     overviewText:
-      "Project information, location and key details will be published here once confirmed by the project team.",
+      "The Jeddah site plan covers 442,172.86 m² and identifies internal roads and community facilities.",
     factsTitle: "Project facts",
     facts: [
       { label: "Location", value: "To be provided" },
@@ -125,7 +125,7 @@ const ar: Dictionary = {
     ctaProject: "تعرّف على المشروع",
     mapCaption: "الصورة الجوية الأصلية للمخطط المرفق بالمشروع.",
     overviewTitle: "عن المشروع",
-    overviewText: "ستُعرض هنا معلومات المشروع وموقعه وأبرز تفاصيله بعد اعتمادها من فريق المشروع.",
+    overviewText: "يقع المشروع في جدة، وتبلغ المساحة الإجمالية الموضحة في ملف المخطط 442,172.86 مترًا مربعًا، مع طرق داخلية ومرافق خدمية.",
     factsTitle: "معلومات المشروع",
     facts: [
       { label: "الموقع", value: "سيُضاف لاحقًا" },
