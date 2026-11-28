@@ -282,3 +282,44 @@ export async function deleteOffer(formData: FormData) {
   if (error || !data) throw new Error("Could not delete offer.");
   revalidatePath("/admin"); revalidatePath("/ar/offers"); revalidatePath("/en/offers");
 }
+
+export async function updateSiteProfile(formData: FormData) {
+  const { supabase, user } = await requireAdmin();
+  const profile = {
+    company_name_ar: text(formData, "company_name_ar").slice(0, 160),
+    company_name_en: text(formData, "company_name_en").slice(0, 160),
+    about_ar: text(formData, "about_ar").slice(0, 2000),
+    about_en: text(formData, "about_en").slice(0, 2000),
+    phone: text(formData, "phone").slice(0, 40),
+    email: text(formData, "email").slice(0, 254),
+    whatsapp: text(formData, "whatsapp").slice(0, 40),
+    address_ar: text(formData, "address_ar").slice(0, 240),
+    address_en: text(formData, "address_en").slice(0, 240),
+    instagram: text(formData, "instagram").slice(0, 500),
+    x: text(formData, "x").slice(0, 500),
+    snapchat: text(formData, "snapchat").slice(0, 500),
+    linkedin: text(formData, "linkedin").slice(0, 500),
+  };
+  if (profile.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)) throw new Error("Invalid contact email.");
+  if (profile.phone && !/^[0-9+().\-\s]{5,40}$/.test(profile.phone)) throw new Error("Invalid contact phone.");
+  if (profile.whatsapp && !/^[0-9+]{8,20}$/.test(profile.whatsapp.replace(/[\s().-]/g, ""))) throw new Error("Invalid WhatsApp number.");
+  for (const key of ["instagram", "x", "snapchat", "linkedin"] as const) {
+    const value = profile[key];
+    if (value) {
+      let url: URL;
+      try { url = new URL(value); } catch { throw new Error("Social media links must be valid HTTPS URLs."); }
+      if (url.protocol !== "https:") throw new Error("Social media links must use HTTPS.");
+    }
+  }
+  const { error } = await supabase.from("project_content").upsert({
+    key: "site_profile",
+    value: profile,
+    updated_by: user.id,
+  });
+  if (error) throw new Error("Could not save website profile.");
+  revalidatePath("/admin");
+  revalidatePath("/ar");
+  revalidatePath("/en");
+  revalidatePath("/ar/project");
+  revalidatePath("/en/project");
+}
