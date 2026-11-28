@@ -22,7 +22,7 @@ export async function submitInquiry(
   // Honeypot: silently accept automated submissions without storing them.
   if (website) return { status: "success" };
 
-  const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (
     name.length < 2 ||
     name.length > 120 ||
