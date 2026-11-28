@@ -140,3 +140,17 @@ export async function updateInquiryStatus(formData: FormData) {
   if (error) throw new Error("Could not update inquiry.");
   revalidatePath("/admin");
 }
+
+
+export async function bulkUpdateInquiryStatus(formData: FormData) {
+  const supabase = await requireAdminClient();
+  const ids = [...new Set(formData.getAll("inquiry_ids").map((value) => String(value).trim()))];
+  const status = text(formData, "bulk_status");
+  const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (ids.length === 0 || ids.length > 100 || !ids.every((id) => uuidPattern.test(id)) || !["new", "contacted", "closed"].includes(status)) {
+    throw new Error("Invalid bulk inquiry update.");
+  }
+  const { error } = await supabase.from("inquiries").update({ status }).in("id", ids);
+  if (error) throw new Error("Could not update selected inquiries.");
+  revalidatePath("/admin");
+}
