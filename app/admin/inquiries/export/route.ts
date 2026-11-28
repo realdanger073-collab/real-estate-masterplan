@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 function csvCell(value: string | number | null) {
   let text = value === null ? "" : String(value);
   // Prevent spreadsheet formula execution when a cell is opened in Excel or Sheets.
-  if (/^[\\s]*[=+\\-@]/.test(text)) text = "'" + text;
+  if (/^[\s]*[=+\-@]/.test(text)) text = "'" + text;
   return `"${text.replace(/"/g, '""')}"`;
 }
 
