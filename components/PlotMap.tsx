@@ -150,7 +150,7 @@ export function PlotMap({
           };
           const canInteract = interactive && !dimmed;
           return (
-            <g key={plot.id} opacity={dimmed ? 0.16 : 1} role={interactive ? "button" : undefined} tabIndex={canInteract ? 0 : undefined}
+            <g key={plot.id} transform="rotate(-17 500 320)" opacity={dimmed ? 0.16 : 1} role={interactive ? "button" : undefined} tabIndex={canInteract ? 0 : undefined}
               aria-label={interactive ? `${plot.label}, ${statusLabels[plot.status]}` : undefined}
               aria-pressed={interactive ? selected : undefined} aria-disabled={interactive && dimmed ? true : undefined}
               onClick={canInteract ? () => { if (suppressClickRef.current) { suppressClickRef.current = false; return; } select(); } : undefined}
