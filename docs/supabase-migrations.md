@@ -45,3 +45,19 @@ This rollback removes the constraint and ledger entry; it does not alter inquiry
 - Do not disable RLS to make an application feature work.
 - Never paste credentials, access tokens, or service-role keys into GitHub issues or chat.
 - Record the project, date, operator, migration version, and outcome in the deployment log.
+
+
+### Inquiry rate-limit integration
+
+The application can use Upstash Redis as a shared rate-limit store. Configure these server-only environment variables in the hosting provider (never prefix them with `NEXT_PUBLIC_`):
+
+- `UPSTASH_REDIS_REST_URL`
+- `UPSTASH_REDIS_REST_TOKEN`
+
+The inquiry action applies an atomic Redis increment with a one-hour expiry and allows up to five submissions per client address per window. The address is SHA-256 hashed before it is used as the Redis key; the raw address is not written to Redis. When the store is configured but unavailable, inquiry submission fails closed with the generic form error.
+
+If either variable is missing, the application remains usable but rate limiting is inactive and a server warning is emitted. Configure both values before any production release. Confirm that the hosting proxy overwrites `x-real-ip` or `x-forwarded-for`; do not trust visitor-supplied forwarding headers on a deployment that does not normalize them.
+
+### RLS regression tests
+
+Run `supabase test db` after applying the base schema and ordered migrations. The pgTAP files under `supabase/tests/` check that RLS is enabled and that key policy definitions preserve the intended anonymous/admin access boundaries. These are policy-catalog contract checks; they do not replace role/JWT execution tests against a staging database.
