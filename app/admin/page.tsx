@@ -118,7 +118,7 @@ export default async function AdminDashboard({
         <form action={signOut}><button className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:bg-stone">تسجيل الخروج</button></form>
       </header>
 
-      {(plotsError || inquiriesError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
+      {(plotsError || inquiriesError || auditError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
 
       <nav aria-label="التنقل السريع في لوحة الإدارة" className="mt-6 flex flex-wrap gap-3 text-sm"><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#plots">قطع الأراضي</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#inquiries">الاستفسارات</a></nav>
       <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="ملخص المشروع">
