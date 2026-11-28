@@ -71,11 +71,11 @@ export async function createPlot(formData: FormData) {
   const area_m2 = Number(text(formData, "area_m2"));
   const priceRaw = text(formData, "price");
   const status = text(formData, "status") as Status;
-  if (!plot_number || plot_number.length > 40 || !block_number || block_number.length > 40 || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
+  if (!validPlotLabel(plot_number) || !validPlotLabel(block_number) || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
     throw new Error("Invalid plot details.");
   }
   const price = priceRaw ? Number(priceRaw) : null;
-  if (price !== null && (!Number.isFinite(price) || price < 0)) throw new Error("Invalid price.");
+  if (!validPrice(price)) throw new Error("Invalid price.");
   const { data: duplicate } = await supabase
     .from("plots")
     .select("id")
@@ -83,7 +83,7 @@ export async function createPlot(formData: FormData) {
     .eq("plot_number", plot_number)
     .limit(1)
     .maybeSingle();
-  if (duplicate) throw new Error("A plot with this number already exists in this block.");
+  if (duplicateError) throw new Error("Could not verify plot uniqueness.");\n  if (duplicate) throw new Error("A plot with this number already exists in this block.");
 
   const { error } = await supabase.from("plots").insert({
     plot_number, block_number, area_m2, price, status, is_demo: false,
@@ -104,7 +104,7 @@ export async function updatePlot(formData: FormData) {
   const area_m2 = Number(text(formData, "area_m2"));
   const priceRaw = text(formData, "price");
   const status = text(formData, "status") as Status;
-  if (!id || !plot_number || plot_number.length > 40 || !block_number || block_number.length > 40 || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
+  if (!uuidPattern.test(id) || !validPlotLabel(plot_number) || !validPlotLabel(block_number) || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
     throw new Error("Invalid plot details.");
   }
   const price = priceRaw ? Number(priceRaw) : null;
@@ -139,7 +139,7 @@ export async function updatePlot(formData: FormData) {
 export async function deletePlot(formData: FormData) {
   const supabase = await requireAdminClient();
   const id = text(formData, "id");
-  if (!id) throw new Error("Missing plot id.");
+  if (!uuidPattern.test(id)) throw new Error("Invalid plot id.");
   // Demo records are protected from accidental deletion in the admin UI.
   const { data: deleted, error } = await supabase.from("plots").delete().eq("id", id).eq("is_demo", false).select("id").maybeSingle();
   if (error) throw new Error("Could not delete plot.");
@@ -151,7 +151,7 @@ export async function updateInquiryStatus(formData: FormData) {
   const supabase = await requireAdminClient();
   const id = text(formData, "id");
   const status = text(formData, "status");
-  if (!id || !["new", "contacted", "closed"].includes(status)) throw new Error("Invalid inquiry status.");
+  if (!uuidPattern.test(id) || !["new", "contacted", "closed"].includes(status)) throw new Error("Invalid inquiry status.");
   const { data: updated, error } = await supabase.from("inquiries").update({ status }).eq("id", id).select("id").maybeSingle();
   if (error) throw new Error("Could not update inquiry.");
   if (!updated) throw new Error("Inquiry not found or access denied.");
