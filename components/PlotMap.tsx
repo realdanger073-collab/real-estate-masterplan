@@ -211,6 +211,11 @@ export function PlotMap({
         );
       })}
     </svg>
+      <p className="px-2 pb-1 pt-2 text-end text-[10px] text-ink-soft" dir="ltr">
+        © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">OpenStreetMap contributors</a>
+        <span className="mx-1">·</span>
+        <span>Demo plot overlays — not official parcel boundaries</span>
+      </p>
     </div>
   );
 }
