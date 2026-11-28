@@ -18,6 +18,13 @@ async function requireAdminClient() {
 }
 
 export async function signIn(formData: FormData) {
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  ) {
+    redirect("/admin/login?error=configuration");
+  }
+
   const email = text(formData, "email");
   const password = String(formData.get("password") ?? "");
   if (!email || !password) redirect("/admin/login?error=missing-fields");
