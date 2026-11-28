@@ -20,6 +20,12 @@ This migration adds a `NOT VALID` check constraint requiring newly inserted or u
 
 Do not run `VALIDATE CONSTRAINT` until existing records have been reviewed and any legacy values corrected.
 
+### 20261128 — admin audit logs
+Creates an admin-readable audit table and triggers. Plot updates record only the changed business fields; inquiry updates record only status transitions. The log deliberately excludes names, email addresses, phone numbers, and message bodies.
+
+### 20261128 — project media restrictions
+Sets a 10 MiB upload limit, allows JPEG/PNG/WebP/AVIF, and restricts administrator writes to object keys under `waleed-masterplan/`. Existing objects are not moved automatically. Review existing bucket contents before applying this migration.
+
 ## Rollback
 For the email constraint migration, rollback only if needed:
 ```sql
