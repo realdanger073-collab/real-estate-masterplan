@@ -155,3 +155,9 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - Added per-status counts to the map legend for a quicker inventory overview.
 - The map status colors remain green (available), amber (reserved), and red (sold); all 24 statuses are illustrative demo values.
 - These are source changes only. Run typecheck, production build, and browser interaction checks before treating the map as verified.
+
+## Masterplan search and map resilience
+
+- Added a localized clear-search-and-filters action for empty search/filter results in Arabic and English.
+- Added a neutral map background underneath external map tiles so the map does not appear blank while tiles load or if a tile is unavailable.
+- Search/filter reset clears the query, status filter, and selected plot together.
