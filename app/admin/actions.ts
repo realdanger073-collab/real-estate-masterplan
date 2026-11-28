@@ -83,10 +83,15 @@ export async function updatePlot(formData: FormData) {
   }
   const price = priceRaw ? Number(priceRaw) : null;
   if (price !== null && (!Number.isFinite(price) || price < 0)) throw new Error("Invalid price.");
+  // Keep the illustrative masterplan records immutable, even if a request is forged.
+  const { data: targetPlot, error: lookupError } = await supabase
+    .from("plots").select("is_demo").eq("id", id).maybeSingle();
+  if (lookupError || !targetPlot) throw new Error("Plot not found.");
+  if (targetPlot.is_demo) throw new Error("Demo plots are read-only.");
   const { error } = await supabase.from("plots").update({
     plot_number, block_number, area_m2, price, status,
     is_published: formData.get("is_published") === "on",
-  }).eq("id", id);
+  }).eq("id", id).eq("is_demo", false);
   if (error) throw new Error("Could not update plot.");
   revalidatePath("/admin");
 }
