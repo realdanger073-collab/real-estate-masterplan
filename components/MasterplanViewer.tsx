@@ -104,7 +104,7 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label={t.legend}>
             {STATUSES.map((s) => (
-              <StatusChip key={s} status={s} label={dict.status[s]} />
+              <StatusChip key={s} status={s} label={dict.status[s] + " (" + nf.format(counts[s]) + ")"} />
             ))}
           </div>
           <p aria-live="polite">
