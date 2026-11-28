@@ -30,8 +30,8 @@ const en = {
       "The Jeddah site plan covers 442,172.86 m² and identifies internal roads and community facilities.",
     factsTitle: "Project facts",
     facts: [
-      { label: "Location", value: "To be provided" },
-      { label: "Total area", value: "To be provided" },
+      { label: "Location", value: "Jeddah, Saudi Arabia" },
+      { label: "Total area", value: "442,172.86 m²" },
       { label: "Number of plots", value: "To be provided" },
       { label: "Handover", value: "To be provided" },
     ],
@@ -128,8 +128,8 @@ const ar: Dictionary = {
     overviewText: "يقع المشروع في جدة، وتبلغ المساحة الإجمالية الموضحة في ملف المخطط 442,172.86 مترًا مربعًا، مع طرق داخلية ومرافق خدمية.",
     factsTitle: "معلومات المشروع",
     facts: [
-      { label: "الموقع", value: "سيُضاف لاحقًا" },
-      { label: "المساحة الإجمالية", value: "سيُضاف لاحقًا" },
+      { label: "الموقع", value: "جدة، المملكة العربية السعودية" },
+      { label: "المساحة الإجمالية", value: "442,172.86 م²" },
       { label: "عدد القطع", value: "سيُضاف لاحقًا" },
       { label: "موعد التسليم", value: "سيُضاف لاحقًا" },
     ],
