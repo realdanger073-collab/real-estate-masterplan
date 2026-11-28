@@ -11,10 +11,10 @@ export async function submitInquiry(
   _previousState: InquiryActionState,
   formData: FormData,
 ): Promise<InquiryActionState> {
-  const name = String(formData.get("name") ?? "").trim();
+  const name = String(formData.get("name") ?? "").replace(/\s+/g, " ").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const phone = String(formData.get("phone") ?? "").trim();
-  const message = String(formData.get("message") ?? "").trim();
+  const message = String(formData.get("message") ?? "").replace(/\r\n?/g, "\n").trim();
   const website = String(formData.get("website") ?? "").trim();
 
   // Honeypot: silently accept automated submissions without storing them.
@@ -27,6 +27,8 @@ export async function submitInquiry(
     !emailPattern.test(email) ||
     email.length > 254 ||
     phone.length > 40 ||
+    (phone.length > 0 && !/^[0-9+().\-\s]+$/.test(phone)) ||
+    /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(name + message) ||
     message.length < 5 ||
     message.length > 5000
   ) {
