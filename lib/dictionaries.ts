@@ -7,7 +7,7 @@ import type { Locale } from "./i18n";
 const en = {
   meta: {
     title: "Waleed Masterplan | Land plots",
-    description: "Explore the masterplan and choose a land plot. Placeholder content.",
+    description: "Explore Waleed Masterplan, view the project overview and browse the illustrative plot layout.",
   },
   brand: { name: "Waleed Masterplan", tagline: "Land plots masterplan" },
   nav: { home: "Home", project: "Project", masterplan: "Masterplan", contact: "Contact", label: "Main navigation" },
@@ -20,14 +20,14 @@ const en = {
   home: {
     heroTitle: "Find your plot on the masterplan",
     heroText:
-      "Browse the layout, check which plots are available, and open any plot to see its details. [Placeholder copy: replace with the project description.]",
+      "Explore the illustrative layout, review plot details and send an inquiry to the project team.",
     ctaPrimary: "Open the masterplan",
     ctaSecondary: "Contact the sales team",
     ctaProject: "Explore the project",
     mapCaption: "Schematic demo layout. Not the real site plan.",
     overviewTitle: "About the project",
     overviewText:
-      "[Placeholder: project description, location and vision will be added once provided.]",
+      "Project information, location and key details will be published here once confirmed by the project team.",
     factsTitle: "Project facts",
     facts: [
       { label: "Location", value: "To be provided" },
@@ -40,7 +40,7 @@ const en = {
     plotsSuffix: "plots",
     contactTitle: "Talk to the sales team",
     contactText:
-      "[Placeholder: phone, WhatsApp, email and office address will be added once provided.]",
+      "Use the inquiry form below to contact the project team. Official contact details will be added when available.",
     contactCta: "Contact details coming soon",
     inquiryForm: {
       title: "Send an inquiry",
@@ -90,7 +90,7 @@ const en = {
     mapLabel: "Interactive masterplan map",
   },
   footer: {
-    rights: "[Company name]. All rights reserved.",
+    rights: "Waleed Masterplan. All rights reserved.",
     demoNote: "Demo content. Not an offer.",
   },
 };
@@ -100,7 +100,7 @@ export type Dictionary = typeof en;
 const ar: Dictionary = {
   meta: {
     title: "مخطط وليد | مخطط توزيع القطع",
-    description: "استعرض المخطط العام واختر قطعة الأرض المناسبة. محتوى تجريبي.",
+    description: "استعرض مخطط وليد، وتعرّف على المشروع وتصفّح توزيع القطع الاسترشادي.",
   },
   brand: { name: "مخطط وليد", tagline: "مخطط توزيع القطع" },
   nav: { home: "الرئيسية", project: "عن المشروع", masterplan: "المخطط العام", contact: "تواصل معنا", label: "التنقل الرئيسي" },
@@ -113,13 +113,13 @@ const ar: Dictionary = {
   home: {
     heroTitle: "اختر قطعتك على المخطط العام",
     heroText:
-      "تصفّح المخطط، وتعرّف على القطع المتاحة، وافتح أي قطعة لعرض تفاصيلها. [نص مؤقت: يُستبدل بوصف المشروع.]",
+      "استعرض التوزيع التخطيطي، وتعرّف على تفاصيل القطع، وأرسل استفسارك إلى فريق المشروع.",
     ctaPrimary: "افتح المخطط العام",
     ctaSecondary: "تواصل مع فريق المبيعات",
     ctaProject: "تعرّف على المشروع",
     mapCaption: "مخطط تخطيطي تجريبي وليس المخطط الفعلي للموقع.",
     overviewTitle: "عن المشروع",
-    overviewText: "[نص مؤقت: سيُضاف وصف المشروع وموقعه ورؤيته عند توفرها.]",
+    overviewText: "ستُعرض هنا معلومات المشروع وموقعه وأبرز تفاصيله بعد اعتمادها من فريق المشروع.",
     factsTitle: "معلومات المشروع",
     facts: [
       { label: "الموقع", value: "سيُضاف لاحقًا" },
@@ -132,7 +132,7 @@ const ar: Dictionary = {
     plotsSuffix: "قطعة",
     contactTitle: "تحدث مع فريق المبيعات",
     contactText:
-      "[نص مؤقت: سيتم إضافة الهاتف والواتساب والبريد الإلكتروني وعنوان المكتب عند توفرها.]",
+      "يمكنك استخدام نموذج الاستفسار أدناه للتواصل مع فريق المشروع. ستُضاف بيانات التواصل الرسمية عند توفرها.",
     contactCta: "بيانات التواصل قريبًا",
     inquiryForm: {
       title: "أرسل استفسارك",
@@ -182,7 +182,7 @@ const ar: Dictionary = {
     mapLabel: "خريطة المخطط العام التفاعلية",
   },
   footer: {
-    rights: "[اسم الشركة]. جميع الحقوق محفوظة.",
+    rights: "مخطط وليد. جميع الحقوق محفوظة.",
     demoNote: "محتوى تجريبي وليس عرضًا تجاريًا.",
   },
 };
