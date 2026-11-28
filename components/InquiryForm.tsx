@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import {
   submitInquiry,
 } from "@/app/actions/inquiries";
@@ -25,9 +25,15 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
     initialInquiryState,
   );
   const formRef = useRef<HTMLFormElement>(null);
+  const feedbackRef = useRef<HTMLParagraphElement>(null);
+  const [messageLength, setMessageLength] = useState(0);
 
   useEffect(() => {
-    if (state.status === "success") formRef.current?.reset();
+    if (state.status === "success") {
+      formRef.current?.reset();
+      setMessageLength(0);
+    }
+    if (state.status === "success" || state.status === "error") feedbackRef.current?.focus();
   }, [state]);
 
   return (
@@ -102,10 +108,10 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
         />
       </label>
-      <p id="inquiry-privacy" className="text-xs text-ink-soft sm:col-span-2">{labels.privacy}</p>
+      <p id="inquiry-message-count" className="text-xs text-ink-soft sm:col-span-2" aria-live="polite">{messageLength.toLocaleString()} / 5,000</p>\n      <p id="inquiry-privacy" className="text-xs text-ink-soft sm:col-span-2">{labels.privacy}</p>
       {state.status !== "idle" && (
         <p
-          role={state.status === "error" ? "alert" : "status"}
+          ref={feedbackRef}\n          tabIndex={-1}\n          role={state.status === "error" ? "alert" : "status"}
           aria-live="polite"
           className={`rounded-lg p-3 text-sm sm:col-span-2 ${
             state.status === "success"
