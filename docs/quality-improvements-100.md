@@ -42,16 +42,16 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 33. Add pagination for plot records.
 - [x] 34. Add pagination for inquiry records.
 - [x] 35. Add CSV export result summary.
-- [ ] 36. Add inquiry details view.
-- [ ] 37. Add copy-email action.
-- [ ] 38. Add copy-phone action.
-- [ ] 39. Add inquiry status badges with text.
-- [ ] 40. Add confirmation step for destructive actions.
+- [x] 36. Add inquiry details view.
+- [x] 37. Add copy-email action.
+- [x] 38. Add copy-phone action.
+- [x] 39. Add inquiry status badges with text.
+- [x] 40. Add confirmation step for destructive actions.
 - [ ] 41. Add bulk inquiry status updates.
 - [x] 42. Add plot duplicate detection messaging.
 - [ ] 43. Add explicit publish/unpublish confirmation.
-- [ ] 44. Add admin dashboard navigation landmarks.
-- [ ] 45. Add admin empty-state actions.
+- [x] 44. Add admin dashboard navigation landmarks.
+- [x] 45. Add admin empty-state actions.
 
 ## Plot data and masterplan integrity
 - [x] 46. Keep the 24 demo plots unchanged.
@@ -83,16 +83,16 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 70. Add database backup/restore runbook.
 
 ## Performance and reliability
-- [ ] 71. Add loading states for route transitions where needed.
+- [x] 71. Add loading states for route transitions where needed.
 - [x] 72. Add not-found page in Arabic and English.
 - [x] 73. Add error boundary for public routes.
 - [x] 74. Add error boundary for admin routes.
 - [x] 75. Add safe logging for inquiry failures.
 - [x] 76. Add health-check endpoint without exposing secrets.
-- [ ] 77. Add dependency update policy.
+- [x] 77. Add dependency update policy.
 - [ ] 78. Add lockfile verification.
-- [ ] 79. Add image optimization policy.
-- [ ] 80. Add static route smoke tests.
+- [x] 79. Add image optimization policy.
+- [x] 80. Add static route smoke tests.
 
 ## Accessibility and UX
 - [x] 81. Add explicit accessible labels to plot search.
@@ -103,14 +103,14 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 86. Add skip-to-content link.
 - [ ] 87. Verify contrast for every status color.
 - [x] 88. Add focus management after inquiry submission.
-- [ ] 89. Add reduced-motion coverage for all transitions.
+- [x] 89. Add reduced-motion coverage for all transitions.
 - [ ] 90. Verify full keyboard-only inquiry flow.
 
 ## Documentation and release readiness
 - [x] 91. Add deployment environment checklist.
 - [x] 92. Add Supabase migration application guide.
 - [x] 93. Add admin onboarding checklist.
-- [ ] 94. Add verified domain configuration notes.
+- [x] 94. Add verified domain configuration notes.
 - [x] 95. Add production smoke-test checklist.
 - [x] 96. Add rollback instructions.
 - [x] 97. Add security incident contact procedure.
@@ -127,3 +127,6 @@ The checklist is a staged backlog, not a claim that all 100 items are complete. 
 
 
 The latest import-safety batch adds a validation-only CSV checker (required fields, numeric constraints, status/boolean values, JSON geometry syntax, row shape, and duplicate block/plot pairs), duplicate detection in admin create/update actions, and inquiry failure logs that contain only an error code and no visitor-submitted personal data. Inquiry success focus and the message character limit are also recorded as complete.
+
+
+The latest administration and release-readiness batch adds inquiry detail disclosure, copy-email/copy-phone controls, text-labeled status badges, delete confirmation, admin section navigation landmarks, contextual empty-state actions, and an admin loading skeleton. Reduced-motion preferences now cover interface transitions and animations. Added route smoke-check tooling plus dependency, image, RLS test-matrix, and pending-domain configuration policies. Automated checks have been authored but not executed in this repository environment.
