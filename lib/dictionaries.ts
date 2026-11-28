@@ -50,6 +50,9 @@ const en = {
       message: "Your message",
       submit: "Send inquiry",
       privacy: "Your details are used only to respond to this inquiry.",
+      success: "Your inquiry was sent successfully. The team will contact you.",
+      error: "We could not send your inquiry. Check your details and try again.",
+      sending: "Sending...",
     },
   },
   project: {
@@ -142,6 +145,9 @@ const ar: Dictionary = {
       message: "نص الاستفسار",
       submit: "إرسال الاستفسار",
       privacy: "تُستخدم بياناتك للرد على هذا الاستفسار فقط.",
+      success: "تم إرسال استفسارك بنجاح، وسيتواصل معك فريق المشروع.",
+      error: "تعذر إرسال الاستفسار. تحقق من البيانات وحاول مرة أخرى.",
+      sending: "جارٍ الإرسال...",
     },
   },
   project: {
