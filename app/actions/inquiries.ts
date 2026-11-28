@@ -3,25 +3,51 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
-export async function submitInquiry(formData: FormData) {
+export type InquiryActionState = {
+  status: "idle" | "success" | "error";
+};
+
+export const initialInquiryState: InquiryActionState = { status: "idle" };
+
+export async function submitInquiry(
+  _previousState: InquiryActionState,
+  formData: FormData,
+): Promise<InquiryActionState> {
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const phone = String(formData.get("phone") ?? "").trim();
   const message = String(formData.get("message") ?? "").trim();
   const website = String(formData.get("website") ?? "").trim();
-  if (website) return;
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  if (name.length < 2 || name.length > 120 || !emailPattern.test(email) ||
-      email.length > 254 || phone.length > 40 || message.length < 5 || message.length > 5000) {
-    throw new Error("يرجى التحقق من بيانات الاستفسار.");
+  // Honeypot: silently accept automated submissions without storing them.
+  if (website) return { status: "success" };
+
+  const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+  if (
+    name.length < 2 ||
+    name.length > 120 ||
+    !emailPattern.test(email) ||
+    email.length > 254 ||
+    phone.length > 40 ||
+    message.length < 5 ||
+    message.length > 5000
+  ) {
+    return { status: "error" };
   }
 
-  const supabase = await createClient();
-  const { error } = await supabase.from("inquiries").insert({
-    name, email, phone: phone || null, message,
-  });
-  if (error) throw new Error("تعذر إرسال الاستفسار حاليًا. حاول مرة أخرى لاحقًا.");
+  try {
+    const supabase = await createClient();
+    const { error } = await supabase.from("inquiries").insert({
+      name,
+      email,
+      phone: phone || null,
+      message,
+    });
 
-  revalidatePath("/admin");
+    if (error) return { status: "error" };
+    revalidatePath("/admin");
+    return { status: "success" };
+  } catch {
+    return { status: "error" };
+  }
 }
