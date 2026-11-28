@@ -23,13 +23,15 @@ Requires Node 18.18+ (Node 20+ recommended). Nothing is deployed or purchased by
 | `components/PlotMap.tsx` | SVG map (keyboard accessible, status patterns) |
 | `data/demo-plots.ts` | **Demo plot data (not real)** |
 | `lib/dictionaries.ts` | All Arabic and English text |
-| `middleware.ts` | Redirects `/` to the default language (`ar`) |
+| `middleware.ts` | Refreshes Supabase auth cookies and redirects `/` to the default language (`ar`) |
+| `app/admin/login/page.tsx` | Administrator sign-in (`/admin/login`) |
+| `app/admin/page.tsx` | Protected plot and inquiry dashboard (`/admin`) |
 
 ## Demo data and placeholders
 
 - Everything in `data/demo-plots.ts` is sample data: 24 plots, areas, statuses and the schematic layout. It is labeled "Demo data" in the UI.
 - Prices are `null`, so the UI shows "Price on request". No prices were invented.
-- Project name, description, facts, contact details and company name are bracketed placeholders in `lib/dictionaries.ts`.
+- The public brand is **Waleed Masterplan / مخطط وليد**. Unknown project facts and contact details are clearly labeled as pending confirmation in `lib/dictionaries.ts`.
 
 ## Replacing demo data
 
@@ -90,3 +92,12 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - Plot geometry is stored as JSONB to support future CAD/SVG conversion; the current interactive SVG is still a schematic renderer.
 - Admin image upload UI and full content editor are not included yet; storage policies and bucket are prepared.
 - End-to-end, production build, and live RLS tests require configured Supabase credentials and installed npm dependencies.
+
+
+## Current project status
+
+- The interactive map and its 24 illustrative demo plots are intentionally preserved. They are not authoritative sales data.
+- The public site uses the Waleed Masterplan brand in Arabic and English.
+- The inquiry form validates submissions on the server and uses a honeypot field to reduce automated spam.
+- The admin dashboard supports plot management and inquiry status updates after Supabase is configured and an account is assigned the `admin` role.
+- A successful GitHub commit does not mean the change is live. Confirm the corresponding Vercel deployment has a **Ready** status before testing production.
