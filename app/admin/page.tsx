@@ -1,5 +1,6 @@
 import { requireAdmin } from "@/lib/supabase/admin";
 import { ConfirmSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
+import { ConfirmPublishCheckbox } from "@/components/ConfirmPublishCheckbox";
 import { createPlot, deletePlot, signOut, updateInquiryStatus, updatePlot } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -142,7 +143,7 @@ export default async function AdminDashboard({
           <select name="status" defaultValue="available" className="rounded-lg border border-ink/20 px-3 py-2">
             <option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option>
           </select>
-          <label className="flex items-center gap-2 text-sm"><input name="is_published" type="checkbox" /> نشر للعامة</label>
+          <label className="flex items-center gap-2 text-sm"><ConfirmPublishCheckbox defaultChecked={false} /> نشر للعامة</label>
           <button className="rounded-lg bg-ink px-4 py-2 font-semibold text-white hover:bg-sea sm:col-span-2 lg:col-span-5">إضافة القطعة</button>
         </form>
       </section>
@@ -177,7 +178,7 @@ export default async function AdminDashboard({
                 <label className="text-xs text-ink-soft">السعر<input name="price" type="number" min="0" step="0.01" disabled={plot.is_demo} defaultValue={plot.price ?? ""} placeholder="غير محدد" className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:cursor-not-allowed disabled:bg-stone" /></label>
                 <label className="text-xs text-ink-soft">الحالة<select name="status" disabled={plot.is_demo} defaultValue={plot.status} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:cursor-not-allowed disabled:bg-stone"><option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option></select></label>
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="flex items-center gap-1 text-xs text-ink-soft"><input name="is_published" type="checkbox" disabled={plot.is_demo} defaultChecked={plot.is_published} /> منشورة</label>
+                  <label className="flex items-center gap-1 text-xs text-ink-soft"><ConfirmPublishCheckbox disabled={plot.is_demo} defaultChecked={plot.is_published} /> منشورة</label>
                   {!plot.is_demo && <button className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white">حفظ</button>}
                 </div>
               </form>
