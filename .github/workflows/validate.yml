@@ -44,6 +44,12 @@ jobs:
       - name: TypeScript check
         run: npm run typecheck
 
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run bilingual inquiry browser tests
+        run: npm run test:e2e
+
       - name: Production build
         run: npm run build
 
