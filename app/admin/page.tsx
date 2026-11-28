@@ -51,7 +51,7 @@ export default async function AdminDashboard() {
 
       <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="ملخص المشروع">
         <article className="rounded-2xl border border-ink/10 bg-white p-5">
-          <p className="text-sm text-ink-soft">استفسارات جديدة</p>
+          <p className="text-sm text-ink-soft">استفسارات جديدة (ضمن آخر 100)</p>
           <p className="mt-2 text-3xl font-bold tabular-nums">{newInquiriesCount}</p>
         </article>
         {(["available", "reserved", "sold"] as const).map((status) => (
