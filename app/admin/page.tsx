@@ -72,7 +72,8 @@ export default async function AdminDashboard({
   const auditLogs = (auditData ?? []) as AuditRow[];
   const services = (servicesData ?? []) as ServiceRow[];
   const offers = (offersData ?? []) as OfferRow[];
-  const siteProfile = (siteProfileData?.value ?? {}) as Record<string, string>;\n  const profileValue = (key: string) => siteProfile[key] ?? "";
+  const siteProfile = (siteProfileData?.value ?? {}) as Record<string, string>;
+  const profileValue = (key: string) => siteProfile[key] ?? "";
   const visiblePlots = plots.filter((plot) =>
     (selectedPlotStatus === "all" || plot.status === selectedPlotStatus) &&
     (!plotQuery ||
