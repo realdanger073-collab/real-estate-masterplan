@@ -11,7 +11,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
   const t = dict.project;
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
           <p className="text-sm font-semibold tracking-wide text-paper/65">{dict.brand.name}</p>
