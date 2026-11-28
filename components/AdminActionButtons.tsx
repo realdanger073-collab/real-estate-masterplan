@@ -1,6 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import { useFormStatus } from "react-dom";
+
+export function AdminSubmitButton({
+  label,
+  pendingLabel = "جارٍ الحفظ…",
+  className,
+}: {
+  label: string;
+  pendingLabel?: string;
+  className?: string;
+}) {
+  const { pending } = useFormStatus();
+  return (
+    <button type="submit" disabled={pending} aria-disabled={pending} className={`${className ?? ""} disabled:cursor-wait disabled:opacity-60`}>
+      {pending ? pendingLabel : label}
+    </button>
+  );
+}
+
 
 export function ConfirmSubmitButton({
   label,
