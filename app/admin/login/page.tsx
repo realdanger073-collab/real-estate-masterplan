@@ -10,6 +10,7 @@ export default async function AdminLoginPage({
     "missing-fields": "أدخل البريد الإلكتروني وكلمة المرور.",
     "invalid-credentials": "بيانات الدخول غير صحيحة.",
     "not-authorized": "هذا الحساب غير مصرح له بدخول لوحة الإدارة.",
+    configuration: "إعدادات Supabase غير مكتملة في Vercel. أضف NEXT_PUBLIC_SUPABASE_URL و NEXT_PUBLIC_SUPABASE_ANON_KEY ثم أعد النشر.",
   };
 
   return (
