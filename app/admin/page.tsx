@@ -157,7 +157,10 @@ export default async function AdminDashboard({
       <section className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="text-xl font-bold">الاستفسارات والطلبات</h2>
-          <p className="text-sm text-ink-soft">عرض {visibleInquiries.length} من آخر 100 استفسار</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm text-ink-soft">عرض {visibleInquiries.length} من آخر 100 استفسار</p>
+            <a href="/admin/inquiries/export" className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-sea">تصدير CSV (آخر 1000)</a>
+          </div>
         </div>
         <form method="get" className="mt-4 grid gap-2 sm:grid-cols-[1fr_12rem_auto_auto]">
           <input name="inquiry_q" defaultValue={inquiry_q ?? ""} placeholder="ابحث بالاسم أو البريد أو الجوال أو الرسالة" className="min-w-0 rounded-lg border border-ink/20 px-3 py-2" />
