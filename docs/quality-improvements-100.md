@@ -49,7 +49,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 40. Add confirmation step for destructive actions.
 - [ ] 41. Add bulk inquiry status updates.
 - [x] 42. Add plot duplicate detection messaging.
-- [ ] 43. Add explicit publish/unpublish confirmation.
+- [x] 43. Add explicit publish/unpublish confirmation.
 - [x] 44. Add admin dashboard navigation landmarks.
 - [x] 45. Add admin empty-state actions.
 
@@ -130,3 +130,5 @@ The latest import-safety batch adds a validation-only CSV checker (required fiel
 
 
 The latest administration and release-readiness batch adds inquiry detail disclosure, copy-email/copy-phone controls, text-labeled status badges, delete confirmation, admin section navigation landmarks, contextual empty-state actions, and an admin loading skeleton. Reduced-motion preferences now cover interface transitions and animations. Added route smoke-check tooling plus dependency, image, RLS test-matrix, and pending-domain configuration policies. Automated checks have been authored but not executed in this repository environment.
+
+The admin plot form now asks for explicit confirmation when publishing or unpublishing a real plot. Lockfile verification remains open because no npm, pnpm, Yarn, or Bun lockfile is currently present in the branch; dependency installation and build checks must wait until the project adopts and commits its package-manager lockfile.
