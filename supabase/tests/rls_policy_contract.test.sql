@@ -1,0 +1,100 @@
+begin;
+
+select plan(9);
+
+select ok(
+  exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'inquiries'
+      and policyname = 'Visitors can submit inquiries'
+      and cmd = 'INSERT' and roles @> array['anon']::name[]
+  ),
+  'anonymous visitors may submit inquiries'
+);
+
+select ok(
+  not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'inquiries'
+      and cmd in ('SELECT', 'ALL') and roles @> array['anon']::name[]
+  ),
+  'anonymous visitors cannot read inquiries'
+);
+
+select ok(
+  not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'inquiries'
+      and cmd in ('UPDATE', 'DELETE', 'ALL') and roles @> array['anon']::name[]
+  ),
+  'anonymous visitors cannot mutate inquiries'
+);
+
+select ok(
+  exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'inquiries'
+      and policyname = 'Admins can read inquiries'
+      and cmd = 'SELECT' and qual ilike '%is_admin%'
+  ),
+  'inquiry reads are restricted by the admin predicate'
+);
+
+select ok(
+  exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'inquiries'
+      and policyname = 'Admins can update inquiries'
+      and cmd = 'UPDATE' and qual ilike '%is_admin%'
+      and with_check ilike '%is_admin%'
+  ),
+  'inquiry updates require the admin predicate'
+);
+
+select ok(
+  exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'plots'
+      and policyname = 'Public can read published plots'
+      and cmd = 'SELECT'
+      and qual ilike '%is_published%'
+      and qual ilike '%is_demo%'
+      and roles @> array['anon']::name[]
+  ),
+  'public plot reads are limited to published non-demo rows'
+);
+
+select ok(
+  exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'profiles'
+      and policyname = 'Users can read own profile'
+      and cmd = 'SELECT' and qual ilike '%auth.uid%'
+  ),
+  'authenticated users have a self-profile read policy'
+);
+
+select ok(
+  exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'profiles'
+      and policyname = 'Admins can manage profiles'
+      and cmd = 'ALL' and qual ilike '%is_admin%'
+      and with_check ilike '%is_admin%'
+  ),
+  'profile management is restricted by the admin predicate'
+);
+
+select ok(
+  not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'admin_audit_logs'
+      and cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL')
+      and roles @> array['anon']::name[]
+  ),
+  'anonymous visitors cannot mutate audit logs'
+);
+
+select * from finish();
+
+rollback;
