@@ -29,8 +29,8 @@ Creates an admin-readable audit table and triggers. Plot updates record only the
 ### 20261128 — plot geometry validation and version history
 Adds a geometry version counter and an admin-readable history table. New or changed geometry must be a JSON object or null. When geometry changes, the prior geometry and version are retained with the actor and timestamp. This migration does not alter the existing SVG map or the 24 demo plot source records.
 
-### 20261128 — project media restrictions
-Sets a 10 MiB upload limit, allows JPEG/PNG/WebP/AVIF, and restricts administrator writes to object keys under `waleed-masterplan/`. Existing objects are not moved automatically. Review existing bucket contents before applying this migration.
+### Property media bucket and upload policy
+The current property-media upload flow uses the `project-media` Storage bucket. The application accepts JPEG, PNG, and WebP images up to 8 MiB per file, with a maximum of 30 gallery images per property. Property objects use the `properties/{propertyId}/` key prefix, and administrator-only Storage policies govern writes and deletes. Apply the matching current SQL migration before testing uploads or removals. Do not use the legacy `waleed-masterplan/` prefix or the former 10 MiB / AVIF instructions. Existing objects are not moved automatically; review bucket contents before applying any path-changing migration.
 
 ## Rollback
 For the email constraint migration, rollback only if needed:
