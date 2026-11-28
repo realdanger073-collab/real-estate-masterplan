@@ -142,7 +142,7 @@ export default async function AdminDashboard({
         ))}
       </section>
 
-      <section className="mt-10 rounded-2xl border border-ink/10 bg-white p-5">
+      <section id="add-plot" className="mt-10 rounded-2xl border border-ink/10 bg-white p-5">
         <h2 id="add-plot-heading" className="text-xl font-bold">إضافة قطعة أرض</h2>
         <form action={createPlot} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <input aria-label="رقم القطعة" name="plot_number" maxLength={40} required placeholder="رقم القطعة" className="rounded-lg border border-ink/20 px-3 py-2" />
@@ -173,7 +173,7 @@ export default async function AdminDashboard({
             <option value="reserved">محجوزة</option>
             <option value="sold">مباعة</option>
           </select>
-          <button className="rounded-lg border border-ink/20 px-4 py-2 text-sm font-semibold">بحث</button>
+          <button className="rounded-lg border border-ink/20 px-4 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sea">بحث</button>
           <a href={plotResetHref} className="rounded-lg border border-ink/20 px-4 py-2 text-sm">مسح</a>
         </form>
         <div id="plots" className="mt-4 space-y-3">
@@ -234,7 +234,7 @@ export default async function AdminDashboard({
         </form>
         <div id="inquiries" className="mt-4 space-y-3">
           {pagedInquiries.map((inquiry) => (
-            <article key={inquiry.id} className="rounded-2xl border border-ink/10 bg-white p-5"><label className="mb-3 flex items-center gap-2 text-xs font-medium text-ink-soft"><input type="checkbox" form="bulk-inquiry-status" name="inquiry_ids" value={inquiry.id} /> تحديد للتحديث الجماعي</label>
+            <article key={inquiry.id} className="rounded-2xl border border-ink/10 bg-white p-5"><label className="mb-3 flex items-center gap-2 text-xs font-medium text-ink-soft"><input type="checkbox" form="bulk-inquiry-status" name="inquiry_ids" value={inquiry.id} aria-label={`تحديد استفسار ${inquiry.name}`} /> تحديد للتحديث الجماعي</label>
               <div className="flex flex-wrap justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2"><h3 className="font-bold">{inquiry.name}</h3><span className={"rounded-full px-2 py-1 text-xs font-semibold " + (inquiry.status === "new" ? "bg-amber-100 text-amber-900" : inquiry.status === "contacted" ? "bg-sky-100 text-sky-900" : "bg-stone text-ink")}>{inquiry.status === "new" ? "جديد" : inquiry.status === "contacted" ? "تم التواصل" : "مغلق"}</span></div>
                 <time dateTime={inquiry.created_at} className="text-xs text-ink-soft">{new Date(inquiry.created_at).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" })}</time>
