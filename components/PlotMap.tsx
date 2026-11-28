@@ -132,11 +132,11 @@ export function PlotMap({
         <g transform="translate(22 22)">
           <rect width="190" height="34" rx="17" fill="rgba(12,34,39,.82)" stroke="rgba(255,255,255,.4)" />
           <circle cx="17" cy="17" r="5" fill="#9bd1a4" />
-          <text x="30" y="21" fill="#fff" fontSize="12" fontWeight="600">AWAed MASTERPLAN</text>
+          <text x="30" y="21" fill="#fff" fontSize="12" fontWeight="600">AWAED MASTERPLAN</text>
         </g>
       </svg>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-3 py-2 text-[10px] text-slate-500" dir="ltr">
-        <span>Imagery © Esri, Maxar, Earthstar Geographics</span>
+        <span>Awaed Real Estate · Masterplan</span>
         <span>{controlsLabels.demoOverlay}</span>
       </div>
     </div>
