@@ -1,4 +1,4 @@
-const fallbackSiteUrl = "https://real-estate-masterplan-cdn8.vercel.app";
+const fallbackSiteUrl = "https://real-estate-masterplan.vercel.app";
 
 /**
  * Set NEXT_PUBLIC_SITE_URL to the verified production origin (scheme + hostname,
