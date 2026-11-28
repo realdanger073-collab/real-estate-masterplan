@@ -22,8 +22,8 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 15. Reject control characters in name/message.
 - [x] 16. Improve autocomplete and input hints.
 - [x] 17. Associate privacy note with form fields.
-- [ ] 18. Add per-field validation feedback.
-- [ ] 19. Add inquiry submission timing checks.
+- [x] 18. Add per-field validation feedback.
+- [x] 19. Add inquiry submission timing checks.
 - [ ] 20. Add a safe rate-limiting strategy when a shared store is configured.
 - [ ] 21. Add optional plot reference to inquiry submission.
 - [x] 22. Add a clear success confirmation focus target.
@@ -138,3 +138,5 @@ The admin dashboard now displays recent audit entries for plot changes and inqui
 The status token contrast calculation is documented in `docs/status-color-contrast-review.md`; all three status fills exceed 4.5:1 against white, and map status also has pattern and text distinctions. This is a token-level check rather than a full-page visual audit.
 
 The inquiry dashboard now supports bulk status changes for selected records, capped at 100 IDs per request and protected by the same server-side admin check. A migration trigger syntax review also split geometry insert validation from geometry update versioning for PostgreSQL compatibility.
+
+The inquiry form now returns field-specific validation messages with `aria-invalid` and associated descriptions, and checks a minimum form-completion time as a weak bot-speed signal. The timing check is not rate limiting and can be bypassed; a shared persistent store is still required for robust abuse controls. The form timestamp resets after a successful submission.
