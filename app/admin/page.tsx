@@ -1,4 +1,5 @@
 import { requireAdmin } from "@/lib/supabase/admin";
+import { ConfirmSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
 import { createPlot, deletePlot, signOut, updateInquiryStatus, updatePlot } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -98,7 +99,7 @@ export default async function AdminDashboard({
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
+      <header className="flex flex-wrap items-center justify-between gap-4" aria-label="رأس لوحة الإدارة">
         <div>
           <p className="text-sm font-semibold text-sea">REAL ESTATE · CONTROL PANEL</p>
           <h1 className="mt-1 text-3xl font-bold">لوحة تحكم الإدارة</h1>
@@ -109,6 +110,7 @@ export default async function AdminDashboard({
 
       {(plotsError || inquiriesError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
 
+      <nav aria-label="التنقل السريع في لوحة الإدارة" className="mt-6 flex flex-wrap gap-3 text-sm"><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#plots">قطع الأراضي</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#inquiries">الاستفسارات</a></nav>
       <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="ملخص المشروع">
         <article className="rounded-2xl border border-ink/10 bg-white p-5">
           <p className="text-sm text-ink-soft">استفسارات جديدة (ضمن آخر 100)</p>
@@ -131,7 +133,7 @@ export default async function AdminDashboard({
       </section>
 
       <section className="mt-10 rounded-2xl border border-ink/10 bg-white p-5">
-        <h2 className="text-xl font-bold">إضافة قطعة أرض</h2>
+        <h2 id="add-plot-heading" className="text-xl font-bold">إضافة قطعة أرض</h2>
         <form action={createPlot} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <input aria-label="رقم القطعة" name="plot_number" maxLength={40} required placeholder="رقم القطعة" className="rounded-lg border border-ink/20 px-3 py-2" />
           <input aria-label="رقم البلوك" name="block_number" maxLength={40} required placeholder="رقم البلوك" className="rounded-lg border border-ink/20 px-3 py-2" />
@@ -145,9 +147,9 @@ export default async function AdminDashboard({
         </form>
       </section>
 
-      <section className="mt-8">
+      <section className="mt-8" aria-labelledby="plots-heading">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="text-xl font-bold">إدارة قطع الأراضي</h2>
+          <h2 id="plots-heading" className="text-xl font-bold">إدارة قطع الأراضي</h2>
           <p className="text-sm text-ink-soft">عرض {visiblePlots.length} من أصل {plots.length} قطعة</p>
         </div>
         <form method="get" className="mt-4 flex flex-wrap gap-2">
@@ -186,20 +188,20 @@ export default async function AdminDashboard({
                 ) : (
                   <form action={deletePlot}>
                     <input type="hidden" name="id" value={plot.id} />
-                    <button className="text-xs font-semibold text-red-700 hover:underline">حذف القطعة</button>
+                    <ConfirmSubmitButton label="حذف القطعة" confirmation="هل أنت متأكد من حذف هذه القطعة؟ لا يمكن التراجع عن هذا الإجراء." className="text-xs font-semibold text-red-700 hover:underline" />
                   </form>
                 )}
               </div>
             </article>
           ))}
-          {visiblePlots.length === 0 && <p className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft">{plots.length === 0 ? "لا توجد قطع في قاعدة البيانات حتى الآن." : "لا توجد قطع تطابق البحث."}</p>}
+          {visiblePlots.length === 0 && <div className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft"><p>{plots.length === 0 ? "لا توجد قطع في قاعدة البيانات حتى الآن." : "لا توجد قطع تطابق البحث."}</p>{plots.length === 0 && <a href="#add-plot" className="mt-3 inline-block rounded-lg bg-ink px-4 py-2 font-semibold text-white">إضافة أول قطعة</a>}</div>}
         </div>
         {visiblePlots.length > pageSize && <nav aria-label="صفحات قطع الأراضي" className="mt-4 flex items-center justify-between gap-3 text-sm"><span className="text-ink-soft">صفحة {currentPlotPage} من {plotPageCount}</span><div className="flex gap-2"><a aria-disabled={currentPlotPage === 1} className={`rounded-lg border px-3 py-2 ${currentPlotPage === 1 ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("plots", Math.max(1, currentPlotPage - 1))}>السابق</a><a aria-disabled={currentPlotPage === plotPageCount} className={`rounded-lg border px-3 py-2 ${currentPlotPage === plotPageCount ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("plots", Math.min(plotPageCount, currentPlotPage + 1))}>التالي</a></div></nav>}
       </section>
 
-      <section className="mt-10">
+      <section className="mt-10" aria-labelledby="inquiries-heading">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="text-xl font-bold">الاستفسارات والطلبات</h2>
+          <h2 id="inquiries-heading" className="text-xl font-bold">الاستفسارات والطلبات</h2>
           <div className="flex flex-wrap items-center gap-3">
             <p className="text-sm text-ink-soft">عرض {visibleInquiries.length} من آخر 100 استفسار · جديد: {inquiries.filter((item) => item.status === "new").length} · تم التواصل: {inquiries.filter((item) => item.status === "contacted").length} · مغلق: {inquiries.filter((item) => item.status === "closed").length}</p>
             <a href={selectedInquiryStatus === "all" ? "/admin/inquiries/export" : `/admin/inquiries/export?status=${selectedInquiryStatus}` } className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-sea">تصدير CSV (حسب التصفية، حتى 1000)</a>
@@ -223,14 +225,14 @@ export default async function AdminDashboard({
           {pagedInquiries.map((inquiry) => (
             <article key={inquiry.id} className="rounded-2xl border border-ink/10 bg-white p-5">
               <div className="flex flex-wrap justify-between gap-2">
-                <h3 className="font-bold">{inquiry.name}</h3>
+                <div className="flex flex-wrap items-center gap-2"><h3 className="font-bold">{inquiry.name}</h3><span className={"rounded-full px-2 py-1 text-xs font-semibold " + (inquiry.status === "new" ? "bg-amber-100 text-amber-900" : inquiry.status === "contacted" ? "bg-sky-100 text-sky-900" : "bg-stone text-ink")}>{inquiry.status === "new" ? "جديد" : inquiry.status === "contacted" ? "تم التواصل" : "مغلق"}</span></div>
                 <time dateTime={inquiry.created_at} className="text-xs text-ink-soft">{new Date(inquiry.created_at).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" })}</time>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-soft" dir="ltr">
-                <a href={`mailto:${inquiry.email}`} className="font-medium text-sea underline-offset-4 hover:underline">{inquiry.email}</a>
-                {inquiry.phone && <a href={`tel:${inquiry.phone}`} className="font-medium text-sea underline-offset-4 hover:underline">{inquiry.phone}</a>}
+                <a href={`mailto:${inquiry.email}`} className="font-medium text-sea underline-offset-4 hover:underline">{inquiry.email}</a><CopyValueButton value={inquiry.email} label="البريد" />
+                {inquiry.phone && <><a href={`tel:${inquiry.phone}`} className="font-medium text-sea underline-offset-4 hover:underline">{inquiry.phone}</a><CopyValueButton value={inquiry.phone} label="رقم الجوال" /></>}
               </div>
-              <p className="mt-3 whitespace-pre-wrap text-sm">{inquiry.message}</p>
+              <details className="mt-3 rounded-lg border border-ink/10 p-3"><summary className="cursor-pointer text-sm font-semibold">عرض تفاصيل الاستفسار</summary><p className="mt-3 whitespace-pre-wrap text-sm">{inquiry.message}</p></details>
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <a href={`mailto:${inquiry.email}?subject=${encodeURIComponent("استفسار مخطط وليد")}`} className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white hover:bg-ink">الرد عبر البريد</a>
                 {inquiry.phone && <a href={`tel:${inquiry.phone}`} className="rounded-lg border border-ink/20 px-3 py-2 text-sm font-semibold hover:bg-stone">اتصال هاتفي</a>}
@@ -243,7 +245,7 @@ export default async function AdminDashboard({
               </form>
             </article>
           ))}
-          {visibleInquiries.length === 0 && <p className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft">{inquiries.length === 0 ? "لا توجد استفسارات مسجلة." : "لا توجد استفسارات تطابق عوامل التصفية."}</p>}
+          {visibleInquiries.length === 0 && <div className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft"><p>{inquiries.length === 0 ? "لا توجد استفسارات مسجلة حتى الآن." : "لا توجد استفسارات تطابق عوامل التصفية."}</p>{inquiries.length === 0 && <a href="#plots" className="mt-3 inline-block rounded-lg border border-ink/20 px-4 py-2 font-semibold">العودة إلى قطع الأراضي</a>}</div>}
         </div>
         {visibleInquiries.length > pageSize && <nav aria-label="صفحات الاستفسارات" className="mt-4 flex items-center justify-between gap-3 text-sm"><span className="text-ink-soft">صفحة {currentInquiryPage} من {inquiryPageCount} · آخر 100 استفسار فقط</span><div className="flex gap-2"><a aria-disabled={currentInquiryPage === 1} className={`rounded-lg border px-3 py-2 ${currentInquiryPage === 1 ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("inquiries", Math.max(1, currentInquiryPage - 1))}>السابق</a><a aria-disabled={currentInquiryPage === inquiryPageCount} className={`rounded-lg border px-3 py-2 ${currentInquiryPage === inquiryPageCount ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("inquiries", Math.min(inquiryPageCount, currentInquiryPage + 1))}>التالي</a></div></nav>}
       </section>
