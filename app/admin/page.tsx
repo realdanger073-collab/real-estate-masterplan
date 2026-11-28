@@ -1,5 +1,5 @@
 import { requireAdmin } from "@/lib/supabase/admin";
-import { ConfirmSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
+import { AdminSubmitButton, ConfirmSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
 import { ConfirmPublishCheckbox } from "@/components/ConfirmPublishCheckbox";
 import { bulkUpdateInquiryStatus, createPlot, deletePlot, signOut, updateInquiryStatus, updatePlot } from "./actions";
 
@@ -153,7 +153,7 @@ export default async function AdminDashboard({
             <option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option>
           </select>
           <label className="flex items-center gap-2 text-sm"><ConfirmPublishCheckbox defaultChecked={false} /> نشر للعامة</label>
-          <button className="rounded-lg bg-ink px-4 py-2 font-semibold text-white hover:bg-sea sm:col-span-2 lg:col-span-5">إضافة القطعة</button>
+          <AdminSubmitButton label="إضافة القطعة" pendingLabel="جارٍ الإضافة…" className="rounded-lg bg-ink px-4 py-2 font-semibold text-white hover:bg-sea sm:col-span-2 lg:col-span-5" />
         </form>
       </section>
 
@@ -188,7 +188,7 @@ export default async function AdminDashboard({
                 <label className="text-xs text-ink-soft">الحالة<select name="status" disabled={plot.is_demo} defaultValue={plot.status} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:cursor-not-allowed disabled:bg-stone"><option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option></select></label>
                 <div className="flex flex-wrap items-center gap-2">
                   <label className="flex items-center gap-1 text-xs text-ink-soft"><ConfirmPublishCheckbox disabled={plot.is_demo} defaultChecked={plot.is_published} /> منشورة</label>
-                  {!plot.is_demo && <button className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white">حفظ</button>}
+                  {!plot.is_demo && <AdminSubmitButton label="حفظ" pendingLabel="جارٍ الحفظ…" className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white" />}
                 </div>
               </form>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
@@ -217,7 +217,7 @@ export default async function AdminDashboard({
             <a href={selectedInquiryStatus === "all" ? "/admin/inquiries/export" : `/admin/inquiries/export?status=${selectedInquiryStatus}` } className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-sea">تصدير CSV (حسب التصفية، حتى 1000)</a>
           </div>
         </div>
-        <form id="bulk-inquiry-status" action={bulkUpdateInquiryStatus} className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-ink/10 bg-white p-3"><label htmlFor="bulk-status" className="text-sm font-medium">تغيير حالة المحدد</label><select id="bulk-status" name="bulk_status" defaultValue="contacted" className="rounded-lg border border-ink/20 px-3 py-2 text-sm"><option value="new">جديد</option><option value="contacted">تم التواصل</option><option value="closed">مغلق</option></select><button className="rounded-lg bg-ink px-3 py-2 text-sm font-semibold text-white">تحديث المحدد</button><span className="text-xs text-ink-soft">حدد الاستفسارات من القائمة أدناه (حتى 100)</span></form>
+        <form id="bulk-inquiry-status" action={bulkUpdateInquiryStatus} className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-ink/10 bg-white p-3"><label htmlFor="bulk-status" className="text-sm font-medium">تغيير حالة المحدد</label><select id="bulk-status" name="bulk_status" defaultValue="contacted" className="rounded-lg border border-ink/20 px-3 py-2 text-sm"><option value="new">جديد</option><option value="contacted">تم التواصل</option><option value="closed">مغلق</option></select><AdminSubmitButton label="تحديث المحدد" pendingLabel="جارٍ التحديث…" className="rounded-lg bg-ink px-3 py-2 text-sm font-semibold text-white" /><span className="text-xs text-ink-soft">حدد الاستفسارات من القائمة أدناه (حتى 100)</span></form>
         <form method="get" className="mt-4 grid gap-2 sm:grid-cols-[1fr_12rem_auto_auto]">
           <input type="hidden" name="plot_q" value={plot_q ?? ""} />
           <input type="hidden" name="plot_status" value={selectedPlotStatus} />
@@ -252,7 +252,7 @@ export default async function AdminDashboard({
                 <input type="hidden" name="id" value={inquiry.id} />
                 <label className="text-xs text-ink-soft" htmlFor={`inquiry-${inquiry.id}`}>حالة الطلب</label>
                 <select id={`inquiry-${inquiry.id}`} name="status" defaultValue={inquiry.status} className="rounded-lg border border-ink/20 px-3 py-2 text-sm"><option value="new">جديد</option><option value="contacted">تم التواصل</option><option value="closed">مغلق</option></select>
-                <button className="rounded-lg border border-ink/20 px-3 py-2 text-sm font-semibold">تحديث</button>
+                <AdminSubmitButton label="تحديث" pendingLabel="جارٍ التحديث…" className="rounded-lg border border-ink/20 px-3 py-2 text-sm font-semibold" />
               </form>
             </article>
           ))}
