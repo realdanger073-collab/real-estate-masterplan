@@ -6,7 +6,7 @@ export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/");
   const hasLocale = locales.some(
-    (locale) => pathname === \`/\${locale}\` || pathname.startsWith(\`/\${locale}/\`),
+    (locale) => pathname === "/" + locale || pathname.startsWith("/" + locale + "/"),
   );
 
   let response = NextResponse.next({ request: req });
@@ -41,7 +41,7 @@ export async function middleware(req: NextRequest) {
   if (isAdminPath || hasLocale) return response;
 
   const redirectUrl = req.nextUrl.clone();
-  redirectUrl.pathname = \`/\${defaultLocale}\${pathname === "/" ? "" : pathname}\`;
+  redirectUrl.pathname = "/" + defaultLocale + (pathname === "/" ? "" : pathname);
   const redirectResponse = NextResponse.redirect(redirectUrl);
   response.cookies.getAll().forEach((cookie) => redirectResponse.cookies.set(cookie));
   return redirectResponse;
