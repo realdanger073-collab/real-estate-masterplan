@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   return Response.json(
-    { status: "ok", service: "waleed-masterplan" },
+    { status: "ok", service: "awaed-real-estate" },
     {
       status: 200,
       headers: {
