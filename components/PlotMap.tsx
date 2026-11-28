@@ -21,6 +21,27 @@ const fillVar: Record<PlotStatus, string> = {
   sold: "var(--color-sold)",
 };
 
+// Tile coordinates are static for this illustrative map; compute them once, not on every interaction render.
+const OSM_TILE_IMAGES = Array.from({ length: 20 }, (_, index) => {
+  const column = index % 5;
+  const row = Math.floor(index / 5);
+  const zoom = 15;
+  const latitude = 21.8782408473;
+  const longitude = 39.1904152475;
+  const scale = 2 ** zoom;
+  const centerX = ((longitude + 180) / 360) * scale;
+  const latRad = (latitude * Math.PI) / 180;
+  const centerY = ((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2) * scale;
+  const tileX = Math.floor(centerX) + column - 2;
+  const tileY = Math.floor(centerY) + row - 2;
+  return {
+    key: index,
+    href: `https://tile.openstreetmap.org/${zoom}/${tileX}/${tileY}.png`,
+    x: (tileX - centerX) * 256 + 500,
+    y: (tileY - centerY) * 256 + 320,
+  };
+});
+
 export function PlotMap({
   plots,
   statusLabels,
@@ -136,32 +157,17 @@ export function PlotMap({
       <rect x="0" y="0" width="1000" height="640" fill="#e8eee8" />
       {/* OpenStreetMap basemap centered on Al Riyadh Plan, Jeddah.
           Demo plots remain illustrative overlays and are not surveyed parcel boundaries. */}
-      {Array.from({ length: 20 }, (_, index) => {
-        const column = index % 5;
-        const row = Math.floor(index / 5);
-        const zoom = 15;
-        const latitude = 21.8782408473;
-        const longitude = 39.1904152475;
-        const scale = 2 ** zoom;
-        const centerX = ((longitude + 180) / 360) * scale;
-        const latRad = (latitude * Math.PI) / 180;
-        const centerY = ((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2) * scale;
-        const tileX = Math.floor(centerX) + column - 2;
-        const tileY = Math.floor(centerY) + row - 2;
-        const pixelX = (tileX - centerX) * 256 + 500;
-        const pixelY = (tileY - centerY) * 256 + 320;
-        return (
-          <image
-            key={index}
-            href={`https://tile.openstreetmap.org/${zoom}/${tileX}/${tileY}.png`}
-            x={pixelX}
-            y={pixelY}
-            width="256"
-            height="256"
-            preserveAspectRatio="none"
-          />
-        );
-      })}
+      {OSM_TILE_IMAGES.map((tile) => (
+        <image
+          key={tile.key}
+          href={tile.href}
+          x={tile.x}
+          y={tile.y}
+          width="256"
+          height="256"
+          preserveAspectRatio="none"
+        />
+      ))}
       <rect x="0" y="0" width="1000" height="640" rx="18" fill="none" stroke="rgba(40,55,45,.22)" strokeWidth="2" pointerEvents="none" />
 
       {plots.map((p) => {
