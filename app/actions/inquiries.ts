@@ -17,7 +17,7 @@ export async function submitInquiry(
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const phone = String(formData.get("phone") ?? "").trim();
   const message = String(formData.get("message") ?? "").replace(/\r\n?/g, "\n").trim();
-  const website = String(formData.get("website") ?? "").trim();
+  const website = String(formData.get("website") ?? "").trim();\n  const plotId = String(formData.get("plot_id") ?? "").trim();
   const startedAt = Number(formData.get("form_started_at") ?? 0);
   const elapsed = Date.now() - startedAt;
 
