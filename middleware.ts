@@ -6,7 +6,7 @@ export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/");
   const hasLocale = locales.some(
-    (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
+    (locale) => pathname === \`/\${locale}\` || pathname.startsWith(\`/\${locale}/\`),
   );
 
   let response = NextResponse.next({ request: req });
@@ -18,16 +18,19 @@ export async function middleware(req: NextRequest) {
     const supabase = createServerClient(url, key, {
       cookies: {
         getAll: () => req.cookies.getAll(),
-setAll(cookiesToSet: {
-  name: string;
-  value: string;
-  options?: any;
-}[]) {
+        setAll(
+          cookiesToSet: {
+            name: string;
+            value: string;
+            options?: Parameters<typeof response.cookies.set>[2];
+          }[],
+        ) {
           cookiesToSet.forEach(({ name, value }) => req.cookies.set(name, value));
           response = NextResponse.next({ request: req });
-          cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, options),
-          );
+          cookiesToSet.forEach(({ name, value, options }) => {
+            if (options) response.cookies.set(name, value, options);
+            else response.cookies.set(name, value);
+          });
         },
       },
     });
@@ -38,7 +41,7 @@ setAll(cookiesToSet: {
   if (isAdminPath || hasLocale) return response;
 
   const redirectUrl = req.nextUrl.clone();
-  redirectUrl.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
+  redirectUrl.pathname = \`/\${defaultLocale}\${pathname === "/" ? "" : pathname}\`;
   const redirectResponse = NextResponse.redirect(redirectUrl);
   response.cookies.getAll().forEach((cookie) => redirectResponse.cookies.set(cookie));
   return redirectResponse;
