@@ -169,3 +169,11 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - Search matching now uses the active interface locale for consistent case normalization.
 - Added double-click zoom centered on the pointer location, alongside wheel zoom and the visible zoom controls.
 - Plot prices now include the explicitly labeled currency unit (SAR / ر.س) when a real record contains a price; demo prices remain unset.
+
+
+## Inquiry and map interaction accessibility
+
+- Server-returned field validation now moves keyboard focus to the first invalid inquiry field; general submission outcomes remain announced through the feedback region.
+- Inquiry forms expose their pending state with `aria-busy`, and invalid fields receive a visible error border plus a keyboard-visible focus treatment.
+- The masterplan now explains drag panning, wheel/double-click zoom, and view reset controls in both supported languages.
+- OpenStreetMap tile coordinates are precomputed once for the fixed illustrative preview rather than recalculated on every map interaction render.
