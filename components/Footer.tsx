@@ -1,13 +1,57 @@
 import type { Dictionary } from "@/lib/dictionaries";
+import { createClient } from "@/lib/supabase/server";
 
-export function Footer({ dict }: { dict: Dictionary }) {
+type SiteProfile = {
+  company_name_ar?: string; company_name_en?: string; about_ar?: string; about_en?: string;
+  phone?: string; email?: string; whatsapp?: string; address_ar?: string; address_en?: string;
+  instagram?: string; x?: string; snapchat?: string; linkedin?: string;
+};
+
+export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" | "en" }) {
+  let profile: SiteProfile = {};
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    try {
+      const supabase = await createClient();
+      const { data } = await supabase.from("project_content").select("value").eq("key", "site_profile").maybeSingle();
+      profile = (data?.value ?? {}) as SiteProfile;
+    } catch {
+      profile = {};
+    }
+  }
+  const ar = locale === "ar";
+  const companyName = (ar ? profile.company_name_ar : profile.company_name_en) || dict.brand.name;
+  const about = (ar ? profile.about_ar : profile.about_en) || "";
+  const address = (ar ? profile.address_ar : profile.address_en) || "";
+  const socials = [
+    ["Instagram", profile.instagram], ["X", profile.x], ["Snapchat", profile.snapchat], ["LinkedIn", profile.linkedin],
+  ].filter((item): item is [string, string] => Boolean(item[1]));
+
   return (
-    <footer className="mt-24 border-t border-ink/10">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-ink-soft sm:flex-row sm:justify-between">
-        <p>
-          © {new Date().getFullYear()} {dict.footer.rights}
-        </p>
-        <p>{dict.footer.demoNote}</p>
+    <footer className="mt-24 border-t border-ink/10 bg-[#102c2a] text-white">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 md:grid-cols-2 lg:grid-cols-3 lg:px-12">
+        <div>
+          <p className="text-lg font-bold">{companyName}</p>
+          {about && <p className="mt-3 max-w-md text-sm leading-7 text-white/70">{about}</p>}
+          {address && <p className="mt-3 text-sm text-white/70">{address}</p>}
+        </div>
+        <div>
+          <h2 className="font-semibold">{ar ? "تواصل معنا" : "Contact us"}</h2>
+          <div className="mt-3 flex flex-col gap-2 text-sm text-white/75" dir="ltr">
+            {profile.phone && <a href={`tel:${profile.phone}`} className="w-fit hover:text-[#d2b783]">{profile.phone}</a>}
+            {profile.email && <a href={`mailto:${profile.email}`} className="w-fit hover:text-[#d2b783]">{profile.email}</a>}
+            {profile.whatsapp && <a href={`https://wa.me/${profile.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer" className="w-fit hover:text-[#d2b783]">WhatsApp</a>}
+          </div>
+        </div>
+        <div>
+          <h2 className="font-semibold">{ar ? "تابعنا" : "Follow us"}</h2>
+          <div className="mt-3 flex flex-wrap gap-3 text-sm text-white/75">{socials.map(([name,url])=><a key={name} href={url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-[#d2b783] hover:underline">{name}</a>)}</div>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
+          <p>© {new Date().getFullYear()} {dict.footer.rights}</p>
+          <p>{dict.footer.demoNote}</p>
+        </div>
       </div>
     </footer>
   );
