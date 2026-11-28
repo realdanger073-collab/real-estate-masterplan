@@ -104,6 +104,11 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - End-to-end, production build, and live RLS tests require configured Supabase credentials and installed npm dependencies.
 
 
+## Validation and maintenance commands
+
+- `npm run validate:plots -- ./plots.csv` — validate an approved plot CSV without importing it.
+- `npm run smoke:routes` — check public and admin route HTTP availability against localhost; set `SMOKE_BASE_URL` to test another environment.
+
 ## Operations guides
 
 - `docs/supabase-migrations.md` — initial setup, incremental migration procedure, and rollback for the email-normalization migration.
@@ -116,6 +121,10 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - `docs/real-data-acceptance.md` — approval gates before replacing demo data.
 - `docs/database-backup-restore.md` — database recovery procedure.
 - `docs/storage-media-policy.md` — upload limits, allowed image types, and object path convention.
+- `docs/dependency-maintenance.md` — dependency update and lockfile policy.
+- `docs/image-optimization-policy.md` — image performance and accessibility policy.
+- `docs/policy-test-matrix.md` — Supabase RLS verification matrix.
+- `docs/domain-configuration.md` — final domain verification steps.
 
 ## Current project status
 
