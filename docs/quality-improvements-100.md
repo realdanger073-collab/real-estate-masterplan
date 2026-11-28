@@ -101,7 +101,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 84. Add telephone input mode.
 - [x] 85. Improve name and email autocomplete behavior.
 - [x] 86. Add skip-to-content link.
-- [ ] 87. Verify contrast for every status color.
+- [x] 87. Verify contrast for every status color.
 - [x] 88. Add focus management after inquiry submission.
 - [x] 89. Add reduced-motion coverage for all transitions.
 - [ ] 90. Verify full keyboard-only inquiry flow.
@@ -134,3 +134,5 @@ The latest administration and release-readiness batch adds inquiry detail disclo
 The admin plot form now asks for explicit confirmation when publishing or unpublishing a real plot. Lockfile verification remains open because no npm, pnpm, Yarn, or Bun lockfile is currently present in the branch; dependency installation and build checks must wait until the project adopts and commits its package-manager lockfile.
 
 The admin dashboard now displays recent audit entries for plot changes and inquiry status transitions. A separate migration validates plot geometry as an object (or null) and stores the previous geometry with version, actor, and timestamp whenever geometry changes. This database migration must be applied separately in Supabase; committing it does not apply it to the live database.
+
+The status token contrast calculation is documented in `docs/status-color-contrast-review.md`; all three status fills exceed 4.5:1 against white, and map status also has pattern and text distinctions. This is a token-level check rather than a full-page visual audit.
