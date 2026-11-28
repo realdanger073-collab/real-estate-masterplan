@@ -147,3 +147,11 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - The 24 sample plots retain their existing IDs, status assignments, areas, and prices; only the illustrative parcel dimensions and visual treatment were adjusted.
 - Available plots use green, reserved plots use amber with a dotted overlay, and sold plots use red with a diagonal stripe overlay. Status is also exposed as text in the plot details and legend.
 - These colors and statuses are randomly illustrative sample values, not live sales or inventory information.
+
+## Map interaction and demo inventory refinements
+
+- Added a small drag threshold so a pan gesture does not accidentally select a plot; the map now shows grab/grabbing cursor feedback.
+- Improved plot number legibility with a subtle text outline and stronger parcel boundaries.
+- Added per-status counts to the map legend for a quicker inventory overview.
+- The map status colors remain green (available), amber (reserved), and red (sold); all 24 statuses are illustrative demo values.
+- These are source changes only. Run typecheck, production build, and browser interaction checks before treating the map as verified.
