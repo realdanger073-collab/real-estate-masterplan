@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { checkInquiryRateLimit } from "@/lib/rate-limit";
 
 export type InquiryActionState = {
   status: "idle" | "success" | "error";
@@ -36,6 +37,14 @@ export async function submitInquiry(
   }
 
   try {
+    const rateLimit = await checkInquiryRateLimit();
+    if (!rateLimit.configured) {
+      console.warn("Inquiry rate limiting is inactive: Upstash Redis is not configured.");
+    }
+    if (!rateLimit.allowed) {
+      return { status: "error" };
+    }
+
     const supabase = await createClient();
     const { error } = await supabase.from("inquiries").insert({
       name,
