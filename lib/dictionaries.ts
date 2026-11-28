@@ -6,10 +6,10 @@ import type { Locale } from "./i18n";
  */
 const en = {
   meta: {
-    title: "Waleed Masterplan | Land plots",
-    description: "Explore Waleed Masterplan, view the project overview and browse the illustrative plot layout.",
+    title: "Awaed | Real Estate Masterplan",
+    description: "Explore the Awaed real estate masterplan and its land layout and amenities.",
   },
-  brand: { name: "Waleed Masterplan", tagline: "Land plots masterplan" },
+  brand: { name: "Awaed", tagline: "Real estate masterplan" },
   nav: { home: "Home", project: "Project", masterplan: "Masterplan", contact: "Contact", label: "Main navigation" },
   lang: { switchTo: "العربية", switchLabel: "Switch to Arabic" },
   demo: {
@@ -18,13 +18,13 @@ const en = {
   },
   status: { available: "Available", reserved: "Reserved", sold: "Sold" },
   home: {
-    heroTitle: "Find your plot on the masterplan",
+    heroTitle: "Explore the Awaed real estate masterplan",
     heroText:
-      "Explore the illustrative layout, review plot details and send an inquiry to the project team.",
+      "View the original masterplan image, explore its amenities and contact the project team.",
     ctaPrimary: "Open the masterplan",
     ctaSecondary: "Contact the sales team",
     ctaProject: "Explore the project",
-    mapCaption: "Schematic demo layout. Not the real site plan.",
+    mapCaption: "Original aerial masterplan image supplied for the project.",
     overviewTitle: "About the project",
     overviewText:
       "Project information, location and key details will be published here once confirmed by the project team.",
@@ -67,7 +67,7 @@ const en = {
   },
   masterplan: {
     title: "Masterplan",
-    intro: "Select a plot on the map to see its details.",
+    intro: "Explore the original aerial image of the masterplan and its amenities.",
     filterLabel: "Filter by status",
     filterAll: "All",
     searchLabel: "Search plot number",
@@ -76,7 +76,7 @@ const en = {
     clearFilters: "Clear search and filters",
     mapControls: { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view", zoomLevel: "Zoom level", group: "Map zoom controls", attribution: "OpenStreetMap contributors", demoOverlay: "Demo plot overlays — not official parcel boundaries" },
     legend: "Legend",
-    schematicNote: "Schematic demo layout. Replace with the real site plan.",
+    schematicNote: "Original masterplan image; parcel data will be added after verification.",
     mapInteractionHint: "Drag to pan · Scroll or double-click to zoom · Use the controls to reset the view.",
     emptyTitle: "No plot selected",
     emptyText: "Choose a plot on the map, or press Tab to move between plots.",
@@ -96,7 +96,7 @@ const en = {
     mapLabel: "Interactive masterplan map",
   },
   footer: {
-    rights: "Waleed Masterplan. All rights reserved.",
+    rights: "Awaed. All rights reserved.",
     demoNote: "Demo content. Not an offer.",
   },
 };
@@ -105,10 +105,10 @@ export type Dictionary = typeof en;
 
 const ar: Dictionary = {
   meta: {
-    title: "مخطط وليد | مخطط توزيع القطع",
-    description: "استعرض مخطط وليد، وتعرّف على المشروع وتصفّح توزيع القطع الاسترشادي.",
+    title: "عوائد | المخطط العقاري",
+    description: "استعرض مخطط عوائد العقاري وتعرّف على توزيع الأراضي والمرافق.",
   },
-  brand: { name: "مخطط وليد", tagline: "مخطط توزيع القطع" },
+  brand: { name: "عوائد", tagline: "المخطط العقاري" },
   nav: { home: "الرئيسية", project: "عن المشروع", masterplan: "المخطط العام", contact: "تواصل معنا", label: "التنقل الرئيسي" },
   lang: { switchTo: "English", switchLabel: "التبديل إلى الإنجليزية" },
   demo: {
@@ -117,13 +117,13 @@ const ar: Dictionary = {
   },
   status: { available: "متاحة", reserved: "محجوزة", sold: "مباعة" },
   home: {
-    heroTitle: "اختر قطعتك على المخطط العام",
+    heroTitle: "اكتشف المخطط العقاري لعوائد",
     heroText:
-      "استعرض التوزيع التخطيطي، وتعرّف على تفاصيل القطع، وأرسل استفسارك إلى فريق المشروع.",
+      "استعرض الصورة الجوية للمخطط وتعرّف على المرافق وطرق التواصل مع فريق المشروع.",
     ctaPrimary: "افتح المخطط العام",
     ctaSecondary: "تواصل مع فريق المبيعات",
     ctaProject: "تعرّف على المشروع",
-    mapCaption: "مخطط تخطيطي تجريبي وليس المخطط الفعلي للموقع.",
+    mapCaption: "الصورة الجوية الأصلية للمخطط المرفق بالمشروع.",
     overviewTitle: "عن المشروع",
     overviewText: "ستُعرض هنا معلومات المشروع وموقعه وأبرز تفاصيله بعد اعتمادها من فريق المشروع.",
     factsTitle: "معلومات المشروع",
@@ -165,7 +165,7 @@ const ar: Dictionary = {
   },
   masterplan: {
     title: "المخطط العام",
-    intro: "اختر قطعة على الخريطة لعرض تفاصيلها.",
+    intro: "استعرض الصورة الجوية الأصلية للمخطط والمرافق الموجودة فيه.",
     filterLabel: "التصفية حسب الحالة",
     filterAll: "الكل",
     searchLabel: "البحث برقم القطعة",
@@ -174,7 +174,7 @@ const ar: Dictionary = {
     clearFilters: "مسح البحث والتصفية",
     mapControls: { zoomIn: "تكبير", zoomOut: "تصغير", reset: "إعادة ضبط العرض", zoomLevel: "مستوى التكبير", group: "أدوات تكبير الخريطة", attribution: "مساهمو OpenStreetMap", demoOverlay: "القطع تجريبية ولا تمثل حدودًا رسمية" },
     legend: "دليل الألوان",
-    schematicNote: "مخطط تخطيطي تجريبي. يُستبدل بالمخطط الفعلي للموقع.",
+    schematicNote: "الصورة الأصلية للمخطط، وستُضاف بيانات القطع بعد اعتمادها.",
     mapInteractionHint: "اسحب لتحريك الخريطة · مرّر أو انقر مرتين للتكبير · استخدم الأدوات لإعادة ضبط العرض.",
     emptyTitle: "لم تُحدد قطعة",
     emptyText: "اختر قطعة على الخريطة، أو استخدم مفتاح Tab للتنقل بين القطع.",
@@ -194,7 +194,7 @@ const ar: Dictionary = {
     mapLabel: "خريطة المخطط العام التفاعلية",
   },
   footer: {
-    rights: "مخطط وليد. جميع الحقوق محفوظة.",
+    rights: "عوائد. جميع الحقوق محفوظة.",
     demoNote: "محتوى تجريبي وليس عرضًا تجاريًا.",
   },
 };
