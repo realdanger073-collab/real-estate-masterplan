@@ -25,14 +25,40 @@ type InquiryRow = {
 
 const statusText = { available: "متاحة", reserved: "محجوزة", sold: "مباعة" };
 
-export default async function AdminDashboard() {
-  const { supabase, user } = await requireAdmin();
+export default async function AdminDashboard({
+  searchParams,
+}: {
+  searchParams: Promise<{ plot_q?: string; inquiry_q?: string; inquiry_status?: string }>;
+}) {
+  const [{ plot_q, inquiry_q, inquiry_status }, { supabase, user }] = await Promise.all([
+    searchParams,
+    requireAdmin(),
+  ]);
+  const plotQuery = (plot_q ?? "").trim().slice(0, 80).toLocaleLowerCase("ar");
+  const inquiryQuery = (inquiry_q ?? "").trim().slice(0, 120).toLocaleLowerCase("ar");
+  const validInquiryStatuses = ["new", "contacted", "closed"];
+  const selectedInquiryStatus = validInquiryStatuses.includes(inquiry_status ?? "")
+    ? inquiry_status
+    : "all";
   const [{ data: plotsData, error: plotsError }, { data: inquiriesData, error: inquiriesError }] = await Promise.all([
     supabase.from("plots").select("id,plot_number,block_number,area_m2,price,status,is_demo,is_published").order("block_number").order("plot_number"),
     supabase.from("inquiries").select("id,name,email,phone,message,status,created_at").order("created_at", { ascending: false }).limit(100),
   ]);
   const plots = (plotsData ?? []) as PlotRow[];
   const inquiries = (inquiriesData ?? []) as InquiryRow[];
+  const visiblePlots = plots.filter((plot) =>
+    !plotQuery ||
+    plot.plot_number.toLocaleLowerCase("ar").includes(plotQuery) ||
+    plot.block_number.toLocaleLowerCase("ar").includes(plotQuery),
+  );
+  const visibleInquiries = inquiries.filter((inquiry) =>
+    (selectedInquiryStatus === "all" || inquiry.status === selectedInquiryStatus) &&
+    (!inquiryQuery ||
+      inquiry.name.toLocaleLowerCase("ar").includes(inquiryQuery) ||
+      inquiry.email.toLocaleLowerCase("ar").includes(inquiryQuery) ||
+      (inquiry.phone ?? "").toLocaleLowerCase("ar").includes(inquiryQuery) ||
+      inquiry.message.toLocaleLowerCase("ar").includes(inquiryQuery)),
+  );
   const count = (status: PlotRow["status"]) => plots.filter((plot) => plot.status === status).length;
   const newInquiriesCount = inquiries.filter((inquiry) => inquiry.status === "new").length;
 
@@ -80,10 +106,15 @@ export default async function AdminDashboard() {
       <section className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="text-xl font-bold">إدارة قطع الأراضي</h2>
-          <p className="text-sm text-ink-soft">{plots.length} قطعة مسجلة</p>
+          <p className="text-sm text-ink-soft">عرض {visiblePlots.length} من أصل {plots.length} قطعة</p>
         </div>
-        <div className="mt-4 space-y-3">
-          {plots.map((plot) => (
+        <form method="get" className="mt-4 flex flex-wrap gap-2">
+          <input name="plot_q" defaultValue={plot_q ?? ""} placeholder="ابحث برقم القطعة أو البلوك" className="min-w-0 flex-1 rounded-lg border border-ink/20 px-3 py-2" />
+          <button className="rounded-lg border border-ink/20 px-4 py-2 text-sm font-semibold">بحث</button>
+          <a href="/admin#plots" className="rounded-lg border border-ink/20 px-4 py-2 text-sm">مسح</a>
+        </form>
+        <div id="plots" className="mt-4 space-y-3">
+          {visiblePlots.map((plot) => (
             <article key={plot.id} className="rounded-2xl border border-ink/10 bg-white p-4">
               <form action={updatePlot} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
                 <input type="hidden" name="id" value={plot.id} />
@@ -110,17 +141,28 @@ export default async function AdminDashboard() {
               </div>
             </article>
           ))}
-          {plots.length === 0 && <p className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft">لا توجد قطع في قاعدة البيانات حتى الآن.</p>}
+          {visiblePlots.length === 0 && <p className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft">{plots.length === 0 ? "لا توجد قطع في قاعدة البيانات حتى الآن." : "لا توجد قطع تطابق البحث."}</p>}
         </div>
       </section>
 
       <section className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 className="text-xl font-bold">الاستفسارات والطلبات</h2>
-          <p className="text-sm text-ink-soft">آخر 100 استفسار</p>
+          <p className="text-sm text-ink-soft">عرض {visibleInquiries.length} من آخر 100 استفسار</p>
         </div>
-        <div className="mt-4 space-y-3">
-          {inquiries.map((inquiry) => (
+        <form method="get" className="mt-4 grid gap-2 sm:grid-cols-[1fr_12rem_auto_auto]">
+          <input name="inquiry_q" defaultValue={inquiry_q ?? ""} placeholder="ابحث بالاسم أو البريد أو الجوال أو الرسالة" className="min-w-0 rounded-lg border border-ink/20 px-3 py-2" />
+          <select name="inquiry_status" defaultValue={selectedInquiryStatus} className="rounded-lg border border-ink/20 px-3 py-2 text-sm">
+            <option value="all">كل الحالات</option>
+            <option value="new">جديد</option>
+            <option value="contacted">تم التواصل</option>
+            <option value="closed">مغلق</option>
+          </select>
+          <button className="rounded-lg border border-ink/20 px-4 py-2 text-sm font-semibold">تصفية</button>
+          <a href="/admin#inquiries" className="rounded-lg border border-ink/20 px-4 py-2 text-sm">مسح</a>
+        </form>
+        <div id="inquiries" className="mt-4 space-y-3">
+          {visibleInquiries.map((inquiry) => (
             <article key={inquiry.id} className="rounded-2xl border border-ink/10 bg-white p-5">
               <div className="flex flex-wrap justify-between gap-2">
                 <h3 className="font-bold">{inquiry.name}</h3>
@@ -143,7 +185,7 @@ export default async function AdminDashboard() {
               </form>
             </article>
           ))}
-          {inquiries.length === 0 && <p className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft">لا توجد استفسارات مسجلة.</p>}
+          {visibleInquiries.length === 0 && <p className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft">{inquiries.length === 0 ? "لا توجد استفسارات مسجلة." : "لا توجد استفسارات تطابق عوامل التصفية."}</p>}
         </div>
       </section>
     </main>
