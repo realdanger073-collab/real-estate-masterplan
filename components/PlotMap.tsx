@@ -124,10 +124,35 @@ export function PlotMap({
         </pattern>
       </defs>
 
-      {/* Ground and demo roads */}
-      <rect x="0" y="0" width="1000" height="640" rx="18" fill="var(--color-stone)" />
-      <rect x="0" y="302" width="1000" height="36" fill="#c9d1cb" />
-      <rect x="482" y="0" width="36" height="640" fill="#c9d1cb" />
+      {/* OpenStreetMap basemap centered on Al Riyadh Plan, Jeddah.
+          Demo plots remain illustrative overlays and are not surveyed parcel boundaries. */}
+      {Array.from({ length: 20 }, (_, index) => {
+        const column = index % 5;
+        const row = Math.floor(index / 5);
+        const zoom = 15;
+        const latitude = 21.8782408473;
+        const longitude = 39.1904152475;
+        const scale = 2 ** zoom;
+        const centerX = ((longitude + 180) / 360) * scale;
+        const latRad = (latitude * Math.PI) / 180;
+        const centerY = ((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2) * scale;
+        const tileX = Math.floor(centerX) + column - 2;
+        const tileY = Math.floor(centerY) + row - 2;
+        const pixelX = (tileX - centerX) * 256 + 500;
+        const pixelY = (tileY - centerY) * 256 + 320;
+        return (
+          <image
+            key={index}
+            href={`https://tile.openstreetmap.org/${zoom}/${tileX}/${tileY}.png`}
+            x={pixelX}
+            y={pixelY}
+            width="256"
+            height="256"
+            preserveAspectRatio="none"
+          />
+        );
+      })}
+      <rect x="0" y="0" width="1000" height="640" rx="18" fill="none" stroke="rgba(40,55,45,.18)" />
 
       {plots.map((p) => {
         const dimmed = activeStatus !== "all" && p.status !== activeStatus;
