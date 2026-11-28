@@ -1,0 +1,92 @@
+# Real Estate Masterplan (Next.js + TypeScript + Tailwind)
+
+Bilingual (Arabic RTL / English) land-plot website with an interactive masterplan.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000  (redirects to /ar)
+npm run typecheck
+npm run build
+```
+
+Requires Node 18.18+ (Node 20+ recommended). Nothing is deployed or purchased by this project.
+
+## What's here
+
+| Path | Purpose |
+| --- | --- |
+| `app/[locale]/page.tsx` | Homepage |
+| `app/[locale]/masterplan/page.tsx` | Interactive masterplan page |
+| `components/MasterplanViewer.tsx` | Plot selection, status filter, details panel |
+| `components/PlotMap.tsx` | SVG map (keyboard accessible, status patterns) |
+| `data/demo-plots.ts` | **Demo plot data (not real)** |
+| `lib/dictionaries.ts` | All Arabic and English text |
+| `middleware.ts` | Redirects `/` to the default language (`ar`) |
+
+## Demo data and placeholders
+
+- Everything in `data/demo-plots.ts` is sample data: 24 plots, areas, statuses and the schematic layout. It is labeled "Demo data" in the UI.
+- Prices are `null`, so the UI shows "Price on request". No prices were invented.
+- Project name, description, facts, contact details and company name are bracketed placeholders in `lib/dictionaries.ts`.
+
+## Replacing demo data
+
+1. Keep the `Plot` shape in `data/demo-plots.ts` and replace the generated list with the real plots (id, label, block, status, area, price or `null`).
+2. Replace the schematic rectangles with real plot outlines (SVG paths) from the site plan, or overlay the plots on the real plan image.
+3. Remove `isDemo` and the `DemoBadge` usages once the data is real.
+
+## Notes
+
+- Layout uses Tailwind logical utilities, and `<html dir>` follows the language, so Arabic mirrors correctly.
+- Status is shown by color, a pattern (dots = reserved, stripes = sold) and a text label.
+
+
+## Phase 2 — Interactive map improvements
+
+- Added plot-number/block search to the masterplan viewer.
+- Added pointer-based drag panning (mouse, pen and touch).
+- Added wheel zoom centered around the pointer.
+- Added zoom-in, zoom-out and reset-view controls.
+- Kept plot data explicitly marked as demo data; the map geometry remains schematic.
+- Added Arabic and English labels for the new map controls and search UI.
+
+The current SVG is still a schematic 24-plot placeholder. Replace the geometry and plot records with surveyed/CAD-derived data when the authoritative masterplan is supplied. No real prices, location, project facts, or availability have been invented.
+
+
+## Phase 3 — Supabase and administration foundation
+
+### What is included
+- Supabase SSR browser/server clients using the public anon key only.
+- Auth cookie refresh in middleware when Supabase environment variables are configured.
+- `/admin/login` sign-in page and `/admin` protected dashboard.
+- Admin role check against `public.profiles`; authenticated users without `role='admin'` are denied.
+- Server actions for plot create/update/delete and inquiry status updates, with server-side validation and admin checks.
+- Public inquiry form on the home page, with server-side validation.
+- SQL schema for profiles, plots, inquiries, project content, indexes, RLS policies, and project-media storage bucket.
+- Baseline security response headers and stricter environment-file ignore rules.
+
+### Supabase setup (required before runtime testing)
+1. Create a Supabase project.
+2. Run `supabase/schema.sql` in the Supabase SQL Editor.
+3. Add the project's Project URL and anon/publishable key to a local `.env.local` using `.env.example` as the template. Never add a service-role key to this application.
+4. Create an administrator account in Supabase Authentication.
+5. Copy that user's Auth UUID and promote the profile using the SQL Editor:
+   `update public.profiles set role = 'admin' where id = '<AUTH_USER_UUID>';`
+6. Add real plot data only after receiving the approved masterplan and verified plot schedule. Set `is_published=true` only for records approved for public display.
+7. Upload public project imagery to the `project-media` bucket. Storage writes are restricted to admins.
+
+### Security notes
+- RLS is enabled on every application table in the schema.
+- Anonymous visitors can only read published, non-demo plots and insert inquiries.
+- Only admin profiles can mutate plots, read/update inquiries, manage project content, and write storage objects.
+- The app does not use or expose the Supabase service-role key.
+- The current 24-plot SVG remains local demo content and is not automatically inserted into Supabase.
+- No real project prices, details, or plot statuses have been fabricated.
+
+### Current limitations
+- Supabase is not connected until the owner supplies/configures project credentials.
+- Plot geometry is stored as JSONB to support future CAD/SVG conversion; the current interactive SVG is still a schematic renderer.
+- Admin image upload UI and full content editor are not included yet; storage policies and bucket are prepared.
+- End-to-end, production build, and live RLS tests require configured Supabase credentials and installed npm dependencies.

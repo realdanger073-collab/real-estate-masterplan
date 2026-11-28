@@ -1,0 +1,33 @@
+import Link from "next/link";
+import type { Dictionary } from "@/lib/dictionaries";
+import type { Locale } from "@/lib/i18n";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+
+export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const links = [
+    { href: `/${locale}`, label: dict.nav.home },
+    { href: `/${locale}/masterplan`, label: dict.nav.masterplan },
+    { href: `/${locale}#contact`, label: dict.nav.contact },
+  ];
+
+  return (
+    <header className="sticky top-0 z-20 border-b border-ink/10 bg-paper/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3">
+        <Link href={`/${locale}`} className="flex flex-col leading-tight">
+          <span className="text-lg font-bold">{dict.brand.name}</span>
+          <span className="text-xs text-ink-soft">{dict.brand.tagline}</span>
+        </Link>
+
+        <nav aria-label={dict.nav.label} className="order-3 flex w-full gap-6 text-sm font-medium sm:order-none sm:w-auto">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="py-1 hover:text-sea">
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
+        <LanguageSwitcher locale={locale} label={dict.lang.switchTo} ariaLabel={dict.lang.switchLabel} />
+      </div>
+    </header>
+  );
+}

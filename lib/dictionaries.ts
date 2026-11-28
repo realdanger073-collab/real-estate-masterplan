@@ -1,0 +1,170 @@
+import type { Locale } from "./i18n";
+
+/**
+ * All visible copy lives here. Text in [square brackets] or marked "placeholder"
+ * is a stand-in for real project content that has not been supplied yet.
+ */
+const en = {
+  meta: {
+    title: "[Project Name] | Land plots masterplan",
+    description: "Explore the masterplan and choose a land plot. Placeholder content.",
+  },
+  brand: { name: "[Project Name]", tagline: "Land plots masterplan" },
+  nav: { home: "Home", masterplan: "Masterplan", contact: "Contact", label: "Main navigation" },
+  lang: { switchTo: "العربية", switchLabel: "Switch to Arabic" },
+  demo: {
+    badge: "Demo data",
+    note: "Plots, areas, statuses and the layout shown here are sample data, not real project information.",
+  },
+  status: { available: "Available", reserved: "Reserved", sold: "Sold" },
+  home: {
+    heroTitle: "Find your plot on the masterplan",
+    heroText:
+      "Browse the layout, check which plots are available, and open any plot to see its details. [Placeholder copy: replace with the project description.]",
+    ctaPrimary: "Open the masterplan",
+    ctaSecondary: "Contact the sales team",
+    mapCaption: "Schematic demo layout. Not the real site plan.",
+    overviewTitle: "About the project",
+    overviewText:
+      "[Placeholder: project description, location and vision will be added once provided.]",
+    factsTitle: "Project facts",
+    facts: [
+      { label: "Location", value: "To be provided" },
+      { label: "Total area", value: "To be provided" },
+      { label: "Number of plots", value: "To be provided" },
+      { label: "Handover", value: "To be provided" },
+    ],
+    availabilityTitle: "Plot availability",
+    availabilityText: "Live counts from the demo data below.",
+    plotsSuffix: "plots",
+    contactTitle: "Talk to the sales team",
+    contactText:
+      "[Placeholder: phone, WhatsApp, email and office address will be added once provided.]",
+    contactCta: "Contact details coming soon",
+    inquiryForm: {
+      title: "Send an inquiry",
+      name: "Full name",
+      email: "Email",
+      phone: "Phone (optional)",
+      message: "Your message",
+      submit: "Send inquiry",
+      privacy: "Your details are used only to respond to this inquiry.",
+    },
+  },
+  masterplan: {
+    title: "Masterplan",
+    intro: "Select a plot on the map to see its details.",
+    filterLabel: "Filter by status",
+    filterAll: "All",
+    searchLabel: "Search plot number",
+    searchPlaceholder: "e.g. A1",
+    noSearchResults: "No plots match your search.",
+    mapControls: { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view" },
+    legend: "Legend",
+    schematicNote: "Schematic demo layout. Replace with the real site plan.",
+    emptyTitle: "No plot selected",
+    emptyText: "Choose a plot on the map, or press Tab to move between plots.",
+    detailsTitle: "Plot details",
+    plotNumber: "Plot number",
+    block: "Block",
+    area: "Area",
+    areaUnit: "m²",
+    price: "Price",
+    priceOnRequest: "Price on request",
+    status: "Status",
+    close: "Clear selection",
+    inquire: "Ask about this plot",
+    inquireDisabledHint: "Plot is not available for new inquiries.",
+    summary: "plots shown",
+    mapLabel: "Interactive masterplan map",
+  },
+  footer: {
+    rights: "[Company name]. All rights reserved.",
+    demoNote: "Demo content. Not an offer.",
+  },
+};
+
+export type Dictionary = typeof en;
+
+const ar: Dictionary = {
+  meta: {
+    title: "[اسم المشروع] | مخطط توزيع القطع",
+    description: "استعرض المخطط العام واختر قطعة الأرض المناسبة. محتوى تجريبي.",
+  },
+  brand: { name: "[اسم المشروع]", tagline: "مخطط توزيع القطع" },
+  nav: { home: "الرئيسية", masterplan: "المخطط العام", contact: "تواصل معنا", label: "التنقل الرئيسي" },
+  lang: { switchTo: "English", switchLabel: "التبديل إلى الإنجليزية" },
+  demo: {
+    badge: "بيانات تجريبية",
+    note: "القطع والمساحات والحالات والمخطط المعروض هنا بيانات نموذجية وليست معلومات حقيقية عن المشروع.",
+  },
+  status: { available: "متاحة", reserved: "محجوزة", sold: "مباعة" },
+  home: {
+    heroTitle: "اختر قطعتك على المخطط العام",
+    heroText:
+      "تصفّح المخطط، وتعرّف على القطع المتاحة، وافتح أي قطعة لعرض تفاصيلها. [نص مؤقت: يُستبدل بوصف المشروع.]",
+    ctaPrimary: "افتح المخطط العام",
+    ctaSecondary: "تواصل مع فريق المبيعات",
+    mapCaption: "مخطط تخطيطي تجريبي وليس المخطط الفعلي للموقع.",
+    overviewTitle: "عن المشروع",
+    overviewText: "[نص مؤقت: سيُضاف وصف المشروع وموقعه ورؤيته عند توفرها.]",
+    factsTitle: "معلومات المشروع",
+    facts: [
+      { label: "الموقع", value: "سيُضاف لاحقًا" },
+      { label: "المساحة الإجمالية", value: "سيُضاف لاحقًا" },
+      { label: "عدد القطع", value: "سيُضاف لاحقًا" },
+      { label: "موعد التسليم", value: "سيُضاف لاحقًا" },
+    ],
+    availabilityTitle: "توفر القطع",
+    availabilityText: "الأعداد التالية محسوبة من البيانات التجريبية.",
+    plotsSuffix: "قطعة",
+    contactTitle: "تحدث مع فريق المبيعات",
+    contactText:
+      "[نص مؤقت: سيتم إضافة الهاتف والواتساب والبريد الإلكتروني وعنوان المكتب عند توفرها.]",
+    contactCta: "بيانات التواصل قريبًا",
+    inquiryForm: {
+      title: "أرسل استفسارك",
+      name: "الاسم الكامل",
+      email: "البريد الإلكتروني",
+      phone: "رقم الجوال (اختياري)",
+      message: "نص الاستفسار",
+      submit: "إرسال الاستفسار",
+      privacy: "تُستخدم بياناتك للرد على هذا الاستفسار فقط.",
+    },
+  },
+  masterplan: {
+    title: "المخطط العام",
+    intro: "اختر قطعة على الخريطة لعرض تفاصيلها.",
+    filterLabel: "التصفية حسب الحالة",
+    filterAll: "الكل",
+    searchLabel: "البحث برقم القطعة",
+    searchPlaceholder: "مثال: A1",
+    noSearchResults: "لا توجد قطع تطابق البحث.",
+    mapControls: { zoomIn: "تكبير", zoomOut: "تصغير", reset: "إعادة ضبط العرض" },
+    legend: "دليل الألوان",
+    schematicNote: "مخطط تخطيطي تجريبي. يُستبدل بالمخطط الفعلي للموقع.",
+    emptyTitle: "لم تُحدد قطعة",
+    emptyText: "اختر قطعة على الخريطة، أو استخدم مفتاح Tab للتنقل بين القطع.",
+    detailsTitle: "تفاصيل القطعة",
+    plotNumber: "رقم القطعة",
+    block: "المجموعة",
+    area: "المساحة",
+    areaUnit: "م²",
+    price: "السعر",
+    priceOnRequest: "السعر عند الطلب",
+    status: "الحالة",
+    close: "إلغاء التحديد",
+    inquire: "استفسر عن هذه القطعة",
+    inquireDisabledHint: "هذه القطعة غير متاحة للاستفسارات الجديدة.",
+    summary: "قطعة معروضة",
+    mapLabel: "خريطة المخطط العام التفاعلية",
+  },
+  footer: {
+    rights: "[اسم الشركة]. جميع الحقوق محفوظة.",
+    demoNote: "محتوى تجريبي وليس عرضًا تجاريًا.",
+  },
+};
+
+const dictionaries: Record<Locale, Dictionary> = { en, ar };
+
+export const getDictionary = (locale: Locale): Dictionary => dictionaries[locale];

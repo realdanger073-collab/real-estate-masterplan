@@ -1,0 +1,181 @@
+"use client";
+
+import { useRef, useState, type KeyboardEvent, type PointerEvent, type WheelEvent } from "react";
+import { MAP_VIEWBOX, type Plot, type PlotStatus } from "@/data/demo-plots";
+
+interface PlotMapProps {
+  plots: Plot[];
+  statusLabels: Record<PlotStatus, string>;
+  ariaLabel: string;
+  /** When omitted the map is a static illustration. */
+  onSelect?: (id: string) => void;
+  selectedId?: string | null;
+  /** Plots with another status are dimmed and not selectable. */
+  activeStatus?: PlotStatus | "all";
+  controlsLabels?: { zoomIn: string; zoomOut: string; reset: string };
+}
+
+const fillVar: Record<PlotStatus, string> = {
+  available: "var(--color-available)",
+  reserved: "var(--color-reserved)",
+  sold: "var(--color-sold)",
+};
+
+export function PlotMap({
+  plots,
+  statusLabels,
+  ariaLabel,
+  onSelect,
+  selectedId = null,
+  activeStatus = "all",
+  controlsLabels = { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view" },
+}: PlotMapProps) {
+  const interactive = Boolean(onSelect);
+  const initialView = { x: 0, y: 0, width: MAP_VIEWBOX.width, height: MAP_VIEWBOX.height };
+  const [view, setView] = useState(initialView);
+  const dragRef = useRef<{ pointerId: number; x: number; y: number; viewX: number; viewY: number } | null>(null);
+
+  function zoom(factor: number, anchorX = view.x + view.width / 2, anchorY = view.y + view.height / 2) {
+    setView((current) => {
+      const width = Math.min(MAP_VIEWBOX.width, Math.max(180, current.width * factor));
+      const height = width * (MAP_VIEWBOX.height / MAP_VIEWBOX.width);
+      const ratio = width / current.width;
+      const x = anchorX - (anchorX - current.x) * ratio;
+      const y = anchorY - (anchorY - current.y) * ratio;
+      return {
+        x: Math.max(0, Math.min(MAP_VIEWBOX.width - width, x)),
+        y: Math.max(0, Math.min(MAP_VIEWBOX.height - height, y)),
+        width,
+        height,
+      };
+    });
+  }
+
+  function handleWheel(event: WheelEvent<SVGSVGElement>) {
+    event.preventDefault();
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const pointX = view.x + ((event.clientX - bounds.left) / bounds.width) * view.width;
+    const pointY = view.y + ((event.clientY - bounds.top) / bounds.height) * view.height;
+    zoom(event.deltaY < 0 ? 0.88 : 1.14, pointX, pointY);
+  }
+
+  function handlePointerDown(event: PointerEvent<SVGSVGElement>) {
+    if (event.button !== 0) return;
+    dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, viewX: view.x, viewY: view.y };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function handlePointerMove(event: PointerEvent<SVGSVGElement>) {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const dx = ((event.clientX - drag.x) / bounds.width) * view.width;
+    const dy = ((event.clientY - drag.y) / bounds.height) * view.height;
+    setView((current) => ({
+      ...current,
+      x: Math.max(0, Math.min(MAP_VIEWBOX.width - current.width, drag.viewX - dx)),
+      y: Math.max(0, Math.min(MAP_VIEWBOX.height - current.height, drag.viewY - dy)),
+    }));
+  }
+
+  function handlePointerUp(event: PointerEvent<SVGSVGElement>) {
+    if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null;
+  }
+
+  return (
+    <div className="relative">
+      <div className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-xl border border-ink/15 bg-white/95 shadow-sm backdrop-blur" dir="ltr">
+        <button type="button" aria-label={controlsLabels.zoomIn} title={controlsLabels.zoomIn} onClick={() => zoom(0.8)} className="grid size-10 place-items-center text-xl font-semibold hover:bg-stone focus-visible:z-10">+</button>
+        <div className="h-px bg-ink/10" />
+        <button type="button" aria-label={controlsLabels.zoomOut} title={controlsLabels.zoomOut} onClick={() => zoom(1.25)} className="grid size-10 place-items-center text-xl font-semibold hover:bg-stone focus-visible:z-10">−</button>
+        <div className="h-px bg-ink/10" />
+        <button type="button" aria-label={controlsLabels.reset} title={controlsLabels.reset} onClick={() => setView(initialView)} className="grid size-10 place-items-center text-xs font-semibold hover:bg-stone focus-visible:z-10">↺</button>
+      </div>
+    <svg
+      viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
+      className="h-auto w-full touch-none select-none"
+      onWheel={handleWheel}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      role={interactive ? "group" : "img"}
+      aria-label={ariaLabel}
+      // Map geometry is the same in both languages; keep it left-to-right.
+      direction="ltr"
+    >
+      <defs>
+        {/* Pattern overlays so status is not communicated by color alone */}
+        <pattern id="pat-sold" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(255,255,255,.35)" strokeWidth="4" />
+        </pattern>
+        <pattern id="pat-reserved" width="14" height="14" patternUnits="userSpaceOnUse">
+          <circle cx="7" cy="7" r="2.2" fill="rgba(255,255,255,.4)" />
+        </pattern>
+      </defs>
+
+      {/* Ground and demo roads */}
+      <rect x="0" y="0" width="1000" height="640" rx="18" fill="var(--color-stone)" />
+      <rect x="0" y="302" width="1000" height="36" fill="#c9d1cb" />
+      <rect x="482" y="0" width="36" height="640" fill="#c9d1cb" />
+
+      {plots.map((p) => {
+        const dimmed = activeStatus !== "all" && p.status !== activeStatus;
+        const selected = p.id === selectedId;
+        const { x, y, w, h } = p.shape;
+        const select = () => onSelect?.(p.id);
+        const onKey = (e: KeyboardEvent<SVGGElement>) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            select();
+          }
+        };
+        const canInteract = interactive && !dimmed;
+
+        return (
+          <g
+            key={p.id}
+            className="plot-shape"
+            opacity={dimmed ? 0.18 : 1}
+            role={interactive ? "button" : undefined}
+            tabIndex={canInteract ? 0 : undefined}
+            aria-label={interactive ? `${p.label}, ${statusLabels[p.status]}` : undefined}
+            aria-pressed={interactive ? selected : undefined}
+            aria-disabled={interactive && dimmed ? true : undefined}
+            onClick={canInteract ? select : undefined}
+            onKeyDown={canInteract ? onKey : undefined}
+            style={{ cursor: canInteract ? "pointer" : "default" }}
+          >
+            <rect x={x} y={y} width={w} height={h} rx="6" fill={fillVar[p.status]} />
+            {p.status === "sold" && <rect x={x} y={y} width={w} height={h} rx="6" fill="url(#pat-sold)" />}
+            {p.status === "reserved" && <rect x={x} y={y} width={w} height={h} rx="6" fill="url(#pat-reserved)" />}
+            <rect
+              className="plot-outline"
+              x={x}
+              y={y}
+              width={w}
+              height={h}
+              rx="6"
+              fill="none"
+              stroke={selected ? "var(--color-ink)" : "rgba(255,255,255,.55)"}
+              strokeWidth={selected ? 5 : 1.5}
+            />
+            <text
+              x={x + w / 2}
+              y={y + h / 2}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fontSize="24"
+              fontWeight="600"
+              fill="#fff"
+              style={{ pointerEvents: "none" }}
+            >
+              {p.label}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+    </div>
+  );
+}

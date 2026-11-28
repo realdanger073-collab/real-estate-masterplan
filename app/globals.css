@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-ink: #0e2a2b;
+  --color-ink-soft: #3d5557;
+  --color-paper: #f3f5f2;
+  --color-stone: #dde3de;
+  --color-sea: #1f6f78;
+  --color-sea-deep: #164f56;
+  --color-brass: #a9823f;
+
+  --color-available: #1b7f68;
+  --color-reserved: #9a6208;
+  --color-sold: #5f6a72;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+/* SVG plots: visible keyboard focus + transitions that answer the user's action */
+.plot-shape:focus { outline: none; }
+.plot-shape:focus-visible > .plot-outline {
+  stroke: var(--color-brass);
+  stroke-width: 7;
+}
+.plot-shape {
+  transition: opacity 160ms ease, stroke-width 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .plot-shape { transition: none; }
+}

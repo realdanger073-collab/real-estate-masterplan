@@ -1,0 +1,32 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { Locale } from "@/lib/i18n";
+
+export function LanguageSwitcher({
+  locale,
+  label,
+  ariaLabel,
+}: {
+  locale: Locale;
+  label: string;
+  ariaLabel: string;
+}) {
+  const pathname = usePathname() || `/${locale}`;
+  const target: Locale = locale === "ar" ? "en" : "ar";
+  const rest = pathname.replace(/^\/(ar|en)/, "");
+  const href = `/${target}${rest}`;
+
+  return (
+    <Link
+      href={href}
+      hrefLang={target}
+      lang={target}
+      aria-label={ariaLabel}
+      className="rounded-full border border-ink/25 px-4 py-1.5 text-sm font-medium transition-colors hover:bg-ink hover:text-paper"
+    >
+      {label}
+    </Link>
+  );
+}

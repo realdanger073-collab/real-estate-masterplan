@@ -1,0 +1,132 @@
+import { requireAdmin } from "@/lib/supabase/admin";
+import { createPlot, deletePlot, signOut, updateInquiryStatus, updatePlot } from "./actions";
+
+export const dynamic = "force-dynamic";
+
+type PlotRow = {
+  id: string;
+  plot_number: string;
+  block_number: string;
+  area_m2: number;
+  price: number | null;
+  status: "available" | "reserved" | "sold";
+  is_demo: boolean;
+  is_published: boolean;
+};
+type InquiryRow = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  message: string;
+  status: "new" | "contacted" | "closed";
+  created_at: string;
+};
+
+const statusText = { available: "متاحة", reserved: "محجوزة", sold: "مباعة" };
+
+export default async function AdminDashboard() {
+  const { supabase, user } = await requireAdmin();
+  const [{ data: plotsData, error: plotsError }, { data: inquiriesData, error: inquiriesError }] = await Promise.all([
+    supabase.from("plots").select("id,plot_number,block_number,area_m2,price,status,is_demo,is_published").order("block_number").order("plot_number"),
+    supabase.from("inquiries").select("id,name,email,phone,message,status,created_at").order("created_at", { ascending: false }).limit(100),
+  ]);
+  const plots = (plotsData ?? []) as PlotRow[];
+  const inquiries = (inquiriesData ?? []) as InquiryRow[];
+  const count = (status: PlotRow["status"]) => plots.filter((plot) => plot.status === status).length;
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-sm font-semibold text-sea">REAL ESTATE · CONTROL PANEL</p>
+          <h1 className="mt-1 text-3xl font-bold">لوحة تحكم الإدارة</h1>
+          <p className="mt-1 text-sm text-ink-soft">{user.email}</p>
+        </div>
+        <form action={signOut}><button className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:bg-stone">تسجيل الخروج</button></form>
+      </header>
+
+      {(plotsError || inquiriesError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
+
+      <section className="mt-8 grid gap-3 sm:grid-cols-3" aria-label="إحصائيات القطع">
+        {(["available", "reserved", "sold"] as const).map((status) => (
+          <article key={status} className="rounded-2xl border border-ink/10 bg-white p-5">
+            <p className="text-sm text-ink-soft">{statusText[status]}</p>
+            <p className="mt-2 text-3xl font-bold tabular-nums">{count(status)}</p>
+          </article>
+        ))}
+      </section>
+
+      <section className="mt-10 rounded-2xl border border-ink/10 bg-white p-5">
+        <h2 className="text-xl font-bold">إضافة قطعة أرض</h2>
+        <form action={createPlot} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <input name="plot_number" required placeholder="رقم القطعة" className="rounded-lg border border-ink/20 px-3 py-2" />
+          <input name="block_number" required placeholder="رقم البلوك" className="rounded-lg border border-ink/20 px-3 py-2" />
+          <input name="area_m2" type="number" min="0.01" step="0.01" required placeholder="المساحة م²" className="rounded-lg border border-ink/20 px-3 py-2" />
+          <input name="price" type="number" min="0" step="0.01" placeholder="السعر (اختياري)" className="rounded-lg border border-ink/20 px-3 py-2" />
+          <select name="status" defaultValue="available" className="rounded-lg border border-ink/20 px-3 py-2">
+            <option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option>
+          </select>
+          <label className="flex items-center gap-2 text-sm"><input name="is_published" type="checkbox" /> نشر للعامة</label>
+          <button className="rounded-lg bg-ink px-4 py-2 font-semibold text-white hover:bg-sea sm:col-span-2 lg:col-span-5">إضافة القطعة</button>
+        </form>
+      </section>
+
+      <section className="mt-8">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 className="text-xl font-bold">إدارة قطع الأراضي</h2>
+          <p className="text-sm text-ink-soft">{plots.length} قطعة مسجلة</p>
+        </div>
+        <div className="mt-4 space-y-3">
+          {plots.map((plot) => (
+            <article key={plot.id} className="rounded-2xl border border-ink/10 bg-white p-4">
+              <form action={updatePlot} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+                <input type="hidden" name="id" value={plot.id} />
+                <label className="text-xs text-ink-soft">رقم القطعة<input name="plot_number" required defaultValue={plot.plot_number} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink" /></label>
+                <label className="text-xs text-ink-soft">البلوك<input name="block_number" required defaultValue={plot.block_number} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink" /></label>
+                <label className="text-xs text-ink-soft">المساحة م²<input name="area_m2" type="number" min="0.01" step="0.01" required defaultValue={plot.area_m2} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink" /></label>
+                <label className="text-xs text-ink-soft">السعر<input name="price" type="number" min="0" step="0.01" defaultValue={plot.price ?? ""} placeholder="غير محدد" className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink" /></label>
+                <label className="text-xs text-ink-soft">الحالة<select name="status" defaultValue={plot.status} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink"><option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option></select></label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="flex items-center gap-1 text-xs text-ink-soft"><input name="is_published" type="checkbox" defaultChecked={plot.is_published} /> منشورة</label>
+                  <button className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white">حفظ</button>
+                </div>
+              </form>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs text-ink-soft">{plot.is_demo ? "بيانات تجريبية — ليست بيانات بيع فعلية" : "سجل بيانات"} · {plot.is_published ? "منشورة للعامة" : "غير منشورة"}</p>
+                <form action={deletePlot}><input type="hidden" name="id" value={plot.id} /><button className="text-xs font-semibold text-red-700 hover:underline">حذف القطعة</button></form>
+              </div>
+            </article>
+          ))}
+          {plots.length === 0 && <p className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft">لا توجد قطع في قاعدة البيانات حتى الآن.</p>}
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 className="text-xl font-bold">الاستفسارات والطلبات</h2>
+          <p className="text-sm text-ink-soft">آخر 100 استفسار</p>
+        </div>
+        <div className="mt-4 space-y-3">
+          {inquiries.map((inquiry) => (
+            <article key={inquiry.id} className="rounded-2xl border border-ink/10 bg-white p-5">
+              <div className="flex flex-wrap justify-between gap-2">
+                <h3 className="font-bold">{inquiry.name}</h3>
+                <time className="text-xs text-ink-soft">{new Date(inquiry.created_at).toLocaleString("ar-SA")}</time>
+              </div>
+              <p className="mt-2 text-sm text-ink-soft" dir="ltr">{inquiry.email}{inquiry.phone ? ` · ${inquiry.phone}` : ""}</p>
+              <p className="mt-3 whitespace-pre-wrap text-sm">{inquiry.message}</p>
+              <form action={updateInquiryStatus} className="mt-4 flex flex-wrap items-center gap-2">
+                <input type="hidden" name="id" value={inquiry.id} />
+                <label className="text-xs text-ink-soft" htmlFor={`inquiry-${inquiry.id}`}>حالة الطلب</label>
+                <select id={`inquiry-${inquiry.id}`} name="status" defaultValue={inquiry.status} className="rounded-lg border border-ink/20 px-3 py-2 text-sm"><option value="new">جديد</option><option value="contacted">تم التواصل</option><option value="closed">مغلق</option></select>
+                <button className="rounded-lg border border-ink/20 px-3 py-2 text-sm font-semibold">تحديث</button>
+              </form>
+            </article>
+          ))}
+          {inquiries.length === 0 && <p className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft">لا توجد استفسارات مسجلة.</p>}
+        </div>
+      </section>
+    </main>
+  );
+}

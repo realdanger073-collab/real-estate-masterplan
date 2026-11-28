@@ -1,0 +1,104 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/supabase/admin";
+
+const statuses = ["available", "reserved", "sold"] as const;
+type Status = (typeof statuses)[number];
+
+function text(formData: FormData, key: string) {
+  return String(formData.get(key) ?? "").trim();
+}
+
+async function requireAdminClient() {
+  const { supabase } = await requireAdmin();
+  return supabase;
+}
+
+export async function signIn(formData: FormData) {
+  const email = text(formData, "email");
+  const password = String(formData.get("password") ?? "");
+  if (!email || !password) redirect("/admin/login?error=missing-fields");
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) redirect("/admin/login?error=invalid-credentials");
+
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/admin/login?error=invalid-credentials");
+
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  if (profile?.role !== "admin") {
+    await supabase.auth.signOut();
+    redirect("/admin/login?error=not-authorized");
+  }
+  redirect("/admin");
+}
+
+export async function signOut() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/admin/login");
+}
+
+export async function createPlot(formData: FormData) {
+  const supabase = await requireAdminClient();
+  const plot_number = text(formData, "plot_number");
+  const block_number = text(formData, "block_number");
+  const area_m2 = Number(text(formData, "area_m2"));
+  const priceRaw = text(formData, "price");
+  const status = text(formData, "status") as Status;
+  if (!plot_number || !block_number || !Number.isFinite(area_m2) || area_m2 <= 0 || !statuses.includes(status)) {
+    throw new Error("Invalid plot details.");
+  }
+  const price = priceRaw ? Number(priceRaw) : null;
+  if (price !== null && (!Number.isFinite(price) || price < 0)) throw new Error("Invalid price.");
+  const { error } = await supabase.from("plots").insert({
+    plot_number, block_number, area_m2, price, status, is_demo: false,
+    is_published: formData.get("is_published") === "on",
+  });
+  if (error) throw new Error("Could not create plot. Check that the plot number is unique.");
+  revalidatePath("/admin");
+}
+
+export async function updatePlot(formData: FormData) {
+  const supabase = await requireAdminClient();
+  const id = text(formData, "id");
+  const plot_number = text(formData, "plot_number");
+  const block_number = text(formData, "block_number");
+  const area_m2 = Number(text(formData, "area_m2"));
+  const priceRaw = text(formData, "price");
+  const status = text(formData, "status") as Status;
+  if (!id || !plot_number || !block_number || !Number.isFinite(area_m2) || area_m2 <= 0 || !statuses.includes(status)) {
+    throw new Error("Invalid plot details.");
+  }
+  const price = priceRaw ? Number(priceRaw) : null;
+  if (price !== null && (!Number.isFinite(price) || price < 0)) throw new Error("Invalid price.");
+  const { error } = await supabase.from("plots").update({
+    plot_number, block_number, area_m2, price, status,
+    is_published: formData.get("is_published") === "on",
+  }).eq("id", id);
+  if (error) throw new Error("Could not update plot.");
+  revalidatePath("/admin");
+}
+
+export async function deletePlot(formData: FormData) {
+  const supabase = await requireAdminClient();
+  const id = text(formData, "id");
+  if (!id) throw new Error("Missing plot id.");
+  const { error } = await supabase.from("plots").delete().eq("id", id);
+  if (error) throw new Error("Could not delete plot.");
+  revalidatePath("/admin");
+}
+
+export async function updateInquiryStatus(formData: FormData) {
+  const supabase = await requireAdminClient();
+  const id = text(formData, "id");
+  const status = text(formData, "status");
+  if (!id || !["new", "contacted", "closed"].includes(status)) throw new Error("Invalid inquiry status.");
+  const { error } = await supabase.from("inquiries").update({ status }).eq("id", id);
+  if (error) throw new Error("Could not update inquiry.");
+  revalidatePath("/admin");
+}
