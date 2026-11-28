@@ -27,7 +27,39 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { meta } = getDictionary(locale);
-  return { title: meta.title, description: meta.description };
+  const canonicalPath = `/${locale}`;
+  const languages = {
+    ar: "/ar",
+    en: "/en",
+  };
+  return {
+    metadataBase: new URL("https://real-estate-masterplan-cdn8.vercel.app"),
+    title: { default: meta.title, template: `%s | ${locale === "ar" ? "مخطط وليد" : "Waleed Masterplan"}` },
+    description: meta.description,
+    alternates: {
+      canonical: canonicalPath,
+      languages: {
+        ar: languages.ar,
+        en: languages.en,
+        "x-default": "/ar",
+      },
+    },
+    openGraph: {
+      type: "website",
+      siteName: locale === "ar" ? "مخطط وليد" : "Waleed Masterplan",
+      title: meta.title,
+      description: meta.description,
+      locale: locale === "ar" ? "ar_SA" : "en_US",
+      alternateLocale: locale === "ar" ? ["en_US"] : ["ar_SA"],
+      url: canonicalPath,
+    },
+    twitter: {
+      card: "summary",
+      title: meta.title,
+      description: meta.description,
+    },
+    robots: { index: true, follow: true },
+  };
 }
 
 export default async function LocaleLayout({
