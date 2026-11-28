@@ -15,6 +15,13 @@ type PlotRow = {
   is_demo: boolean;
   is_published: boolean;
 };
+type AuditRow = {
+  id: number;
+  table_name: "plots" | "inquiries";
+  record_id: string;
+  changed_fields: Record<string, { old: unknown; new: unknown }>;
+  created_at: string;
+};
 type InquiryRow = {
   id: string;
   name: string;
@@ -44,12 +51,14 @@ export default async function AdminDashboard({
   const selectedInquiryStatus = validInquiryStatuses.includes(inquiry_status ?? "")
     ? inquiry_status
     : "all";
-  const [{ data: plotsData, error: plotsError }, { data: inquiriesData, error: inquiriesError }] = await Promise.all([
+  const [{ data: plotsData, error: plotsError }, { data: inquiriesData, error: inquiriesError }, { data: auditData, error: auditError }] = await Promise.all([
     supabase.from("plots").select("id,plot_number,block_number,area_m2,price,status,is_demo,is_published").order("block_number").order("plot_number"),
     supabase.from("inquiries").select("id,name,email,phone,message,status,created_at").order("created_at", { ascending: false }).limit(100),
+    supabase.from("admin_audit_logs").select("id,table_name,record_id,changed_fields,created_at").order("created_at", { ascending: false }).limit(30),
   ]);
   const plots = (plotsData ?? []) as PlotRow[];
   const inquiries = (inquiriesData ?? []) as InquiryRow[];
+  const auditLogs = (auditData ?? []) as AuditRow[];
   const visiblePlots = plots.filter((plot) =>
     (selectedPlotStatus === "all" || plot.status === selectedPlotStatus) &&
     (!plotQuery ||
@@ -249,6 +258,14 @@ export default async function AdminDashboard({
           {visibleInquiries.length === 0 && <div className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft"><p>{inquiries.length === 0 ? "لا توجد استفسارات مسجلة حتى الآن." : "لا توجد استفسارات تطابق عوامل التصفية."}</p>{inquiries.length === 0 && <a href="#plots" className="mt-3 inline-block rounded-lg border border-ink/20 px-4 py-2 font-semibold">العودة إلى قطع الأراضي</a>}</div>}
         </div>
         {visibleInquiries.length > pageSize && <nav aria-label="صفحات الاستفسارات" className="mt-4 flex items-center justify-between gap-3 text-sm"><span className="text-ink-soft">صفحة {currentInquiryPage} من {inquiryPageCount} · آخر 100 استفسار فقط</span><div className="flex gap-2"><a aria-disabled={currentInquiryPage === 1} className={`rounded-lg border px-3 py-2 ${currentInquiryPage === 1 ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("inquiries", Math.max(1, currentInquiryPage - 1))}>السابق</a><a aria-disabled={currentInquiryPage === inquiryPageCount} className={`rounded-lg border px-3 py-2 ${currentInquiryPage === inquiryPageCount ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("inquiries", Math.min(inquiryPageCount, currentInquiryPage + 1))}>التالي</a></div></nav>}
+      </section>
+
+      <section className="mt-10" aria-labelledby="audit-heading">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 id="audit-heading" className="text-xl font-bold">سجل تغييرات الإدارة</h2>
+          <p className="text-sm text-ink-soft">آخر 30 تغييرًا مسجلًا</p>
+        </div>
+        {auditError ? <p role="status" className="mt-3 rounded-xl border border-dashed border-ink/20 p-4 text-sm text-ink-soft">سجل التغييرات غير متاح. تأكد من تطبيق ترحيل سجل التدقيق.</p> : auditLogs.length === 0 ? <p className="mt-3 rounded-xl border border-dashed border-ink/20 p-4 text-sm text-ink-soft">لا توجد تغييرات مسجلة حتى الآن.</p> : <div className="mt-4 space-y-3">{auditLogs.map((log) => <article key={log.id} className="rounded-xl border border-ink/10 bg-white p-4"><div className="flex flex-wrap justify-between gap-2 text-sm"><strong>{log.table_name === "plots" ? "تغيير بيانات قطعة" : "تحديث حالة استفسار"}</strong><time dateTime={log.created_at} className="text-xs text-ink-soft">{new Date(log.created_at).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" })}</time></div><p className="mt-1 text-xs text-ink-soft" dir="ltr">{log.record_id}</p><pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-words rounded-lg bg-paper p-3 text-xs" dir="ltr">{JSON.stringify(log.changed_fields, null, 2)}</pre></article>)}</div>}
       </section>
     </main>
   );
