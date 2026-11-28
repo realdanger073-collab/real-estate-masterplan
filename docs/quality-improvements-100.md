@@ -24,7 +24,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 17. Associate privacy note with form fields.
 - [x] 18. Add per-field validation feedback.
 - [x] 19. Add inquiry submission timing checks.
-- [ ] 20. Add a safe rate-limiting strategy when a shared store is configured.
+- [x] 20. Add a safe rate-limiting strategy when a shared store is configured.
 - [ ] 21. Add optional plot reference to inquiry submission.
 - [x] 22. Add a clear success confirmation focus target.
 - [x] 23. Add accessible character limits for long messages.
@@ -143,3 +143,6 @@ The inquiry form now returns field-specific validation messages with `aria-inval
 
 
 The latest security and UX batch adds returned-row verification to plot updates, surfaces audit-log query failures in the admin dashboard, and moves keyboard focus to the rendered plot-details heading before scrolling it into view on smaller screens. A pgTAP baseline now asserts that RLS is enabled on profiles, plots, inquiries, and admin audit logs, with a separate policy-verification runbook describing the required anon/non-admin/admin access tests. The RLS baseline and role-scoped policy tests have not yet been executed; persistent shared rate limiting also remains open.
+
+
+The latest security batch adds an Upstash Redis-backed atomic inquiry limiter (five submissions per client address per one-hour window), hashes the address before using it as a Redis key, and fails closed if the configured store is unavailable. The two server-only Upstash environment variables must be configured before production; without them the form remains available but the limiter is inactive. Added pgTAP policy-contract checks for anonymous inquiry access, admin-only inquiry operations, published non-demo plot reads, profile boundaries, and audit-log writes. These tests have not been run against Supabase; role/JWT behavior still requires staging verification. Inquiry validation now assigns disallowed control-character errors to the correct field, and copy-contact feedback is announced to assistive technology.
