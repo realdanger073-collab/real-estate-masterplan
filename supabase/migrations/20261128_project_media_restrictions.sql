@@ -1,0 +1,41 @@
+-- Restrict project media uploads to a stable project folder and safe image formats.
+update storage.buckets
+set file_size_limit = 10485760,
+    allowed_mime_types = array['image/jpeg','image/png','image/webp','image/avif']
+where id = 'project-media';
+
+drop policy if exists "Admins can upload project media" on storage.objects;
+create policy "Admins can upload project media"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'project-media'
+  and public.is_admin()
+  and (storage.foldername(name))[1] = 'waleed-masterplan'
+);
+
+drop policy if exists "Admins can update project media" on storage.objects;
+create policy "Admins can update project media"
+on storage.objects for update to authenticated
+using (
+  bucket_id = 'project-media'
+  and public.is_admin()
+  and (storage.foldername(name))[1] = 'waleed-masterplan'
+)
+with check (
+  bucket_id = 'project-media'
+  and public.is_admin()
+  and (storage.foldername(name))[1] = 'waleed-masterplan'
+);
+
+drop policy if exists "Admins can delete project media" on storage.objects;
+create policy "Admins can delete project media"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'project-media'
+  and public.is_admin()
+  and (storage.foldername(name))[1] = 'waleed-masterplan'
+);
+
+insert into public.schema_migrations(version)
+values ('20261128_project_media_restrictions')
+on conflict (version) do nothing;
