@@ -10,7 +10,7 @@ const en = {
     description: "Explore the Awaed real estate masterplan and its land layout and amenities.",
   },
   brand: { name: "Awaed", tagline: "Real estate masterplan" },
-  nav: { home: "Home", project: "Project", masterplan: "Masterplan", services: "Services", contact: "Contact", label: "Main navigation" },
+  nav: { home: "Home", properties: "Properties", project: "About", masterplan: "Masterplan", services: "Services", contact: "Contact", label: "Main navigation" },
   lang: { switchTo: "العربية", switchLabel: "Switch to Arabic" },
   demo: {
     badge: "Demo data",
@@ -109,7 +109,7 @@ const ar: Dictionary = {
     description: "استعرض مخطط عوائد العقاري وتعرّف على توزيع الأراضي والمرافق.",
   },
   brand: { name: "عوائد", tagline: "المخطط العقاري" },
-  nav: { home: "الرئيسية", project: "عن المشروع", masterplan: "المخطط العام", services: "خدماتنا", contact: "تواصل معنا", label: "التنقل الرئيسي" },
+  nav: { home: "الرئيسية", properties: "العقارات", project: "من نحن", masterplan: "المخطط العام", services: "الخدمات", contact: "التواصل", label: "التنقل الرئيسي" },
   lang: { switchTo: "English", switchLabel: "التبديل إلى الإنجليزية" },
   demo: {
     badge: "بيانات تجريبية",
