@@ -16,7 +16,7 @@ export interface Plot {
   isDemo: true;
 }
 
-export const MAP_VIEWBOX = { width: 1000, height: 640 } as const;
+export const MAP_VIEWBOX = { width: 1000, height: 750 } as const;
 
 const statusPattern: PlotStatus[] = [
   "available", "available", "available", "reserved", "available", "sold", "available", "available",
