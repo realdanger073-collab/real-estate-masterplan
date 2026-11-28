@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CompanyServices } from "@/components/CompanyServices";
+import { createClient } from "@/lib/supabase/server";
 import { isLocale } from "@/lib/i18n";
 
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{
@@ -11,9 +12,12 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
 }
 export default async function ServicesPage({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params;if(!isLocale(locale))notFound();const ar=locale==="ar";
+ const supabase=await createClient();
+ const {data:serviceRows}=await supabase.from("services").select("id,title,description").eq("is_published",true).order("sort_order").order("created_at");
+ const services=(serviceRows??[]) as {id:string;title:string;description:string}[];
  return <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#f5f7f3]">
   <section className="bg-[#102c2a] px-5 py-14 text-white sm:px-8 lg:px-12"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold tracking-[.18em] text-[#d2b783]">{ar?"خدمات عوائد":"AWAED SERVICES"}</p><h1 className="mt-3 text-3xl font-bold sm:text-4xl">{ar?"خدماتنا":"Our Services"}</h1><p className="mt-3 max-w-2xl leading-8 text-white/70">{ar?"مجالات العمل والخدمات التي تقدمها الشركة في المساحة والهندسة والتطوير العقاري والمقاولات.":"The company’s service areas across surveying, engineering, real estate development and contracting."}</p></div></section>
-  <CompanyServices locale={locale}/>
+  {services.length ? <section className="mx-auto grid max-w-7xl gap-5 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 lg:px-12">{services.map((service)=><article key={service.id} className="rounded-2xl border border-[#e1e8df] bg-white p-6 shadow-sm"><h2 className="text-xl font-bold text-[#173d38]">{service.title}</h2><p className="mt-4 whitespace-pre-line text-sm leading-8 text-[#60736b]">{service.description}</p></article>)}</section> : <CompanyServices locale={locale}/> }
   <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12"><p className="text-sm leading-8 text-[#71817b]">{ar?"للاستفسار عن نطاق أي خدمة وتفاصيل تنفيذها، يرجى التواصل مع فريق الشركة.":"For service scope and delivery details, contact the company team."}</p></section>
  </main>;
 }
