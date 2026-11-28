@@ -69,6 +69,40 @@ export function PlotMap({ ariaLabel, controlsLabels }: PlotMapProps) {
     dragRef.current = null;
   }
 
+  function handleKeyDown(event: KeyboardEvent<SVGSVGElement>) {
+    if (event.key === "+" || event.key === "=") {
+      event.preventDefault();
+      zoom(0.8);
+      return;
+    }
+    if (event.key === "-") {
+      event.preventDefault();
+      zoom(1.25);
+      return;
+    }
+    if (event.key === "Home") {
+      event.preventDefault();
+      setView(initialView);
+      return;
+    }
+    const stepX = view.width * 0.08;
+    const stepY = view.height * 0.08;
+    const offsets: Record<string, { x: number; y: number }> = {
+      ArrowLeft: { x: stepX, y: 0 },
+      ArrowRight: { x: -stepX, y: 0 },
+      ArrowUp: { x: 0, y: stepY },
+      ArrowDown: { x: 0, y: -stepY },
+    };
+    const offset = offsets[event.key];
+    if (!offset) return;
+    event.preventDefault();
+    setView((current) => ({
+      ...current,
+      x: Math.max(0, Math.min(MAP_VIEWBOX.width - current.width, current.x + offset.x)),
+      y: Math.max(0, Math.min(MAP_VIEWBOX.height - current.height, current.y + offset.y)),
+    }));
+  }
+
   return (
     <div className="relative">
       <div className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-xl border border-white/70 bg-white/95 shadow-lg backdrop-blur" dir="ltr" role="group" aria-label={controlsLabels.group}>
