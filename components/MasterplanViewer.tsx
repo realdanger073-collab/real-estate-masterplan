@@ -29,7 +29,7 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
           <div><h3 className="font-bold text-[#173d38]">{ar ? "الصورة الجوية للمخطط" : "Aerial masterplan"}</h3><p className="mt-1 text-xs text-[#71817b]">{ar ? "استخدم أزرار التكبير أو اسحب الصورة لاستكشاف التفاصيل" : "Use zoom controls or drag the image to inspect details"}</p></div>
           <span className="rounded-full bg-[#f3f6f1] px-3 py-1.5 text-xs font-semibold text-[#61756b]">{ar ? "الصورة الأصلية" : "Source image"}</span>
         </div>
-        <div className="bg-[#e9eee8] p-2 sm:p-4"><PlotMap plots={[]} statusLabels={dict.status} ariaLabel={ar ? "صورة المخطط العقاري" : "Real estate masterplan image"} controlsLabels={labels} /></div>
+        <div className="bg-[#e9eee8] p-2 sm:p-4"><PlotMap ariaLabel={ar ? "صورة المخطط العقاري" : "Real estate masterplan image"} controlsLabels={labels} /></div>
         <div className="grid gap-3 border-t border-[#e7ece6] p-4 sm:grid-cols-3 sm:p-5">
           <Landmark title={ar ? "المسجد" : "Mosque"} color="#8ab36c" description={ar ? "الموقع محدد في الصورة الأصلية" : "Marked on the source image"} />
           <Landmark title={ar ? "الحضانة" : "Nursery"} color="#d88ab6" description={ar ? "الموقع محدد في الصورة الأصلية" : "Marked on the source image"} />
