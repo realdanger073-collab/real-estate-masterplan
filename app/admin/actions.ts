@@ -391,7 +391,7 @@ export async function removePropertyImage(formData: FormData) {
   const gallery = (plot.gallery_images ?? []) as string[];
   const isCover = plot.cover_image_url === imageUrl;
   if (!isCover && !gallery.includes(imageUrl)) throw new Error("Image does not belong to this property.");
-  const storageMatch = imageUrl.match(/\\/storage\\/v1\\/object\\/public\\/project-media\\/(.+)$/);
+  const storageMatch = imageUrl.match(/\/storage\/v1\/object\/public\/project-media\/(.+)$/);
   let storagePath: string | null = null;
   if (storageMatch) {
     try {
