@@ -3,6 +3,8 @@
 ## Before a production release
 - [ ] Confirm the production domain and update `metadataBase`, sitemap and robots URLs.
 - [ ] Confirm Supabase project URL and public anon/publishable key are configured in the deployment environment.
+- [ ] Confirm the `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` server-only variables are configured; verify inquiry and admin-login rate limiting against the configured Redis store.
+- [ ] Confirm the `project-media` bucket and current property media Storage policies are applied; test an image upload and deletion using an administrator account.
 - [ ] Confirm no service-role key is exposed to the browser or committed to Git.
 - [ ] Apply reviewed SQL changes in the intended Supabase project.
 - [ ] Confirm the first administrator has `profiles.role = 'admin'`.
