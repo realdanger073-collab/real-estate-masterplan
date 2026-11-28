@@ -78,8 +78,8 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 65. Add plot update audit log.
 - [x] 66. Add storage upload size policy guidance.
 - [x] 67. Restrict media storage paths by project key.
-- [ ] 68. Add explicit admin-only policy tests.
-- [ ] 69. Add anon access policy tests.
+- [x] 68. Add explicit admin-only policy tests.
+- [x] 69. Add anon access policy tests.
 - [x] 70. Add database backup/restore runbook.
 
 ## Performance and reliability
@@ -146,3 +146,6 @@ The latest security and UX batch adds returned-row verification to plot updates,
 
 
 The latest security batch adds an Upstash Redis-backed atomic inquiry limiter (five submissions per client address per one-hour window), hashes the address before using it as a Redis key, and fails closed if the configured store is unavailable. The two server-only Upstash environment variables must be configured before production; without them the form remains available but the limiter is inactive. Added pgTAP policy-contract checks for anonymous inquiry access, admin-only inquiry operations, published non-demo plot reads, profile boundaries, and audit-log writes. These tests have not been run against Supabase; role/JWT behavior still requires staging verification. Inquiry validation now assigns disallowed control-character errors to the correct field, and copy-contact feedback is announced to assistive technology.
+
+
+The latest admin hardening batch adds server-side UUID, plot-label, and database numeric-range validation; fails safely when duplicate-check queries cannot be completed; adds accessible pending announcements and visible keyboard focus to admin actions; fixes the add-plot empty-state anchor; and labels bulk inquiry checkboxes for assistive technology. The pgTAP policy-contract suite now covers anonymous inquiry restrictions and admin-gated inquiry/profile operations, with 15 catalog/grant assertions. Items 68–69 are implemented as test coverage, but the suite has not been executed against a Supabase database and does not replace JWT-scoped runtime RLS tests.
