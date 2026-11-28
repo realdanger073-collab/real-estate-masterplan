@@ -62,11 +62,23 @@ export async function createPlot(formData: FormData) {
   }
   const price = priceRaw ? Number(priceRaw) : null;
   if (price !== null && (!Number.isFinite(price) || price < 0)) throw new Error("Invalid price.");
+  const { data: duplicate } = await supabase
+    .from("plots")
+    .select("id")
+    .eq("block_number", block_number)
+    .eq("plot_number", plot_number)
+    .limit(1)
+    .maybeSingle();
+  if (duplicate) throw new Error("A plot with this number already exists in this block.");
+
   const { error } = await supabase.from("plots").insert({
     plot_number, block_number, area_m2, price, status, is_demo: false,
     is_published: formData.get("is_published") === "on",
   });
-  if (error) throw new Error("Could not create plot. Check that the plot number is unique.");
+  if (error) {
+    if (error.code === "23505") throw new Error("A plot with this number already exists in this block.");
+    throw new Error("Could not create plot.");
+  }
   revalidatePath("/admin");
 }
 
@@ -88,11 +100,24 @@ export async function updatePlot(formData: FormData) {
     .from("plots").select("is_demo").eq("id", id).maybeSingle();
   if (lookupError || !targetPlot) throw new Error("Plot not found.");
   if (targetPlot.is_demo) throw new Error("Demo plots are read-only.");
+  const { data: duplicate } = await supabase
+    .from("plots")
+    .select("id")
+    .eq("block_number", block_number)
+    .eq("plot_number", plot_number)
+    .neq("id", id)
+    .limit(1)
+    .maybeSingle();
+  if (duplicate) throw new Error("A plot with this number already exists in this block.");
+
   const { error } = await supabase.from("plots").update({
     plot_number, block_number, area_m2, price, status,
     is_published: formData.get("is_published") === "on",
   }).eq("id", id).eq("is_demo", false);
-  if (error) throw new Error("Could not update plot.");
+  if (error) {
+    if (error.code === "23505") throw new Error("A plot with this number already exists in this block.");
+    throw new Error("Could not update plot.");
+  }
   revalidatePath("/admin");
 }
 
