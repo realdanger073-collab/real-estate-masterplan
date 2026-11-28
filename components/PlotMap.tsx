@@ -12,7 +12,7 @@ interface PlotMapProps {
   selectedId?: string | null;
   /** Plots with another status are dimmed and not selectable. */
   activeStatus?: PlotStatus | "all";
-  controlsLabels?: { zoomIn: string; zoomOut: string; reset: string };
+  controlsLabels?: { zoomIn: string; zoomOut: string; reset: string; zoomLevel: string };
 }
 
 const fillVar: Record<PlotStatus, string> = {
@@ -28,7 +28,7 @@ export function PlotMap({
   onSelect,
   selectedId = null,
   activeStatus = "all",
-  controlsLabels = { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view" },
+  controlsLabels = { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view", zoomLevel: "Zoom level" },
 }: PlotMapProps) {
   const interactive = Boolean(onSelect);
   const initialView: { x: number; y: number; width: number; height: number } = {
@@ -38,6 +38,7 @@ export function PlotMap({
     height: MAP_VIEWBOX.height,
   };
   const [view, setView] = useState(initialView);
+  const zoomPercent = Math.round((MAP_VIEWBOX.width / view.width) * 100);
   const dragRef = useRef<{ pointerId: number; x: number; y: number; viewX: number; viewY: number } | null>(null);
 
   function zoom(factor: number, anchorX = view.x + view.width / 2, anchorY = view.y + view.height / 2) {
@@ -93,6 +94,8 @@ export function PlotMap({
         <button type="button" aria-label={controlsLabels.zoomIn} title={controlsLabels.zoomIn} onClick={() => zoom(0.8)} className="grid size-10 place-items-center text-xl font-semibold hover:bg-stone focus-visible:z-10">+</button>
         <div className="h-px bg-ink/10" />
         <button type="button" aria-label={controlsLabels.zoomOut} title={controlsLabels.zoomOut} onClick={() => zoom(1.25)} className="grid size-10 place-items-center text-xl font-semibold hover:bg-stone focus-visible:z-10">−</button>
+        <div className="h-px bg-ink/10" />
+        <output className="px-2 py-1 text-center text-[10px] font-semibold tabular-nums text-ink-soft" aria-live="polite" aria-label={`${controlsLabels.zoomLevel}: ${zoomPercent}%`}>{zoomPercent}%</output>
         <div className="h-px bg-ink/10" />
         <button type="button" aria-label={controlsLabels.reset} title={controlsLabels.reset} onClick={() => setView(initialView)} className="grid size-10 place-items-center text-xs font-semibold hover:bg-stone focus-visible:z-10">↺</button>
       </div>
