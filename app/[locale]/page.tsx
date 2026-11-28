@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/InquiryForm";
+import { CompanyServices, ProjectLocation } from "@/components/CompanyServices";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
 
@@ -67,6 +68,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <Amenity title={ar ? "المركز التجاري" : "Commercial center"} detail={ar ? "منطقة تجارية محددة في المخطط" : "Commercial zone marked on the plan"} color="#637b96" />
         </div>
       </section>
+
+      <CompanyServices locale={locale} />
+      <ProjectLocation locale={locale} />
 
       <section className="border-y border-[#e3e8e2] bg-[#eef2ed]">
         <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-20">
