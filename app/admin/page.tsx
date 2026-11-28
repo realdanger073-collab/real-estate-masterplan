@@ -99,7 +99,14 @@ export default async function AdminDashboard() {
               </form>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs text-ink-soft">{plot.is_demo ? "بيانات تجريبية — ليست بيانات بيع فعلية" : "سجل بيانات"} · {plot.is_published ? "منشورة للعامة" : "غير منشورة"}</p>
-                <form action={deletePlot}><input type="hidden" name="id" value={plot.id} /><button className="text-xs font-semibold text-red-700 hover:underline">حذف القطعة</button></form>
+                {plot.is_demo ? (
+                  <span className="text-xs text-ink-soft">البيانات التجريبية محمية من الحذف</span>
+                ) : (
+                  <form action={deletePlot}>
+                    <input type="hidden" name="id" value={plot.id} />
+                    <button className="text-xs font-semibold text-red-700 hover:underline">حذف القطعة</button>
+                  </form>
+                )}
               </div>
             </article>
           ))}
