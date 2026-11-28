@@ -111,7 +111,22 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
             {nf.format(shown)} {t.summary}
           </p>
         </div>
-        {filteredPlots.length === 0 && <p className="mt-3 text-sm text-ink-soft" role="status">{t.noSearchResults}</p>}
+        {filteredPlots.length === 0 && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink/10 bg-white p-4" role="status">
+            <p className="text-sm text-ink-soft">{t.noSearchResults}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setFilter("all");
+                setSelectedId(null);
+              }}
+              className="rounded-full border border-ink/25 px-4 py-2 text-sm font-semibold hover:bg-stone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            >
+              {t.clearFilters}
+            </button>
+          </div>
+        )}
         <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-ink-soft">
           <DemoBadge label={dict.demo.badge} /> {t.schematicNote}
         </p>
