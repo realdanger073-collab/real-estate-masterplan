@@ -23,6 +23,9 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
         <p className="text-xs font-bold tracking-[.16em] text-[#9a7b48]">{ar ? "مخطط عوائد" : "AWAED MASTERPLAN"}</p>
         <h2 className="mt-2 text-xl font-bold text-[#173d38]">{ar ? "استكشف المخطط" : "Explore the masterplan"}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-7 text-[#71817b]">{ar ? "استعرض صورة المخطط الأصلية مع إمكانية التكبير والتصغير وتحريك الصورة. ستتم إضافة بيانات القطع التفصيلية عند توفرها." : "View the original masterplan image with zoom and pan controls. Detailed parcel information will be added when verified data is available."}</p>
+        <p className="mt-3 rounded-xl bg-[#f3f6f1] px-4 py-3 text-xs leading-6 text-[#61756b]">
+          {ar ? "للتنقل بلوحة المفاتيح: استخدم الأسهم لتحريك الصورة، و + أو - للتكبير والتصغير، و Home لإعادة ضبط العرض." : "Keyboard: use the arrow keys to pan, + or - to zoom, and Home to reset the view."}
+        </p>
       </section>
       <section className="overflow-hidden rounded-3xl border border-[#dce4dc] bg-white shadow-[0_20px_60px_-42px_rgba(16,44,42,.4)]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e7ece6] px-4 py-4 sm:px-6">
