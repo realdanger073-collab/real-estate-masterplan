@@ -138,7 +138,8 @@ export function PlotMap({
     <svg
       viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
       className="h-auto w-full cursor-grab touch-none select-none active:cursor-grabbing"
-      onWheel={handleWheel}\n      onDoubleClick={handleDoubleClick}
+      onWheel={handleWheel}
+      onDoubleClick={handleDoubleClick}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
