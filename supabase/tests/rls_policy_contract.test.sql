@@ -1,6 +1,6 @@
 begin;
 
-select plan(13);
+select plan(15);
 
 select ok(
   exists (
@@ -113,6 +113,20 @@ select ok(
 select ok(
   not has_function_privilege('anon', 'public.handle_new_auth_user()', 'EXECUTE'),
   'anonymous role cannot directly execute the auth trigger function'
+);
+
+select ok(
+  (select prosecdef from pg_proc where oid = 'public.is_admin()'::regprocedure),
+  'admin predicate remains SECURITY DEFINER to evaluate protected profiles'
+);
+
+select ok(
+  exists (
+    select 1 from pg_proc
+    where oid = 'public.is_admin()'::regprocedure
+      and proconfig @> array['search_path=public']
+  ),
+  'admin predicate pins its search_path'
 );
 
 select * from finish();
