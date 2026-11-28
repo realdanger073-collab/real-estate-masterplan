@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent, type WheelEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent, type WheelEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { MAP_VIEWBOX, type Plot, type PlotStatus } from "@/data/demo-plots";
 
 interface PlotMapProps {
@@ -58,7 +58,7 @@ export function PlotMap({
     });
   }
 
-  function handleWheel(event: WheelEvent<SVGSVGElement>) {
+  function handleDoubleClick(event: ReactMouseEvent<SVGSVGElement>) {\n    const bounds = event.currentTarget.getBoundingClientRect();\n    const pointX = view.x + ((event.clientX - bounds.left) / bounds.width) * view.width;\n    const pointY = view.y + ((event.clientY - bounds.top) / bounds.height) * view.height;\n    zoom(0.8, pointX, pointY);\n  }\n\n  function handleWheel(event: WheelEvent<SVGSVGElement>) {
     event.preventDefault();
     const bounds = event.currentTarget.getBoundingClientRect();
     const pointX = view.x + ((event.clientX - bounds.left) / bounds.width) * view.width;
@@ -110,7 +110,7 @@ export function PlotMap({
     <svg
       viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
       className="h-auto w-full cursor-grab touch-none select-none active:cursor-grabbing"
-      onWheel={handleWheel}
+      onWheel={handleWheel}\n      onDoubleClick={handleDoubleClick}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
