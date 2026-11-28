@@ -5,3 +5,7 @@ out
 !.env.example
 *.tsbuildinfo
 .DS_Store
+.open-next
+.wrangler
+.dev.vars
+cloudflare-env.d.ts
