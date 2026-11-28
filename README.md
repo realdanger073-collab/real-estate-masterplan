@@ -39,6 +39,16 @@ Requires Node 18.18+ (Node 20+ recommended). Nothing is deployed or purchased by
 2. Replace the schematic rectangles with real plot outlines (SVG paths) from the site plan, or overlay the plots on the real plan image.
 3. Remove `isDemo` and the `DemoBadge` usages once the data is real.
 
+## Validating real plot CSV data
+
+Before importing an approved plot schedule, run the validation-only checker:
+
+```bash
+npm run validate:plots -- ./path/to/plots.csv
+```
+
+Required CSV headers: `block_number,plot_number,area_m2`. Optional headers: `price,status,is_published,geometry`. The checker validates numeric ranges, allowed statuses, boolean publication values, JSON geometry syntax, row widths, and duplicate block/plot pairs. It does not connect to Supabase, import records, or change the 24 demo plots. Use UTF-8 CSV; quote fields containing commas, quotes, or line breaks.
+
 ## Notes
 
 - Layout uses Tailwind logical utilities, and `<html dir>` follows the language, so Arabic mirrors correctly.
