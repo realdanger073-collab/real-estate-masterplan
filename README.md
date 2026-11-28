@@ -99,6 +99,11 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - `docs/supabase-migrations.md` — initial setup, incremental migration procedure, and rollback for the email-normalization migration.
 - `docs/admin-onboarding.md` — creating, authorizing, and safely managing administrator access.
 - `docs/release-checklist.md` — pre-release checks and production readiness.
+- `docs/production-smoke-tests.md` — post-deployment verification.
+- `docs/rollback-runbook.md` — application and database rollback guidance.
+- `docs/security-incident-runbook.md` — incident containment and recovery.
+- `docs/accessibility-checklist.md` — manual accessibility verification.
+- `docs/real-data-acceptance.md` — approval gates before replacing demo data.
 
 ## Current project status
 
