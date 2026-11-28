@@ -117,3 +117,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [ ] 98. Add accessibility test checklist.
 - [ ] 99. Add real-data acceptance checklist.
 - [ ] 100. Run and record typecheck, build, and end-to-end verification.
+
+
+## Progress note
+The checklist is a staged backlog, not a claim that all 100 items are complete. The map geometry and all 24 demo plot records remain unchanged. No production deployment has been performed.
