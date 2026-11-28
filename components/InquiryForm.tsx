@@ -47,7 +47,7 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
     >
       <input type="hidden" name="form_started_at" value={startedAt} />
       <div
-        className="absolute -left-[10000px" top-auto h-px w-px overflow-hidden"
+        className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
         aria-hidden="true"
       >
         <label>
