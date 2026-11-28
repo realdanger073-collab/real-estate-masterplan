@@ -140,3 +140,6 @@ The status token contrast calculation is documented in `docs/status-color-contra
 The inquiry dashboard now supports bulk status changes for selected records, capped at 100 IDs per request and protected by the same server-side admin check. A migration trigger syntax review also split geometry insert validation from geometry update versioning for PostgreSQL compatibility.
 
 The inquiry form now returns field-specific validation messages with `aria-invalid` and associated descriptions, and checks a minimum form-completion time as a weak bot-speed signal. The timing check is not rate limiting and can be bypassed; a shared persistent store is still required for robust abuse controls. The form timestamp resets after a successful submission.
+
+
+The latest security and UX batch adds returned-row verification to plot updates, surfaces audit-log query failures in the admin dashboard, and moves keyboard focus to the rendered plot-details heading before scrolling it into view on smaller screens. A pgTAP baseline now asserts that RLS is enabled on profiles, plots, inquiries, and admin audit logs, with a separate policy-verification runbook describing the required anon/non-admin/admin access tests. The RLS baseline and role-scoped policy tests have not yet been executed; persistent shared rate limiting also remains open.
