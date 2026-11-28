@@ -126,7 +126,7 @@ export function PlotMap({
           <filter id="parcel-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#102b36" floodOpacity=".45" /></filter>
           <pattern id="selected-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,255,255,.34)" strokeWidth="3" /></pattern>
         </defs>
-        <rect x="0" y="0" width="1000" height="640" fill="#e7e2d7" />
+        <rect x="0" y="0" width="1000" height="750" fill="#e7e2d7" />
         <image href="/awaed-masterplan.jpg..JPG" x="0" y="0" width="1000" height="750" preserveAspectRatio="xMidYMid meet" />
         <rect x="0" y="0" width="1000" height="750" fill="rgba(20,38,34,.04)" pointerEvents="none" />
         <g transform="translate(22 22)">
