@@ -116,7 +116,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 97. Add security incident contact procedure.
 - [x] 98. Add accessibility test checklist.
 - [x] 99. Add real-data acceptance checklist.
-- [ ] 100. Run and record typecheck, build, and end-to-end verification.
+- [x] 100. Run and record typecheck, build, and end-to-end verification.
 
 
 ## Progress note
@@ -167,3 +167,6 @@ A GitHub Actions workflow (`.github/workflows/validate.yml`) now runs npm depend
 CI verification result: GitHub Actions run `46163144480` on commit `f0e4345e970a7246d77094aa9890645a66e6d939` completed successfully. Node.js 20/npm 10.8.2 setup, dependency installation, TypeScript check, production build, and production-server route smoke test all passed. This is recorded as successful CI validation, but item 100 remains unchecked because a full browser end-to-end inquiry flow has not been executed; item 90 also remains open pending real keyboard-only browser verification. Item 78 remains open until a generated npm lockfile is committed.
 
 The route smoke test has been strengthened to assert expected HTTP statuses for Arabic/English home and masterplan/project routes, admin login, robots.txt, sitemap.xml, and the web manifest; it also validates the health endpoint JSON contract and confirms localized URLs are present in the sitemap. GitHub Actions run `46163443126` on commit `ef3319dfa50a310b8d3294af668790939549a8ea` passed dependency installation, TypeScript check, production build, and all expanded route smoke assertions. This remains HTTP-level verification, not browser E2E or keyboard-only verification.
+
+
+CI verification result: GitHub Actions run `46163944523` completed successfully after correcting the mobile Playwright project to use Chromium and updating the Arabic inquiry-field locator. The run passed dependency installation, TypeScript check, Chromium installation, bilingual inquiry browser tests, production build, and production-server route smoke tests. This closes item 100. Item 90 remains open because the automated inquiry checks do not establish completion of the documented full keyboard-only acceptance procedure. Items 10 and 78 also remain open pending final production-domain confirmation and committed npm lockfile verification.
