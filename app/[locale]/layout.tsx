@@ -83,7 +83,7 @@ export default async function LocaleLayout({
         </a>
         <Header locale={locale} dict={dict} />
         {children}
-        <Footer dict={dict} />
+        <Footer dict={dict} locale={locale} />
       </body>
     </html>
   );
