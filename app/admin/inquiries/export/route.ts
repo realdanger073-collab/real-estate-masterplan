@@ -3,7 +3,9 @@ import { requireAdmin } from "@/lib/supabase/admin";
 export const dynamic = "force-dynamic";
 
 function csvCell(value: string | number | null) {
-  const text = value === null ? "" : String(value);
+  let text = value === null ? "" : String(value);
+  // Prevent spreadsheet formula execution when a cell is opened in Excel or Sheets.
+  if (/^[\\s]*[=+\\-@]/.test(text)) text = "'" + text;
   return `"${text.replace(/"/g, '""')}"`;
 }
 
