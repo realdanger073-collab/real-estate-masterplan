@@ -179,7 +179,7 @@ begin
   new.updated_at = now();
   return new;
 end;
-$;
+$function$;
 
 drop trigger if exists profiles_set_updated_at on public.profiles;
 create trigger profiles_set_updated_at
