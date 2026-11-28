@@ -110,14 +110,15 @@ export async function updatePlot(formData: FormData) {
     .maybeSingle();
   if (duplicate) throw new Error("A plot with this number already exists in this block.");
 
-  const { error } = await supabase.from("plots").update({
+  const { data: updated, error } = await supabase.from("plots").update({
     plot_number, block_number, area_m2, price, status,
     is_published: formData.get("is_published") === "on",
-  }).eq("id", id).eq("is_demo", false);
+  }).eq("id", id).eq("is_demo", false).select("id").maybeSingle();
   if (error) {
     if (error.code === "23505") throw new Error("A plot with this number already exists in this block.");
     throw new Error("Could not update plot.");
   }
+  if (!updated) throw new Error("Plot not found or protected as demo data.");
   revalidatePath("/admin");
 }
 
