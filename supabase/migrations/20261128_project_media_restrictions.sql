@@ -1,6 +1,6 @@
 -- Ensure the bucket exists on installations that apply migrations without the baseline schema.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('project-media', 'project-media', true, 10485760, array['image/jpeg','image/png','image/webp','image/avif'])
+values ('project-media', 'project-media', true, 8388608, array['image/jpeg','image/png','image/webp'])
 on conflict (id) do update
 set public = true,
     file_size_limit = excluded.file_size_limit,
