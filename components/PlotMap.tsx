@@ -81,7 +81,10 @@ export function PlotMap({ ariaLabel, controlsLabels }: PlotMapProps) {
         <button type="button" aria-label={controlsLabels.reset} title={controlsLabels.reset} onClick={() => setView(initialView)} className="grid size-10 place-items-center text-xs font-semibold text-slate-700 hover:bg-slate-100">↺</button>
       </div>
       <svg
-        viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}\n        tabIndex={0}\n        onKeyDown={handleKeyDown}\n        aria-description="Use arrow keys to pan, plus and minus to zoom, and Home to reset."
+        viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        aria-description="Use arrow keys to pan, plus and minus to zoom, and Home to reset."
         className="h-auto w-full cursor-grab touch-none select-none active:cursor-grabbing"
         onWheel={handleWheel}
         onDoubleClick={handleDoubleClick}
