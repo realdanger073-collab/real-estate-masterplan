@@ -60,10 +60,10 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 49. Keep demo plot deletion blocked.
 - [x] 50. Add a dedicated real-data import validator.
 - [x] 51. Add duplicate plot/block import checks.
-- [ ] 52. Add plot status audit history.
-- [ ] 53. Add plot publish audit history.
-- [ ] 54. Add validation for geometry JSON.
-- [ ] 55. Add safe geometry versioning.
+- [x] 52. Add plot status audit history.
+- [x] 53. Add plot publish audit history.
+- [x] 54. Add validation for geometry JSON.
+- [x] 55. Add safe geometry versioning.
 - [x] 56. Add map keyboard navigation improvements.
 - [x] 57. Add map selection announcement improvements.
 - [x] 58. Improve map pointer cleanup.
@@ -132,3 +132,5 @@ The latest import-safety batch adds a validation-only CSV checker (required fiel
 The latest administration and release-readiness batch adds inquiry detail disclosure, copy-email/copy-phone controls, text-labeled status badges, delete confirmation, admin section navigation landmarks, contextual empty-state actions, and an admin loading skeleton. Reduced-motion preferences now cover interface transitions and animations. Added route smoke-check tooling plus dependency, image, RLS test-matrix, and pending-domain configuration policies. Automated checks have been authored but not executed in this repository environment.
 
 The admin plot form now asks for explicit confirmation when publishing or unpublishing a real plot. Lockfile verification remains open because no npm, pnpm, Yarn, or Bun lockfile is currently present in the branch; dependency installation and build checks must wait until the project adopts and commits its package-manager lockfile.
+
+The admin dashboard now displays recent audit entries for plot changes and inquiry status transitions. A separate migration validates plot geometry as an object (or null) and stores the previous geometry with version, actor, and timestamp whenever geometry changes. This database migration must be applied separately in Supabase; committing it does not apply it to the live database.
