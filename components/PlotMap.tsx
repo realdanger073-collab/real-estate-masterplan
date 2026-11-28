@@ -132,6 +132,8 @@ export function PlotMap({
         </pattern>
       </defs>
 
+      {/* Neutral fallback background remains visible while map tiles load or if a tile is unavailable. */}
+      <rect x="0" y="0" width="1000" height="640" fill="#e8eee8" />
       {/* OpenStreetMap basemap centered on Al Riyadh Plan, Jeddah.
           Demo plots remain illustrative overlays and are not surveyed parcel boundaries. */}
       {Array.from({ length: 20 }, (_, index) => {
