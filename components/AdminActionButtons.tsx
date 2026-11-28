@@ -30,21 +30,25 @@ export function ConfirmSubmitButton({
   confirmation: string;
   className?: string;
 }) {
+  const { pending } = useFormStatus();
   return (
     <button
       type="button"
-      className={className}
+      disabled={pending}
+      aria-disabled={pending}
+      className={`${className ?? ""} disabled:cursor-wait disabled:opacity-60`}
       onClick={(event) => {
-        if (window.confirm(confirmation)) event.currentTarget.form?.requestSubmit();
+        if (!pending && window.confirm(confirmation)) event.currentTarget.form?.requestSubmit();
       }}
     >
-      {label}
+      {pending ? "جارٍ التنفيذ…" : label}
     </button>
   );
 }
 
 export function CopyValueButton({ value, label }: { value: string; label: string }) {
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   async function copy() {
     try {
       if (navigator.clipboard?.writeText) {
@@ -69,7 +73,7 @@ export function CopyValueButton({ value, label }: { value: string; label: string
   }
   return (
     <button type="button" onClick={copy} className="rounded-md border border-ink/20 px-2 py-1 text-xs font-medium hover:bg-stone" aria-label={`نسخ ${label}`}>
-      <span aria-live="polite" aria-atomic="true">{copied ? "تم النسخ" : `نسخ ${label}`}</span>
+      <span aria-live="polite" aria-atomic="true">{copied ? "تم النسخ" : copyFailed ? "تعذر النسخ" : `نسخ ${label}`}</span>
     </button>
   );
 }
