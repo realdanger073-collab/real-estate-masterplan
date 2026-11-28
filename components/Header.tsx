@@ -8,6 +8,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     { href: `/${locale}`, label: dict.nav.home },
     { href: `/${locale}/project`, label: dict.nav.project },
     { href: `/${locale}/masterplan`, label: dict.nav.masterplan },
+    { href: `/${locale}#services`, label: dict.nav.services },
     { href: `/${locale}#contact`, label: dict.nav.contact },
   ];
 
