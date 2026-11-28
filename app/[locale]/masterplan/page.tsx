@@ -8,27 +8,25 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  return {
-    title: dict.masterplan.title,
-    description: dict.masterplan.intro,
-    alternates: { canonical: `/${locale}/masterplan` },
-    openGraph: { title: dict.masterplan.title, description: dict.masterplan.intro },
-  };
+  return { title: dict.masterplan.title, description: dict.masterplan.intro, alternates: { canonical: `/${locale}/masterplan` }, openGraph: { title: dict.masterplan.title, description: dict.masterplan.intro } };
 }
 
 export default async function MasterplanPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
-
   return (
-    <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-5 py-10">
-      <h1 className="text-3xl font-bold sm:text-4xl">{dict.masterplan.title}</h1>
-      <p className="mt-2 text-ink-soft">{dict.masterplan.intro}</p>
-      <p className="mt-1 text-sm text-ink-soft">{dict.demo.note}</p>
-      <div className="mt-8">
-        <MasterplanViewer locale={locale} dict={dict} />
-      </div>
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#f5f7f3]">
+      <section className="bg-[#102c2a] px-5 py-9 text-white sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1440px]">
+          <p className="text-xs font-bold tracking-[.18em] text-[#d2b783]">{dict.brand.name}</p>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+            <div><h1 className="text-3xl font-bold sm:text-4xl">{dict.masterplan.title}</h1><p className="mt-2 max-w-2xl text-sm leading-7 text-white/65">{dict.masterplan.intro}</p></div>
+            <span className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs text-white/75">{dict.demo.badge}</span>
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-[1440px] px-4 py-7 sm:px-8 lg:px-12 lg:py-10"><MasterplanViewer locale={locale} dict={dict} /></section>
     </main>
   );
 }
