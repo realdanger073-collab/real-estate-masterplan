@@ -1,4 +1,5 @@
 import { signIn } from "../actions";
+import { AdminSubmitButton } from "@/components/AdminActionButtons";
 
 export default async function AdminLoginPage({
   searchParams,
@@ -31,7 +32,7 @@ export default async function AdminLoginPage({
             كلمة المرور
             <input name="password" type="password" autoComplete="current-password" required className="mt-1 w-full rounded-xl border border-ink/20 px-3 py-3" />
           </label>
-          <button className="w-full rounded-xl bg-ink px-4 py-3 font-semibold text-white hover:bg-sea">دخول</button>
+          <AdminSubmitButton label="دخول" pendingLabel="جارٍ التحقق…" className="w-full rounded-xl bg-ink px-4 py-3 font-semibold text-white hover:bg-sea" />
         </form>
       </section>
     </main>
