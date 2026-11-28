@@ -193,14 +193,14 @@ export function PlotMap({
               rx="6"
               fill="none"
               stroke={selected ? "var(--color-ink)" : "rgba(255,255,255,.55)"}
-              strokeWidth={selected ? 5 : 1.5}
+              strokeWidth={selected ? 6 : 2.5}
             />
             <text
               x={x + w / 2}
               y={y + h / 2}
               textAnchor="middle"
               dominantBaseline="central"
-              fontSize="24"
+              fontSize="21"
               fontWeight="600"
               fill="#fff"
               style={{ pointerEvents: "none" }}
