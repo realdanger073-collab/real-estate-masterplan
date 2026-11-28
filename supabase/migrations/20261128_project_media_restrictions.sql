@@ -1,3 +1,9 @@
+-- Ensure the migration ledger exists regardless of application order.
+create table if not exists public.schema_migrations (
+  version text primary key,
+  applied_at timestamptz not null default now()
+);
+
 -- Restrict project media uploads to a stable project folder and safe image formats.
 update storage.buckets
 set file_size_limit = 10485760,
