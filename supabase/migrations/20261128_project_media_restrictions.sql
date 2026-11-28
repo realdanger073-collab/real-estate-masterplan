@@ -1,4 +1,5 @@
--- Ensure the bucket exists on installations that apply migrations without the baseline schema.
+-- Keep the property media bucket aligned with the application upload contract.
+-- Application and Storage limits: 8 MiB, JPEG/PNG/WebP, properties/{propertyId}/...
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('project-media', 'project-media', true, 8388608, array['image/jpeg','image/png','image/webp'])
 on conflict (id) do update
@@ -6,18 +7,12 @@ set public = true,
     file_size_limit = excluded.file_size_limit,
     allowed_mime_types = excluded.allowed_mime_types;
 
--- Ensure the migration ledger exists regardless of application order.
 create table if not exists public.schema_migrations (
   version text primary key,
   applied_at timestamptz not null default now()
 );
 
--- Restrict project media uploads to a stable project folder and safe image formats.
-update storage.buckets
-set file_size_limit = 10485760,
-    allowed_mime_types = array['image/jpeg','image/png','image/webp','image/avif']
-where id = 'project-media';
-
+-- All property media writes must stay inside the per-property folder.
 drop policy if exists "Admins can upload project media" on storage.objects;
 create policy "Admins can upload project media"
 on storage.objects for insert to authenticated
@@ -25,6 +20,7 @@ with check (
   bucket_id = 'project-media'
   and public.is_admin()
   and (storage.foldername(name))[1] = 'properties'
+  and array_length(storage.foldername(name), 1) >= 2
 );
 
 drop policy if exists "Admins can update project media" on storage.objects;
@@ -33,12 +29,14 @@ on storage.objects for update to authenticated
 using (
   bucket_id = 'project-media'
   and public.is_admin()
-  and (storage.foldername(name))[1] = 'waleed-masterplan'
+  and (storage.foldername(name))[1] = 'properties'
+  and array_length(storage.foldername(name), 1) >= 2
 )
 with check (
   bucket_id = 'project-media'
   and public.is_admin()
-  and (storage.foldername(name))[1] = 'waleed-masterplan'
+  and (storage.foldername(name))[1] = 'properties'
+  and array_length(storage.foldername(name), 1) >= 2
 );
 
 drop policy if exists "Admins can delete project media" on storage.objects;
@@ -47,7 +45,8 @@ on storage.objects for delete to authenticated
 using (
   bucket_id = 'project-media'
   and public.is_admin()
-  and (storage.foldername(name))[1] = 'waleed-masterplan'
+  and (storage.foldername(name))[1] = 'properties'
+  and array_length(storage.foldername(name), 1) >= 2
 );
 
 insert into public.schema_migrations(version)
