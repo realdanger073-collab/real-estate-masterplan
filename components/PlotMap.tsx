@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type PointerEvent, type WheelEvent, type MouseEvent as ReactMouseEvent } from "react";
-import { MAP_VIEWBOX } from "@/data/demo-plots";
+import { MAP_VIEWBOX } from "@/data/map-config";
 
 interface PlotMapProps {
   ariaLabel: string;
