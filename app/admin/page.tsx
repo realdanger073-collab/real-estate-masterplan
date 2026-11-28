@@ -46,10 +46,10 @@ export default async function AdminDashboard({
   const plotQuery = (plot_q ?? "").trim().slice(0, 80).toLocaleLowerCase("ar");
   const inquiryQuery = (inquiry_q ?? "").trim().slice(0, 120).toLocaleLowerCase("ar");
   const validPlotStatuses = ["available", "reserved", "sold"];
-  const selectedPlotStatus = validPlotStatuses.includes(plot_status ?? "") ? plot_status : "all";
+  const selectedPlotStatus: string = validPlotStatuses.includes(plot_status ?? "") ? (plot_status ?? "all") : "all";
   const validInquiryStatuses = ["new", "contacted", "closed"];
-  const selectedInquiryStatus = validInquiryStatuses.includes(inquiry_status ?? "")
-    ? inquiry_status
+  const selectedInquiryStatus: string = validInquiryStatuses.includes(inquiry_status ?? "")
+    ? (inquiry_status ?? "all")
     : "all";
   const [{ data: plotsData, error: plotsError }, { data: inquiriesData, error: inquiriesError }, { data: auditData, error: auditError }] = await Promise.all([
     supabase.from("plots").select("id,plot_number,block_number,area_m2,price,status,is_demo,is_published").order("block_number").order("plot_number"),
