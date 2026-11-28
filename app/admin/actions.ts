@@ -236,7 +236,7 @@ export async function deletePlot(formData: FormData) {
   const ownedPaths = [target.cover_image_url, ...((target.gallery_images ?? []) as string[])]
     .filter((url): url is string => typeof url === "string")
     .flatMap((url) => {
-      const match = url.match(/\\/storage\\/v1\\/object\\/public\\/project-media\\/(.+)$/);
+      const match = url.match(/\/storage\/v1\/object\/public\/project-media\/(.+)$/);
       if (!match) return [];
       const path = decodeURIComponent(match[1]);
       return path.startsWith(`properties/${id}/`) ? [path] : [];
