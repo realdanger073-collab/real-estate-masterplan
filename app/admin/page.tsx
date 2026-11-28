@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/supabase/admin";
 import { ConfirmSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
 import { ConfirmPublishCheckbox } from "@/components/ConfirmPublishCheckbox";
-import { createPlot, deletePlot, signOut, updateInquiryStatus, updatePlot } from "./actions";
+import { bulkUpdateInquiryStatus, createPlot, deletePlot, signOut, updateInquiryStatus, updatePlot } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -217,6 +217,7 @@ export default async function AdminDashboard({
             <a href={selectedInquiryStatus === "all" ? "/admin/inquiries/export" : `/admin/inquiries/export?status=${selectedInquiryStatus}` } className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-sea">تصدير CSV (حسب التصفية، حتى 1000)</a>
           </div>
         </div>
+        <form id="bulk-inquiry-status" action={bulkUpdateInquiryStatus} className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-ink/10 bg-white p-3"><label htmlFor="bulk-status" className="text-sm font-medium">تغيير حالة المحدد</label><select id="bulk-status" name="bulk_status" defaultValue="contacted" className="rounded-lg border border-ink/20 px-3 py-2 text-sm"><option value="new">جديد</option><option value="contacted">تم التواصل</option><option value="closed">مغلق</option></select><button className="rounded-lg bg-ink px-3 py-2 text-sm font-semibold text-white">تحديث المحدد</button><span className="text-xs text-ink-soft">حدد الاستفسارات من القائمة أدناه (حتى 100)</span></form>
         <form method="get" className="mt-4 grid gap-2 sm:grid-cols-[1fr_12rem_auto_auto]">
           <input type="hidden" name="plot_q" value={plot_q ?? ""} />
           <input type="hidden" name="plot_status" value={selectedPlotStatus} />
@@ -233,7 +234,7 @@ export default async function AdminDashboard({
         </form>
         <div id="inquiries" className="mt-4 space-y-3">
           {pagedInquiries.map((inquiry) => (
-            <article key={inquiry.id} className="rounded-2xl border border-ink/10 bg-white p-5">
+            <article key={inquiry.id} className="rounded-2xl border border-ink/10 bg-white p-5"><label className="mb-3 flex items-center gap-2 text-xs font-medium text-ink-soft"><input type="checkbox" form="bulk-inquiry-status" name="inquiry_ids" value={inquiry.id} /> تحديد للتحديث الجماعي</label>
               <div className="flex flex-wrap justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2"><h3 className="font-bold">{inquiry.name}</h3><span className={"rounded-full px-2 py-1 text-xs font-semibold " + (inquiry.status === "new" ? "bg-amber-100 text-amber-900" : inquiry.status === "contacted" ? "bg-sky-100 text-sky-900" : "bg-stone text-ink")}>{inquiry.status === "new" ? "جديد" : inquiry.status === "contacted" ? "تم التواصل" : "مغلق"}</span></div>
                 <time dateTime={inquiry.created_at} className="text-xs text-ink-soft">{new Date(inquiry.created_at).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" })}</time>
