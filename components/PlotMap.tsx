@@ -12,7 +12,7 @@ interface PlotMapProps {
   selectedId?: string | null;
   /** Plots with another status are dimmed and not selectable. */
   activeStatus?: PlotStatus | "all";
-  controlsLabels?: { zoomIn: string; zoomOut: string; reset: string; zoomLevel: string };
+  controlsLabels?: { zoomIn: string; zoomOut: string; reset: string; zoomLevel: string; group: string; attribution: string; demoOverlay: string };
 }
 
 const fillVar: Record<PlotStatus, string> = {
@@ -28,7 +28,7 @@ export function PlotMap({
   onSelect,
   selectedId = null,
   activeStatus = "all",
-  controlsLabels = { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view", zoomLevel: "Zoom level" },
+  controlsLabels = { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view", zoomLevel: "Zoom level", group: "Map zoom controls", attribution: "OpenStreetMap contributors", demoOverlay: "Demo plot overlays — not official parcel boundaries" },
 }: PlotMapProps) {
   const interactive = Boolean(onSelect);
   const initialView: { x: number; y: number; width: number; height: number } = {
@@ -98,7 +98,7 @@ export function PlotMap({
 
   return (
     <div className="relative">
-      <div className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-xl border border-ink/15 bg-white/95 shadow-sm backdrop-blur" dir="ltr" role="group" aria-label="Map zoom controls">
+      <div className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-xl border border-ink/15 bg-white/95 shadow-sm backdrop-blur" dir="ltr" role="group" aria-label={controlsLabels.group}>
         <button type="button" aria-label={controlsLabels.zoomIn} title={controlsLabels.zoomIn} onClick={() => zoom(0.8)} className="grid size-10 place-items-center text-xl font-semibold hover:bg-stone focus-visible:z-10">+</button>
         <div className="h-px bg-ink/10" />
         <button type="button" aria-label={controlsLabels.zoomOut} title={controlsLabels.zoomOut} onClick={() => zoom(1.25)} className="grid size-10 place-items-center text-xl font-semibold hover:bg-stone focus-visible:z-10">−</button>
