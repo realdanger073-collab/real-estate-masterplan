@@ -361,3 +361,28 @@ export async function updateSiteProfile(formData: FormData) {
   revalidatePath("/ar/project");
   revalidatePath("/en/project");
 }
+
+export async function removePropertyImage(formData: FormData) {
+  const supabase = await requireAdminClient();
+  const id = text(formData, "plot_id");
+  const imageUrl = text(formData, "image_url");
+  if (!uuidPattern.test(id) || !imageUrl || imageUrl.length > 2048) throw new Error("Invalid property image.");
+  const { data: plot, error: lookupError } = await supabase.from("plots").select("is_demo,cover_image_url,gallery_images").eq("id", id).maybeSingle();
+  if (lookupError || !plot || plot.is_demo) throw new Error("Property not found or protected.");
+  const gallery = (plot.gallery_images ?? []) as string[];
+  const isCover = plot.cover_image_url === imageUrl;
+  if (!isCover && !gallery.includes(imageUrl)) throw new Error("Image does not belong to this property.");
+  const storageMatch = imageUrl.match(/\/storage\/v1\/object\/public\/project-media\/(.+)$/);
+  if (storageMatch) {
+    const path = decodeURIComponent(storageMatch[1]);
+    if (!path.startsWith(`properties/${id}/`)) throw new Error("Image storage path is not valid for this property.");
+    const { error } = await supabase.storage.from("project-media").remove([path]);
+    if (error) throw new Error("Could not delete image from storage.");
+  }
+  const { error } = await supabase.from("plots").update({
+    cover_image_url: isCover ? null : plot.cover_image_url,
+    gallery_images: gallery.filter((url) => url !== imageUrl),
+  }).eq("id", id).eq("is_demo", false);
+  if (error) throw new Error("Could not remove property image.");
+  revalidatePath("/admin"); revalidatePath("/ar/properties"); revalidatePath("/en/properties");
+}
