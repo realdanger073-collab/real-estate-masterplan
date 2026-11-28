@@ -48,7 +48,7 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "website",
-      siteName: locale === "ar" ? "مخطط وليد" : "Waleed Masterplan",
+      siteName: locale === "ar" ? "عوائد" : "Awaed",
       title: meta.title,
       description: meta.description,
       locale: locale === "ar" ? "ar_SA" : "en_US",
