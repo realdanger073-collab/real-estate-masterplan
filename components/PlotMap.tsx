@@ -31,7 +31,12 @@ export function PlotMap({
   controlsLabels = { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view" },
 }: PlotMapProps) {
   const interactive = Boolean(onSelect);
-  const initialView = { x: 0, y: 0, width: MAP_VIEWBOX.width, height: MAP_VIEWBOX.height };
+  const initialView: { x: number; y: number; width: number; height: number } = {
+  x: 0,
+  y: 0,
+  width: MAP_VIEWBOX.width,
+  height: MAP_VIEWBOX.height,
+};
   const [view, setView] = useState(initialView);
   const dragRef = useRef<{ pointerId: number; x: number; y: number; viewX: number; viewY: number } | null>(null);
 
