@@ -95,7 +95,6 @@ export async function createPlot(formData: FormData) {
     .limit(1)
     .maybeSingle();
   if (duplicateError) throw new Error("Could not verify plot uniqueness.");
-  if (duplicateError) throw new Error("Could not verify plot uniqueness.");
   if (duplicate) throw new Error("A plot with this number already exists in this block.");
 
   const { error } = await supabase.from("plots").insert({
@@ -127,7 +126,7 @@ export async function updatePlot(formData: FormData) {
     .from("plots").select("is_demo").eq("id", id).maybeSingle();
   if (lookupError || !targetPlot) throw new Error("Plot not found.");
   if (targetPlot.is_demo) throw new Error("Demo plots are read-only.");
-  const { data: duplicate } = await supabase
+  const { data: duplicate, error: duplicateError } = await supabase
     .from("plots")
     .select("id")
     .eq("block_number", block_number)
@@ -135,6 +134,7 @@ export async function updatePlot(formData: FormData) {
     .neq("id", id)
     .limit(1)
     .maybeSingle();
+  if (duplicateError) throw new Error("Could not verify plot uniqueness.");
   if (duplicate) throw new Error("A plot with this number already exists in this block.");
 
   const { data: updated, error } = await supabase.from("plots").update({
