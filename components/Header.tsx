@@ -20,9 +20,9 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <span className="text-xs text-ink-soft">{dict.brand.tagline}</span>
         </Link>
 
-        <nav aria-label={dict.nav.label} className="order-3 flex w-full gap-6 text-sm font-medium sm:order-none sm:w-auto">
+        <nav aria-label={dict.nav.label} className="order-3 flex w-full flex-wrap gap-x-4 gap-y-2 text-sm font-medium sm:order-none sm:w-auto sm:flex-nowrap sm:gap-6">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="py-1 hover:text-sea">
+            <Link key={l.href} href={l.href} className="whitespace-nowrap rounded-sm py-1 transition-colors hover:text-sea focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sea">
               {l.label}
             </Link>
           ))}
