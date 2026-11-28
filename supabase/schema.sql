@@ -39,6 +39,12 @@ create table if not exists public.plots (
   currency text not null default 'SAR',
   status text not null default 'available' check (status in ('available', 'reserved', 'sold')),
   geometry jsonb,
+  title text,
+  description text,
+  location_label text,
+  google_maps_url text,
+  cover_image_url text,
+  gallery_images text[] not null default '{}',
   is_demo boolean not null default false,
   is_published boolean not null default false,
   created_at timestamptz not null default now(),
@@ -72,6 +78,31 @@ create table if not exists public.project_content (
   updated_by uuid references auth.users(id)
 );
 
+
+create table if not exists public.services (
+  id uuid primary key default gen_random_uuid(),
+  title text not null check (char_length(title) between 3 and 160),
+  description text not null check (char_length(description) between 10 and 4000),
+  is_published boolean not null default false,
+  sort_order integer not null default 0 check (sort_order between 0 and 100000),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.offers (
+  id uuid primary key default gen_random_uuid(),
+  title text not null check (char_length(title) between 3 and 160),
+  description text not null check (char_length(description) between 10 and 4000),
+  image_url text,
+  starts_at date,
+  ends_at date,
+  is_published boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint offers_date_range_check check (starts_at is null or ends_at is null or ends_at >= starts_at),
+  constraint offers_image_url_check check (image_url is null or image_url ~ '^https://')
+);
+
 create or replace function public.is_admin()
 returns boolean
 language sql
@@ -89,6 +120,8 @@ alter table public.profiles enable row level security;
 alter table public.plots enable row level security;
 alter table public.inquiries enable row level security;
 alter table public.project_content enable row level security;
+alter table public.services enable row level security;
+alter table public.offers enable row level security;
 
 drop policy if exists "Users can read own profile" on public.profiles;
 create policy "Users can read own profile"
@@ -169,6 +202,30 @@ on public.project_content for all to authenticated
 using (public.is_admin()) with check (public.is_admin());
 
 
+drop policy if exists "Public can read published services" on public.services;
+create policy "Public can read published services" on public.services for select to anon, authenticated using (is_published = true);
+drop policy if exists "Admins can read all services" on public.services;
+create policy "Admins can read all services" on public.services for select to authenticated using (public.is_admin());
+drop policy if exists "Admins can insert services" on public.services;
+create policy "Admins can insert services" on public.services for insert to authenticated with check (public.is_admin());
+drop policy if exists "Admins can update services" on public.services;
+create policy "Admins can update services" on public.services for update to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "Admins can delete services" on public.services;
+create policy "Admins can delete services" on public.services for delete to authenticated using (public.is_admin());
+
+drop policy if exists "Public can read published offers" on public.offers;
+create policy "Public can read published offers" on public.offers for select to anon, authenticated using (is_published = true);
+drop policy if exists "Admins can read all offers" on public.offers;
+create policy "Admins can read all offers" on public.offers for select to authenticated using (public.is_admin());
+drop policy if exists "Admins can insert offers" on public.offers;
+create policy "Admins can insert offers" on public.offers for insert to authenticated with check (public.is_admin());
+drop policy if exists "Admins can update offers" on public.offers;
+create policy "Admins can update offers" on public.offers for update to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "Admins can delete offers" on public.offers;
+create policy "Admins can delete offers" on public.offers for delete to authenticated using (public.is_admin());
+
+
+
 -- Keep updated_at accurate for all editable records.
 create or replace function public.set_updated_at()
 returns trigger
@@ -200,6 +257,11 @@ drop trigger if exists project_content_set_updated_at on public.project_content;
 create trigger project_content_set_updated_at
 before update on public.project_content
 for each row execute function public.set_updated_at();
+
+drop trigger if exists services_set_updated_at on public.services;
+create trigger services_set_updated_at before update on public.services for each row execute function public.set_updated_at();
+drop trigger if exists offers_set_updated_at on public.offers;
+create trigger offers_set_updated_at before update on public.offers for each row execute function public.set_updated_at();
 
 -- Storage: public read for published project media; writes restricted to admins.
 insert into storage.buckets (id, name, public)
