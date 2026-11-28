@@ -26,8 +26,8 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [ ] 19. Add inquiry submission timing checks.
 - [ ] 20. Add a safe rate-limiting strategy when a shared store is configured.
 - [ ] 21. Add optional plot reference to inquiry submission.
-- [ ] 22. Add a clear success confirmation focus target.
-- [ ] 23. Add accessible character limits for long messages.
+- [x] 22. Add a clear success confirmation focus target.
+- [x] 23. Add accessible character limits for long messages.
 - [x] 24. Add export filtering by inquiry status.
 - [x] 25. Add inquiry pagination.
 
@@ -48,7 +48,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [ ] 39. Add inquiry status badges with text.
 - [ ] 40. Add confirmation step for destructive actions.
 - [ ] 41. Add bulk inquiry status updates.
-- [ ] 42. Add plot duplicate detection messaging.
+- [x] 42. Add plot duplicate detection messaging.
 - [ ] 43. Add explicit publish/unpublish confirmation.
 - [ ] 44. Add admin dashboard navigation landmarks.
 - [ ] 45. Add admin empty-state actions.
@@ -58,8 +58,8 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 47. Prevent demo plot edits in the UI.
 - [x] 48. Prevent demo plot edits in server actions.
 - [x] 49. Keep demo plot deletion blocked.
-- [ ] 50. Add a dedicated real-data import validator.
-- [ ] 51. Add duplicate plot/block import checks.
+- [x] 50. Add a dedicated real-data import validator.
+- [x] 51. Add duplicate plot/block import checks.
 - [ ] 52. Add plot status audit history.
 - [ ] 53. Add plot publish audit history.
 - [ ] 54. Add validation for geometry JSON.
@@ -87,7 +87,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 72. Add not-found page in Arabic and English.
 - [x] 73. Add error boundary for public routes.
 - [x] 74. Add error boundary for admin routes.
-- [ ] 75. Add safe logging for inquiry failures.
+- [x] 75. Add safe logging for inquiry failures.
 - [x] 76. Add health-check endpoint without exposing secrets.
 - [ ] 77. Add dependency update policy.
 - [ ] 78. Add lockfile verification.
