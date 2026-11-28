@@ -1,0 +1,38 @@
+# Supabase migration guide
+
+Apply schema changes deliberately; a GitHub commit does not change the connected Supabase database.
+
+## Initial setup
+1. Create a Supabase project and open **SQL Editor**.
+2. Run `supabase/schema.sql` once to create the base tables, indexes, RLS policies, triggers, and storage bucket.
+3. Confirm the tables `profiles`, `plots`, `inquiries`, and `project_content` exist and RLS is enabled.
+4. Configure the application with the Supabase project URL and publishable/anon key. Never use a service-role key in browser or app environment variables.
+
+## Incremental migrations
+1. Review each ordered SQL file under `supabase/migrations/` before applying it.
+2. Run the migration in the SQL Editor against the intended project.
+3. Check the query result for errors.
+4. Verify the recorded version in `public.schema_migrations`.
+5. Keep a backup/export before production schema changes.
+
+### 20261128 — inquiry email normalization
+This migration adds a `NOT VALID` check constraint requiring newly inserted or updated inquiry email values to be lowercase, trimmed, and shaped like an email address. Existing rows are not scanned or rejected by this constraint until an administrator explicitly validates it. The application already normalizes submitted email addresses to lowercase.
+
+Do not run `VALIDATE CONSTRAINT` until existing records have been reviewed and any legacy values corrected.
+
+## Rollback
+For the email constraint migration, rollback only if needed:
+```sql
+alter table public.inquiries
+  drop constraint if exists inquiries_email_normalized_check;
+
+delete from public.schema_migrations
+where version = '20261128_quality_constraints';
+```
+This rollback removes the constraint and ledger entry; it does not alter inquiry records.
+
+## Operational safeguards
+- Apply migrations to staging before production whenever staging exists.
+- Do not disable RLS to make an application feature work.
+- Never paste credentials, access tokens, or service-role keys into GitHub issues or chat.
+- Record the project, date, operator, migration version, and outcome in the deployment log.
