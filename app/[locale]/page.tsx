@@ -29,7 +29,7 @@ export default async function HomePage({ params, searchParams }: { params: Promi
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       {/* Hero: the masterplan itself is the first thing visitors see */}
       <section className="relative overflow-hidden border-b border-ink/10 bg-gradient-to-br from-stone/70 via-paper to-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
