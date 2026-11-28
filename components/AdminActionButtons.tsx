@@ -41,7 +41,7 @@ export function ConfirmSubmitButton({
         if (!pending && window.confirm(confirmation)) event.currentTarget.form?.requestSubmit();
       }}
     >
-      {pending ? "جارٍ التنفيذ…" : label}
+      <span aria-live="polite" aria-atomic="true">{pending ? "جارٍ التنفيذ…" : label}</span>
     </button>
   );
 }
