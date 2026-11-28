@@ -11,13 +11,24 @@ for (const locale of ["ar", "en"]) {
     const phone = page.getByRole("textbox", { name: locale === "ar" ? /الجوال/ : /phone/i });
     const message = page.getByRole("textbox", { name: locale === "ar" ? /نص الاستفسار/ : /message/i });
     const submit = page.getByRole("button", { name: locale === "ar" ? /إرسال/ : /send/i });
+    const skipLink = page.getByRole("link", { name: locale === "ar" ? /تجاوز إلى المحتوى/ : /skip to content/i });
+
+    // Start at the document beginning and reach the form using keyboard input only.
+    await page.keyboard.press("Tab");
+    await expect(skipLink).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#main-content")).toBeFocused();
+    for (let step = 0; step < 60; step += 1) {
+      if (await name.evaluate((element) => element === document.activeElement)) break;
+      await page.keyboard.press("Tab");
+    }
+    await expect(name).toBeFocused();
 
     for (const control of [name, email, phone, message, submit]) {
       await expect(control).toBeVisible();
       await expect(control).toBeEnabled();
     }
 
-    await name.focus();
     await expect(name).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(email).toBeFocused();
