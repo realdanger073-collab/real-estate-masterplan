@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getDictionary } from "@/lib/dictionaries";
-import { dirOf, isLocale, locales } from "@/lib/i18n";\nimport { getSiteUrl } from "@/lib/site-url";
+import { dirOf, isLocale, locales } from "@/lib/i18n";
+import { getSiteUrl } from "@/lib/site-url";
 import "../globals.css";
 
 // One family covers Arabic and Latin, so both languages share the same voice.
