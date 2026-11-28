@@ -48,9 +48,14 @@ begin
 end;
 $function$;
 
+drop trigger if exists plots_geometry_validate_insert on public.plots;
+create trigger plots_geometry_validate_insert
+before insert on public.plots
+for each row execute function public.validate_and_version_plot_geometry();
+
 drop trigger if exists plots_geometry_validate_version on public.plots;
 create trigger plots_geometry_validate_version
-before insert or update of geometry on public.plots
+before update of geometry on public.plots
 for each row execute function public.validate_and_version_plot_geometry();
 
 insert into public.schema_migrations(version)
