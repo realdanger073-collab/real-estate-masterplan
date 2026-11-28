@@ -10,7 +10,7 @@ const en = {
     description: "Explore the masterplan and choose a land plot. Placeholder content.",
   },
   brand: { name: "[Project Name]", tagline: "Land plots masterplan" },
-  nav: { home: "Home", masterplan: "Masterplan", contact: "Contact", label: "Main navigation" },
+  nav: { home: "Home", project: "Project", masterplan: "Masterplan", contact: "Contact", label: "Main navigation" },
   lang: { switchTo: "العربية", switchLabel: "Switch to Arabic" },
   demo: {
     badge: "Demo data",
@@ -23,6 +23,7 @@ const en = {
       "Browse the layout, check which plots are available, and open any plot to see its details. [Placeholder copy: replace with the project description.]",
     ctaPrimary: "Open the masterplan",
     ctaSecondary: "Contact the sales team",
+    ctaProject: "Explore the project",
     mapCaption: "Schematic demo layout. Not the real site plan.",
     overviewTitle: "About the project",
     overviewText:
@@ -50,6 +51,16 @@ const en = {
       submit: "Send inquiry",
       privacy: "Your details are used only to respond to this inquiry.",
     },
+  },
+  project: {
+    title: "Project overview",
+    intro: "A closer look at the project, its vision and key information.",
+    aboutTitle: "About the project",
+    aboutText: "The project overview will be completed with approved details about its vision, location and features.",
+    factsTitle: "Key information",
+    contactTitle: "Want to know more?",
+    contactText: "Send an inquiry and the project team can follow up with you.",
+    contactCta: "Send an inquiry",
   },
   masterplan: {
     title: "Masterplan",
@@ -92,7 +103,7 @@ const ar: Dictionary = {
     description: "استعرض المخطط العام واختر قطعة الأرض المناسبة. محتوى تجريبي.",
   },
   brand: { name: "[اسم المشروع]", tagline: "مخطط توزيع القطع" },
-  nav: { home: "الرئيسية", masterplan: "المخطط العام", contact: "تواصل معنا", label: "التنقل الرئيسي" },
+  nav: { home: "الرئيسية", project: "عن المشروع", masterplan: "المخطط العام", contact: "تواصل معنا", label: "التنقل الرئيسي" },
   lang: { switchTo: "English", switchLabel: "التبديل إلى الإنجليزية" },
   demo: {
     badge: "بيانات تجريبية",
@@ -105,6 +116,7 @@ const ar: Dictionary = {
       "تصفّح المخطط، وتعرّف على القطع المتاحة، وافتح أي قطعة لعرض تفاصيلها. [نص مؤقت: يُستبدل بوصف المشروع.]",
     ctaPrimary: "افتح المخطط العام",
     ctaSecondary: "تواصل مع فريق المبيعات",
+    ctaProject: "تعرّف على المشروع",
     mapCaption: "مخطط تخطيطي تجريبي وليس المخطط الفعلي للموقع.",
     overviewTitle: "عن المشروع",
     overviewText: "[نص مؤقت: سيُضاف وصف المشروع وموقعه ورؤيته عند توفرها.]",
@@ -131,6 +143,16 @@ const ar: Dictionary = {
       submit: "إرسال الاستفسار",
       privacy: "تُستخدم بياناتك للرد على هذا الاستفسار فقط.",
     },
+  },
+  project: {
+    title: "عن المشروع",
+    intro: "تعرّف أكثر على المشروع ورؤيته ومعلوماته الأساسية.",
+    aboutTitle: "نبذة عن المشروع",
+    aboutText: "سيُستكمل تعريف المشروع بالمعلومات المعتمدة عن رؤيته وموقعه ومميزاته.",
+    factsTitle: "معلومات أساسية",
+    contactTitle: "تحتاج معلومات إضافية؟",
+    contactText: "أرسل استفسارك وسيتواصل معك فريق المشروع.",
+    contactCta: "إرسال استفسار",
   },
   masterplan: {
     title: "المخطط العام",
