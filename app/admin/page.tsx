@@ -173,6 +173,9 @@ export default async function AdminDashboard({
           <label className="text-sm sm:col-span-2 lg:col-span-3">وصف العقار<textarea name="description" maxLength={8000} rows={3} placeholder="اكتب وصفًا واضحًا للعقار ومميزاته..." className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2" /></label>
           <label className="text-sm sm:col-span-2">رابط الصورة الرئيسية<input name="cover_image_url" type="url" placeholder="https://..." className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2" /></label>
           <label className="text-sm sm:col-span-2">روابط صور المعرض (رابط في كل سطر، حتى 30)<textarea name="gallery_images" rows={3} placeholder="https://...&#10;https://..." className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2" /></label>
+          <label className="text-sm">رفع صورة رئيسية<input name="cover_file" type="file" accept="image/jpeg,image/png,image/webp" className="mt-1 block w-full text-xs"/></label>
+          <label className="text-sm sm:col-span-2">رفع صور المعرض (حتى 30 صورة)<input name="gallery_files" type="file" multiple accept="image/jpeg,image/png,image/webp" className="mt-1 block w-full text-xs"/></label>
+          
           <label className="flex items-center gap-2 text-sm"><ConfirmPublishCheckbox defaultChecked={false} /> نشر للعامة</label>
           <AdminSubmitButton label="إضافة القطعة" pendingLabel="جارٍ الإضافة…" className="rounded-lg bg-ink px-4 py-2 font-semibold text-white hover:bg-sea sm:col-span-2 lg:col-span-5" />
         </form>
@@ -213,6 +216,9 @@ export default async function AdminDashboard({
                 <label className="text-xs text-ink-soft sm:col-span-2 lg:col-span-6">وصف العقار<textarea name="description" rows={3} maxLength={8000} disabled={plot.is_demo} defaultValue={plot.description ?? ""} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:bg-stone" /></label>
                 <label className="text-xs text-ink-soft sm:col-span-2 lg:col-span-3">رابط الصورة الرئيسية<input name="cover_image_url" type="url" disabled={plot.is_demo} defaultValue={plot.cover_image_url ?? ""} placeholder="https://..." className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:bg-stone" /></label>
                 <label className="text-xs text-ink-soft sm:col-span-2 lg:col-span-3">روابط صور المعرض (رابط في كل سطر)<textarea name="gallery_images" rows={3} disabled={plot.is_demo} defaultValue={(plot.gallery_images ?? []).join("\n")} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:bg-stone" /></label>
+                <label className="text-xs text-ink-soft">استبدال الصورة الرئيسية<input name="cover_file" type="file" accept="image/jpeg,image/png,image/webp" disabled={plot.is_demo} className="mt-1 block w-full text-xs"/></label>
+                <label className="text-xs text-ink-soft sm:col-span-2 lg:col-span-3">إضافة صور للمعرض<input name="gallery_files" type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={plot.is_demo} className="mt-1 block w-full text-xs"/></label>
+                
                 <div className="flex flex-wrap items-center gap-2">
                   <label className="flex items-center gap-1 text-xs text-ink-soft"><ConfirmPublishCheckbox disabled={plot.is_demo} defaultChecked={plot.is_published} /> منشورة</label>
                   {!plot.is_demo && <AdminSubmitButton label="حفظ" pendingLabel="جارٍ الحفظ…" className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white" />}
