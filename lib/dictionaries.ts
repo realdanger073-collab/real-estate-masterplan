@@ -6,10 +6,10 @@ import type { Locale } from "./i18n";
  */
 const en = {
   meta: {
-    title: "[Project Name] | Land plots masterplan",
+    title: "Waleed Masterplan | Land plots",
     description: "Explore the masterplan and choose a land plot. Placeholder content.",
   },
-  brand: { name: "[Project Name]", tagline: "Land plots masterplan" },
+  brand: { name: "Waleed Masterplan", tagline: "Land plots masterplan" },
   nav: { home: "Home", project: "Project", masterplan: "Masterplan", contact: "Contact", label: "Main navigation" },
   lang: { switchTo: "العربية", switchLabel: "Switch to Arabic" },
   demo: {
@@ -99,10 +99,10 @@ export type Dictionary = typeof en;
 
 const ar: Dictionary = {
   meta: {
-    title: "[اسم المشروع] | مخطط توزيع القطع",
+    title: "مخطط وليد | مخطط توزيع القطع",
     description: "استعرض المخطط العام واختر قطعة الأرض المناسبة. محتوى تجريبي.",
   },
-  brand: { name: "[اسم المشروع]", tagline: "مخطط توزيع القطع" },
+  brand: { name: "مخطط وليد", tagline: "مخطط توزيع القطع" },
   nav: { home: "الرئيسية", project: "عن المشروع", masterplan: "المخطط العام", contact: "تواصل معنا", label: "التنقل الرئيسي" },
   lang: { switchTo: "English", switchLabel: "التبديل إلى الإنجليزية" },
   demo: {
