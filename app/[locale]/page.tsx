@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { submitInquiry } from "@/app/actions/inquiries";
+import { InquiryForm } from "@/components/InquiryForm";
 import { notFound } from "next/navigation";
 import { DemoBadge } from "@/components/DemoBadge";
 import { PlotMap } from "@/components/PlotMap";
@@ -106,23 +106,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p className="mt-3 max-w-prose leading-relaxed text-paper/80">{t.contactText}</p>
           <div className="mt-8 max-w-2xl rounded-2xl bg-white p-5 text-ink sm:p-7">
             <h3 className="text-lg font-bold">{t.inquiryForm.title}</h3>
-            <form action={submitInquiry} className="mt-5 grid gap-4 sm:grid-cols-2">
-              <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-              <label className="text-sm font-medium">{t.inquiryForm.name}
-                <input name="name" required minLength={2} maxLength={120} autoComplete="name" className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5" />
-              </label>
-              <label className="text-sm font-medium">{t.inquiryForm.email}
-                <input name="email" type="email" required maxLength={254} autoComplete="email" dir="ltr" className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5" />
-              </label>
-              <label className="text-sm font-medium sm:col-span-2">{t.inquiryForm.phone}
-                <input name="phone" type="tel" maxLength={40} autoComplete="tel" dir="ltr" className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5" />
-              </label>
-              <label className="text-sm font-medium sm:col-span-2">{t.inquiryForm.message}
-                <textarea name="message" required minLength={5} maxLength={5000} rows={4} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5" />
-              </label>
-              <p className="text-xs text-ink-soft sm:col-span-2">{t.inquiryForm.privacy}</p>
-              <button className="rounded-xl bg-sea px-5 py-3 font-semibold text-white hover:bg-sea-deep sm:col-span-2">{t.inquiryForm.submit}</button>
-            </form>
+            <InquiryForm labels={t.inquiryForm} />
           </div>
         </div>
       </section>
