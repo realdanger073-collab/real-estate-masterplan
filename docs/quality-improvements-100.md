@@ -47,7 +47,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 38. Add copy-phone action.
 - [x] 39. Add inquiry status badges with text.
 - [x] 40. Add confirmation step for destructive actions.
-- [ ] 41. Add bulk inquiry status updates.
+- [x] 41. Add bulk inquiry status updates.
 - [x] 42. Add plot duplicate detection messaging.
 - [x] 43. Add explicit publish/unpublish confirmation.
 - [x] 44. Add admin dashboard navigation landmarks.
@@ -136,3 +136,5 @@ The admin plot form now asks for explicit confirmation when publishing or unpubl
 The admin dashboard now displays recent audit entries for plot changes and inquiry status transitions. A separate migration validates plot geometry as an object (or null) and stores the previous geometry with version, actor, and timestamp whenever geometry changes. This database migration must be applied separately in Supabase; committing it does not apply it to the live database.
 
 The status token contrast calculation is documented in `docs/status-color-contrast-review.md`; all three status fills exceed 4.5:1 against white, and map status also has pattern and text distinctions. This is a token-level check rather than a full-page visual audit.
+
+The inquiry dashboard now supports bulk status changes for selected records, capped at 100 IDs per request and protected by the same server-side admin check. A migration trigger syntax review also split geometry insert validation from geometry update versioning for PostgreSQL compatibility.
