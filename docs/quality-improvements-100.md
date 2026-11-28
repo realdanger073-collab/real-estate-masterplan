@@ -10,7 +10,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 05. Add XML sitemap for public locale routes.
 - [x] 06. Add robots.txt policy excluding admin and API paths.
 - [x] 07. Add verified favicon and app icons.
-- [ ] 08. Add JSON-LD only for verified project facts.
+- [x] 08. Add JSON-LD only for verified project facts.
 - [x] 09. Add page-specific metadata for project and masterplan.
 - [ ] 10. Verify canonical URLs against the final production domain.
 
@@ -25,7 +25,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 18. Add per-field validation feedback.
 - [x] 19. Add inquiry submission timing checks.
 - [x] 20. Add a safe rate-limiting strategy when a shared store is configured.
-- [ ] 21. Add optional plot reference to inquiry submission.
+- [x] 21. Add optional plot reference to inquiry submission.
 - [x] 22. Add a clear success confirmation focus target.
 - [x] 23. Add accessible character limits for long messages.
 - [x] 24. Add export filtering by inquiry status.
@@ -152,3 +152,6 @@ The latest admin hardening batch adds server-side UUID, plot-label, and database
 
 
 The latest branding pass adds a project-specific SVG favicon and references it from the Arabic and English route metadata. This completes item 07; raster app icons remain optional and are not claimed as implemented.
+
+
+The structured-data pass adds a locale-aware WebSite JSON-LD object using only the existing verified brand name and localized meta description; it intentionally omits unverified address, coordinates, pricing, and project facts. Inquiry submissions now accept an optional plot UUID via the `plotId` query parameter, re-check that the referenced record exists and is both published and non-demo on the server, then store the verified `plot_id`; absent references remain null. The production origin is now centralized behind `NEXT_PUBLIC_SITE_URL` and documented, but the final custom domain remains unconfirmed. No lockfile has been generated, and keyboard-only/browser plus typecheck/build/E2E verification remain unexecuted.
