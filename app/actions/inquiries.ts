@@ -7,8 +7,6 @@ export type InquiryActionState = {
   status: "idle" | "success" | "error";
 };
 
-export const initialInquiryState: InquiryActionState = { status: "idle" };
-
 export async function submitInquiry(
   _previousState: InquiryActionState,
   formData: FormData,
