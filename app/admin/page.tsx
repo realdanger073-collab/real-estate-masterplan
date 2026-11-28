@@ -34,6 +34,7 @@ export default async function AdminDashboard() {
   const plots = (plotsData ?? []) as PlotRow[];
   const inquiries = (inquiriesData ?? []) as InquiryRow[];
   const count = (status: PlotRow["status"]) => plots.filter((plot) => plot.status === status).length;
+  const newInquiriesCount = inquiries.filter((inquiry) => inquiry.status === "new").length;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
@@ -48,7 +49,11 @@ export default async function AdminDashboard() {
 
       {(plotsError || inquiriesError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
 
-      <section className="mt-8 grid gap-3 sm:grid-cols-3" aria-label="إحصائيات القطع">
+      <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="ملخص المشروع">
+        <article className="rounded-2xl border border-ink/10 bg-white p-5">
+          <p className="text-sm text-ink-soft">استفسارات جديدة</p>
+          <p className="mt-2 text-3xl font-bold tabular-nums">{newInquiriesCount}</p>
+        </article>
         {(["available", "reserved", "sold"] as const).map((status) => (
           <article key={status} className="rounded-2xl border border-ink/10 bg-white p-5">
             <p className="text-sm text-ink-soft">{statusText[status]}</p>
@@ -114,8 +119,15 @@ export default async function AdminDashboard() {
                 <h3 className="font-bold">{inquiry.name}</h3>
                 <time className="text-xs text-ink-soft">{new Date(inquiry.created_at).toLocaleString("ar-SA")}</time>
               </div>
-              <p className="mt-2 text-sm text-ink-soft" dir="ltr">{inquiry.email}{inquiry.phone ? ` · ${inquiry.phone}` : ""}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-soft" dir="ltr">
+                <a href={`mailto:${inquiry.email}`} className="font-medium text-sea underline-offset-4 hover:underline">{inquiry.email}</a>
+                {inquiry.phone && <a href={`tel:${inquiry.phone}`} className="font-medium text-sea underline-offset-4 hover:underline">{inquiry.phone}</a>}
+              </div>
               <p className="mt-3 whitespace-pre-wrap text-sm">{inquiry.message}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <a href={`mailto:${inquiry.email}?subject=${encodeURIComponent("استفسار مخطط وليد")}`} className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white hover:bg-ink">الرد عبر البريد</a>
+                {inquiry.phone && <a href={`tel:${inquiry.phone}`} className="rounded-lg border border-ink/20 px-3 py-2 text-sm font-semibold hover:bg-stone">اتصال هاتفي</a>}
+              </div>
               <form action={updateInquiryStatus} className="mt-4 flex flex-wrap items-center gap-2">
                 <input type="hidden" name="id" value={inquiry.id} />
                 <label className="text-xs text-ink-soft" htmlFor={`inquiry-${inquiry.id}`}>حالة الطلب</label>
