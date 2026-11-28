@@ -5,8 +5,15 @@
 - OpenNext Cloudflare build: verified in GitHub Actions.
 - Local Wrangler Worker smoke test: verified.
 - No Worker has been deployed from this repository.
+- The connected Cloudflare account currently has no Workers scripts, no configured `workers.dev` subdomain, and no zones/domains attached.
 - Existing hosting is unchanged.
 - Supabase production credentials and the canonical production site URL must be configured before deployment.
+
+## One-time Cloudflare dashboard setup
+
+The Cloudflare API confirms that the account has not initialized a `workers.dev` subdomain yet. Sign in to the connected Cloudflare account and open **Workers & Pages** once; Cloudflare creates the account subdomain during this first-time setup. Then confirm the subdomain is visible in Workers & Pages. This does not deploy the Awaed application.
+
+The account currently has no DNS zones attached. A custom domain therefore cannot be connected until the owner adds the domain to Cloudflare and completes its DNS/nameserver setup. A `workers.dev` preview domain can be used first after the subdomain is initialized.
 
 ## Required GitHub repository secrets
 
