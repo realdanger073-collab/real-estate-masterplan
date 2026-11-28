@@ -27,6 +27,9 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
   const formRef = useRef<HTMLFormElement>(null);
   const feedbackRef = useRef<HTMLParagraphElement>(null);
   const [messageLength, setMessageLength] = useState(0);
+  const [startedAt, setStartedAt] = useState(0);
+
+  useEffect(() => { setStartedAt(Date.now()); }, []);
 
   useEffect(() => {
     if (state.status === "success") {
@@ -42,8 +45,9 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
       action={formAction}
       className="mt-5 grid gap-4 sm:grid-cols-2"
     >
+      <input type="hidden" name="form_started_at" value={startedAt} />
       <div
-        className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+        className="absolute -left-[10000px" top-auto h-px w-px overflow-hidden"
         aria-hidden="true"
       >
         <label>
@@ -61,7 +65,8 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
         <input
           name="name"
           required
-          aria-describedby="inquiry-privacy"
+          aria-describedby={state.fieldErrors?.name ? "inquiry-name-error inquiry-privacy" : "inquiry-privacy"}
+          aria-invalid={Boolean(state.fieldErrors?.name)}
           minLength={2}
           maxLength={120}
           autoComplete="name"
@@ -69,6 +74,7 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           spellCheck={false}
           className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
         />
+        {state.fieldErrors?.name && <span id="inquiry-name-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.name}</span>}
       </label>
       <label className="text-sm font-medium">
         {labels.email}
@@ -77,12 +83,15 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           type="email"
           required
           maxLength={254}
+          aria-invalid={Boolean(state.fieldErrors?.email)}
+          aria-describedby={state.fieldErrors?.email ? "inquiry-email-error" : undefined}
           autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
           dir="ltr"
           className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
         />
+        {state.fieldErrors?.email && <span id="inquiry-email-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.email}</span>}
       </label>
       <label className="text-sm font-medium sm:col-span-2">
         {labels.phone}
@@ -90,11 +99,14 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           name="phone"
           type="tel"
           maxLength={40}
+          aria-invalid={Boolean(state.fieldErrors?.phone)}
+          aria-describedby={state.fieldErrors?.phone ? "inquiry-phone-error" : undefined}
           autoComplete="tel"
           inputMode="tel"
           dir="ltr"
           className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
         />
+        {state.fieldErrors?.phone && <span id="inquiry-phone-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.phone}</span>}
       </label>
       <label className="text-sm font-medium sm:col-span-2">
         {labels.message}
@@ -103,12 +115,14 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           required
           minLength={5}
           maxLength={5000}
-          aria-describedby="inquiry-message-count"
+          aria-invalid={Boolean(state.fieldErrors?.message)}
+          aria-describedby={state.fieldErrors?.message ? "inquiry-message-count inquiry-message-error" : "inquiry-message-count"}
           onChange={(event) => setMessageLength(event.target.value.length)}
           rows={4}
           spellCheck={true}
           className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
         />
+        {state.fieldErrors?.message && <span id="inquiry-message-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.message}</span>}
       </label>
       <p id="inquiry-message-count" className="text-xs text-ink-soft sm:col-span-2" aria-live="polite">{messageLength.toLocaleString()} / 5,000</p>
       <p id="inquiry-privacy" className="text-xs text-ink-soft sm:col-span-2">{labels.privacy}</p>
