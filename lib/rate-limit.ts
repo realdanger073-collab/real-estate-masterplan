@@ -1,12 +1,26 @@
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 
-const WINDOW_SECONDS = 60 * 60;
-const MAX_REQUESTS = 5;
-
 type RateLimitResult =
   | { allowed: true; configured: boolean }
   | { allowed: false; configured: true; retryAfterSeconds: number };
+
+type RateLimitPolicy = {
+  scope: "inquiry" | "admin-login";
+  windowSeconds: number;
+  maxRequests: number;
+};
+
+const INQUIRY_POLICY: RateLimitPolicy = {
+  scope: "inquiry",
+  windowSeconds: 60 * 60,
+  maxRequests: 5,
+};
+const ADMIN_LOGIN_POLICY: RateLimitPolicy = {
+  scope: "admin-login",
+  windowSeconds: 15 * 60,
+  maxRequests: 5,
+};
 
 const incrementScript = `
 local count = redis.call("INCR", KEYS[1])
@@ -24,21 +38,23 @@ function getClientAddress(headerStore: Headers): string | null {
   return headerStore.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
 }
 
-export async function checkInquiryRateLimit(): Promise<RateLimitResult> {
+async function checkRateLimit(policy: RateLimitPolicy): Promise<RateLimitResult> {
   const url = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/$/, "");
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   // Protection is inactive until both server-only secrets are configured.
   if (!url || !token) return { allowed: true, configured: false };
 
   const address = getClientAddress(await headers());
-  if (!address) return { allowed: false, configured: true, retryAfterSeconds: WINDOW_SECONDS };
+  if (!address) {
+    return { allowed: false, configured: true, retryAfterSeconds: policy.windowSeconds };
+  }
 
   const digest = createHash("sha256").update(address).digest("hex");
-  const key = "waleed-masterplan:inquiry-rate:" + digest;
+  const key = "waleed-masterplan:" + policy.scope + "-rate:" + digest;
   const response = await fetch(url, {
     method: "POST",
     headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-    body: JSON.stringify(["EVAL", incrementScript, "1", key, String(WINDOW_SECONDS)]),
+    body: JSON.stringify(["EVAL", incrementScript, "1", key, String(policy.windowSeconds)]),
     cache: "no-store",
     signal: AbortSignal.timeout(4000),
   });
@@ -49,7 +65,15 @@ export async function checkInquiryRateLimit(): Promise<RateLimitResult> {
   const [count, ttl] = payload.result;
   if (!Number.isFinite(count) || !Number.isFinite(ttl)) throw new Error("Invalid rate limit counters");
 
-  return count <= MAX_REQUESTS
+  return count <= policy.maxRequests
     ? { allowed: true, configured: true }
     : { allowed: false, configured: true, retryAfterSeconds: Math.max(1, ttl) };
+}
+
+export function checkInquiryRateLimit(): Promise<RateLimitResult> {
+  return checkRateLimit(INQUIRY_POLICY);
+}
+
+export function checkAdminLoginRateLimit(): Promise<RateLimitResult> {
+  return checkRateLimit(ADMIN_LOGIN_POLICY);
 }
