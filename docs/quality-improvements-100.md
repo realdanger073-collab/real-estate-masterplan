@@ -124,3 +124,6 @@ The latest code batch adds pagination to the admin plot and inquiry lists (inqui
 The latest UX and operations batch adds a localized live zoom indicator for the map, preserves keyboard plot activation and selection announcements, and adds production smoke-test, rollback, security incident, accessibility, and real-data acceptance runbooks. The backlog remains in progress; unimplemented items stay unchecked.
 The latest maintenance batch also adds a migration ledger, a forward-looking normalized-email database constraint, and operational guides for applying Supabase migrations and onboarding administrators. Four additional checklist items are now complete; remaining items are still open.
 The checklist is a staged backlog, not a claim that all 100 items are complete. The map geometry and all 24 demo plot records remain unchanged. No production deployment has been performed.
+
+
+The latest import-safety batch adds a validation-only CSV checker (required fields, numeric constraints, status/boolean values, JSON geometry syntax, row shape, and duplicate block/plot pairs), duplicate detection in admin create/update actions, and inquiry failure logs that contain only an error code and no visitor-submitted personal data. Inquiry success focus and the message character limit are also recorded as complete.
