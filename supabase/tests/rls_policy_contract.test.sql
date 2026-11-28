@@ -35,7 +35,7 @@ select ok(
     select 1 from pg_policies
     where schemaname = 'public' and tablename = 'inquiries'
       and policyname = 'Admins can read inquiries'
-      and cmd = 'SELECT' and qual ilike '%is_admin%'
+      and cmd = 'SELECT' and roles @> array['authenticated']::name[] and qual ilike '%is_admin%'
   ),
   'inquiry reads are restricted by the admin predicate'
 );
@@ -45,7 +45,7 @@ select ok(
     select 1 from pg_policies
     where schemaname = 'public' and tablename = 'inquiries'
       and policyname = 'Admins can update inquiries'
-      and cmd = 'UPDATE' and qual ilike '%is_admin%'
+      and cmd = 'UPDATE' and roles @> array['authenticated']::name[] and qual ilike '%is_admin%'
       and with_check ilike '%is_admin%'
   ),
   'inquiry updates require the admin predicate'
@@ -79,7 +79,7 @@ select ok(
     select 1 from pg_policies
     where schemaname = 'public' and tablename = 'profiles'
       and policyname = 'Admins can manage profiles'
-      and cmd = 'ALL' and qual ilike '%is_admin%'
+      and cmd = 'ALL' and roles @> array['authenticated']::name[] and qual ilike '%is_admin%'
       and with_check ilike '%is_admin%'
   ),
   'profile management is restricted by the admin predicate'
