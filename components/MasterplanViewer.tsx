@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { countByStatus, plots, type PlotStatus } from "@/data/demo-plots";
 import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
@@ -17,6 +17,7 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
   const panelRef = useRef<HTMLDivElement>(null);
+  const detailsHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const t = dict.masterplan;
   const counts = useMemo(() => countByStatus(plots), []);
@@ -30,13 +31,18 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
   const shown = filteredPlots.length;
   const nf = new Intl.NumberFormat(locale);
 
-  function handleSelect(id: string) {
-    setSelectedId(id);
-    // On small screens the details panel sits below the map: bring it into view.
+  useEffect(() => {
+    if (!selectedId) return;
+    // Wait for the selected details to render before moving focus or scrolling.
+    detailsHeadingRef.current?.focus({ preventScroll: true });
     if (window.matchMedia("(max-width: 1023px)").matches) {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       panelRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
     }
+  }, [selectedId]);
+
+  function handleSelect(id: string) {
+    setSelectedId(id);
   }
 
   function handleFilter(next: Filter) {
@@ -138,7 +144,7 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
           {selected ? (
             <div>
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-xl font-bold">{t.detailsTitle}</h2>
+                <h2 ref={detailsHeadingRef} tabIndex={-1} className="text-xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sea">{t.detailsTitle}</h2>
                 <DemoBadge label={dict.demo.badge} />
               </div>
 
