@@ -1,5 +1,7 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -51,6 +53,36 @@ function parsePropertyContent(formData: FormData) {
   }
   if (gallery_images.length > 30) throw new Error("A property can have up to 30 gallery images.");
   return { title, description, location_label, google_maps_url, cover_image_url, gallery_images };
+}
+
+
+async function uploadPropertyImages(supabase: Awaited<ReturnType<typeof requireAdminClient>>, plotId: string, formData: FormData, current: { cover_image_url: string | null; gallery_images: string[] }) {
+  const coverValue = formData.get("cover_file");
+  const coverFile = coverValue instanceof File && coverValue.size > 0 ? coverValue : null;
+  const galleryFiles = formData.getAll("gallery_files").filter((value): value is File => value instanceof File && value.size > 0);
+  const files = [...(coverFile ? [coverFile] : []), ...galleryFiles];
+  if (galleryFiles.length + current.gallery_images.length > 30) throw new Error("A property can have up to 30 gallery images.");
+  const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+  if (files.some((file) => !allowedTypes.has(file.type) || file.size > 8 * 1024 * 1024)) {
+    throw new Error("Images must be JPG, PNG or WebP and no larger than 8 MB each.");
+  }
+  const uploadedPaths: string[] = [];
+  const upload = async (file: File) => {
+    const extension = file.type === "image/jpeg" ? "jpg" : file.type === "image/png" ? "png" : "webp";
+    const path = `properties/${plotId}/${randomUUID()}.${extension}`;
+    const { error } = await supabase.storage.from("project-media").upload(path, file, { contentType: file.type, cacheControl: "3600", upsert: false });
+    if (error) throw new Error("Could not upload property image. Check the project-media storage bucket and admin permissions.");
+    uploadedPaths.push(path);
+    return supabase.storage.from("project-media").getPublicUrl(path).data.publicUrl;
+  };
+  try {
+    const uploadedCover = coverFile ? await upload(coverFile) : current.cover_image_url;
+    const uploadedGallery = await Promise.all(galleryFiles.map(upload));
+    return { cover_image_url: uploadedCover, gallery_images: [...current.gallery_images, ...uploadedGallery] };
+  } catch (error) {
+    if (uploadedPaths.length) await supabase.storage.from("project-media").remove(uploadedPaths);
+    throw error;
+  }
 }
 
 async function requireAdminClient() {
@@ -127,15 +159,20 @@ export async function createPlot(formData: FormData) {
   if (duplicateError) throw new Error("Could not verify plot uniqueness.");
   if (duplicate) throw new Error("A plot with this number already exists in this block.");
 
+  const id = randomUUID();
   const { error } = await supabase.from("plots").insert({
-    plot_number, block_number, area_m2, price, status, ...propertyContent, is_demo: false,
-    is_published: formData.get("is_published") === "on",
+    id, plot_number, block_number, area_m2, price, status, ...propertyContent, is_demo: false, is_published: false,
   });
   if (error) {
     if (error.code === "23505") throw new Error("A plot with this number already exists in this block.");
     throw new Error("Could not create plot.");
   }
-  revalidatePath("/admin");
+  const images = await uploadPropertyImages(supabase, id, formData, propertyContent);
+  const { error: publishError } = await supabase.from("plots").update({
+    ...images, is_published: formData.get("is_published") === "on",
+  }).eq("id", id);
+  if (publishError) throw new Error("The plot was saved as an unpublished draft, but its images or publication state could not be saved.");
+  revalidatePath("/admin"); revalidatePath("/ar/properties"); revalidatePath("/en/properties");
 }
 
 export async function updatePlot(formData: FormData) {
@@ -168,8 +205,9 @@ export async function updatePlot(formData: FormData) {
   if (duplicateError) throw new Error("Could not verify plot uniqueness.");
   if (duplicate) throw new Error("A plot with this number already exists in this block.");
 
+  const images = await uploadPropertyImages(supabase, id, formData, propertyContent);
   const { data: updated, error } = await supabase.from("plots").update({
-    plot_number, block_number, area_m2, price, status, ...propertyContent,
+    plot_number, block_number, area_m2, price, status, ...propertyContent, ...images,
     is_published: formData.get("is_published") === "on",
   }).eq("id", id).eq("is_demo", false).select("id").maybeSingle();
   if (error) {
