@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/supabase/admin";
 import { AdminSubmitButton, ConfirmSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
 import { ConfirmPublishCheckbox } from "@/components/ConfirmPublishCheckbox";
-import { bulkUpdateInquiryStatus, createOffer, createPlot, createService, deleteOffer, deletePlot, deleteService, signOut, updateInquiryStatus, updateOffer, updatePlot, updateService, updateSiteProfile } from "./actions";
+import { bulkUpdateInquiryStatus, createOffer, createPlot, createService, deleteOffer, deletePlot, deleteService, removePropertyImage, signOut, updateInquiryStatus, updateOffer, updatePlot, updateService, updateSiteProfile } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -224,6 +224,12 @@ export default async function AdminDashboard({
                   {!plot.is_demo && <AdminSubmitButton label="حفظ" pendingLabel="جارٍ الحفظ…" className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white" />}
                 </div>
               </form>
+              {!plot.is_demo && (plot.cover_image_url || (plot.gallery_images ?? []).length > 0) && <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {[...(plot.cover_image_url ? [plot.cover_image_url] : []), ...(plot.gallery_images ?? [])].map((imageUrl,index)=><div key={imageUrl} className="overflow-hidden rounded-xl border border-ink/10">
+                  <img src={imageUrl} alt={`صورة العقار ${plot.plot_number} رقم ${index+1}`} loading="lazy" className="aspect-[4/3] w-full object-cover"/>
+                  <form action={removePropertyImage} className="p-2"><input type="hidden" name="plot_id" value={plot.id}/><input type="hidden" name="image_url" value={imageUrl}/><ConfirmSubmitButton label="حذف الصورة" confirmation="هل تريد حذف هذه الصورة نهائيًا؟" className="text-xs font-semibold text-red-700 hover:underline"/></form>
+                </div>)}
+              </div>}
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs text-ink-soft">{plot.is_demo ? "بيانات تجريبية — ليست بيانات بيع فعلية" : "سجل بيانات"} · {plot.is_published ? "منشورة للعامة" : "غير منشورة"}</p>
                 {plot.is_demo ? (
