@@ -24,6 +24,35 @@ function validPrice(value: number | null) {
   return value === null || (Number.isFinite(value) && value >= 0 && value <= 999_999_999_999.99);
 }
 
+function parsePropertyContent(formData: FormData) {
+  const title = text(formData, "title") || null;
+  const description = text(formData, "description") || null;
+  const location_label = text(formData, "location_label") || null;
+  const google_maps_url = text(formData, "google_maps_url") || null;
+  const cover_image_url = text(formData, "cover_image_url") || null;
+  const gallery_images = text(formData, "gallery_images")
+    .split(/\r?\n/).map((value) => value.trim()).filter(Boolean);
+  if (title && (title.length < 3 || title.length > 160)) throw new Error("Property title must be 3–160 characters.");
+  if (description && description.length > 8000) throw new Error("Property description is too long.");
+  if (location_label && location_label.length > 240) throw new Error("Property location is too long.");
+  const validHttpsUrl = (value: string | null) => {
+    if (!value) return true;
+    try { return new URL(value).protocol === "https:"; } catch { return false; }
+  };
+  if (!validHttpsUrl(cover_image_url) || gallery_images.some((url) => !validHttpsUrl(url))) {
+    throw new Error("Property image URLs must use HTTPS.");
+  }
+  if (google_maps_url) {
+    let parsed: URL;
+    try { parsed = new URL(google_maps_url); } catch { throw new Error("Invalid Google Maps URL."); }
+    if (parsed.protocol !== "https:" || !(parsed.hostname === "maps.app.goo.gl" || parsed.hostname.endsWith("google.com") || parsed.hostname.endsWith("google.sa"))) {
+      throw new Error("Use a valid HTTPS Google Maps link.");
+    }
+  }
+  if (gallery_images.length > 30) throw new Error("A property can have up to 30 gallery images.");
+  return { title, description, location_label, google_maps_url, cover_image_url, gallery_images };
+}
+
 async function requireAdminClient() {
   const { supabase } = await requireAdmin();
   return supabase;
@@ -82,6 +111,7 @@ export async function createPlot(formData: FormData) {
   const area_m2 = Number(text(formData, "area_m2"));
   const priceRaw = text(formData, "price");
   const status = text(formData, "status") as Status;
+  const propertyContent = parsePropertyContent(formData);
   if (!validPlotLabel(plot_number) || !validPlotLabel(block_number) || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
     throw new Error("Invalid plot details.");
   }
@@ -98,7 +128,7 @@ export async function createPlot(formData: FormData) {
   if (duplicate) throw new Error("A plot with this number already exists in this block.");
 
   const { error } = await supabase.from("plots").insert({
-    plot_number, block_number, area_m2, price, status, is_demo: false,
+    plot_number, block_number, area_m2, price, status, ...propertyContent, is_demo: false,
     is_published: formData.get("is_published") === "on",
   });
   if (error) {
@@ -116,6 +146,7 @@ export async function updatePlot(formData: FormData) {
   const area_m2 = Number(text(formData, "area_m2"));
   const priceRaw = text(formData, "price");
   const status = text(formData, "status") as Status;
+  const propertyContent = parsePropertyContent(formData);
   if (!uuidPattern.test(id) || !validPlotLabel(plot_number) || !validPlotLabel(block_number) || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
     throw new Error("Invalid plot details.");
   }
@@ -138,7 +169,7 @@ export async function updatePlot(formData: FormData) {
   if (duplicate) throw new Error("A plot with this number already exists in this block.");
 
   const { data: updated, error } = await supabase.from("plots").update({
-    plot_number, block_number, area_m2, price, status,
+    plot_number, block_number, area_m2, price, status, ...propertyContent,
     is_published: formData.get("is_published") === "on",
   }).eq("id", id).eq("is_demo", false).select("id").maybeSingle();
   if (error) {
