@@ -68,6 +68,7 @@ export function PlotMap({
 
   function handlePointerDown(event: PointerEvent<SVGSVGElement>) {
     if (event.button !== 0) return;
+    suppressClickRef.current = false;
     dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, viewX: view.x, viewY: view.y, moved: false };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
@@ -108,7 +109,7 @@ export function PlotMap({
       </div>
     <svg
       viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
-      className="h-auto w-full touch-none select-none"
+      className="h-auto w-full cursor-grab touch-none select-none active:cursor-grabbing"
       onWheel={handleWheel}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
