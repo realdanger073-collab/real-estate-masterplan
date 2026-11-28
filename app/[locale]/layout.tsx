@@ -76,6 +76,9 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={dirOf(locale)} className={plex.variable}>
       <body className="min-h-screen antialiased">
+        <a href="#main-content" className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+          {locale === "ar" ? "تجاوز إلى المحتوى" : "Skip to content"}
+        </a>
         <Header locale={locale} dict={dict} />
         {children}
         <Footer dict={dict} />
