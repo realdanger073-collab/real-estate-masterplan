@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/InquiryForm";
 import { CompanyServices, ProjectLocation } from "@/components/CompanyServices";
+import { HomeHighlights } from "@/components/HomeHighlights";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
 
@@ -69,6 +70,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      <HomeHighlights locale={locale} />
       <CompanyServices locale={locale} />
       <ProjectLocation locale={locale} />
 
