@@ -13,16 +13,12 @@ export async function GET(request: Request) {
   const requestedStatus = new URL(request.url).searchParams.get('status');
   const status = ['new', 'contacted', 'closed'].includes(requestedStatus ?? '') ? requestedStatus : null;
   const { supabase } = await requireAdmin();
-  const { data, error } = await supabase
+  let query = supabase
     .from("inquiries")
     .select("created_at,name,email,phone,message,status")
-    .order("created_at", { ascending: false })
-    .limit(1000);
-  const filteredResult = status
-    ? await supabase.from('inquiries').select('created_at,name,email,phone,message,status').eq('status', status).order('created_at', { ascending: false }).limit(1000)
-    : null;
-  const resultData = status ? filteredResult?.data : data;
-  const resultError = status ? filteredResult?.error : error;
+    .order("created_at", { ascending: false });
+  if (status) query = query.eq("status", status);
+  const { data: resultData, error: resultError } = await query.limit(1000);
 
   if (resultError) {
     return new Response("تعذر تصدير الاستفسارات.", {
