@@ -55,9 +55,12 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
         <input
           name="name"
           required
+          aria-describedby="inquiry-privacy"
           minLength={2}
           maxLength={120}
           autoComplete="name"
+          autoCapitalize="words"
+          spellCheck={false}
           className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
         />
       </label>
@@ -69,6 +72,8 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           required
           maxLength={254}
           autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
           dir="ltr"
           className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
         />
@@ -80,6 +85,7 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           type="tel"
           maxLength={40}
           autoComplete="tel"
+          inputMode="tel"
           dir="ltr"
           className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
         />
@@ -92,10 +98,11 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           minLength={5}
           maxLength={5000}
           rows={4}
+          spellCheck={true}
           className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
         />
       </label>
-      <p className="text-xs text-ink-soft sm:col-span-2">{labels.privacy}</p>
+      <p id="inquiry-privacy" className="text-xs text-ink-soft sm:col-span-2">{labels.privacy}</p>
       {state.status !== "idle" && (
         <p
           role={state.status === "error" ? "alert" : "status"}
