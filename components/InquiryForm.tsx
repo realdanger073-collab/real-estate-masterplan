@@ -2,9 +2,10 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import {
-  initialInquiryState,
   submitInquiry,
 } from "@/app/actions/inquiries";
+
+const initialInquiryState = { status: "idle" as const };
 
 type InquiryLabels = {
   name: string;
