@@ -13,6 +13,17 @@ function text(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
 }
 
+const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const invalidLabelCharacters = /[\u0000-\u001F\u007F]/;
+
+function validPlotLabel(value: string) {
+  return value.length > 0 && value.length <= 40 && !invalidLabelCharacters.test(value);
+}
+
+function validPrice(value: number | null) {
+  return value === null || (Number.isFinite(value) && value >= 0 && value <= 999_999_999_999.99);
+}
+
 async function requireAdminClient() {
   const { supabase } = await requireAdmin();
   return supabase;
@@ -76,14 +87,16 @@ export async function createPlot(formData: FormData) {
   }
   const price = priceRaw ? Number(priceRaw) : null;
   if (!validPrice(price)) throw new Error("Invalid price.");
-  const { data: duplicate } = await supabase
+  const { data: duplicate, error: duplicateError } = await supabase
     .from("plots")
     .select("id")
     .eq("block_number", block_number)
     .eq("plot_number", plot_number)
     .limit(1)
     .maybeSingle();
-  if (duplicateError) throw new Error("Could not verify plot uniqueness.");\n  if (duplicate) throw new Error("A plot with this number already exists in this block.");
+  if (duplicateError) throw new Error("Could not verify plot uniqueness.");
+  if (duplicateError) throw new Error("Could not verify plot uniqueness.");
+  if (duplicate) throw new Error("A plot with this number already exists in this block.");
 
   const { error } = await supabase.from("plots").insert({
     plot_number, block_number, area_m2, price, status, is_demo: false,
@@ -108,7 +121,7 @@ export async function updatePlot(formData: FormData) {
     throw new Error("Invalid plot details.");
   }
   const price = priceRaw ? Number(priceRaw) : null;
-  if (price !== null && (!Number.isFinite(price) || price < 0)) throw new Error("Invalid price.");
+  if (!validPrice(price)) throw new Error("Invalid price.");
   // Keep the illustrative masterplan records immutable, even if a request is forged.
   const { data: targetPlot, error: lookupError } = await supabase
     .from("plots").select("is_demo").eq("id", id).maybeSingle();
@@ -163,7 +176,6 @@ export async function bulkUpdateInquiryStatus(formData: FormData) {
   const supabase = await requireAdminClient();
   const ids = [...new Set(formData.getAll("inquiry_ids").map((value) => String(value).trim()))];
   const status = text(formData, "bulk_status");
-  const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   if (ids.length === 0 || ids.length > 100 || !ids.every((id) => uuidPattern.test(id)) || !["new", "contacted", "closed"].includes(status)) {
     throw new Error("Invalid bulk inquiry update.");
   }
