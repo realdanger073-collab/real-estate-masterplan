@@ -1,0 +1,120 @@
+"use client";
+
+import { useActionState, useEffect, useRef } from "react";
+import {
+  initialInquiryState,
+  submitInquiry,
+} from "@/app/actions/inquiries";
+
+type InquiryLabels = {
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  submit: string;
+  privacy: string;
+  success: string;
+  error: string;
+  sending: string;
+};
+
+export function InquiryForm({ labels }: { labels: InquiryLabels }) {
+  const [state, formAction, pending] = useActionState(
+    submitInquiry,
+    initialInquiryState,
+  );
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (state.status === "success") formRef.current?.reset();
+  }, [state.status]);
+
+  return (
+    <form
+      ref={formRef}
+      action={formAction}
+      className="mt-5 grid gap-4 sm:grid-cols-2"
+    >
+      <div
+        className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+        aria-hidden="true"
+      >
+        <label>
+          Leave this field empty
+          <input
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+      </div>
+      <label className="text-sm font-medium">
+        {labels.name}
+        <input
+          name="name"
+          required
+          minLength={2}
+          maxLength={120}
+          autoComplete="name"
+          className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
+        />
+      </label>
+      <label className="text-sm font-medium">
+        {labels.email}
+        <input
+          name="email"
+          type="email"
+          required
+          maxLength={254}
+          autoComplete="email"
+          dir="ltr"
+          className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
+        />
+      </label>
+      <label className="text-sm font-medium sm:col-span-2">
+        {labels.phone}
+        <input
+          name="phone"
+          type="tel"
+          maxLength={40}
+          autoComplete="tel"
+          dir="ltr"
+          className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
+        />
+      </label>
+      <label className="text-sm font-medium sm:col-span-2">
+        {labels.message}
+        <textarea
+          name="message"
+          required
+          minLength={5}
+          maxLength={5000}
+          rows={4}
+          className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
+        />
+      </label>
+      <p className="text-xs text-ink-soft sm:col-span-2">{labels.privacy}</p>
+      {state.status !== "idle" && (
+        <p
+          role={state.status === "error" ? "alert" : "status"}
+          aria-live="polite"
+          className={`rounded-lg p-3 text-sm sm:col-span-2 ${
+            state.status === "success"
+              ? "bg-emerald-50 text-emerald-800"
+              : "bg-red-50 text-red-800"
+          }`}
+        >
+          {state.status === "success" ? labels.success : labels.error}
+        </p>
+      )}
+      <button
+        type="submit"
+        disabled={pending}
+        className="rounded-xl bg-sea px-5 py-3 font-semibold text-white hover:bg-sea-deep disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
+      >
+        {pending ? labels.sending : labels.submit}
+      </button>
+    </form>
+  );
+}
