@@ -26,10 +26,15 @@ export async function submitInquiry(
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const fieldErrors: NonNullable<InquiryActionState["fieldErrors"]> = {};
-  if (name.length < 2 || name.length > 120) fieldErrors.name = "الاسم يجب أن يكون بين حرفين و120 حرفًا.";
-  if (!emailPattern.test(email) || email.length > 254) fieldErrors.email = "أدخل بريدًا إلكترونيًا صحيحًا.";
-  if (phone.length > 40 || (phone.length > 0 && !/^[0-9+().\-\s]+$/.test(phone))) fieldErrors.phone = "تحقق من رقم الجوال.";
-  if (message.length < 5 || message.length > 5000 || /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(name + message)) fieldErrors.message = "نص الاستفسار يجب أن يكون بين 5 و5000 حرف ولا يحتوي على محارف غير مسموحة.";
+  const controlCharacters = /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/;
+  if (name.length < 2 || name.length > 120 || controlCharacters.test(name)) {
+    fieldErrors.name = "الاسم يجب أن يكون بين حرفين و120 حرفًا ولا يحتوي على محارف غير مسموحة.";
+  }
+  if (!emailPattern.test(email) || email.length > 254) fieldErrors.email = "أدخل بريدًا إلكترونيًا صحيحًا."; 
+  if (phone.length > 40 || (phone.length > 0 && !/^[0-9+().\\-\\s]+$/.test(phone))) fieldErrors.phone = "تحقق من رقم الجوال."; 
+  if (message.length < 5 || message.length > 5000 || controlCharacters.test(message)) {
+    fieldErrors.message = "نص الاستفسار يجب أن يكون بين 5 و5000 حرف ولا يحتوي على محارف غير مسموحة."; 
+  }
   if (Object.keys(fieldErrors).length > 0) return { status: "error", fieldErrors };
   // A minimum completion time is a weak bot signal, not a rate limiter.
   if (!Number.isFinite(startedAt) || startedAt <= 0 || elapsed < 1200 || elapsed > 6 * 60 * 60 * 1000) {
