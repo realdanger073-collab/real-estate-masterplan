@@ -1,0 +1,119 @@
+# Quality improvement backlog — 100 items
+
+This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are marked complete only after implementation.
+
+## SEO and discoverability
+- [x] 01. Add locale-aware canonical metadata.
+- [x] 02. Add Arabic/English hreflang alternates.
+- [x] 03. Add Open Graph metadata.
+- [x] 04. Add Twitter summary metadata.
+- [x] 05. Add XML sitemap for public locale routes.
+- [x] 06. Add robots.txt policy excluding admin and API paths.
+- [ ] 07. Add verified favicon and app icons.
+- [ ] 08. Add JSON-LD only for verified project facts.
+- [ ] 09. Add page-specific metadata for project and masterplan.
+- [ ] 10. Verify canonical URLs against the final production domain.
+
+## Inquiry form and lead quality
+- [x] 11. Normalize visitor names.
+- [x] 12. Normalize email addresses.
+- [x] 13. Normalize line endings in inquiry messages.
+- [x] 14. Validate phone characters on the server.
+- [x] 15. Reject control characters in name/message.
+- [x] 16. Improve autocomplete and input hints.
+- [x] 17. Associate privacy note with form fields.
+- [ ] 18. Add per-field validation feedback.
+- [ ] 19. Add inquiry submission timing checks.
+- [ ] 20. Add a safe rate-limiting strategy when a shared store is configured.
+- [ ] 21. Add optional plot reference to inquiry submission.
+- [ ] 22. Add a clear success confirmation focus target.
+- [ ] 23. Add accessible character limits for long messages.
+- [ ] 24. Add export filtering by inquiry status.
+- [ ] 25. Add inquiry pagination.
+
+## Admin dashboard
+- [x] 26. Add published real-plot count.
+- [x] 27. Add protected demo-plot count.
+- [x] 28. Preserve unrelated filters during searches.
+- [x] 29. Protect demo plot records in server actions.
+- [x] 30. Show Riyadh-local timestamps.
+- [x] 31. Harden CSV formula handling.
+- [x] 32. Add no-store and content security response headers to CSV export.
+- [ ] 33. Add pagination for plot records.
+- [ ] 34. Add pagination for inquiry records.
+- [ ] 35. Add CSV export result summary.
+- [ ] 36. Add inquiry details view.
+- [ ] 37. Add copy-email action.
+- [ ] 38. Add copy-phone action.
+- [ ] 39. Add inquiry status badges with text.
+- [ ] 40. Add confirmation step for destructive actions.
+- [ ] 41. Add bulk inquiry status updates.
+- [ ] 42. Add plot duplicate detection messaging.
+- [ ] 43. Add explicit publish/unpublish confirmation.
+- [ ] 44. Add admin dashboard navigation landmarks.
+- [ ] 45. Add admin empty-state actions.
+
+## Plot data and masterplan integrity
+- [x] 46. Keep the 24 demo plots unchanged.
+- [x] 47. Prevent demo plot edits in the UI.
+- [x] 48. Prevent demo plot edits in server actions.
+- [x] 49. Keep demo plot deletion blocked.
+- [ ] 50. Add a dedicated real-data import validator.
+- [ ] 51. Add duplicate plot/block import checks.
+- [ ] 52. Add plot status audit history.
+- [ ] 53. Add plot publish audit history.
+- [ ] 54. Add validation for geometry JSON.
+- [ ] 55. Add safe geometry versioning.
+- [ ] 56. Add map keyboard navigation improvements.
+- [ ] 57. Add map selection announcement improvements.
+- [x] 58. Improve map pointer cleanup.
+- [ ] 59. Add map zoom level indicator.
+- [ ] 60. Add reset-view state announcement.
+
+## Database and security
+- [x] 61. Add updated_at database triggers.
+- [ ] 62. Add migration version tracking.
+- [ ] 63. Add SQL constraints for normalized email shape.
+- [ ] 64. Add inquiry update audit log.
+- [ ] 65. Add plot update audit log.
+- [ ] 66. Add storage upload size policy guidance.
+- [ ] 67. Restrict media storage paths by project key.
+- [ ] 68. Add explicit admin-only policy tests.
+- [ ] 69. Add anon access policy tests.
+- [ ] 70. Add database backup/restore runbook.
+
+## Performance and reliability
+- [ ] 71. Add loading states for route transitions where needed.
+- [ ] 72. Add not-found page in Arabic and English.
+- [ ] 73. Add error boundary for public routes.
+- [ ] 74. Add error boundary for admin routes.
+- [ ] 75. Add safe logging for inquiry failures.
+- [ ] 76. Add health-check endpoint without exposing secrets.
+- [ ] 77. Add dependency update policy.
+- [ ] 78. Add lockfile verification.
+- [ ] 79. Add image optimization policy.
+- [ ] 80. Add static route smoke tests.
+
+## Accessibility and UX
+- [x] 81. Add explicit accessible labels to plot search.
+- [x] 82. Associate map search with map region.
+- [x] 83. Add a named group for map controls.
+- [x] 84. Add telephone input mode.
+- [x] 85. Improve name and email autocomplete behavior.
+- [ ] 86. Add skip-to-content link.
+- [ ] 87. Verify contrast for every status color.
+- [ ] 88. Add focus management after inquiry submission.
+- [ ] 89. Add reduced-motion coverage for all transitions.
+- [ ] 90. Verify full keyboard-only inquiry flow.
+
+## Documentation and release readiness
+- [ ] 91. Add deployment environment checklist.
+- [ ] 92. Add Supabase migration application guide.
+- [ ] 93. Add admin onboarding checklist.
+- [ ] 94. Add verified domain configuration notes.
+- [ ] 95. Add production smoke-test checklist.
+- [ ] 96. Add rollback instructions.
+- [ ] 97. Add security incident contact procedure.
+- [ ] 98. Add accessibility test checklist.
+- [ ] 99. Add real-data acceptance checklist.
+- [ ] 100. Run and record typecheck, build, and end-to-end verification.
