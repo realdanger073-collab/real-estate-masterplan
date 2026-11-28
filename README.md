@@ -177,3 +177,11 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - Inquiry forms expose their pending state with `aria-busy`, and invalid fields receive a visible error border plus a keyboard-visible focus treatment.
 - The masterplan now explains drag panning, wheel/double-click zoom, and view reset controls in both supported languages.
 - OpenStreetMap tile coordinates are precomputed once for the fixed illustrative preview rather than recalculated on every map interaction render.
+
+
+## Administration integrity refinements
+
+- Single inquiry status changes now verify that the target row was actually updated; missing or inaccessible records return an explicit server-side failure.
+- Bulk inquiry status changes verify that every distinct requested ID was updated, rather than treating a partial update as success.
+- Plot deletion verifies that a non-demo record was actually deleted; missing records and protected demo rows are reported as failures.
+- Map attribution and the illustrative-overlay disclaimer are localized with the active Arabic/English interface language.
