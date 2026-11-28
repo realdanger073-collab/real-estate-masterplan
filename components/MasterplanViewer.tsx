@@ -70,6 +70,9 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
                 if (selected && !matchesSelected) setSelectedId(null);
               }}
               placeholder={t.searchPlaceholder}
+              aria-controls="masterplan-map"
+              autoComplete="off"
+              maxLength={40}
               className="w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-sm outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20"
               dir="auto"
             />
@@ -86,7 +89,7 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
           ))}
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white p-2 sm:p-3">
+        <div id="masterplan-map" className="overflow-hidden rounded-2xl border border-ink/10 bg-white p-2 sm:p-3">
           <PlotMap
             plots={filteredPlots}
             statusLabels={dict.status}
