@@ -11,7 +11,7 @@ npm run typecheck
 npm run build
 ```
 
-Requires Node 18.18+ (Node 20+ recommended). Nothing is deployed or purchased by this project.
+Requires Node.js 20 and npm 10.8.2 (see `.nvmrc` and `packageManager` in `package.json`). Run `npm install` once to generate and commit `package-lock.json`; subsequent clean installs should use `npm ci`. Nothing is deployed or purchased by this project.
 
 ## What's here
 
