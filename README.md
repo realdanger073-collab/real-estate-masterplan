@@ -161,3 +161,4 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - Added a localized clear-search-and-filters action for empty search/filter results in Arabic and English.
 - Added a neutral map background underneath external map tiles so the map does not appear blank while tiles load or if a tile is unavailable.
 - Search/filter reset clears the query, status filter, and selected plot together.
+\n\n## Recent map usability refinements\n\n- Localized map zoom-group labeling and OpenStreetMap/demo-overlay attribution in Arabic and English.\n- Search matching now uses the active interface locale for consistent case normalization.\n- Added double-click zoom centered on the pointer location, alongside wheel zoom and the visible zoom controls.\n- Plot prices now include the explicitly labeled currency unit (SAR / ر.س) when a real record contains a price; demo prices remain unset.\n
