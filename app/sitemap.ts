@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = "https://real-estate-masterplan-cdn8.vercel.app";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const now = new Date();\n  const baseUrl = getSiteUrl();
   return ["/ar", "/en", "/ar/project", "/en/project", "/ar/masterplan", "/en/masterplan"].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: now,
