@@ -1,4 +1,4 @@
-import Link from "next/link";\nimport type { Metadata } from "next";
+import Link from "next/link";
 import { InquiryForm } from "@/components/InquiryForm";
 import { notFound } from "next/navigation";
 import { DemoBadge } from "@/components/DemoBadge";
@@ -10,17 +10,26 @@ import { isLocale } from "@/lib/i18n";
 
 const STATUSES: PlotStatus[] = ["available", "reserved", "sold"];
 
-export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export default async function HomePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ plotId?: string }> }) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
+  const plotId = query.plotId ?? "";
   if (!isLocale(locale)) notFound();
 
   const dict = getDictionary(locale);
   const t = dict.home;
   const counts = countByStatus(plots);
-  const nf = new Intl.NumberFormat(locale);\n  const structuredData = {\n    "@context": "https://schema.org",\n    "@type": "WebSite",\n    name: dict.brand.name,\n    description: dict.meta.description,\n    inLanguage: locale,\n  };
+  const nf = new Intl.NumberFormat(locale);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: dict.brand.name,
+    description: dict.meta.description,
+    inLanguage: locale,
+  };
 
   return (
-    <main id="main-content" tabIndex={-1}>\n      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\\\u003c") }} />
+    <main id="main-content" tabIndex={-1}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\u003c") }} />
       {/* Hero: the masterplan itself is the first thing visitors see */}
       <section className="relative overflow-hidden border-b border-ink/10 bg-gradient-to-br from-stone/70 via-paper to-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
