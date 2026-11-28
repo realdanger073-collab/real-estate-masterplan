@@ -215,3 +215,70 @@ export async function bulkUpdateInquiryStatus(formData: FormData) {
   if (!updated || updated.length !== ids.length) throw new Error("Some selected inquiries were not found or could not be updated.");
   revalidatePath("/admin");
 }
+
+function validateContentText(value: string, min: number, max: number) {
+  return value.length >= min && value.length <= max && !invalidLabelCharacters.test(value);
+}
+
+export async function createService(formData: FormData) {
+  const supabase = await requireAdminClient();
+  const title = text(formData, "title");
+  const description = text(formData, "description");
+  const sort_order = Number(text(formData, "sort_order") || "0");
+  if (!validateContentText(title, 3, 160) || !validateContentText(description, 10, 4000) || !Number.isSafeInteger(sort_order) || sort_order < 0 || sort_order > 100000) {
+    throw new Error("Invalid service content.");
+  }
+  const { error } = await supabase.from("services").insert({ title, description, sort_order, is_published: formData.get("is_published") === "on" });
+  if (error) throw new Error("Could not create service.");
+  revalidatePath("/admin"); revalidatePath("/ar/services"); revalidatePath("/en/services");
+}
+
+export async function updateService(formData: FormData) {
+  const supabase = await requireAdminClient();
+  const id = text(formData, "id"), title = text(formData, "title"), description = text(formData, "description");
+  const sort_order = Number(text(formData, "sort_order") || "0");
+  if (!uuidPattern.test(id) || !validateContentText(title, 3, 160) || !validateContentText(description, 10, 4000) || !Number.isSafeInteger(sort_order) || sort_order < 0 || sort_order > 100000) throw new Error("Invalid service content.");
+  const { data, error } = await supabase.from("services").update({ title, description, sort_order, is_published: formData.get("is_published") === "on" }).eq("id", id).select("id").maybeSingle();
+  if (error || !data) throw new Error("Could not update service.");
+  revalidatePath("/admin"); revalidatePath("/ar/services"); revalidatePath("/en/services");
+}
+
+export async function deleteService(formData: FormData) {
+  const supabase = await requireAdminClient(); const id = text(formData, "id");
+  if (!uuidPattern.test(id)) throw new Error("Invalid service id.");
+  const { data, error } = await supabase.from("services").delete().eq("id", id).select("id").maybeSingle();
+  if (error || !data) throw new Error("Could not delete service.");
+  revalidatePath("/admin"); revalidatePath("/ar/services"); revalidatePath("/en/services");
+}
+
+export async function createOffer(formData: FormData) {
+  const supabase = await requireAdminClient();
+  const title = text(formData, "title"), description = text(formData, "description");
+  const image_url = text(formData, "image_url") || null, starts_at = text(formData, "starts_at") || null, ends_at = text(formData, "ends_at") || null;
+  if (!validateContentText(title, 3, 160) || !validateContentText(description, 10, 4000)) throw new Error("Invalid offer content.");
+  if (image_url && !/^https:\/\//i.test(image_url)) throw new Error("Offer image must use HTTPS.");
+  if (starts_at && !/^\d{4}-\d{2}-\d{2}$/.test(starts_at) || ends_at && !/^\d{4}-\d{2}-\d{2}$/.test(ends_at) || starts_at && ends_at && ends_at < starts_at) throw new Error("Invalid offer dates.");
+  const { error } = await supabase.from("offers").insert({ title, description, image_url, starts_at, ends_at, is_published: formData.get("is_published") === "on" });
+  if (error) throw new Error("Could not create offer.");
+  revalidatePath("/admin"); revalidatePath("/ar/offers"); revalidatePath("/en/offers");
+}
+
+export async function updateOffer(formData: FormData) {
+  const supabase = await requireAdminClient(); const id = text(formData, "id");
+  const title = text(formData, "title"), description = text(formData, "description");
+  const image_url = text(formData, "image_url") || null, starts_at = text(formData, "starts_at") || null, ends_at = text(formData, "ends_at") || null;
+  if (!uuidPattern.test(id) || !validateContentText(title, 3, 160) || !validateContentText(description, 10, 4000)) throw new Error("Invalid offer content.");
+  if (image_url && !/^https:\/\//i.test(image_url)) throw new Error("Offer image must use HTTPS.");
+  if (starts_at && !/^\d{4}-\d{2}-\d{2}$/.test(starts_at) || ends_at && !/^\d{4}-\d{2}-\d{2}$/.test(ends_at) || starts_at && ends_at && ends_at < starts_at) throw new Error("Invalid offer dates.");
+  const { data, error } = await supabase.from("offers").update({ title, description, image_url, starts_at, ends_at, is_published: formData.get("is_published") === "on" }).eq("id", id).select("id").maybeSingle();
+  if (error || !data) throw new Error("Could not update offer.");
+  revalidatePath("/admin"); revalidatePath("/ar/offers"); revalidatePath("/en/offers");
+}
+
+export async function deleteOffer(formData: FormData) {
+  const supabase = await requireAdminClient(); const id = text(formData, "id");
+  if (!uuidPattern.test(id)) throw new Error("Invalid offer id.");
+  const { data, error } = await supabase.from("offers").delete().eq("id", id).select("id").maybeSingle();
+  if (error || !data) throw new Error("Could not delete offer.");
+  revalidatePath("/admin"); revalidatePath("/ar/offers"); revalidatePath("/en/offers");
+}
