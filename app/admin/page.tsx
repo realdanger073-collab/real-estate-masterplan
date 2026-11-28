@@ -28,9 +28,9 @@ const statusText = { available: "متاحة", reserved: "محجوزة", sold: "�
 export default async function AdminDashboard({
   searchParams,
 }: {
-  searchParams: Promise<{ plot_q?: string; plot_status?: string; inquiry_q?: string; inquiry_status?: string }>;
+  searchParams: Promise<{ plot_q?: string; plot_status?: string; inquiry_q?: string; inquiry_status?: string; plot_page?: string; inquiry_page?: string }>;
 }) {
-  const [{ plot_q, plot_status, inquiry_q, inquiry_status }, { supabase, user }] = await Promise.all([
+  const [{ plot_q, plot_status, inquiry_q, inquiry_status, plot_page, inquiry_page }, { supabase, user }] = await Promise.all([
     searchParams,
     requireAdmin(),
   ]);
@@ -62,6 +62,27 @@ export default async function AdminDashboard({
       (inquiry.phone ?? "").toLocaleLowerCase("ar").includes(inquiryQuery) ||
       inquiry.message.toLocaleLowerCase("ar").includes(inquiryQuery)),
   );
+  const pageSize = 20;
+  const parsePage = (value?: string) => {
+    const parsed = Number(value ?? "1");
+    return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : 1;
+  };
+  const plotPageCount = Math.max(1, Math.ceil(visiblePlots.length / pageSize));
+  const inquiryPageCount = Math.max(1, Math.ceil(visibleInquiries.length / pageSize));
+  const currentPlotPage = Math.min(parsePage(plot_page), plotPageCount);
+  const currentInquiryPage = Math.min(parsePage(inquiry_page), inquiryPageCount);
+  const pagedPlots = visiblePlots.slice((currentPlotPage - 1) * pageSize, currentPlotPage * pageSize);
+  const pagedInquiries = visibleInquiries.slice((currentInquiryPage - 1) * pageSize, currentInquiryPage * pageSize);
+  const pageHref = (section: "plots" | "inquiries", page: number) => {
+    const params = new URLSearchParams();
+    if (plot_q) params.set("plot_q", plot_q);
+    if (selectedPlotStatus !== "all") params.set("plot_status", selectedPlotStatus);
+    if (inquiry_q) params.set("inquiry_q", inquiry_q);
+    if (selectedInquiryStatus !== "all") params.set("inquiry_status", selectedInquiryStatus);
+    if (section === "plots") params.set("plot_page", String(page));
+    if (section === "inquiries") params.set("inquiry_page", String(page));
+    return `/admin?${params.toString()}#${section}`;
+  };
   const count = (status: PlotRow["status"]) => plots.filter((plot) => plot.status === status).length;
   const newInquiriesCount = inquiries.filter((inquiry) => inquiry.status === "new").length;
   const publishedRealPlotsCount = plots.filter((plot) => plot.is_published && !plot.is_demo).length;
@@ -132,6 +153,7 @@ export default async function AdminDashboard({
         <form method="get" className="mt-4 flex flex-wrap gap-2">
           <input type="hidden" name="inquiry_q" value={inquiry_q ?? ""} />
           <input type="hidden" name="inquiry_status" value={selectedInquiryStatus} />
+          <input type="hidden" name="inquiry_page" value="1" />
           <input name="plot_q" maxLength={80} defaultValue={plot_q ?? ""} placeholder="ابحث برقم القطعة أو البلوك" className="min-w-0 flex-1 rounded-lg border border-ink/20 px-3 py-2" />
           <select name="plot_status" defaultValue={selectedPlotStatus} className="rounded-lg border border-ink/20 px-3 py-2 text-sm">
             <option value="all">كل الحالات</option>
@@ -143,7 +165,7 @@ export default async function AdminDashboard({
           <a href={plotResetHref} className="rounded-lg border border-ink/20 px-4 py-2 text-sm">مسح</a>
         </form>
         <div id="plots" className="mt-4 space-y-3">
-          {visiblePlots.map((plot) => (
+          {pagedPlots.map((plot) => (
             <article key={plot.id} className="rounded-2xl border border-ink/10 bg-white p-4">
               <form action={updatePlot} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
                 <input type="hidden" name="id" value={plot.id} />
@@ -172,6 +194,7 @@ export default async function AdminDashboard({
           ))}
           {visiblePlots.length === 0 && <p className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft">{plots.length === 0 ? "لا توجد قطع في قاعدة البيانات حتى الآن." : "لا توجد قطع تطابق البحث."}</p>}
         </div>
+        {visiblePlots.length > pageSize && <nav aria-label="صفحات قطع الأراضي" className="mt-4 flex items-center justify-between gap-3 text-sm"><span className="text-ink-soft">صفحة {currentPlotPage} من {plotPageCount}</span><div className="flex gap-2"><a aria-disabled={currentPlotPage === 1} className={`rounded-lg border px-3 py-2 ${currentPlotPage === 1 ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("plots", Math.max(1, currentPlotPage - 1))}>السابق</a><a aria-disabled={currentPlotPage === plotPageCount} className={`rounded-lg border px-3 py-2 ${currentPlotPage === plotPageCount ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("plots", Math.min(plotPageCount, currentPlotPage + 1))}>التالي</a></div></nav>}
       </section>
 
       <section className="mt-10">
@@ -185,6 +208,7 @@ export default async function AdminDashboard({
         <form method="get" className="mt-4 grid gap-2 sm:grid-cols-[1fr_12rem_auto_auto]">
           <input type="hidden" name="plot_q" value={plot_q ?? ""} />
           <input type="hidden" name="plot_status" value={selectedPlotStatus} />
+          <input type="hidden" name="plot_page" value="1" />
           <input name="inquiry_q" maxLength={120} defaultValue={inquiry_q ?? ""} placeholder="ابحث بالاسم أو البريد أو الجوال أو الرسالة" className="min-w-0 rounded-lg border border-ink/20 px-3 py-2" />
           <select name="inquiry_status" defaultValue={selectedInquiryStatus} className="rounded-lg border border-ink/20 px-3 py-2 text-sm">
             <option value="all">كل الحالات</option>
@@ -196,7 +220,7 @@ export default async function AdminDashboard({
           <a href={inquiryResetHref} className="rounded-lg border border-ink/20 px-4 py-2 text-sm">مسح</a>
         </form>
         <div id="inquiries" className="mt-4 space-y-3">
-          {visibleInquiries.map((inquiry) => (
+          {pagedInquiries.map((inquiry) => (
             <article key={inquiry.id} className="rounded-2xl border border-ink/10 bg-white p-5">
               <div className="flex flex-wrap justify-between gap-2">
                 <h3 className="font-bold">{inquiry.name}</h3>
@@ -221,6 +245,7 @@ export default async function AdminDashboard({
           ))}
           {visibleInquiries.length === 0 && <p className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft">{inquiries.length === 0 ? "لا توجد استفسارات مسجلة." : "لا توجد استفسارات تطابق عوامل التصفية."}</p>}
         </div>
+        {visibleInquiries.length > pageSize && <nav aria-label="صفحات الاستفسارات" className="mt-4 flex items-center justify-between gap-3 text-sm"><span className="text-ink-soft">صفحة {currentInquiryPage} من {inquiryPageCount} · آخر 100 استفسار فقط</span><div className="flex gap-2"><a aria-disabled={currentInquiryPage === 1} className={`rounded-lg border px-3 py-2 ${currentInquiryPage === 1 ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("inquiries", Math.max(1, currentInquiryPage - 1))}>السابق</a><a aria-disabled={currentInquiryPage === inquiryPageCount} className={`rounded-lg border px-3 py-2 ${currentInquiryPage === inquiryPageCount ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("inquiries", Math.min(inquiryPageCount, currentInquiryPage + 1))}>التالي</a></div></nav>}
       </section>
     </main>
   );
