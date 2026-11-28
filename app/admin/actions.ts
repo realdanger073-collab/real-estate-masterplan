@@ -45,7 +45,7 @@ function parsePropertyContent(formData: FormData) {
   if (google_maps_url) {
     let parsed: URL;
     try { parsed = new URL(google_maps_url); } catch { throw new Error("Invalid Google Maps URL."); }
-    if (parsed.protocol !== "https:" || !(parsed.hostname === "maps.app.goo.gl" || parsed.hostname.endsWith("google.com") || parsed.hostname.endsWith("google.sa"))) {
+    if (parsed.protocol !== "https:" || !(parsed.hostname === "maps.app.goo.gl" || parsed.hostname === "google.com" || parsed.hostname.endsWith(".google.com") || parsed.hostname === "google.sa" || parsed.hostname.endsWith(".google.sa"))) {
       throw new Error("Use a valid HTTPS Google Maps link.");
     }
   }
