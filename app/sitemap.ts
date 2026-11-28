@@ -5,7 +5,7 @@ import { getSiteUrl } from "@/lib/site-url";
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const baseUrl = getSiteUrl();
-  return ["/ar", "/en", "/ar/project", "/en/project", "/ar/masterplan", "/en/masterplan"].map((path) => ({
+  return ["/ar", "/en", "/ar/properties", "/en/properties", "/ar/project", "/en/project", "/ar/masterplan", "/en/masterplan"].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: now,
     changeFrequency: path.endsWith("/masterplan") ? "monthly" : "weekly",
