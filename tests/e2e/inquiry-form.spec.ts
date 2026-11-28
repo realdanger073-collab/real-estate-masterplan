@@ -8,7 +8,7 @@ for (const locale of ["ar", "en"]) {
 
     const name = page.getByRole("textbox", { name: locale === "ar" ? /الاسم/ : /name/i });
     const email = page.getByRole("textbox", { name: locale === "ar" ? /البريد الإلكتروني/ : /email/i });
-    const phone = page.getByRole("textbox", { name: locale === "ar" ? /الهاتف/ : /phone/i });
+    const phone = page.getByRole("textbox", { name: locale === "ar" ? /الجوال/ : /phone/i });
     const message = page.getByRole("textbox", { name: locale === "ar" ? /الرسالة/ : /message/i });
     const submit = page.getByRole("button", { name: locale === "ar" ? /إرسال/ : /send/i });
 
