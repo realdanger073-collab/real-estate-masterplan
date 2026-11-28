@@ -8,6 +8,8 @@ export async function submitInquiry(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const phone = String(formData.get("phone") ?? "").trim();
   const message = String(formData.get("message") ?? "").trim();
+  const website = String(formData.get("website") ?? "").trim();
+  if (website) return;
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (name.length < 2 || name.length > 120 || !emailPattern.test(email) ||
