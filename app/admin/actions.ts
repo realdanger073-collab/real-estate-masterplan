@@ -391,17 +391,26 @@ export async function removePropertyImage(formData: FormData) {
   const gallery = (plot.gallery_images ?? []) as string[];
   const isCover = plot.cover_image_url === imageUrl;
   if (!isCover && !gallery.includes(imageUrl)) throw new Error("Image does not belong to this property.");
-  const storageMatch = imageUrl.match(/\/storage\/v1\/object\/public\/project-media\/(.+)$/);
+  const storageMatch = imageUrl.match(/\\/storage\\/v1\\/object\\/public\\/project-media\\/(.+)$/);
+  let storagePath: string | null = null;
   if (storageMatch) {
-    const path = decodeURIComponent(storageMatch[1]);
-    if (!path.startsWith(`properties/${id}/`)) throw new Error("Image storage path is not valid for this property.");
-    const { error } = await supabase.storage.from("project-media").remove([path]);
-    if (error) throw new Error("Could not delete image from storage.");
+    try {
+      storagePath = decodeURIComponent(storageMatch[1]);
+    } catch {
+      throw new Error("Property image URL is malformed.");
+    }
+    if (!storagePath.startsWith(`properties/${id}/`)) throw new Error("Image storage path is not valid for this property.");
   }
-  const { error } = await supabase.from("plots").update({
+  // Remove the database reference first. If storage deletion fails, the object is
+  // merely orphaned; the public page will not retain a broken image URL.
+  const { data: updated, error } = await supabase.from("plots").update({
     cover_image_url: isCover ? null : plot.cover_image_url,
     gallery_images: gallery.filter((url) => url !== imageUrl),
-  }).eq("id", id).eq("is_demo", false);
-  if (error) throw new Error("Could not remove property image.");
+  }).eq("id", id).eq("is_demo", false).select("id").maybeSingle();
+  if (error || !updated) throw new Error("Could not remove property image reference.");
+  if (storagePath) {
+    const { error: storageError } = await supabase.storage.from("project-media").remove([storagePath]);
+    if (storageError) console.warn("Image reference removed, but the storage object could not be deleted.", storageError.message);
+  }
   revalidatePath("/admin"); revalidatePath("/ar/properties"); revalidatePath("/en/properties");
 }
