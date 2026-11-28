@@ -1,0 +1,57 @@
+name: Cloudflare compatibility
+
+on:
+  push:
+    branches:
+      - maintenance/admin-config-hardening
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cloudflare-build:
+    name: Build for Cloudflare Workers (no deployment)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+      NEXT_PUBLIC_SITE_URL: https://example.com
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Set up npm 10.8.2
+        run: npm install --global npm@10.8.2
+
+      - name: Synchronize lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build Cloudflare Worker
+        run: npm run build:cloudflare
+
+      - name: Upload Cloudflare build output
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: awaed-cloudflare-worker-build
+          path: .open-next/
+          if-no-files-found: error
+          retention-days: 7
