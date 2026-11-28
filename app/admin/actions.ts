@@ -215,7 +215,7 @@ export async function updatePlot(formData: FormData) {
     throw new Error("Could not update plot.");
   }
   if (!updated) throw new Error("Plot not found or protected as demo data.");
-  revalidatePath("/admin");
+  revalidatePath("/admin"); revalidatePath("/ar/properties"); revalidatePath("/en/properties");
 }
 
 export async function deletePlot(formData: FormData) {
@@ -226,7 +226,7 @@ export async function deletePlot(formData: FormData) {
   const { data: deleted, error } = await supabase.from("plots").delete().eq("id", id).eq("is_demo", false).select("id").maybeSingle();
   if (error) throw new Error("Could not delete plot.");
   if (!deleted) throw new Error("Plot not found or protected as demo data.");
-  revalidatePath("/admin");
+  revalidatePath("/admin"); revalidatePath("/ar/properties"); revalidatePath("/en/properties");
 }
 
 export async function updateInquiryStatus(formData: FormData) {
