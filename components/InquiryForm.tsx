@@ -19,7 +19,7 @@ type InquiryLabels = {
   sending: string;
 };
 
-export function InquiryForm({ labels }: { labels: InquiryLabels }) {
+export function InquiryForm({ labels, plotId = "" }: { labels: InquiryLabels; plotId?: string }) {
   const [state, formAction, pending] = useActionState(
     submitInquiry,
     initialInquiryState,
@@ -51,7 +51,7 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
       aria-busy={pending}
       className="mt-5 grid gap-4 sm:grid-cols-2"
     >
-      <input type="hidden" name="form_started_at" value={startedAt} />
+      <input type="hidden" name="form_started_at" value={startedAt} />\n      <input type="hidden" name="plot_id" value={plotId} />
       <div
         className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
         aria-hidden="true"
