@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "مخطط وليد | Waleed Masterplan",
-    short_name: "مخطط وليد",
-    description: "استعرض مخطط توزيع القطع ومعلومات المشروع.",
+    name: "عوائد | Awaed Real Estate",
+    short_name: "عوائد",
+    description: "استعرض المخطط العقاري لعوائد ومرافقه.",
     start_url: "/ar",
     display: "standalone",
     background_color: "#f3f5f2",
