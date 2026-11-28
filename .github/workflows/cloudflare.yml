@@ -47,6 +47,31 @@ jobs:
       - name: Build Cloudflare Worker
         run: npm run build:cloudflare
 
+      - name: Run Worker locally and smoke-test routes
+        shell: bash
+        run: |
+          npx wrangler dev --local --ip 127.0.0.1 --port 8787 \
+            --var NEXT_PUBLIC_SUPABASE_URL:https://example.supabase.co \
+            --var NEXT_PUBLIC_SUPABASE_ANON_KEY:ci-placeholder-anon-key \
+            > /tmp/awaed-wrangler.log 2>&1 &
+          echo $! > /tmp/awaed-wrangler.pid
+          cleanup() {
+            kill "$(cat /tmp/awaed-wrangler.pid)" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8787/api/health > /tmp/awaed-health.json; then
+              break
+            fi
+            sleep 2
+          done
+          cat /tmp/awaed-wrangler.log
+          test -s /tmp/awaed-health.json
+          grep -q '"status":"ok"' /tmp/awaed-health.json
+          grep -q '"service":"awaed-real-estate"' /tmp/awaed-health.json
+          curl --silent --show-error --fail http://127.0.0.1:8787/ar > /tmp/awaed-home.html
+          grep -q 'Awaed' /tmp/awaed-home.html || grep -q 'عوائد' /tmp/awaed-home.html
+
       - name: Upload Cloudflare build output
         if: success()
         uses: actions/upload-artifact@v4
