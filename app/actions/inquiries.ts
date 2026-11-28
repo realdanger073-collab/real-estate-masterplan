@@ -44,10 +44,16 @@ export async function submitInquiry(
       message,
     });
 
-    if (error) return { status: "error" };
+    if (error) {
+      // Log only the database error code; never log inquiry PII or message content.
+      console.error("Inquiry submission failed", { code: error.code ?? "unknown" });
+      return { status: "error" };
+    }
     revalidatePath("/admin");
     return { status: "success" };
   } catch {
+    // Keep unexpected failures private and avoid logging visitor-submitted data.
+    console.error("Inquiry submission failed", { code: "unexpected" });
     return { status: "error" };
   }
 }
