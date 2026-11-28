@@ -11,7 +11,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 06. Add robots.txt policy excluding admin and API paths.
 - [ ] 07. Add verified favicon and app icons.
 - [ ] 08. Add JSON-LD only for verified project facts.
-- [ ] 09. Add page-specific metadata for project and masterplan.
+- [x] 09. Add page-specific metadata for project and masterplan.
 - [ ] 10. Verify canonical URLs against the final production domain.
 
 ## Inquiry form and lead quality
@@ -84,11 +84,11 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 
 ## Performance and reliability
 - [ ] 71. Add loading states for route transitions where needed.
-- [ ] 72. Add not-found page in Arabic and English.
-- [ ] 73. Add error boundary for public routes.
-- [ ] 74. Add error boundary for admin routes.
+- [x] 72. Add not-found page in Arabic and English.
+- [x] 73. Add error boundary for public routes.
+- [x] 74. Add error boundary for admin routes.
 - [ ] 75. Add safe logging for inquiry failures.
-- [ ] 76. Add health-check endpoint without exposing secrets.
+- [x] 76. Add health-check endpoint without exposing secrets.
 - [ ] 77. Add dependency update policy.
 - [ ] 78. Add lockfile verification.
 - [ ] 79. Add image optimization policy.
@@ -100,14 +100,14 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 83. Add a named group for map controls.
 - [x] 84. Add telephone input mode.
 - [x] 85. Improve name and email autocomplete behavior.
-- [ ] 86. Add skip-to-content link.
+- [x] 86. Add skip-to-content link.
 - [ ] 87. Verify contrast for every status color.
 - [ ] 88. Add focus management after inquiry submission.
 - [ ] 89. Add reduced-motion coverage for all transitions.
 - [ ] 90. Verify full keyboard-only inquiry flow.
 
 ## Documentation and release readiness
-- [ ] 91. Add deployment environment checklist.
+- [x] 91. Add deployment environment checklist.
 - [ ] 92. Add Supabase migration application guide.
 - [ ] 93. Add admin onboarding checklist.
 - [ ] 94. Add verified domain configuration notes.
