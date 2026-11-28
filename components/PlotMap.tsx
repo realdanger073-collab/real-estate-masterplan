@@ -89,7 +89,7 @@ export function PlotMap({
 
   return (
     <div className="relative">
-      <div className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-xl border border-ink/15 bg-white/95 shadow-sm backdrop-blur" dir="ltr">
+      <div className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-xl border border-ink/15 bg-white/95 shadow-sm backdrop-blur" dir="ltr" role="group" aria-label="Map zoom controls">
         <button type="button" aria-label={controlsLabels.zoomIn} title={controlsLabels.zoomIn} onClick={() => zoom(0.8)} className="grid size-10 place-items-center text-xl font-semibold hover:bg-stone focus-visible:z-10">+</button>
         <div className="h-px bg-ink/10" />
         <button type="button" aria-label={controlsLabels.zoomOut} title={controlsLabels.zoomOut} onClick={() => zoom(1.25)} className="grid size-10 place-items-center text-xl font-semibold hover:bg-stone focus-visible:z-10">−</button>
@@ -103,9 +103,11 @@ export function PlotMap({
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onPointerLeave={handlePointerUp}
       onPointerCancel={handlePointerUp}
       role={interactive ? "group" : "img"}
       aria-label={ariaLabel}
+      aria-roledescription="interactive plot map"
       // Map geometry is the same in both languages; keep it left-to-right.
       direction="ltr"
     >
