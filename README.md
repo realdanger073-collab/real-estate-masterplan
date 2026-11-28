@@ -94,6 +94,12 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - End-to-end, production build, and live RLS tests require configured Supabase credentials and installed npm dependencies.
 
 
+## Operations guides
+
+- `docs/supabase-migrations.md` — initial setup, incremental migration procedure, and rollback for the email-normalization migration.
+- `docs/admin-onboarding.md` — creating, authorizing, and safely managing administrator access.
+- `docs/release-checklist.md` — pre-release checks and production readiness.
+
 ## Current project status
 
 - The interactive map and its 24 illustrative demo plots are intentionally preserved. They are not authoritative sales data.
