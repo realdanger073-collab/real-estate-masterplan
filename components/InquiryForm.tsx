@@ -37,13 +37,18 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
       setMessageLength(0);
       setStartedAt(Date.now());
     }
-    if (state.status === "success" || state.status === "error") feedbackRef.current?.focus();
+    if (state.fieldErrors && Object.keys(state.fieldErrors).length > 0) {
+      formRef.current?.querySelector<HTMLElement>(`[aria-invalid="true"]`)?.focus();
+    } else if (state.status === "success" || state.status === "error") {
+      feedbackRef.current?.focus();
+    }
   }, [state]);
 
   return (
     <form
       ref={formRef}
       action={formAction}
+      aria-busy={pending}
       className="mt-5 grid gap-4 sm:grid-cols-2"
     >
       <input type="hidden" name="form_started_at" value={startedAt} />
