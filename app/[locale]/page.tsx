@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "next/link";\nimport type { Metadata } from "next";
 import { InquiryForm } from "@/components/InquiryForm";
 import { notFound } from "next/navigation";
 import { DemoBadge } from "@/components/DemoBadge";
@@ -17,10 +17,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const dict = getDictionary(locale);
   const t = dict.home;
   const counts = countByStatus(plots);
-  const nf = new Intl.NumberFormat(locale);
+  const nf = new Intl.NumberFormat(locale);\n  const structuredData = {\n    "@context": "https://schema.org",\n    "@type": "WebSite",\n    name: dict.brand.name,\n    description: dict.meta.description,\n    inLanguage: locale,\n  };
 
   return (
-    <main id="main-content" tabIndex={-1}>
+    <main id="main-content" tabIndex={-1}>\n      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\\\u003c") }} />
       {/* Hero: the masterplan itself is the first thing visitors see */}
       <section className="relative overflow-hidden border-b border-ink/10 bg-gradient-to-br from-stone/70 via-paper to-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
@@ -106,7 +106,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p className="mt-3 max-w-prose leading-relaxed text-paper/80">{t.contactText}</p>
           <div className="mt-8 max-w-2xl rounded-2xl bg-white p-5 text-ink sm:p-7">
             <h3 className="text-lg font-bold">{t.inquiryForm.title}</h3>
-            <InquiryForm labels={t.inquiryForm} />
+            <InquiryForm labels={t.inquiryForm} plotId={plotId} />
           </div>
         </div>
       </section>
