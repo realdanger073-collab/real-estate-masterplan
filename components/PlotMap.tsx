@@ -9,7 +9,7 @@ interface PlotMapProps {
 }
 
 export function PlotMap({ ariaLabel, controlsLabels }: PlotMapProps) {
-  const initialView = { x: 0, y: 0, width: MAP_VIEWBOX.width, height: MAP_VIEWBOX.height };
+  const initialView: { x: number; y: number; width: number; height: number } = { x: 0, y: 0, width: MAP_VIEWBOX.width, height: MAP_VIEWBOX.height };
   const [view, setView] = useState(initialView);
   const zoomPercent = Math.round((MAP_VIEWBOX.width / view.width) * 100);
   const dragRef = useRef<{ pointerId: number; x: number; y: number; viewX: number; viewY: number; moved: boolean } | null>(null);
