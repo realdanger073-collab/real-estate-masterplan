@@ -1,49 +1,14 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent, type WheelEvent, type MouseEvent as ReactMouseEvent } from "react";
-import { MAP_VIEWBOX, type Plot, type PlotStatus } from "@/data/demo-plots";
+import { useRef, useState, type PointerEvent, type WheelEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { MAP_VIEWBOX } from "@/data/demo-plots";
 
 interface PlotMapProps {
-  plots: Plot[];
-  statusLabels: Record<PlotStatus, string>;
   ariaLabel: string;
-  onSelect?: (id: string) => void;
-  selectedId?: string | null;
-  activeStatus?: PlotStatus | "all";
-  controlsLabels?: { zoomIn: string; zoomOut: string; reset: string; zoomLevel: string; group: string; attribution: string; demoOverlay: string };
+  controlsLabels: { zoomIn: string; zoomOut: string; reset: string; zoomLevel: string; group: string; attribution: string; demoOverlay: string };
 }
 
-const fillVar: Record<PlotStatus, string> = {
-  available: "#2879a8",
-  reserved: "#c28b3e",
-  sold: "#77828a",
-};
-
-const TILE_IMAGES = Array.from({ length: 20 }, (_, index) => {
-  const column = index % 5;
-  const row = Math.floor(index / 5);
-  const zoom = 15;
-  const latitude = 21.8782408473;
-  const longitude = 39.1904152475;
-  const scale = 2 ** zoom;
-  const centerX = ((longitude + 180) / 360) * scale;
-  const latRad = (latitude * Math.PI) / 180;
-  const centerY = ((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2) * scale;
-  const tileX = Math.floor(centerX) + column - 2;
-  const tileY = Math.floor(centerY) + row - 2;
-  return {
-    key: index,
-    href: `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${tileY}/${tileX}`,
-    x: (tileX - centerX) * 256 + 500,
-    y: (tileY - centerY) * 256 + 320,
-  };
-});
-
-export function PlotMap({
-  plots, statusLabels, ariaLabel, onSelect, selectedId = null, activeStatus = "all",
-  controlsLabels = { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view", zoomLevel: "Zoom level", group: "Map zoom controls", attribution: "Esri, Maxar, Earthstar Geographics", demoOverlay: "Illustrative demo parcels — not official boundaries" },
-}: PlotMapProps) {
-  const interactive = Boolean(onSelect);
+export function PlotMap({ ariaLabel, controlsLabels }: PlotMapProps) {
   const initialView = { x: 0, y: 0, width: MAP_VIEWBOX.width, height: MAP_VIEWBOX.height };
   const [view, setView] = useState(initialView);
   const zoomPercent = Math.round((MAP_VIEWBOX.width / view.width) * 100);
@@ -52,13 +17,14 @@ export function PlotMap({
 
   function zoom(factor: number, anchorX = view.x + view.width / 2, anchorY = view.y + view.height / 2) {
     setView((current) => {
-      const width = Math.min(MAP_VIEWBOX.width, Math.max(180, current.width * factor));
+      const width = Math.min(MAP_VIEWBOX.width, Math.max(160, current.width * factor));
       const height = width * (MAP_VIEWBOX.height / MAP_VIEWBOX.width);
       const ratio = width / current.width;
       return {
         x: Math.max(0, Math.min(MAP_VIEWBOX.width - width, anchorX - (anchorX - current.x) * ratio)),
         y: Math.max(0, Math.min(MAP_VIEWBOX.height - height, anchorY - (anchorY - current.y) * ratio)),
-        width, height,
+        width,
+        height,
       };
     });
   }
@@ -117,23 +83,20 @@ export function PlotMap({
       <svg
         viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
         className="h-auto w-full cursor-grab touch-none select-none active:cursor-grabbing"
-        onWheel={handleWheel} onDoubleClick={handleDoubleClick} onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerLeave={handlePointerUp} onPointerCancel={handlePointerUp}
-        role={interactive ? "group" : "img"} aria-label={ariaLabel} aria-roledescription="interactive plot map" direction="ltr"
+        onWheel={handleWheel}
+        onDoubleClick={handleDoubleClick}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        role="img"
+        aria-label={ariaLabel}
+        aria-roledescription="masterplan image"
+        direction="ltr"
       >
-        <defs>
-          <pattern id="satellite-tint" width="100%" height="100%"><rect width="100%" height="100%" fill="rgba(30,55,42,.10)" /></pattern>
-          <filter id="parcel-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#102b36" floodOpacity=".45" /></filter>
-          <pattern id="selected-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,255,255,.34)" strokeWidth="3" /></pattern>
-        </defs>
-        <rect x="0" y="0" width="1000" height="750" fill="#e7e2d7" />
-        <image href="/awaed-masterplan.jpg..JPG" x="0" y="0" width="1000" height="750" preserveAspectRatio="xMidYMid meet" />
-        <rect x="0" y="0" width="1000" height="750" fill="rgba(20,38,34,.04)" pointerEvents="none" />
-        <g transform="translate(22 22)">
-          <rect width="190" height="34" rx="17" fill="rgba(12,34,39,.82)" stroke="rgba(255,255,255,.4)" />
-          <circle cx="17" cy="17" r="5" fill="#9bd1a4" />
-          <text x="30" y="21" fill="#fff" fontSize="12" fontWeight="600">AWAED MASTERPLAN</text>
-        </g>
+        <rect x="0" y="0" width={MAP_VIEWBOX.width} height={MAP_VIEWBOX.height} fill="#e7e2d7" />
+        <image href="/awaed-masterplan.jpg..JPG" x="0" y="0" width={MAP_VIEWBOX.width} height={MAP_VIEWBOX.height} preserveAspectRatio="xMidYMid meet" />
       </svg>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-3 py-2 text-[10px] text-slate-500" dir="ltr">
         <span>Awaed Real Estate · Masterplan</span>
