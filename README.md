@@ -133,3 +133,11 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - The inquiry form validates submissions on the server and uses a honeypot field to reduce automated spam.
 - The admin dashboard supports plot management and inquiry status updates after Supabase is configured and an account is assigned the `admin` role.
 - A successful GitHub commit does not mean the change is live. Confirm the corresponding Vercel deployment has a **Ready** status before testing production.
+
+## Al Riyadh Plan, Jeddah — map preview
+
+- The interactive map background now uses OpenStreetMap tiles centered on an approximate reference coordinate published for a property in Al Riyadh Plan (184/ج/س), Jeddah.
+- This is a geographic context preview, not an official subdivision-plan export. Tile coverage and the selected center point do not establish the plan boundary.
+- The 24 colored plot overlays are still illustrative demo records; they are not the actual parcel geometry or numbering for plan 184/ج/س.
+- Before representing the actual subdivision, replace those overlays with parcel polygons exported from Jeddah Municipality's geographic explorer or supplied in an approved GIS/CAD file.
+- OpenStreetMap attribution is displayed beneath the map.
