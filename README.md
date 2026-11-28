@@ -141,3 +141,9 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - The 24 colored plot overlays are still illustrative demo records; they are not the actual parcel geometry or numbering for plan 184/ج/س.
 - Before representing the actual subdivision, replace those overlays with parcel polygons exported from Jeddah Municipality's geographic explorer or supplied in an approved GIS/CAD file.
 - OpenStreetMap attribution is displayed beneath the map.
+
+## Demo plot status styling
+
+- The 24 sample plots retain their existing IDs, status assignments, areas, and prices; only the illustrative parcel dimensions and visual treatment were adjusted.
+- Available plots use green, reserved plots use amber with a dotted overlay, and sold plots use red with a diagonal stripe overlay. Status is also exposed as text in the plot details and legend.
+- These colors and statuses are randomly illustrative sample values, not live sales or inventory information.
