@@ -14,6 +14,12 @@ type PlotRow = {
   status: "available" | "reserved" | "sold";
   is_demo: boolean;
   is_published: boolean;
+  title: string | null;
+  description: string | null;
+  location_label: string | null;
+  google_maps_url: string | null;
+  cover_image_url: string | null;
+  gallery_images: string[];
 };
 type AuditRow = {
   id: number;
@@ -52,7 +58,7 @@ export default async function AdminDashboard({
     ? (inquiry_status ?? "all")
     : "all";
   const [{ data: plotsData, error: plotsError }, { data: inquiriesData, error: inquiriesError }, { data: auditData, error: auditError }] = await Promise.all([
-    supabase.from("plots").select("id,plot_number,block_number,area_m2,price,status,is_demo,is_published").order("block_number").order("plot_number"),
+    supabase.from("plots").select("id,plot_number,block_number,area_m2,price,status,is_demo,is_published,title,description,location_label,google_maps_url,cover_image_url,gallery_images").order("block_number").order("plot_number"),
     supabase.from("inquiries").select("id,name,email,phone,message,status,created_at").order("created_at", { ascending: false }).limit(100),
     supabase.from("admin_audit_logs").select("id,table_name,record_id,changed_fields,created_at").order("created_at", { ascending: false }).limit(30),
   ]);
@@ -144,7 +150,7 @@ export default async function AdminDashboard({
 
       <section id="add-plot" className="mt-10 rounded-2xl border border-ink/10 bg-white p-5">
         <h2 id="add-plot-heading" className="text-xl font-bold">إضافة قطعة أرض</h2>
-        <form action={createPlot} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <form action={createPlot} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <input aria-label="رقم القطعة" name="plot_number" maxLength={40} required placeholder="رقم القطعة" className="rounded-lg border border-ink/20 px-3 py-2" />
           <input aria-label="رقم البلوك" name="block_number" maxLength={40} required placeholder="رقم البلوك" className="rounded-lg border border-ink/20 px-3 py-2" />
           <input aria-label="المساحة بالمتر المربع" name="area_m2" type="number" min="0.01" max="1000000" step="0.01" required placeholder="المساحة م²" className="rounded-lg border border-ink/20 px-3 py-2" />
@@ -152,6 +158,12 @@ export default async function AdminDashboard({
           <select name="status" defaultValue="available" className="rounded-lg border border-ink/20 px-3 py-2">
             <option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option>
           </select>
+          <label className="text-sm">عنوان العقار (اختياري)<input name="title" maxLength={160} placeholder="مثال: أرض سكنية في جدة" className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2" /></label>
+          <label className="text-sm">الموقع الوصفي<input name="location_label" maxLength={240} placeholder="الحي أو المدينة" className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2" /></label>
+          <label className="text-sm">رابط Google Maps<input name="google_maps_url" type="url" placeholder="https://maps.google.com/..." className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2" /></label>
+          <label className="text-sm sm:col-span-2 lg:col-span-3">وصف العقار<textarea name="description" maxLength={8000} rows={3} placeholder="اكتب وصفًا واضحًا للعقار ومميزاته..." className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2" /></label>
+          <label className="text-sm sm:col-span-2">رابط الصورة الرئيسية<input name="cover_image_url" type="url" placeholder="https://..." className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2" /></label>
+          <label className="text-sm sm:col-span-2">روابط صور المعرض (رابط في كل سطر، حتى 30)<textarea name="gallery_images" rows={3} placeholder="https://...&#10;https://..." className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2" /></label>
           <label className="flex items-center gap-2 text-sm"><ConfirmPublishCheckbox defaultChecked={false} /> نشر للعامة</label>
           <AdminSubmitButton label="إضافة القطعة" pendingLabel="جارٍ الإضافة…" className="rounded-lg bg-ink px-4 py-2 font-semibold text-white hover:bg-sea sm:col-span-2 lg:col-span-5" />
         </form>
@@ -186,6 +198,12 @@ export default async function AdminDashboard({
                 <label className="text-xs text-ink-soft">المساحة م²<input name="area_m2" type="number" min="0.01" max="1000000" step="0.01" required disabled={plot.is_demo} defaultValue={plot.area_m2} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:cursor-not-allowed disabled:bg-stone" /></label>
                 <label className="text-xs text-ink-soft">السعر<input name="price" type="number" min="0" step="0.01" disabled={plot.is_demo} defaultValue={plot.price ?? ""} placeholder="غير محدد" className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:cursor-not-allowed disabled:bg-stone" /></label>
                 <label className="text-xs text-ink-soft">الحالة<select name="status" disabled={plot.is_demo} defaultValue={plot.status} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:cursor-not-allowed disabled:bg-stone"><option value="available">متاحة</option><option value="reserved">محجوزة</option><option value="sold">مباعة</option></select></label>
+                <label className="text-xs text-ink-soft sm:col-span-2 lg:col-span-3">عنوان العقار<input name="title" maxLength={160} disabled={plot.is_demo} defaultValue={plot.title ?? ""} placeholder="اسم أو عنوان العقار" className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:bg-stone" /></label>
+                <label className="text-xs text-ink-soft sm:col-span-2 lg:col-span-3">الموقع الوصفي<input name="location_label" maxLength={240} disabled={plot.is_demo} defaultValue={plot.location_label ?? ""} placeholder="الحي أو المدينة" className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:bg-stone" /></label>
+                <label className="text-xs text-ink-soft sm:col-span-2 lg:col-span-3">رابط Google Maps<input name="google_maps_url" type="url" disabled={plot.is_demo} defaultValue={plot.google_maps_url ?? ""} placeholder="https://maps.google.com/..." className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:bg-stone" /></label>
+                <label className="text-xs text-ink-soft sm:col-span-2 lg:col-span-6">وصف العقار<textarea name="description" rows={3} maxLength={8000} disabled={plot.is_demo} defaultValue={plot.description ?? ""} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:bg-stone" /></label>
+                <label className="text-xs text-ink-soft sm:col-span-2 lg:col-span-3">رابط الصورة الرئيسية<input name="cover_image_url" type="url" disabled={plot.is_demo} defaultValue={plot.cover_image_url ?? ""} placeholder="https://..." className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:bg-stone" /></label>
+                <label className="text-xs text-ink-soft sm:col-span-2 lg:col-span-3">روابط صور المعرض (رابط في كل سطر)<textarea name="gallery_images" rows={3} disabled={plot.is_demo} defaultValue={(plot.gallery_images ?? []).join("\n")} className="mt-1 w-full rounded-lg border border-ink/20 px-2 py-2 text-sm text-ink disabled:bg-stone" /></label>
                 <div className="flex flex-wrap items-center gap-2">
                   <label className="flex items-center gap-1 text-xs text-ink-soft"><ConfirmPublishCheckbox disabled={plot.is_demo} defaultChecked={plot.is_published} /> منشورة</label>
                   {!plot.is_demo && <AdminSubmitButton label="حفظ" pendingLabel="جارٍ الحفظ…" className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white" />}
