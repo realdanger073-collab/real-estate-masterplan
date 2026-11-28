@@ -103,15 +103,20 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           required
           minLength={5}
           maxLength={5000}
+          aria-describedby="inquiry-message-count"
+          onChange={(event) => setMessageLength(event.target.value.length)}
           rows={4}
           spellCheck={true}
           className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
         />
       </label>
-      <p id="inquiry-message-count" className="text-xs text-ink-soft sm:col-span-2" aria-live="polite">{messageLength.toLocaleString()} / 5,000</p>\n      <p id="inquiry-privacy" className="text-xs text-ink-soft sm:col-span-2">{labels.privacy}</p>
+      <p id="inquiry-message-count" className="text-xs text-ink-soft sm:col-span-2" aria-live="polite">{messageLength.toLocaleString()} / 5,000</p>
+      <p id="inquiry-privacy" className="text-xs text-ink-soft sm:col-span-2">{labels.privacy}</p>
       {state.status !== "idle" && (
         <p
-          ref={feedbackRef}\n          tabIndex={-1}\n          role={state.status === "error" ? "alert" : "status"}
+          ref={feedbackRef}
+          tabIndex={-1}
+          role={state.status === "error" ? "alert" : "status"}
           aria-live="polite"
           className={`rounded-lg p-3 text-sm sm:col-span-2 ${
             state.status === "success"
