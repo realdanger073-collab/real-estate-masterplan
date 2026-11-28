@@ -168,6 +168,39 @@ create policy "Admins can manage project content"
 on public.project_content for all to authenticated
 using (public.is_admin()) with check (public.is_admin());
 
+
+-- Keep updated_at accurate for all editable records.
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+set search_path = public
+as $
+begin
+  new.updated_at = now();
+  return new;
+end;
+$;
+
+drop trigger if exists profiles_set_updated_at on public.profiles;
+create trigger profiles_set_updated_at
+before update on public.profiles
+for each row execute function public.set_updated_at();
+
+drop trigger if exists plots_set_updated_at on public.plots;
+create trigger plots_set_updated_at
+before update on public.plots
+for each row execute function public.set_updated_at();
+
+drop trigger if exists inquiries_set_updated_at on public.inquiries;
+create trigger inquiries_set_updated_at
+before update on public.inquiries
+for each row execute function public.set_updated_at();
+
+drop trigger if exists project_content_set_updated_at on public.project_content;
+create trigger project_content_set_updated_at
+before update on public.project_content
+for each row execute function public.set_updated_at();
+
 -- Storage: public read for published project media; writes restricted to admins.
 insert into storage.buckets (id, name, public)
 values ('project-media', 'project-media', true)
