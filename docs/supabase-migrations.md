@@ -61,3 +61,8 @@ If either variable is missing, the application remains usable but rate limiting 
 ### RLS regression tests
 
 Run `supabase test db` after applying the base schema and ordered migrations. The pgTAP files under `supabase/tests/` check that RLS is enabled and that key policy definitions preserve the intended anonymous/admin access boundaries. These are policy-catalog contract checks; they do not replace role/JWT execution tests against a staging database.
+
+
+### Admin login rate limiting
+
+The admin sign-in action also uses the shared Upstash Redis store. It permits up to five sign-in attempts per client address in a 15-minute window, using a separate hashed-address key namespace from public inquiries. If Redis is configured but unavailable, sign-in fails closed and displays a temporary-unavailability message. If the Upstash variables are absent, this protection is inactive; configure both server-only variables before production. The current counter includes all sign-in attempts, including successful attempts, and expires automatically after the window.
