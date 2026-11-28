@@ -34,7 +34,7 @@ export async function submitInquiry(
     fieldErrors.name = isArabic ? "الاسم يجب أن يكون بين حرفين و120 حرفًا ولا يحتوي على محارف غير مسموحة." : "Name must be 2–120 characters and contain no unsupported control characters.";
   }
   if (!emailPattern.test(email) || email.length > 254) fieldErrors.email = isArabic ? "أدخل بريدًا إلكترونيًا صحيحًا." : "Enter a valid email address."; 
-  if (phone.length > 40 || (phone.length > 0 && !/^[0-9+().\-\s]+$/.test(phone))) fieldErrors.phone = "تحقق من رقم الجوال."; 
+  if (phone.length > 40 || (phone.length > 0 && !/^[0-9+().\-\s]+$/.test(phone))) fieldErrors.phone = isArabic ? "تحقق من رقم الجوال." : "Check the phone number."; 
   if (message.length < 5 || message.length > 5000 || controlCharacters.test(message)) {
     fieldErrors.message = isArabic ? "نص الاستفسار يجب أن يكون بين 5 و5000 حرف ولا يحتوي على محارف غير مسموحة." : "Message must be 5–5,000 characters and contain no unsupported control characters."; 
   }
