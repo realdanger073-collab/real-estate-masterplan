@@ -5,7 +5,10 @@ export async function createClient() {
   const cookieStore = await cookies();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) throw new Error("Supabase environment variables are not configured.");
+
+  if (!url || !key) {
+    throw new Error("Supabase environment variables are not configured.");
+  }
 
   return createServerClient(url, key, {
     cookies: {
@@ -14,15 +17,15 @@ export async function createClient() {
       },
       setAll(
         cookiesToSet: {
-    name: string;
-    value: string;
-    options?: Parameters<typeof cookieStore.set>[2];
+          name: string;
+          value: string;
+          options?: Parameters<typeof cookieStore.set>[2];
         }[],
-) {
+      ) {
         try {
-          cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options),
-          );
+          cookiesToSet.forEach(({ name, value, options }) => {
+            cookieStore.set(name, value, options);
+          });
         } catch {
           // Server Components cannot write cookies; middleware refreshes sessions.
         }
