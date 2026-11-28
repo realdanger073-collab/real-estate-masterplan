@@ -147,7 +147,7 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
                 <Row label={t.area} value={`${nf.format(selected.areaM2)} ${t.areaUnit}`} />
                 <Row
                   label={t.price}
-                  value={selected.price === null ? t.priceOnRequest : nf.format(selected.price)}
+                  value={selected.price === null ? t.priceOnRequest : `${nf.format(selected.price)} ${t.currency}`}
                 />
                 <div className="flex items-center justify-between py-3">
                   <dt className="text-ink-soft">{t.status}</dt>
