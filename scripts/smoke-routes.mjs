@@ -1,16 +1,74 @@
 const base = (process.env.SMOKE_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
-const routes = ["/", "/ar", "/en", "/ar/masterplan", "/en/masterplan", "/admin/login", "/api/health"];
+
+const routes = [
+  { path: "/", accepts: (status) => status >= 300 && status < 400, label: "locale redirect" },
+  { path: "/ar", expected: 200, label: "Arabic home" },
+  { path: "/en", expected: 200, label: "English home" },
+  { path: "/ar/masterplan", expected: 200, label: "Arabic masterplan" },
+  { path: "/en/masterplan", expected: 200, label: "English masterplan" },
+  { path: "/ar/project", expected: 200, label: "Arabic project" },
+  { path: "/en/project", expected: 200, label: "English project" },
+  { path: "/admin/login", expected: 200, label: "admin login page" },
+  { path: "/robots.txt", expected: 200, label: "robots policy" },
+  { path: "/sitemap.xml", expected: 200, label: "XML sitemap" },
+  { path: "/manifest.webmanifest", expected: 200, label: "web app manifest" },
+  { path: "/api/health", expected: 200, label: "health endpoint" },
+];
+
 let failed = false;
+
 for (const route of routes) {
   try {
-    const response = await fetch(new URL(route, base), { redirect: "manual" });
-    const acceptable = response.status < 500;
-    console.log(`${acceptable ? "PASS" : "FAIL"} ${route} — HTTP ${response.status}`);
-    if (!acceptable) failed = true;
+    const response = await fetch(new URL(route.path, base), { redirect: "manual" });
+    const acceptable = route.accepts
+      ? route.accepts(response.status)
+      : response.status === route.expected;
+
+    if (!acceptable) {
+      failed = true;
+      console.error(`FAIL ${route.path} (${route.label}) — expected ${route.expected ?? "3xx redirect"}, received HTTP ${response.status}`);
+      continue;
+    }
+
+    if (route.path === "/api/health") {
+      const contentType = response.headers.get("content-type") || "";
+      let payload;
+      try {
+        payload = await response.json();
+      } catch {
+        payload = null;
+      }
+      if (!contentType.includes("application/json") || payload?.status !== "ok" || payload?.service !== "waleed-masterplan") {
+        failed = true;
+        console.error("FAIL /api/health — response did not match the expected JSON health contract.");
+        continue;
+      }
+    }
+
+    if (route.path === "/sitemap.xml") {
+      const body = await response.text();
+      if (!body.includes("<urlset") || !body.includes("/ar") || !body.includes("/en")) {
+        failed = true;
+        console.error("FAIL /sitemap.xml — missing URL-set or localized routes.");
+        continue;
+      }
+    }
+
+    if (route.path === "/robots.txt") {
+      const body = await response.text();
+      if (!body.toLowerCase().includes("sitemap:")) {
+        failed = true;
+        console.error("FAIL /robots.txt — sitemap declaration is missing.");
+        continue;
+      }
+    }
+
+    console.log(`PASS ${route.path} — HTTP ${response.status} (${route.label})`);
   } catch (error) {
     failed = true;
-    console.error(`FAIL ${route} — ${error instanceof Error ? error.message : "request failed"}`);
+    console.error(`FAIL ${route.path} — ${error instanceof Error ? error.message : "request failed"}`);
   }
 }
+
 if (failed) process.exitCode = 1;
-else console.log("Route smoke checks passed (HTTP availability only; not an end-to-end browser test).");
+else console.log("Route smoke checks passed: expected HTTP statuses, health JSON, sitemap, and robots policy verified.");
