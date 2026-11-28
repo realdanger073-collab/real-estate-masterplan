@@ -22,8 +22,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <main>
       {/* Hero: the masterplan itself is the first thing visitors see */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 lg:grid-cols-[1fr_1.1fr] lg:py-20">
+      <section className="relative overflow-hidden border-b border-ink/10 bg-gradient-to-br from-stone/70 via-paper to-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
         <div>
+          <p className="mb-4 inline-flex rounded-full border border-sea/20 bg-white px-4 py-2 text-sm font-semibold text-sea">{dict.brand.name}</p>
           <h1 className="text-4xl font-bold leading-tight sm:text-5xl">{t.heroTitle}</h1>
           <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink-soft">{t.heroText}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -49,22 +51,23 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
 
         <figure>
-          <div className="rounded-2xl border border-ink/10 bg-white p-2 sm:p-3">
+          <div className="rounded-3xl border border-ink/10 bg-white p-2 shadow-xl shadow-ink/5 sm:p-3">
             <PlotMap plots={plots} statusLabels={dict.status} ariaLabel={t.mapCaption} />
           </div>
           <figcaption className="mt-3 flex flex-wrap items-center gap-2 text-sm text-ink-soft">
             <DemoBadge label={dict.demo.badge} /> {t.mapCaption}
           </figcaption>
         </figure>
+        </div>
       </section>
 
       {/* Overview + facts (all placeholders) */}
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-2">
-        <div>
+      <section className="mx-auto grid max-w-6xl gap-6 px-5 py-16 lg:grid-cols-2">
+        <div className="rounded-3xl bg-white p-7 shadow-sm sm:p-9">
           <h2 className="text-2xl font-bold">{t.overviewTitle}</h2>
           <p className="mt-4 max-w-prose leading-relaxed text-ink-soft">{t.overviewText}</p>
         </div>
-        <div>
+        <div className="rounded-3xl border border-ink/10 p-7 sm:p-9">
           <h2 className="text-2xl font-bold">{t.factsTitle}</h2>
           <dl className="mt-4 divide-y divide-ink/10 border-y border-ink/10">
             {t.facts.map((f) => (
@@ -78,7 +81,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Availability counts, computed from demo data */}
-      <section className="mx-auto max-w-6xl px-5 py-12">
+      <section className="mx-auto max-w-6xl px-5 py-14">
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="text-2xl font-bold">{t.availabilityTitle}</h2>
           <DemoBadge label={dict.demo.badge} />
