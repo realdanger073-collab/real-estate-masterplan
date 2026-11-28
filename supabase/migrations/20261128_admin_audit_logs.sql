@@ -59,3 +59,7 @@ drop trigger if exists inquiries_admin_audit_update on public.inquiries;
 create trigger inquiries_admin_audit_update
 after update on public.inquiries
 for each row execute function public.log_admin_record_update();
+
+insert into public.schema_migrations(version)
+values ('20261128_admin_audit_logs')
+on conflict (version) do nothing;
