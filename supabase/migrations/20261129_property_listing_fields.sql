@@ -16,7 +16,7 @@ alter table public.plots
   add constraint plots_location_label_length_check
     check (location_label is null or char_length(location_label) <= 240),
   add constraint plots_google_maps_url_check
-    check (google_maps_url is null or google_maps_url ~ '^https://(www\.)?(google\.[a-z.]+/maps|maps\.app\.goo\.gl)/'),
+    check (google_maps_url is null or google_maps_url ~ '^https://(maps\.app\.goo\.gl|([a-z0-9-]+\.)*google\.(com|sa))(/|$)'),
   add constraint plots_cover_image_url_check
     check (cover_image_url is null or char_length(cover_image_url) <= 2048),
   add constraint plots_gallery_images_count_check
