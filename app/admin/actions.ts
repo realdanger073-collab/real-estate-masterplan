@@ -222,10 +222,29 @@ export async function deletePlot(formData: FormData) {
   const supabase = await requireAdminClient();
   const id = text(formData, "id");
   if (!uuidPattern.test(id)) throw new Error("Invalid plot id.");
-  // Demo records are protected from accidental deletion in the admin UI.
-  const { data: deleted, error } = await supabase.from("plots").delete().eq("id", id).eq("is_demo", false).select("id").maybeSingle();
+  // Capture media references before deleting the row so its owned storage objects can be cleaned up.
+  const { data: target, error: lookupError } = await supabase
+    .from("plots").select("is_demo,cover_image_url,gallery_images").eq("id", id).maybeSingle();
+  if (lookupError || !target) throw new Error("Plot not found.");
+  if (target.is_demo) throw new Error("Demo plots are read-only.");
+
+  const { data: deleted, error } = await supabase.from("plots").delete()
+    .eq("id", id).eq("is_demo", false).select("id").maybeSingle();
   if (error) throw new Error("Could not delete plot.");
   if (!deleted) throw new Error("Plot not found or protected as demo data.");
+
+  const ownedPaths = [target.cover_image_url, ...((target.gallery_images ?? []) as string[])]
+    .filter((url): url is string => typeof url === "string")
+    .flatMap((url) => {
+      const match = url.match(/\\/storage\\/v1\\/object\\/public\\/project-media\\/(.+)$/);
+      if (!match) return [];
+      const path = decodeURIComponent(match[1]);
+      return path.startsWith(`properties/${id}/`) ? [path] : [];
+    });
+  if (ownedPaths.length) {
+    const { error: storageError } = await supabase.storage.from("project-media").remove([...new Set(ownedPaths)]);
+    if (storageError) console.warn("Property deleted, but some media objects could not be cleaned up.", storageError.message);
+  }
   revalidatePath("/admin"); revalidatePath("/ar/properties"); revalidatePath("/en/properties");
 }
 
