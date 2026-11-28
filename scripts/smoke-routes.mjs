@@ -38,7 +38,7 @@ for (const route of routes) {
       } catch {
         payload = null;
       }
-      if (!contentType.includes("application/json") || payload?.status !== "ok" || payload?.service !== "waleed-masterplan") {
+      if (!contentType.includes("application/json") || payload?.status !== "ok" || payload?.service !== "awaed-real-estate") {
         failed = true;
         console.error("FAIL /api/health — response did not match the expected JSON health contract.");
         continue;
