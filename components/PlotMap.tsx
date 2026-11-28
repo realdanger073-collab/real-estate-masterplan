@@ -79,7 +79,14 @@ export function PlotMap({
     });
   }
 
-  function handleDoubleClick(event: ReactMouseEvent<SVGSVGElement>) {\n    const bounds = event.currentTarget.getBoundingClientRect();\n    const pointX = view.x + ((event.clientX - bounds.left) / bounds.width) * view.width;\n    const pointY = view.y + ((event.clientY - bounds.top) / bounds.height) * view.height;\n    zoom(0.8, pointX, pointY);\n  }\n\n  function handleWheel(event: WheelEvent<SVGSVGElement>) {
+  function handleDoubleClick(event: ReactMouseEvent<SVGSVGElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const pointX = view.x + ((event.clientX - bounds.left) / bounds.width) * view.width;
+    const pointY = view.y + ((event.clientY - bounds.top) / bounds.height) * view.height;
+    zoom(0.8, pointX, pointY);
+  }
+
+  function handleWheel(event: WheelEvent<SVGSVGElement>) {
     event.preventDefault();
     const bounds = event.currentTarget.getBoundingClientRect();
     const pointX = view.x + ((event.clientX - bounds.left) / bounds.width) * view.width;
