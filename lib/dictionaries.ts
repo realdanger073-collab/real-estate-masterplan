@@ -97,7 +97,7 @@ const en = {
   },
   footer: {
     rights: "Awaed. All rights reserved.",
-    demoNote: "Demo content. Not an offer.",
+    demoNote: "Project information is subject to confirmation by the project team.",
   },
 };
 
@@ -195,7 +195,7 @@ const ar: Dictionary = {
   },
   footer: {
     rights: "عوائد. جميع الحقوق محفوظة.",
-    demoNote: "محتوى تجريبي وليس عرضًا تجاريًا.",
+    demoNote: "تُعتمد معلومات المشروع النهائية من فريق المشروع.",
   },
 };
 
