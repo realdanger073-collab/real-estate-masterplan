@@ -17,7 +17,8 @@ export async function submitInquiry(
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const phone = String(formData.get("phone") ?? "").trim();
   const message = String(formData.get("message") ?? "").replace(/\r\n?/g, "\n").trim();
-  const website = String(formData.get("website") ?? "").trim();\n  const plotId = String(formData.get("plot_id") ?? "").trim();
+  const website = String(formData.get("website") ?? "").trim();
+  const plotId = String(formData.get("plot_id") ?? "").trim();
   const startedAt = Number(formData.get("form_started_at") ?? 0);
   const elapsed = Date.now() - startedAt;
 
@@ -51,11 +52,21 @@ export async function submitInquiry(
     }
 
     const supabase = await createClient();
+    let verifiedPlotId: string | null = null;
+    if (plotId) {
+      const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+      if (!uuidPattern.test(plotId)) return { status: "error" };
+      const { data: plot, error: plotError } = await supabase
+        .from("plots").select("id").eq("id", plotId).eq("is_published", true).eq("is_demo", false).maybeSingle();
+      if (plotError || !plot) return { status: "error" };
+      verifiedPlotId = plot.id;
+    }
     const { error } = await supabase.from("inquiries").insert({
       name,
       email,
       phone: phone || null,
       message,
+      plot_id: verifiedPlotId,
     });
 
     if (error) {
