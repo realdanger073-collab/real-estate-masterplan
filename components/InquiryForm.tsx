@@ -78,7 +78,7 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           autoComplete="name"
           autoCapitalize="words"
           spellCheck={false}
-          className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
+          className={`mt-1 w-full rounded-lg border px-3 py-2.5 outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20 ${state.fieldErrors?.name ? "border-red-600" : "border-ink/20"}`}
         />
         {state.fieldErrors?.name && <span id="inquiry-name-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.name}</span>}
       </label>
@@ -95,7 +95,7 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           autoCapitalize="none"
           spellCheck={false}
           dir="ltr"
-          className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
+          className={`mt-1 w-full rounded-lg border px-3 py-2.5 outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20 ${state.fieldErrors?.email ? "border-red-600" : "border-ink/20"}`}
         />
         {state.fieldErrors?.email && <span id="inquiry-email-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.email}</span>}
       </label>
@@ -110,7 +110,7 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           autoComplete="tel"
           inputMode="tel"
           dir="ltr"
-          className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
+          className={`mt-1 w-full rounded-lg border px-3 py-2.5 outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20 ${state.fieldErrors?.phone ? "border-red-600" : "border-ink/20"}`}
         />
         {state.fieldErrors?.phone && <span id="inquiry-phone-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.phone}</span>}
       </label>
@@ -126,7 +126,7 @@ export function InquiryForm({ labels }: { labels: InquiryLabels }) {
           onChange={(event) => setMessageLength(event.target.value.length)}
           rows={4}
           spellCheck={true}
-          className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2.5"
+          className={`mt-1 w-full rounded-lg border px-3 py-2.5 outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20 ${state.fieldErrors?.message ? "border-red-600" : "border-ink/20"}`}
         />
         {state.fieldErrors?.message && <span id="inquiry-message-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.message}</span>}
       </label>
