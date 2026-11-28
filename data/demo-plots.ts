@@ -33,9 +33,11 @@ const BLOCK_ORIGINS: Record<string, { x: number; y: number }> = {
   D: { x: 530, y: 350 },
 };
 
-const PLOT_W = 130;
-const PLOT_H = 100;
-const GAP = 10;
+// Slightly varied parcel dimensions make the sample blocks feel less like identical cards.
+const PLOT_WIDTHS = [132, 145, 124, 138, 128, 142];
+const PLOT_HEIGHTS = [94, 108, 100, 92, 112, 98];
+const GAP_X = 9;
+const GAP_Y = 12;
 
 // Arbitrary demo statuses, 6 per block.
 const DEMO_STATUSES: PlotStatus[][] = [
@@ -61,10 +63,10 @@ export const plots: Plot[] = Object.keys(BLOCK_ORIGINS).flatMap((block, bi) => {
       areaM2: DEMO_AREAS[(i + bi) % DEMO_AREAS.length],
       price: null,
       shape: {
-        x: origin.x + col * (PLOT_W + GAP),
-        y: origin.y + row * (PLOT_H + GAP),
-        w: PLOT_W,
-        h: PLOT_H,
+        x: origin.x + col * 150 + (row === 1 ? [4, 0, 7][col] : [0, 6, 2][col]),
+        y: origin.y + row * 118 + (col === 1 ? 3 : 0),
+        w: PLOT_WIDTHS[(i + bi) % PLOT_WIDTHS.length],
+        h: PLOT_HEIGHTS[(i * 2 + bi) % PLOT_HEIGHTS.length],
       },
       isDemo: true as const,
     };
