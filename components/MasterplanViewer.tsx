@@ -62,9 +62,12 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
               onChange={(event) => {
                 const value = event.target.value;
                 setSearch(value);
-                if (selected && !selected.label.toLocaleLowerCase().includes(value.trim().toLocaleLowerCase())) {
-                  setSelectedId(null);
-                }
+                const query = value.trim().toLocaleLowerCase(locale);
+                const matchesSelected =
+                  selected &&
+                  (selected.label.toLocaleLowerCase(locale).includes(query) ||
+                    selected.block.toLocaleLowerCase(locale).includes(query));
+                if (selected && !matchesSelected) setSelectedId(null);
               }}
               placeholder={t.searchPlaceholder}
               className="w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-sm outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20"
