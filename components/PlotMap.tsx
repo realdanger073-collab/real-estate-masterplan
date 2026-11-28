@@ -126,48 +126,13 @@ export function PlotMap({
           <filter id="parcel-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#102b36" floodOpacity=".45" /></filter>
           <pattern id="selected-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,255,255,.34)" strokeWidth="3" /></pattern>
         </defs>
-        <rect x="0" y="0" width="1000" height="640" fill="#b9c5b5" />
-        {TILE_IMAGES.map((tile) => <image key={tile.key} href={tile.href} x={tile.x} y={tile.y} width="256" height="256" preserveAspectRatio="none" />)}
-        <rect x="0" y="0" width="1000" height="640" fill="rgba(20,38,34,.12)" pointerEvents="none" />
-        <g transform="rotate(-17 500 320)">
-          <path d="M35 213 L965 213" stroke="#d5c9b3" strokeWidth="25" strokeLinecap="round" opacity=".95" />
-          <path d="M35 213 L965 213" stroke="#f6f1e8" strokeWidth="2.5" strokeDasharray="12 10" opacity=".8" />
-          <path d="M35 363 L965 363" stroke="#d5c9b3" strokeWidth="25" strokeLinecap="round" opacity=".95" />
-          <path d="M35 363 L965 363" stroke="#f6f1e8" strokeWidth="2.5" strokeDasharray="12 10" opacity=".8" />
-          <path d="M245 92 L245 555" stroke="#d5c9b3" strokeWidth="22" strokeLinecap="round" opacity=".95" />
-          <path d="M245 92 L245 555" stroke="#f6f1e8" strokeWidth="2" strokeDasharray="10 9" opacity=".8" />
-          <path d="M760 92 L760 555" stroke="#d5c9b3" strokeWidth="22" strokeLinecap="round" opacity=".95" />
-          <path d="M760 92 L760 555" stroke="#f6f1e8" strokeWidth="2" strokeDasharray="10 9" opacity=".8" />
-        </g>
-        {plots.map((plot) => {
-          const dimmed = activeStatus !== "all" && plot.status !== activeStatus;
-          const selected = plot.id === selectedId;
-          const { x, y, w, h } = plot.shape;
-          const points = `${x + 5},${y} ${x + w},${y + 3} ${x + w - 5},${y + h} ${x},${y + h - 3}`;
-          const select = () => onSelect?.(plot.id);
-          const onKey = (event: KeyboardEvent<SVGGElement>) => {
-            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(); }
-          };
-          const canInteract = interactive && !dimmed;
-          return (
-            <g key={plot.id} transform="rotate(-17 500 320)" opacity={dimmed ? 0.16 : 1} role={interactive ? "button" : undefined} tabIndex={canInteract ? 0 : undefined}
-              aria-label={interactive ? `${plot.label}, ${statusLabels[plot.status]}` : undefined}
-              aria-pressed={interactive ? selected : undefined} aria-disabled={interactive && dimmed ? true : undefined}
-              onClick={canInteract ? () => { if (suppressClickRef.current) { suppressClickRef.current = false; return; } select(); } : undefined}
-              onKeyDown={canInteract ? onKey : undefined} style={{ cursor: canInteract ? "pointer" : "default" }}>
-              <polygon points={points} fill={selected ? "#d9363e" : fillVar[plot.status]} fillOpacity={selected ? 1 : .88}
-                stroke={selected ? "#fff" : "rgba(255,255,255,.9)"} strokeWidth={selected ? 4 : 1.8}
-                filter="url(#parcel-shadow)" />
-              {selected && <polygon points={points} fill="url(#selected-hatch)" />}
-              <text x={x + w / 2} y={y + h / 2} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="700"
-                fill="#fff" stroke="rgba(15,35,48,.7)" strokeWidth="2" paintOrder="stroke" style={{ pointerEvents: "none" }}>{plot.label}</text>
-            </g>
-          );
-        })}
+        <rect x="0" y="0" width="1000" height="640" fill="#e7e2d7" />
+        <image href="/awaed-masterplan.jpg..JPG" x="0" y="0" width="1000" height="640" preserveAspectRatio="xMidYMid meet" />
+        <rect x="0" y="0" width="1000" height="640" fill="rgba(20,38,34,.04)" pointerEvents="none" />
         <g transform="translate(22 22)">
-          <rect width="154" height="34" rx="17" fill="rgba(12,34,39,.78)" stroke="rgba(255,255,255,.3)" />
-          <circle cx="17" cy="17" r="5" fill="#7bb8dd" />
-          <text x="30" y="21" fill="#fff" fontSize="12" fontWeight="600">DEMO MASTERPLAN</text>
+          <rect width="190" height="34" rx="17" fill="rgba(12,34,39,.82)" stroke="rgba(255,255,255,.4)" />
+          <circle cx="17" cy="17" r="5" fill="#9bd1a4" />
+          <text x="30" y="21" fill="#fff" fontSize="12" fontWeight="600">AWAed MASTERPLAN</text>
         </g>
       </svg>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-3 py-2 text-[10px] text-slate-500" dir="ltr">
