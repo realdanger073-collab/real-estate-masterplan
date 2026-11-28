@@ -21,7 +21,7 @@ export function MasterplanViewer({ locale, dict }: { locale: Locale; dict: Dicti
   const t = dict.masterplan;
   const counts = useMemo(() => countByStatus(plots), []);
   const selected = plots.find((p) => p.id === selectedId) ?? null;
-  const normalizedSearch = search.trim().toLocaleLowerCase();
+  const normalizedSearch = search.trim().toLocaleLowerCase(locale);
   const filteredPlots = plots.filter((plot) => {
     const matchesStatus = filter === "all" || plot.status === filter;
     const matchesSearch = !normalizedSearch || plot.label.toLocaleLowerCase().includes(normalizedSearch) || plot.block.toLocaleLowerCase().includes(normalizedSearch);
