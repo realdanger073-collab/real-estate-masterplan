@@ -77,7 +77,10 @@ async function uploadPropertyImages(supabase: Awaited<ReturnType<typeof requireA
   };
   try {
     const uploadedCover = coverFile ? await upload(coverFile) : current.cover_image_url;
-    const uploadedGallery = await Promise.all(galleryFiles.map(upload));
+    const uploadedGallery: string[] = [];
+    for (const file of galleryFiles) {
+      uploadedGallery.push(await upload(file));
+    }
     return { cover_image_url: uploadedCover, gallery_images: [...current.gallery_images, ...uploadedGallery] };
   } catch (error) {
     if (uploadedPaths.length) await supabase.storage.from("project-media").remove(uploadedPaths);
@@ -238,8 +241,13 @@ export async function deletePlot(formData: FormData) {
     .flatMap((url) => {
       const match = url.match(/\/storage\/v1\/object\/public\/project-media\/(.+)$/);
       if (!match) return [];
-      const path = decodeURIComponent(match[1]);
-      return path.startsWith(`properties/${id}/`) ? [path] : [];
+      try {
+        const path = decodeURIComponent(match[1]);
+        return path.startsWith(`properties/${id}/`) ? [path] : [];
+      } catch {
+        console.warn("Skipped malformed property image URL during storage cleanup.");
+        return [];
+      }
     });
   if (ownedPaths.length) {
     const { error: storageError } = await supabase.storage.from("project-media").remove([...new Set(ownedPaths)]);
