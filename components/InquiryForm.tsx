@@ -19,7 +19,7 @@ type InquiryLabels = {
   sending: string;
 };
 
-export function InquiryForm({ labels, plotId = "" }: { labels: InquiryLabels; plotId?: string }) {
+export function InquiryForm({ labels, locale, plotId = "" }: { labels: InquiryLabels; locale: "ar" | "en"; plotId?: string }) {
   const [state, formAction, pending] = useActionState(
     submitInquiry,
     initialInquiryState,
@@ -53,6 +53,7 @@ export function InquiryForm({ labels, plotId = "" }: { labels: InquiryLabels; pl
     >
       <input type="hidden" name="form_started_at" value={startedAt} />
       <input type="hidden" name="plot_id" value={plotId} />
+      <input type="hidden" name="locale" value={locale} />
       <div
         className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
         aria-hidden="true"
