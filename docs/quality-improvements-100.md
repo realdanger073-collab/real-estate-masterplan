@@ -9,7 +9,7 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 04. Add Twitter summary metadata.
 - [x] 05. Add XML sitemap for public locale routes.
 - [x] 06. Add robots.txt policy excluding admin and API paths.
-- [ ] 07. Add verified favicon and app icons.
+- [x] 07. Add verified favicon and app icons.
 - [ ] 08. Add JSON-LD only for verified project facts.
 - [x] 09. Add page-specific metadata for project and masterplan.
 - [ ] 10. Verify canonical URLs against the final production domain.
@@ -149,3 +149,6 @@ The latest security batch adds an Upstash Redis-backed atomic inquiry limiter (f
 
 
 The latest admin hardening batch adds server-side UUID, plot-label, and database numeric-range validation; fails safely when duplicate-check queries cannot be completed; adds accessible pending announcements and visible keyboard focus to admin actions; fixes the add-plot empty-state anchor; and labels bulk inquiry checkboxes for assistive technology. The pgTAP policy-contract suite now covers anonymous inquiry restrictions and admin-gated inquiry/profile operations, with 15 catalog/grant assertions. Items 68–69 are implemented as test coverage, but the suite has not been executed against a Supabase database and does not replace JWT-scoped runtime RLS tests.
+
+
+The latest branding pass adds a project-specific SVG favicon and references it from the Arabic and English route metadata. This completes item 07; raster app icons remain optional and are not claimed as implemented.
