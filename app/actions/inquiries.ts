@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export type InquiryActionState = {
   status: "idle" | "success" | "error";
+  fieldErrors?: Partial<Record<"name" | "email" | "phone" | "message", string>>;
 };
 
 export async function submitInquiry(
@@ -16,6 +17,8 @@ export async function submitInquiry(
   const phone = String(formData.get("phone") ?? "").trim();
   const message = String(formData.get("message") ?? "").replace(/\r\n?/g, "\n").trim();
   const website = String(formData.get("website") ?? "").trim();
+  const startedAt = Number(formData.get("form_started_at") ?? 0);
+  const elapsed = Date.now() - startedAt;
 
   // Honeypot: silently accept automated submissions without storing them.
   if (website) return { status: "success" };
