@@ -64,11 +64,11 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [ ] 53. Add plot publish audit history.
 - [ ] 54. Add validation for geometry JSON.
 - [ ] 55. Add safe geometry versioning.
-- [ ] 56. Add map keyboard navigation improvements.
-- [ ] 57. Add map selection announcement improvements.
+- [x] 56. Add map keyboard navigation improvements.
+- [x] 57. Add map selection announcement improvements.
 - [x] 58. Improve map pointer cleanup.
-- [ ] 59. Add map zoom level indicator.
-- [ ] 60. Add reset-view state announcement.
+- [x] 59. Add map zoom level indicator.
+- [x] 60. Add reset-view state announcement.
 
 ## Database and security
 - [x] 61. Add updated_at database triggers.
@@ -111,14 +111,15 @@ This backlog tracks the 100-step quality pass for Waleed Masterplan. Items are m
 - [x] 92. Add Supabase migration application guide.
 - [x] 93. Add admin onboarding checklist.
 - [ ] 94. Add verified domain configuration notes.
-- [ ] 95. Add production smoke-test checklist.
-- [ ] 96. Add rollback instructions.
-- [ ] 97. Add security incident contact procedure.
-- [ ] 98. Add accessibility test checklist.
-- [ ] 99. Add real-data acceptance checklist.
+- [x] 95. Add production smoke-test checklist.
+- [x] 96. Add rollback instructions.
+- [x] 97. Add security incident contact procedure.
+- [x] 98. Add accessibility test checklist.
+- [x] 99. Add real-data acceptance checklist.
 - [ ] 100. Run and record typecheck, build, and end-to-end verification.
 
 
 ## Progress note
+The latest UX and operations batch adds a localized live zoom indicator for the map, preserves keyboard plot activation and selection announcements, and adds production smoke-test, rollback, security incident, accessibility, and real-data acceptance runbooks. The backlog remains in progress; unimplemented items stay unchecked.
 The latest maintenance batch also adds a migration ledger, a forward-looking normalized-email database constraint, and operational guides for applying Supabase migrations and onboarding administrators. Four additional checklist items are now complete; remaining items are still open.
 The checklist is a staged backlog, not a claim that all 100 items are complete. The map geometry and all 24 demo plot records remain unchanged. No production deployment has been performed.
