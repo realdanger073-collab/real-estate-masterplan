@@ -14,8 +14,8 @@ export function AdminSubmitButton({
 }) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} aria-disabled={pending} className={`${className ?? ""} disabled:cursor-wait disabled:opacity-60`}>
-      {pending ? pendingLabel : label}
+    <button type="submit" disabled={pending} aria-disabled={pending} aria-busy={pending} className={`${className ?? ""} disabled:cursor-wait disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sea`}>
+      <span aria-live="polite" aria-atomic="true">{pending ? pendingLabel : label}</span>
     </button>
   );
 }
@@ -36,7 +36,8 @@ export function ConfirmSubmitButton({
       type="button"
       disabled={pending}
       aria-disabled={pending}
-      className={`${className ?? ""} disabled:cursor-wait disabled:opacity-60`}
+      aria-busy={pending}
+      className={`${className ?? ""} disabled:cursor-wait disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sea`}
       onClick={(event) => {
         if (!pending && window.confirm(confirmation)) event.currentTarget.form?.requestSubmit();
       }}
@@ -65,10 +66,12 @@ export function CopyValueButton({ value, label }: { value: string; label: string
         field.remove();
         if (!succeeded) throw new Error("Copy unavailable");
       }
+      setCopyFailed(false);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
+      setCopyFailed(true);
     }
   }
   return (
