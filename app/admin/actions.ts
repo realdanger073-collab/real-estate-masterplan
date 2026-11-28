@@ -126,8 +126,9 @@ export async function deletePlot(formData: FormData) {
   const id = text(formData, "id");
   if (!id) throw new Error("Missing plot id.");
   // Demo records are protected from accidental deletion in the admin UI.
-  const { error } = await supabase.from("plots").delete().eq("id", id).eq("is_demo", false);
+  const { data: deleted, error } = await supabase.from("plots").delete().eq("id", id).eq("is_demo", false).select("id").maybeSingle();
   if (error) throw new Error("Could not delete plot.");
+  if (!deleted) throw new Error("Plot not found or protected as demo data.");
   revalidatePath("/admin");
 }
 
@@ -136,8 +137,9 @@ export async function updateInquiryStatus(formData: FormData) {
   const id = text(formData, "id");
   const status = text(formData, "status");
   if (!id || !["new", "contacted", "closed"].includes(status)) throw new Error("Invalid inquiry status.");
-  const { error } = await supabase.from("inquiries").update({ status }).eq("id", id);
+  const { data: updated, error } = await supabase.from("inquiries").update({ status }).eq("id", id).select("id").maybeSingle();
   if (error) throw new Error("Could not update inquiry.");
+  if (!updated) throw new Error("Inquiry not found or access denied.");
   revalidatePath("/admin");
 }
 
@@ -150,7 +152,8 @@ export async function bulkUpdateInquiryStatus(formData: FormData) {
   if (ids.length === 0 || ids.length > 100 || !ids.every((id) => uuidPattern.test(id)) || !["new", "contacted", "closed"].includes(status)) {
     throw new Error("Invalid bulk inquiry update.");
   }
-  const { error } = await supabase.from("inquiries").update({ status }).in("id", ids);
+  const { data: updated, error } = await supabase.from("inquiries").update({ status }).in("id", ids).select("id");
   if (error) throw new Error("Could not update selected inquiries.");
+  if (!updated || updated.length !== ids.length) throw new Error("Some selected inquiries were not found or could not be updated.");
   revalidatePath("/admin");
 }
