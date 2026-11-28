@@ -34,7 +34,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {t.ctaPrimary}
             </Link>
             <Link
-              href={`/${locale}#contact`}
+              href={`/${locale}/project`}
+              className="rounded-full border border-ink/30 px-7 py-3 font-semibold transition-colors hover:bg-stone"
+            >
+              {t.ctaProject}
+            </Link>
+            <Link
+              href={`/${locale}#contact`
               className="rounded-full border border-ink/30 px-7 py-3 font-semibold transition-colors hover:bg-stone"
             >
               {t.ctaSecondary}
