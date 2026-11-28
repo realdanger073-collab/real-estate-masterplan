@@ -50,7 +50,7 @@ export function CopyValueButton({ value, label }: { value: string; label: string
   }
   return (
     <button type="button" onClick={copy} className="rounded-md border border-ink/20 px-2 py-1 text-xs font-medium hover:bg-stone" aria-label={`نسخ ${label}`}>
-      {copied ? "تم النسخ" : `نسخ ${label}`}
+      <span aria-live="polite" aria-atomic="true">{copied ? "تم النسخ" : `نسخ ${label}`}</span>
     </button>
   );
 }
