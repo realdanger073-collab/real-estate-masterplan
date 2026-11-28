@@ -11,7 +11,7 @@ npm run typecheck
 npm run build
 ```
 
-Requires Node.js 20 and npm 10.8.2 (see `.nvmrc` and `packageManager` in `package.json`). Run `npm install` once to generate and commit `package-lock.json`; subsequent clean installs should use `npm ci`. Nothing is deployed or purchased by this project.
+Requires Node.js 24 and npm 10.8.2 (see `.nvmrc` and `packageManager` in `package.json`). Run `npm install` once to generate and commit `package-lock.json`; subsequent clean installs should use `npm ci`. Nothing is deployed or purchased by this project.
 
 ## What's here
 
@@ -31,7 +31,7 @@ Requires Node.js 20 and npm 10.8.2 (see `.nvmrc` and `packageManager` in `packag
 
 - Everything in `data/demo-plots.ts` is sample data: 24 plots, areas, statuses and the schematic layout. It is labeled "Demo data" in the UI.
 - Prices are `null`, so the UI shows "Price on request". No prices were invented.
-- The public brand is **Waleed Masterplan / مخطط وليد**. Unknown project facts and contact details are clearly labeled as pending confirmation in `lib/dictionaries.ts`.
+- The public-facing content is being prepared for the Awaed / عوائد real-estate brand. Only owner-approved company facts, property details, prices, contact details, and media should be published; unknown facts must remain unpublished rather than being invented.
 
 ## Replacing demo data
 
@@ -100,7 +100,7 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 ### Current limitations
 - Supabase is not connected until the owner supplies/configures project credentials.
 - Plot geometry is stored as JSONB to support future CAD/SVG conversion; the current interactive SVG is still a schematic renderer.
-- Admin image upload UI and full content editor are not included yet; storage policies and bucket are prepared.
+- Admin dashboard includes property image upload/removal, property listing fields, services and offers management, and company/contact/social profile editing. These features require the corresponding Supabase migrations and storage policies to be applied before runtime use.
 - End-to-end, production build, and live RLS tests require configured Supabase credentials and installed npm dependencies.
 
 
@@ -129,7 +129,7 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 ## Current project status
 
 - The interactive map and its 24 illustrative demo plots are intentionally preserved. They are not authoritative sales data.
-- The public site uses the Waleed Masterplan brand in Arabic and English.
+- Public pages include property listings/details, services, offers, and company/contact information in Arabic and English; company profile fields are editable from the admin dashboard after database setup.
 - The inquiry form validates submissions on the server and uses a honeypot field to reduce automated spam.
 - The admin dashboard supports plot management and inquiry status updates after Supabase is configured and an account is assigned the `admin` role.
 - A successful GitHub commit does not mean the change is live. Confirm the corresponding Vercel deployment has a **Ready** status before testing production.
