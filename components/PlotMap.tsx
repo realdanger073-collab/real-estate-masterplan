@@ -7,22 +7,19 @@ interface PlotMapProps {
   plots: Plot[];
   statusLabels: Record<PlotStatus, string>;
   ariaLabel: string;
-  /** When omitted the map is a static illustration. */
   onSelect?: (id: string) => void;
   selectedId?: string | null;
-  /** Plots with another status are dimmed and not selectable. */
   activeStatus?: PlotStatus | "all";
   controlsLabels?: { zoomIn: string; zoomOut: string; reset: string; zoomLevel: string; group: string; attribution: string; demoOverlay: string };
 }
 
 const fillVar: Record<PlotStatus, string> = {
-  available: "var(--color-available)",
-  reserved: "var(--color-reserved)",
-  sold: "var(--color-sold)",
+  available: "#2879a8",
+  reserved: "#c28b3e",
+  sold: "#77828a",
 };
 
-// Tile coordinates are static for this illustrative map; compute them once, not on every interaction render.
-const OSM_TILE_IMAGES = Array.from({ length: 20 }, (_, index) => {
+const TILE_IMAGES = Array.from({ length: 20 }, (_, index) => {
   const column = index % 5;
   const row = Math.floor(index / 5);
   const zoom = 15;
@@ -36,28 +33,18 @@ const OSM_TILE_IMAGES = Array.from({ length: 20 }, (_, index) => {
   const tileY = Math.floor(centerY) + row - 2;
   return {
     key: index,
-    href: `https://tile.openstreetmap.org/${zoom}/${tileX}/${tileY}.png`,
+    href: `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${tileY}/${tileX}`,
     x: (tileX - centerX) * 256 + 500,
     y: (tileY - centerY) * 256 + 320,
   };
 });
 
 export function PlotMap({
-  plots,
-  statusLabels,
-  ariaLabel,
-  onSelect,
-  selectedId = null,
-  activeStatus = "all",
-  controlsLabels = { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view", zoomLevel: "Zoom level", group: "Map zoom controls", attribution: "OpenStreetMap contributors", demoOverlay: "Demo plot overlays — not official parcel boundaries" },
+  plots, statusLabels, ariaLabel, onSelect, selectedId = null, activeStatus = "all",
+  controlsLabels = { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view", zoomLevel: "Zoom level", group: "Map zoom controls", attribution: "Esri, Maxar, Earthstar Geographics", demoOverlay: "Illustrative demo parcels — not official boundaries" },
 }: PlotMapProps) {
   const interactive = Boolean(onSelect);
-  const initialView: { x: number; y: number; width: number; height: number } = {
-    x: 0,
-    y: 0,
-    width: MAP_VIEWBOX.width,
-    height: MAP_VIEWBOX.height,
-  };
+  const initialView = { x: 0, y: 0, width: MAP_VIEWBOX.width, height: MAP_VIEWBOX.height };
   const [view, setView] = useState(initialView);
   const zoomPercent = Math.round((MAP_VIEWBOX.width / view.width) * 100);
   const dragRef = useRef<{ pointerId: number; x: number; y: number; viewX: number; viewY: number; moved: boolean } | null>(null);
@@ -68,30 +55,23 @@ export function PlotMap({
       const width = Math.min(MAP_VIEWBOX.width, Math.max(180, current.width * factor));
       const height = width * (MAP_VIEWBOX.height / MAP_VIEWBOX.width);
       const ratio = width / current.width;
-      const x = anchorX - (anchorX - current.x) * ratio;
-      const y = anchorY - (anchorY - current.y) * ratio;
       return {
-        x: Math.max(0, Math.min(MAP_VIEWBOX.width - width, x)),
-        y: Math.max(0, Math.min(MAP_VIEWBOX.height - height, y)),
-        width,
-        height,
+        x: Math.max(0, Math.min(MAP_VIEWBOX.width - width, anchorX - (anchorX - current.x) * ratio)),
+        y: Math.max(0, Math.min(MAP_VIEWBOX.height - height, anchorY - (anchorY - current.y) * ratio)),
+        width, height,
       };
     });
   }
 
   function handleDoubleClick(event: ReactMouseEvent<SVGSVGElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
-    const pointX = view.x + ((event.clientX - bounds.left) / bounds.width) * view.width;
-    const pointY = view.y + ((event.clientY - bounds.top) / bounds.height) * view.height;
-    zoom(0.8, pointX, pointY);
+    zoom(0.8, view.x + ((event.clientX - bounds.left) / bounds.width) * view.width, view.y + ((event.clientY - bounds.top) / bounds.height) * view.height);
   }
 
   function handleWheel(event: WheelEvent<SVGSVGElement>) {
     event.preventDefault();
     const bounds = event.currentTarget.getBoundingClientRect();
-    const pointX = view.x + ((event.clientX - bounds.left) / bounds.width) * view.width;
-    const pointY = view.y + ((event.clientY - bounds.top) / bounds.height) * view.height;
-    zoom(event.deltaY < 0 ? 0.88 : 1.14, pointX, pointY);
+    zoom(event.deltaY < 0 ? 0.88 : 1.14, view.x + ((event.clientX - bounds.left) / bounds.width) * view.width, view.y + ((event.clientY - bounds.top) / bounds.height) * view.height);
   }
 
   function handlePointerDown(event: PointerEvent<SVGSVGElement>) {
@@ -105,8 +85,7 @@ export function PlotMap({
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
     const bounds = event.currentTarget.getBoundingClientRect();
-    const pixelDistance = Math.hypot(event.clientX - drag.x, event.clientY - drag.y);
-    if (pixelDistance > 5) drag.moved = true;
+    if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 5) drag.moved = true;
     if (!drag.moved) return;
     const dx = ((event.clientX - drag.x) / bounds.width) * view.width;
     const dy = ((event.clientY - drag.y) / bounds.height) * view.height;
@@ -126,129 +105,75 @@ export function PlotMap({
 
   return (
     <div className="relative">
-      <div className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-xl border border-ink/15 bg-white/95 shadow-sm backdrop-blur" dir="ltr" role="group" aria-label={controlsLabels.group}>
-        <button type="button" aria-label={controlsLabels.zoomIn} title={controlsLabels.zoomIn} onClick={() => zoom(0.8)} className="grid size-10 place-items-center text-xl font-semibold hover:bg-stone focus-visible:z-10">+</button>
-        <div className="h-px bg-ink/10" />
-        <button type="button" aria-label={controlsLabels.zoomOut} title={controlsLabels.zoomOut} onClick={() => zoom(1.25)} className="grid size-10 place-items-center text-xl font-semibold hover:bg-stone focus-visible:z-10">−</button>
-        <div className="h-px bg-ink/10" />
-        <output className="px-2 py-1 text-center text-[10px] font-semibold tabular-nums text-ink-soft" aria-live="polite" aria-label={`${controlsLabels.zoomLevel}: ${zoomPercent}%`}>{zoomPercent}%</output>
-        <div className="h-px bg-ink/10" />
-        <button type="button" aria-label={controlsLabels.reset} title={controlsLabels.reset} onClick={() => setView(initialView)} className="grid size-10 place-items-center text-xs font-semibold hover:bg-stone focus-visible:z-10">↺</button>
+      <div className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-xl border border-white/70 bg-white/95 shadow-lg backdrop-blur" dir="ltr" role="group" aria-label={controlsLabels.group}>
+        <button type="button" aria-label={controlsLabels.zoomIn} title={controlsLabels.zoomIn} onClick={() => zoom(0.8)} className="grid size-10 place-items-center text-xl font-semibold text-slate-700 hover:bg-slate-100">+</button>
+        <div className="h-px bg-slate-200" />
+        <button type="button" aria-label={controlsLabels.zoomOut} title={controlsLabels.zoomOut} onClick={() => zoom(1.25)} className="grid size-10 place-items-center text-xl font-semibold text-slate-700 hover:bg-slate-100">−</button>
+        <div className="h-px bg-slate-200" />
+        <output className="px-2 py-1 text-center text-[10px] font-semibold tabular-nums text-slate-500" aria-live="polite" aria-label={`${controlsLabels.zoomLevel}: ${zoomPercent}%`}>{zoomPercent}%</output>
+        <div className="h-px bg-slate-200" />
+        <button type="button" aria-label={controlsLabels.reset} title={controlsLabels.reset} onClick={() => setView(initialView)} className="grid size-10 place-items-center text-xs font-semibold text-slate-700 hover:bg-slate-100">↺</button>
       </div>
-    <svg
-      viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
-      className="h-auto w-full cursor-grab touch-none select-none active:cursor-grabbing"
-      onWheel={handleWheel}
-      onDoubleClick={handleDoubleClick}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerLeave={handlePointerUp}
-      onPointerCancel={handlePointerUp}
-      role={interactive ? "group" : "img"}
-      aria-label={ariaLabel}
-      aria-roledescription="interactive plot map"
-      // Map geometry is the same in both languages; keep it left-to-right.
-      direction="ltr"
-    >
-      <defs>
-        {/* Pattern overlays so status is not communicated by color alone */}
-        <pattern id="pat-sold" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(255,255,255,.35)" strokeWidth="4" />
-        </pattern>
-        <pattern id="pat-reserved" width="14" height="14" patternUnits="userSpaceOnUse">
-          <circle cx="7" cy="7" r="2.2" fill="rgba(255,255,255,.4)" />
-        </pattern>
-      </defs>
-
-      {/* Neutral fallback background remains visible while map tiles load or if a tile is unavailable. */}
-      <rect x="0" y="0" width="1000" height="640" fill="#e8eee8" />
-      {/* OpenStreetMap basemap centered on Al Riyadh Plan, Jeddah.
-          Demo plots remain illustrative overlays and are not surveyed parcel boundaries. */}
-      {OSM_TILE_IMAGES.map((tile) => (
-        <image
-          key={tile.key}
-          href={tile.href}
-          x={tile.x}
-          y={tile.y}
-          width="256"
-          height="256"
-          preserveAspectRatio="none"
-        />
-      ))}
-      <rect x="0" y="0" width="1000" height="640" rx="18" fill="none" stroke="rgba(40,55,45,.22)" strokeWidth="2" pointerEvents="none" />
-
-      {plots.map((p) => {
-        const dimmed = activeStatus !== "all" && p.status !== activeStatus;
-        const selected = p.id === selectedId;
-        const { x, y, w, h } = p.shape;
-        const select = () => onSelect?.(p.id);
-        const onKey = (e: KeyboardEvent<SVGGElement>) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            select();
-          }
-        };
-        const canInteract = interactive && !dimmed;
-
-        return (
-          <g
-            key={p.id}
-            className="plot-shape"
-            opacity={dimmed ? 0.18 : 1}
-            role={interactive ? "button" : undefined}
-            tabIndex={canInteract ? 0 : undefined}
-            aria-label={interactive ? `${p.label}, ${statusLabels[p.status]}` : undefined}
-            aria-pressed={interactive ? selected : undefined}
-            aria-disabled={interactive && dimmed ? true : undefined}
-            onClick={canInteract ? () => {
-              if (suppressClickRef.current) {
-                suppressClickRef.current = false;
-                return;
-              }
-              select();
-            } : undefined}
-            onKeyDown={canInteract ? onKey : undefined}
-            style={{ cursor: canInteract ? "pointer" : "default" }}
-          >
-            <rect x={x} y={y} width={w} height={h} rx="6" fill={fillVar[p.status]} />
-            {p.status === "sold" && <rect x={x} y={y} width={w} height={h} rx="6" fill="url(#pat-sold)" />}
-            {p.status === "reserved" && <rect x={x} y={y} width={w} height={h} rx="6" fill="url(#pat-reserved)" />}
-            <rect
-              className="plot-outline"
-              x={x}
-              y={y}
-              width={w}
-              height={h}
-              rx="6"
-              fill="none"
-              stroke={selected ? "var(--color-ink)" : "rgba(255,255,255,.55)"}
-              strokeWidth={selected ? 6 : 2.5}
-            />
-            <text
-              x={x + w / 2}
-              y={y + h / 2}
-              textAnchor="middle"
-              dominantBaseline="central"
-              fontSize="21"
-              fontWeight="600"
-              fill="#fff"
-              stroke="rgba(0,0,0,.38)"
-              strokeWidth="1.5"
-              paintOrder="stroke"
-              style={{ pointerEvents: "none" }}
-            >
-              {p.label}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-      <p className="px-2 pb-1 pt-2 text-end text-[10px] text-ink-soft" dir="ltr">
-        © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">{controlsLabels.attribution}</a>
-        <span className="mx-1">·</span>
+      <svg
+        viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}
+        className="h-auto w-full cursor-grab touch-none select-none active:cursor-grabbing"
+        onWheel={handleWheel} onDoubleClick={handleDoubleClick} onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerLeave={handlePointerUp} onPointerCancel={handlePointerUp}
+        role={interactive ? "group" : "img"} aria-label={ariaLabel} aria-roledescription="interactive plot map" direction="ltr"
+      >
+        <defs>
+          <pattern id="satellite-tint" width="100%" height="100%"><rect width="100%" height="100%" fill="rgba(30,55,42,.10)" /></pattern>
+          <filter id="parcel-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#102b36" floodOpacity=".45" /></filter>
+          <pattern id="selected-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,255,255,.34)" strokeWidth="3" /></pattern>
+        </defs>
+        <rect x="0" y="0" width="1000" height="640" fill="#b9c5b5" />
+        {TILE_IMAGES.map((tile) => <image key={tile.key} href={tile.href} x={tile.x} y={tile.y} width="256" height="256" preserveAspectRatio="none" />)}
+        <rect x="0" y="0" width="1000" height="640" fill="rgba(20,38,34,.12)" pointerEvents="none" />
+        <g transform="rotate(-17 500 320)">
+          <path d="M35 213 L965 213" stroke="#d5c9b3" strokeWidth="25" strokeLinecap="round" opacity=".95" />
+          <path d="M35 213 L965 213" stroke="#f6f1e8" strokeWidth="2.5" strokeDasharray="12 10" opacity=".8" />
+          <path d="M35 363 L965 363" stroke="#d5c9b3" strokeWidth="25" strokeLinecap="round" opacity=".95" />
+          <path d="M35 363 L965 363" stroke="#f6f1e8" strokeWidth="2.5" strokeDasharray="12 10" opacity=".8" />
+          <path d="M245 92 L245 555" stroke="#d5c9b3" strokeWidth="22" strokeLinecap="round" opacity=".95" />
+          <path d="M245 92 L245 555" stroke="#f6f1e8" strokeWidth="2" strokeDasharray="10 9" opacity=".8" />
+          <path d="M760 92 L760 555" stroke="#d5c9b3" strokeWidth="22" strokeLinecap="round" opacity=".95" />
+          <path d="M760 92 L760 555" stroke="#f6f1e8" strokeWidth="2" strokeDasharray="10 9" opacity=".8" />
+        </g>
+        {plots.map((plot) => {
+          const dimmed = activeStatus !== "all" && plot.status !== activeStatus;
+          const selected = plot.id === selectedId;
+          const { x, y, w, h } = plot.shape;
+          const points = `${x + 5},${y} ${x + w},${y + 3} ${x + w - 5},${y + h} ${x},${y + h - 3}`;
+          const select = () => onSelect?.(plot.id);
+          const onKey = (event: KeyboardEvent<SVGGElement>) => {
+            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(); }
+          };
+          const canInteract = interactive && !dimmed;
+          return (
+            <g key={plot.id} opacity={dimmed ? 0.16 : 1} role={interactive ? "button" : undefined} tabIndex={canInteract ? 0 : undefined}
+              aria-label={interactive ? `${plot.label}, ${statusLabels[plot.status]}` : undefined}
+              aria-pressed={interactive ? selected : undefined} aria-disabled={interactive && dimmed ? true : undefined}
+              onClick={canInteract ? () => { if (suppressClickRef.current) { suppressClickRef.current = false; return; } select(); } : undefined}
+              onKeyDown={canInteract ? onKey : undefined} style={{ cursor: canInteract ? "pointer" : "default" }}>
+              <polygon points={points} fill={selected ? "#d9363e" : fillVar[plot.status]} fillOpacity={selected ? 1 : .88}
+                stroke={selected ? "#fff" : "rgba(255,255,255,.9)"} strokeWidth={selected ? 4 : 1.8}
+                filter="url(#parcel-shadow)" />
+              {selected && <polygon points={points} fill="url(#selected-hatch)" />}
+              <text x={x + w / 2} y={y + h / 2} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="700"
+                fill="#fff" stroke="rgba(15,35,48,.7)" strokeWidth="2" paintOrder="stroke" style={{ pointerEvents: "none" }}>{plot.label}</text>
+            </g>
+          );
+        })}
+        <g transform="translate(22 22)">
+          <rect width="154" height="34" rx="17" fill="rgba(12,34,39,.78)" stroke="rgba(255,255,255,.3)" />
+          <circle cx="17" cy="17" r="5" fill="#7bb8dd" />
+          <text x="30" y="21" fill="#fff" fontSize="12" fontWeight="600">DEMO MASTERPLAN</text>
+        </g>
+      </svg>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-3 py-2 text-[10px] text-slate-500" dir="ltr">
+        <span>Imagery © Esri, Maxar, Earthstar Geographics</span>
         <span>{controlsLabels.demoOverlay}</span>
-      </p>
+      </div>
     </div>
   );
 }
