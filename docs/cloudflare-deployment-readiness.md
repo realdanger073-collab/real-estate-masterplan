@@ -1,19 +1,21 @@
-# Cloudflare deployment readiness
+# Cloudflare preview deployment readiness
 
 ## Current state
 
 - OpenNext Cloudflare build: verified in GitHub Actions.
 - Local Wrangler Worker smoke test: verified.
-- No Worker has been deployed from this repository.
-- The connected Cloudflare account currently has no Workers scripts, no configured `workers.dev` subdomain, and no zones/domains attached.
+- Cloudflare account workers.dev subdomain is active: `realdanger073.workers.dev`.
+- No Awaed Worker has been deployed yet.
 - Existing hosting is unchanged.
-- Supabase production credentials and the canonical production site URL must be configured before deployment.
+- The account has no custom DNS zones attached, so this is a temporary preview only.
 
-## One-time Cloudflare dashboard setup
+## Preview URL
 
-The Cloudflare API confirms that the account has not initialized a `workers.dev` subdomain yet. Sign in to the connected Cloudflare account and open **Workers & Pages** once; Cloudflare creates the account subdomain during this first-time setup. Then confirm the subdomain is visible in Workers & Pages. This does not deploy the Awaed application.
+The configured Worker name and workers.dev subdomain produce:
 
-The account currently has no DNS zones attached. A custom domain therefore cannot be connected until the owner adds the domain to Cloudflare and completes its DNS/nameserver setup. A `workers.dev` preview domain can be used first after the subdomain is initialized.
+`https://awaed-real-estate.realdanger073.workers.dev`
+
+This URL will become available after the manually triggered preview deployment succeeds.
 
 ## Required GitHub repository secrets
 
@@ -21,29 +23,33 @@ Add these under **Settings → Secrets and variables → Actions → New reposit
 
 | Secret | Purpose |
 | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare API token with permission to edit Workers Scripts for the target account |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
-| `NEXT_PUBLIC_SUPABASE_URL` | Production Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase publishable/anon key (never the service-role key) |
-| `NEXT_PUBLIC_SITE_URL` | Canonical production origin, HTTPS only, e.g. `https://example.com` |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API token scoped to this account with **Workers Scripts: Edit** permission |
+| `NEXT_PUBLIC_SUPABASE_URL` | Existing Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase publishable/anon key; never use the service-role key |
+
+The Cloudflare account ID and preview site URL are already configured in the workflow; they do not need to be entered as secrets.
 
 Do not place secret values in source code, issues, or chat messages.
 
-## Deployment gate
+## Preview deployment gate
 
-The workflow `.github/workflows/deploy-cloudflare.yml` is manual-only. It requires the operator to choose **yes** for `confirm_deployment`; choosing **no** performs no deployment. It also uses the GitHub environment `cloudflare-production` so environment protection/reviewer approval can be enabled in repository settings.
+The workflow `.github/workflows/deploy-cloudflare.yml` is manual-only and uses the GitHub environment `cloudflare-preview`. It requires choosing **yes** for `confirm_preview_deployment`; choosing **no** performs no deployment.
 
-## Before first production deployment
+To run it after adding the secrets:
+1. Open the repository's **Actions** tab.
+2. Select **Deploy Awaed preview to Cloudflare**.
+3. Choose **Run workflow** on branch `maintenance/admin-config-hardening`.
+4. Choose **yes** for the confirmation input.
 
-1. Confirm the canonical domain and DNS plan.
-2. Confirm the Supabase project URL and publishable key; apply the pending Supabase migrations and verify Storage policies.
-3. Add the repository secrets above.
-4. Configure environment protection for `cloudflare-production`.
-5. Run the manual deployment workflow only after explicit owner approval.
-6. Test the deployed Worker, admin sign-in, CRUD, image upload/delete, inquiries, Arabic/English pages, and sitemap.
-7. Keep the existing host available until the Cloudflare deployment passes acceptance testing.
+## Before production migration
+
+1. Confirm the permanent company domain and DNS plan.
+2. Apply pending Supabase migrations and verify Storage policies.
+3. Test preview admin sign-in, CRUD, image upload/delete, inquiries, Arabic/English routes, and sitemap.
+4. Configure the permanent domain and production environment separately.
+5. Keep existing hosting available until acceptance testing passes.
 
 ## Notes
 
-- Cloudflare account connection is available to this workspace, but no Worker script existed in the account at the time this checklist was prepared.
-- The deployment workflow has not been run.
+- No production deployment is configured or scheduled.
+- The preview workflow does not disable or alter the current host.
