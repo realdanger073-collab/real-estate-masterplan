@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/supabase/admin";
 import { AdminSubmitButton, ConfirmSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
 import { ConfirmPublishCheckbox } from "@/components/ConfirmPublishCheckbox";
-import { bulkUpdateInquiryStatus, createPlot, deletePlot, signOut, updateInquiryStatus, updatePlot } from "./actions";
+import { bulkUpdateInquiryStatus, createOffer, createPlot, createService, deleteOffer, deletePlot, deleteService, signOut, updateInquiryStatus, updateOffer, updatePlot, updateService } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +21,8 @@ type PlotRow = {
   cover_image_url: string | null;
   gallery_images: string[];
 };
+type ServiceRow = { id: string; title: string; description: string; sort_order: number; is_published: boolean };
+type OfferRow = { id: string; title: string; description: string; image_url: string | null; starts_at: string | null; ends_at: string | null; is_published: boolean };
 type AuditRow = {
   id: number;
   table_name: "plots" | "inquiries";
@@ -57,14 +59,18 @@ export default async function AdminDashboard({
   const selectedInquiryStatus: string = validInquiryStatuses.includes(inquiry_status ?? "")
     ? (inquiry_status ?? "all")
     : "all";
-  const [{ data: plotsData, error: plotsError }, { data: inquiriesData, error: inquiriesError }, { data: auditData, error: auditError }] = await Promise.all([
+  const [{ data: plotsData, error: plotsError }, { data: inquiriesData, error: inquiriesError }, { data: auditData, error: auditError }, { data: servicesData, error: servicesError }, { data: offersData, error: offersError }] = await Promise.all([
     supabase.from("plots").select("id,plot_number,block_number,area_m2,price,status,is_demo,is_published,title,description,location_label,google_maps_url,cover_image_url,gallery_images").order("block_number").order("plot_number"),
     supabase.from("inquiries").select("id,name,email,phone,message,status,created_at").order("created_at", { ascending: false }).limit(100),
     supabase.from("admin_audit_logs").select("id,table_name,record_id,changed_fields,created_at").order("created_at", { ascending: false }).limit(30),
+    supabase.from("services").select("id,title,description,sort_order,is_published").order("sort_order").order("created_at", { ascending: false }),
+    supabase.from("offers").select("id,title,description,image_url,starts_at,ends_at,is_published").order("created_at", { ascending: false }),
   ]);
   const plots = (plotsData ?? []) as PlotRow[];
   const inquiries = (inquiriesData ?? []) as InquiryRow[];
   const auditLogs = (auditData ?? []) as AuditRow[];
+  const services = (servicesData ?? []) as ServiceRow[];
+  const offers = (offersData ?? []) as OfferRow[];
   const visiblePlots = plots.filter((plot) =>
     (selectedPlotStatus === "all" || plot.status === selectedPlotStatus) &&
     (!plotQuery ||
@@ -124,9 +130,9 @@ export default async function AdminDashboard({
         <form action={signOut}><button className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:bg-stone">تسجيل الخروج</button></form>
       </header>
 
-      {(plotsError || inquiriesError || auditError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
+      {(plotsError || inquiriesError || auditError || servicesError || offersError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
 
-      <nav aria-label="التنقل السريع في لوحة الإدارة" className="mt-6 flex flex-wrap gap-3 text-sm"><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#plots">قطع الأراضي</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#inquiries">الاستفسارات</a></nav>
+      <nav aria-label="التنقل السريع في لوحة الإدارة" className="mt-6 flex flex-wrap gap-3 text-sm"><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#plots">قطع الأراضي</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#services">الخدمات</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#offers">العروض</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#inquiries">الاستفسارات</a></nav>
       <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="ملخص المشروع">
         <article className="rounded-2xl border border-ink/10 bg-white p-5">
           <p className="text-sm text-ink-soft">استفسارات جديدة (ضمن آخر 100)</p>
@@ -225,6 +231,54 @@ export default async function AdminDashboard({
           {visiblePlots.length === 0 && <div className="rounded-xl border border-dashed border-ink/20 p-6 text-center text-sm text-ink-soft"><p>{plots.length === 0 ? "لا توجد قطع في قاعدة البيانات حتى الآن." : "لا توجد قطع تطابق البحث."}</p>{plots.length === 0 && <a href="#add-plot" className="mt-3 inline-block rounded-lg bg-ink px-4 py-2 font-semibold text-white">إضافة أول قطعة</a>}</div>}
         </div>
         {visiblePlots.length > pageSize && <nav aria-label="صفحات قطع الأراضي" className="mt-4 flex items-center justify-between gap-3 text-sm"><span className="text-ink-soft">صفحة {currentPlotPage} من {plotPageCount}</span><div className="flex gap-2"><a aria-disabled={currentPlotPage === 1} className={`rounded-lg border px-3 py-2 ${currentPlotPage === 1 ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("plots", Math.max(1, currentPlotPage - 1))}>السابق</a><a aria-disabled={currentPlotPage === plotPageCount} className={`rounded-lg border px-3 py-2 ${currentPlotPage === plotPageCount ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("plots", Math.min(plotPageCount, currentPlotPage + 1))}>التالي</a></div></nav>}
+      </section>
+
+      <section id="services" className="mt-10" aria-labelledby="services-heading">
+        <div className="flex flex-wrap items-end justify-between gap-2"><h2 id="services-heading" className="text-xl font-bold">إدارة الخدمات</h2><p className="text-sm text-ink-soft">{services.length} خدمة</p></div>
+        <form action={createService} className="mt-4 grid gap-3 rounded-2xl border border-ink/10 bg-white p-5 sm:grid-cols-2">
+          <label className="text-sm">اسم الخدمة<input name="title" minLength={3} maxLength={160} required className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">ترتيب العرض<input name="sort_order" type="number" min="0" max="100000" defaultValue="0" className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm sm:col-span-2">وصف الخدمة<textarea name="description" minLength={10} maxLength={4000} rows={3} required className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_published"/> نشر الخدمة</label>
+          <AdminSubmitButton label="إضافة الخدمة" pendingLabel="جارٍ الإضافة…" className="rounded-lg bg-ink px-4 py-2 font-semibold text-white"/>
+        </form>
+        <div className="mt-4 space-y-3">{services.map((service)=><article key={service.id} className="rounded-2xl border border-ink/10 bg-white p-4">
+          <form action={updateService} className="grid gap-3 sm:grid-cols-2">
+            <input type="hidden" name="id" value={service.id}/>
+            <label className="text-xs text-ink-soft">اسم الخدمة<input name="title" required minLength={3} maxLength={160} defaultValue={service.title} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2 text-sm text-ink"/></label>
+            <label className="text-xs text-ink-soft">ترتيب العرض<input name="sort_order" type="number" min="0" max="100000" defaultValue={service.sort_order} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2 text-sm text-ink"/></label>
+            <label className="text-xs text-ink-soft sm:col-span-2">وصف الخدمة<textarea name="description" required minLength={10} maxLength={4000} rows={3} defaultValue={service.description} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2 text-sm text-ink"/></label>
+            <label className="flex items-center gap-2 text-xs"><input type="checkbox" name="is_published" defaultChecked={service.is_published}/> منشورة للعامة</label>
+            <div className="flex flex-wrap gap-3"><AdminSubmitButton label="حفظ التعديلات" pendingLabel="جارٍ الحفظ…" className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white"/></div>
+          </form>
+          <form action={deleteService} className="mt-2"><input type="hidden" name="id" value={service.id}/><ConfirmSubmitButton label="حذف الخدمة" confirmation="هل تريد حذف هذه الخدمة؟" className="text-xs font-semibold text-red-700 hover:underline"/></form>
+        </article>)}{services.length===0&&<p className="rounded-xl border border-dashed border-ink/20 p-5 text-sm text-ink-soft">لم تتم إضافة خدمات إلى نظام الإدارة بعد.</p>}</div>
+      </section>
+
+      <section id="offers" className="mt-10" aria-labelledby="offers-heading">
+        <div className="flex flex-wrap items-end justify-between gap-2"><h2 id="offers-heading" className="text-xl font-bold">إدارة العروض العقارية</h2><p className="text-sm text-ink-soft">{offers.length} عرض</p></div>
+        <form action={createOffer} className="mt-4 grid gap-3 rounded-2xl border border-ink/10 bg-white p-5 sm:grid-cols-2">
+          <label className="text-sm">عنوان العرض<input name="title" minLength={3} maxLength={160} required className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">رابط صورة العرض<input name="image_url" type="url" placeholder="https://..." className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">بداية العرض<input name="starts_at" type="date" className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">نهاية العرض<input name="ends_at" type="date" className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm sm:col-span-2">تفاصيل العرض<textarea name="description" minLength={10} maxLength={4000} rows={3} required className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_published"/> نشر العرض</label>
+          <AdminSubmitButton label="إضافة العرض" pendingLabel="جارٍ الإضافة…" className="rounded-lg bg-ink px-4 py-2 font-semibold text-white"/>
+        </form>
+        <div className="mt-4 space-y-3">{offers.map((offer)=><article key={offer.id} className="rounded-2xl border border-ink/10 bg-white p-4">
+          <form action={updateOffer} className="grid gap-3 sm:grid-cols-2">
+            <input type="hidden" name="id" value={offer.id}/>
+            <label className="text-xs text-ink-soft">عنوان العرض<input name="title" required minLength={3} maxLength={160} defaultValue={offer.title} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2 text-sm text-ink"/></label>
+            <label className="text-xs text-ink-soft">رابط الصورة<input name="image_url" type="url" defaultValue={offer.image_url??""} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2 text-sm text-ink"/></label>
+            <label className="text-xs text-ink-soft">بداية العرض<input name="starts_at" type="date" defaultValue={offer.starts_at??""} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2 text-sm text-ink"/></label>
+            <label className="text-xs text-ink-soft">نهاية العرض<input name="ends_at" type="date" defaultValue={offer.ends_at??""} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2 text-sm text-ink"/></label>
+            <label className="text-xs text-ink-soft sm:col-span-2">تفاصيل العرض<textarea name="description" required minLength={10} maxLength={4000} rows={3} defaultValue={offer.description} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2 text-sm text-ink"/></label>
+            <label className="flex items-center gap-2 text-xs"><input type="checkbox" name="is_published" defaultChecked={offer.is_published}/> منشور للعامة</label>
+            <AdminSubmitButton label="حفظ التعديلات" pendingLabel="جارٍ الحفظ…" className="rounded-lg bg-sea px-3 py-2 text-sm font-semibold text-white"/>
+          </form>
+          <form action={deleteOffer} className="mt-2"><input type="hidden" name="id" value={offer.id}/><ConfirmSubmitButton label="حذف العرض" confirmation="هل تريد حذف هذا العرض؟" className="text-xs font-semibold text-red-700 hover:underline"/></form>
+        </article>)}{offers.length===0&&<p className="rounded-xl border border-dashed border-ink/20 p-5 text-sm text-ink-soft">لم تتم إضافة عروض إلى نظام الإدارة بعد.</p>}</div>
       </section>
 
       <section className="mt-10" aria-labelledby="inquiries-heading">
