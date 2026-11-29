@@ -26,8 +26,12 @@ export async function CompanyServices({locale}:{locale:string}) {
 }
 export function ProjectLocation({locale}:{locale:string}) {
  const ar=locale==="ar";
- return <section className="bg-[#f1f4ef] py-14"><div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-6 px-5 sm:px-8 md:flex-row md:items-center lg:px-12">
- <div><p className="text-xs font-bold tracking-[.18em] text-[#9a7b48]">{ar?"موقع المشروع":"PROJECT LOCATION"}</p><h2 className="mt-3 text-2xl font-bold text-[#173d38]">{ar?"جدة – المملكة العربية السعودية":"Jeddah, Saudi Arabia"}</h2><p className="mt-3 text-sm leading-8 text-[#60736b]">{ar?"بالقرب من مطار الملك عبدالعزيز الدولي وطريق المدينة المنورة، وفق ملف المشروع.":"Near King Abdulaziz International Airport and Madinah Road, according to the supplied project material."}</p><p className="mt-2 font-mono text-xs text-[#60736b]" dir="ltr">21.819451, 39.111345</p></div>
- <a href="https://www.google.com/maps?q=21.819451,39.111345" target="_blank" rel="noreferrer" className="rounded-full bg-[#173d38] px-7 py-3 text-center text-sm font-bold text-white">{ar?"افتح الموقع على الخريطة":"Open in Maps"} ↗</a>
+ const contacts=[ "0566874411", "0557511167", "0558279992" ];
+ return <section className="bg-[#f1f4ef] py-14"><div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+ <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+  <div><p className="text-xs font-bold tracking-[.18em] text-[#9a7b48]">{ar?"موقع المشروع":"PROJECT LOCATION"}</p><h2 className="mt-3 text-2xl font-bold text-[#173d38]">{ar?"الدوحة هيلز – شمال مدينة جدة":"Doha Hills — North Jeddah"}</h2><p className="mt-3 max-w-2xl text-sm leading-8 text-[#60736b]">{ar?"وفق الإعلان التعريفي المرفق، يقع المشروع في شمال مدينة جدة. تواصل مع فريق المبيعات لمعرفة الموقع التفصيلي والقطع المتاحة.":"The supplied project flyer identifies the development as being in North Jeddah. Contact the sales team for the precise location and current plot availability."}</p></div>
+  <div className="rounded-2xl border border-[#dce4dc] bg-white p-5"><p className="text-sm font-bold text-[#173d38]">{ar?"أرقام التواصل":"Sales contacts"}</p><div className="mt-3 flex flex-col gap-2" dir="ltr">{contacts.map(phone=><a key={phone} href={`tel:${phone}`} className="text-lg font-semibold tracking-wide text-[#173d38] hover:text-[#9a7b48]">{phone}</a>)}</div></div>
+ </div>
+ <div className="mt-6 flex flex-wrap gap-3 text-xs text-[#71817b]"><span className="rounded-full border border-[#dce4dc] bg-white px-4 py-2">{ar?"ترخيص الإعلان: 6201080993":"Ad license: 6201080993"}</span><span className="rounded-full border border-[#dce4dc] bg-white px-4 py-2">{ar?"رخصة فال: 1200049021":"FAL license: 1200049021"}</span></div>
  </div></section>;
 }
