@@ -133,7 +133,32 @@ export default async function AdminDashboard({
         <form action={signOut}><button className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:bg-stone">تسجيل الخروج</button></form>
       </header>
 
-      {(plotsError || inquiriesError || auditError || servicesError || offersError || siteProfileError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
+      {(() => {
+        const failedQueries = [
+          ["قطع الأراضي", plotsError],
+          ["الاستفسارات", inquiriesError],
+          ["سجل التغييرات", auditError],
+          ["الخدمات", servicesError],
+          ["العروض", offersError],
+          ["بيانات الموقع", siteProfileError],
+        ].filter((entry): entry is [string, NonNullable<typeof entry[1]>] => Boolean(entry[1]));
+        if (failedQueries.length === 0) return null;
+        return (
+          <section role="alert" aria-live="polite" className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+            <h2 className="font-bold">تعذر تحميل بعض بيانات لوحة الإدارة</h2>
+            <p className="mt-1">تم تحميل بقية الأقسام بشكل مستقل. الأقسام التي تحتاج إلى مراجعة:</p>
+            <ul className="mt-3 space-y-2">
+              {failedQueries.map(([label, error]) => (
+                <li key={label} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/70 px-3 py-2">
+                  <span className="font-semibold">{label}</span>
+                  <span className="font-mono text-xs" dir="ltr">{error.code || "QUERY_ERROR"}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs leading-6">راجع صلاحيات Supabase وسياسات RLS والجداول المذكورة. لا تعرض تفاصيل قاعدة البيانات الحساسة للزوار.</p>
+          </section>
+        );
+      })()}
 
       <nav aria-label="التنقل السريع في لوحة الإدارة" className="sticky top-0 z-20 -mx-4 mt-6 flex gap-2 overflow-x-auto border-y border-ink/10 bg-paper/95 px-4 py-3 text-sm shadow-sm backdrop-blur sm:static sm:mx-0 sm:flex-wrap sm:overflow-visible sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:shadow-none"><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#add-plot">+ إضافة قطعة</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#plots">قطع الأراضي</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#site-profile">بيانات الموقع</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#services">الخدمات</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#offers">العروض</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#inquiries">الاستفسارات</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#audit">سجل التغييرات</a></nav>
       <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="ملخص المشروع">
