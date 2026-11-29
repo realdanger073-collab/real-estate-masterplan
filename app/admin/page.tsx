@@ -135,7 +135,7 @@ export default async function AdminDashboard({
 
       {(plotsError || inquiriesError || auditError || servicesError || offersError || siteProfileError) && <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">تعذر تحميل بعض البيانات. تأكد من تنفيذ ملف قاعدة البيانات وضبط سياسات Supabase.</p>}
 
-      <nav aria-label="التنقل السريع في لوحة الإدارة" className="mt-6 flex flex-wrap gap-3 text-sm"><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#plots">قطع الأراضي</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#site-profile">بيانات الموقع</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#services">الخدمات</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#offers">العروض</a><a className="rounded-lg border border-ink/20 px-3 py-2 hover:bg-white" href="#inquiries">الاستفسارات</a></nav>
+      <nav aria-label="التنقل السريع في لوحة الإدارة" className="sticky top-0 z-20 -mx-4 mt-6 flex gap-2 overflow-x-auto border-y border-ink/10 bg-paper/95 px-4 py-3 text-sm shadow-sm backdrop-blur sm:static sm:mx-0 sm:flex-wrap sm:overflow-visible sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:shadow-none"><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#add-plot">+ إضافة قطعة</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#plots">قطع الأراضي</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#site-profile">بيانات الموقع</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#services">الخدمات</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#offers">العروض</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#inquiries">الاستفسارات</a><a className="shrink-0 rounded-lg border border-ink/20 bg-white px-3 py-2 font-medium hover:bg-stone" href="#audit">سجل التغييرات</a></nav>
       <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="ملخص المشروع">
         <article className="rounded-2xl border border-ink/10 bg-white p-5">
           <p className="text-sm text-ink-soft">استفسارات جديدة (ضمن آخر 100)</p>
@@ -157,7 +157,7 @@ export default async function AdminDashboard({
         ))}
       </section>
 
-      <section id="add-plot" className="mt-10 rounded-2xl border border-ink/10 bg-white p-5">
+      <section id="add-plot" className="mt-10 scroll-mt-24 rounded-2xl border border-ink/10 bg-white p-5">
         <h2 id="add-plot-heading" className="text-xl font-bold">إضافة قطعة أرض</h2>
         <form action={createPlot} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <input aria-label="رقم القطعة" name="plot_number" maxLength={40} required placeholder="رقم القطعة" className="rounded-lg border border-ink/20 px-3 py-2" />
@@ -369,7 +369,7 @@ export default async function AdminDashboard({
         {visibleInquiries.length > pageSize && <nav aria-label="صفحات الاستفسارات" className="mt-4 flex items-center justify-between gap-3 text-sm"><span className="text-ink-soft">صفحة {currentInquiryPage} من {inquiryPageCount} · آخر 100 استفسار فقط</span><div className="flex gap-2"><a aria-disabled={currentInquiryPage === 1} className={`rounded-lg border px-3 py-2 ${currentInquiryPage === 1 ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("inquiries", Math.max(1, currentInquiryPage - 1))}>السابق</a><a aria-disabled={currentInquiryPage === inquiryPageCount} className={`rounded-lg border px-3 py-2 ${currentInquiryPage === inquiryPageCount ? "pointer-events-none opacity-40" : "hover:bg-stone"}`} href={pageHref("inquiries", Math.min(inquiryPageCount, currentInquiryPage + 1))}>التالي</a></div></nav>}
       </section>
 
-      <section className="mt-10" aria-labelledby="audit-heading">
+      <section id="audit" className="mt-10 scroll-mt-24" aria-labelledby="audit-heading">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 id="audit-heading" className="text-xl font-bold">سجل تغييرات الإدارة</h2>
           <p className="text-sm text-ink-soft">آخر 30 تغييرًا مسجلًا</p>
