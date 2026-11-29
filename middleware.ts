@@ -11,30 +11,38 @@ export async function middleware(req: NextRequest) {
 
   let response = NextResponse.next({ request: req });
 
-  // Refresh Supabase auth cookies when configured. No service-role key is used.
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (url && key) {
-    const supabase = createServerClient(url, key, {
-      cookies: {
-        getAll: () => req.cookies.getAll(),
-        setAll(
-          cookiesToSet: {
-            name: string;
-            value: string;
-            options?: CookieOptions;
-          }[],
-        ) {
-          cookiesToSet.forEach(({ name, value }) => req.cookies.set(name, value));
-          response = NextResponse.next({ request: req });
-          cookiesToSet.forEach(({ name, value, options }) => {
-            if (options) response.cookies.set(name, value, options);
-            else response.cookies.set(name, value);
-          });
-        },
-      },
-    });
-    await supabase.auth.getUser();
+  // Public pages do not need an auth refresh. Keep Supabase middleware work
+  // limited to the admin area so an auth/network issue cannot take down the site.
+  if (isAdminPath) {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (url && key) {
+      try {
+        const supabase = createServerClient(url, key, {
+          cookies: {
+            getAll: () => req.cookies.getAll(),
+            setAll(
+              cookiesToSet: {
+                name: string;
+                value: string;
+                options?: CookieOptions;
+              }[],
+            ) {
+              cookiesToSet.forEach(({ name, value }) => req.cookies.set(name, value));
+              response = NextResponse.next({ request: req });
+              cookiesToSet.forEach(({ name, value, options }) => {
+                if (options) response.cookies.set(name, value, options);
+                else response.cookies.set(name, value);
+              });
+            },
+          },
+        });
+        await supabase.auth.getUser();
+      } catch (error) {
+        // Auth refresh failures must not turn every page into a 500 response.
+        console.error("Supabase middleware auth refresh failed", error);
+      }
+    }
   }
 
   // Admin URLs are deliberately not locale-prefixed.
