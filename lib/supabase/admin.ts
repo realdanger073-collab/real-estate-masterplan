@@ -1,8 +1,8 @@
+import type { User } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { createClient } from "./server";
 
 export async function requireAdmin() {
-  // Avoid an unhandled server exception when deployment variables are missing.
   if (
     !process.env.NEXT_PUBLIC_SUPABASE_URL ||
     !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -10,23 +10,42 @@ export async function requireAdmin() {
     redirect("/admin/login?error=configuration");
   }
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !user) redirect("/admin/login");
-
-  const { data: profile, error } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (error || profile?.role !== "admin") {
-    redirect("/admin/login?error=not-authorized");
+  let supabase: Awaited<ReturnType<typeof createClient>>;
+  try {
+    supabase = await createClient();
+  } catch {
+    redirect("/admin/login?error=connection");
   }
+
+  let user: User | null = null;
+  let authFailed = false;
+  try {
+    const result = await supabase.auth.getUser();
+    user = result.data.user;
+    authFailed = Boolean(result.error);
+  } catch {
+    authFailed = true;
+  }
+
+  if (authFailed) redirect("/admin/login?error=connection");
+  if (!user) redirect("/admin/login");
+
+  let role: string | null = null;
+  let profileFailed = false;
+  try {
+    const { data: profile, error } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+    role = profile?.role ?? null;
+    profileFailed = Boolean(error);
+  } catch {
+    profileFailed = true;
+  }
+
+  if (profileFailed) redirect("/admin/login?error=database");
+  if (role !== "admin") redirect("/admin/login?error=not-authorized");
 
   return { supabase, user };
 }
