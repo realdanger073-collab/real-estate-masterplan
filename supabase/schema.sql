@@ -128,10 +128,9 @@ create policy "Users can read own profile"
 on public.profiles for select to authenticated
 using (id = auth.uid());
 
+-- Profile role assignments are deliberately managed only through trusted
+-- database administration, never through the application API.
 drop policy if exists "Admins can manage profiles" on public.profiles;
-create policy "Admins can manage profiles"
-on public.profiles for all to authenticated
-using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Public can read published plots" on public.plots;
 create policy "Public can read published plots"
