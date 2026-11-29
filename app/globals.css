@@ -60,3 +60,15 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Refined first-visit brand reveal */
+.home-hero-enter {
+  animation: home-hero-reveal 850ms cubic-bezier(.2,.7,.25,1) 900ms both;
+}
+@keyframes home-hero-reveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-enter { animation: none; }
+}
