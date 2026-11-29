@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
 
 type RateLimitResult =
@@ -55,7 +55,7 @@ async function checkRateLimit(policy: RateLimitPolicy): Promise<RateLimitResult>
     return { allowed: false, configured: true, retryAfterSeconds: policy.windowSeconds };
   }
 
-  const digest = createHash("sha256").update(address).digest("hex");
+  const digest = createHmac("sha256", token).update(address).digest("hex");
   const key = "awaed-real-estate:" + policy.scope + "-rate:" + digest;
   const response = await fetch(url, {
     method: "POST",
