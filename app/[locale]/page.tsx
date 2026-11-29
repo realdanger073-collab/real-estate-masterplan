@@ -40,13 +40,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="mx-auto flex min-h-[560px] max-w-[1440px] flex-col justify-end px-5 pb-14 pt-28 sm:min-h-[650px] sm:px-8 sm:pb-20 lg:px-12">
           <p className="mb-5 flex items-center gap-2 text-xs font-semibold tracking-[.2em] text-[#e0c48d]">
             <span className="h-px w-8 bg-[#c6a66b]" />
-            {ar ? "جدة · المملكة العربية السعودية" : "Jeddah · Saudi Arabia"}
+            {ar ? "مشروع الدوحة هيلز · جدة" : "DOHA HILLS · JEDDAH"}
           </p>
           <h1 className="max-w-3xl text-4xl font-bold leading-[1.35] tracking-tight sm:text-5xl lg:text-7xl">
-            {ar ? "عوائد.. حيث تبدأ فرصك العقارية" : "Awaed — where your real estate opportunities begin"}
+            {ar ? "الدوحة هيلز من عوائد" : "Doha Hills by Awaed"}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
-            {ar ? "اكتشف المخطط، تعرّف على المرافق وقطع الأراضي، وتواصل مع فريقنا لمعرفة التفاصيل." : "Explore the masterplan, discover its amenities and land plots, and contact our team for more details."}
+            {ar ? "وجهتك لاكتشاف الأراضي في مشروع الدوحة هيلز. استعرض المخطط وتعرّف على المرافق، وتواصل مع فريق عوائد للاستفسار عن القطع." : "Explore the Doha Hills land masterplan, discover its amenities and contact Awaed to enquire about plots."}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/${locale}/masterplan`} className="rounded-full bg-[#c6a66b] px-7 py-3.5 text-sm font-bold text-[#102c2a] shadow-lg transition hover:bg-[#d8bd8c]">{t.ctaPrimary}</Link>
@@ -61,11 +61,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="bg-[#202321] text-white">
         <div className="mx-auto grid max-w-[1280px] gap-6 px-5 py-14 sm:px-8 lg:grid-cols-[.35fr_1fr] lg:gap-16 lg:px-12 lg:py-20">
-          <p className="text-xs font-bold tracking-[.2em] text-[#c6a66b]">{ar ? "حياك في عوائد" : "WELCOME TO AWAED"}</p>
+          <p className="text-xs font-bold tracking-[.2em] text-[#c6a66b]">{ar ? "مشروعنا المميز" : "FEATURED PROJECT"}</p>
           <div>
-            <h2 className="text-3xl font-bold leading-relaxed sm:text-4xl">{ar ? "مساحة تبدأ منها حكاية جديدة" : "A place to begin your next chapter"}</h2>
+            <h2 className="text-3xl font-bold leading-relaxed sm:text-4xl">{ar ? "الدوحة هيلز.. مشروع الأراضي من عوائد" : "Doha Hills — Awaed’s land project"}</h2>
             <p className="mt-5 max-w-3xl text-sm leading-8 text-white/65 sm:text-base">
-              {ar ? "نقدّم لك نظرة واضحة على المخطط العقاري ومكوناته، من توزيع الأراضي إلى المرافق والخدمات، لتكون خطواتك القادمة مبنية على صورة متكاملة." : "Get a clear view of the masterplan and its components, from land distribution to amenities and services, so your next step starts with a complete picture."}
+              {ar ? "تعرّف على توزيع الأراضي والطرق الداخلية والمرافق الموضحة في مخطط الدوحة هيلز. بيانات القطع والأسعار والتوفر تُعرض بعد اعتمادها من فريق المشروع." : "Explore the land layout, internal roads and facilities shown in the Doha Hills plan. Plot details, prices and availability will be displayed once verified by the project team."}
             </p>
             <Link href={`/${locale}/project`} className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-[#d9bd8a] transition hover:text-white">
               {t.ctaProject}<span aria-hidden="true">←</span>
