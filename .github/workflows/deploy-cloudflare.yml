@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: awaed-cloudflare-production
+  group: awaed-cloudflare-preview
   cancel-in-progress: false
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: 0de214bb0357418d072daff6f039a74f
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-      NEXT_PUBLIC_SITE_URL: https://awaed-real-estate.realdanger073.workers.dev
+      NEXT_PUBLIC_SITE_URL: https://awaed-real-estate-preview.realdanger073.workers.dev
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -59,5 +59,11 @@ jobs:
       - name: Build Cloudflare Worker
         run: npm run build:cloudflare
 
-      - name: Deploy Worker
-        run: npx wrangler deploy
+      - name: Deploy isolated preview Worker
+        run: npx wrangler deploy --env preview
+
+      - name: Bind Supabase runtime secrets to preview
+        shell: bash
+        run: |
+          printf '%s' "$NEXT_PUBLIC_SUPABASE_URL" | npx wrangler secret put NEXT_PUBLIC_SUPABASE_URL --env preview
+          printf '%s' "$NEXT_PUBLIC_SUPABASE_ANON_KEY" | npx wrangler secret put NEXT_PUBLIC_SUPABASE_ANON_KEY --env preview
