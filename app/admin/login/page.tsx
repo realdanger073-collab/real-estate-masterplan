@@ -11,7 +11,9 @@ export default async function AdminLoginPage({
     "missing-fields": "أدخل البريد الإلكتروني وكلمة المرور.",
     "invalid-credentials": "بيانات الدخول غير صحيحة.",
     "not-authorized": "هذا الحساب غير مصرح له بدخول لوحة الإدارة.",
-    configuration: "إعدادات Supabase غير مكتملة في Vercel. أضف NEXT_PUBLIC_SUPABASE_URL و NEXT_PUBLIC_SUPABASE_ANON_KEY ثم أعد النشر.",
+    configuration: "إعدادات الاتصال بقاعدة البيانات غير مكتملة في Cloudflare. راجع متغيرات Supabase ثم أعد النشر.",
+    connection: "تعذر الاتصال بخدمة تسجيل الدخول. تحقق من رابط Supabase ومفتاح Anon في إعدادات Cloudflare.",
+    database: "تعذر قراءة صلاحيات حساب الإدارة. تحقق من جداول وسياسات قاعدة البيانات في Supabase.",
     "rate-limited": "تم تجاوز عدد محاولات الدخول المسموح. انتظر 15 دقيقة ثم حاول مجددًا.",
     "temporarily-unavailable": "خدمة التحقق الأمني غير متاحة حاليًا. حاول لاحقًا.",
   };
