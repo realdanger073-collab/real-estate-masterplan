@@ -1,6 +1,6 @@
 begin;
 
-select plan(15);
+select plan(16);
 
 select ok(
   exists (
@@ -126,6 +126,17 @@ select ok(
       and proconfig @> array['search_path=public']
   ),
   'admin predicate pins its search_path'
+);
+
+
+select ok(
+  exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'project_content'
+      and policyname = 'Public can read public site profile'
+      and cmd = 'SELECT' and qual ilike '%site_profile%'
+  ),
+  'anonymous project content reads are limited to the public site profile'
 );
 
 select * from finish();
