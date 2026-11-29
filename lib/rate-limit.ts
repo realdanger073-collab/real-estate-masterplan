@@ -32,10 +32,16 @@ return { count, ttl }
 `;
 
 function getClientAddress(headerStore: Headers): string | null {
+  // Cloudflare overwrites CF-Connecting-IP at the edge. Prefer it over
+  // generic forwarding headers, which may contain client-supplied values.
+  const cloudflareIp = headerStore.get("cf-connecting-ip")?.trim();
+  if (cloudflareIp && cloudflareIp.length <= 64) return cloudflareIp;
+
+  // Local/alternate trusted reverse-proxy fallback. Do not trust the
+  // left-most X-Forwarded-For value: clients can inject it.
   const realIp = headerStore.get("x-real-ip")?.trim();
-  if (realIp) return realIp;
-  // Trust this fallback only when the deployment proxy overwrites the header.
-  return headerStore.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
+  if (realIp && realIp.length <= 64) return realIp;
+  return null;
 }
 
 async function checkRateLimit(policy: RateLimitPolicy): Promise<RateLimitResult> {
