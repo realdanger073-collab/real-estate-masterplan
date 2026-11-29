@@ -4,12 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       confirm_preview_deployment:
-        description: Type yes to publish the preview Worker to workers.dev
+        description: Confirm publishing the preview Worker to workers.dev
         required: true
-        type: choice
-        options:
-          - no
-          - yes
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,7 +18,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ inputs.confirm_preview_deployment == 'yes' }}
+    if: ${{ inputs.confirm_preview_deployment == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: cloudflare-preview
