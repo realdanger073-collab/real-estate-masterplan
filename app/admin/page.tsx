@@ -141,7 +141,7 @@ export default async function AdminDashboard({
           ["الخدمات", servicesError],
           ["العروض", offersError],
           ["بيانات الموقع", siteProfileError],
-        ].map(([label, error]) => error ? { label, code: error.code || "QUERY_ERROR" } : null)
+        ].map(([label, error]) => error ? { label, code: typeof error === "object" && "code" in error && typeof error.code === "string" ? error.code : "QUERY_ERROR" } : null)
           .filter((item): item is { label: string; code: string } => item !== null);
         if (failedQueries.length === 0) return null;
         return (
