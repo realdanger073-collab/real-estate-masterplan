@@ -6,10 +6,10 @@ import type { Locale } from "./i18n";
  */
 const en = {
   meta: {
-    title: "Awaed | Real Estate Masterplan",
-    description: "Explore the Awaed real estate masterplan and its land layout and amenities.",
+    title: "Awaed | Doha Hills",
+    description: "Discover Doha Hills by Awaed, explore the land masterplan and enquire about available plots.",
   },
-  brand: { name: "Awaed", tagline: "Real estate masterplan" },
+  brand: { name: "Awaed", tagline: "Real Estate Development" },
   nav: { home: "Home", properties: "Properties", project: "Project", about: "About us", masterplan: "Masterplan", services: "Services", offers: "Offers", contact: "Contact", label: "Main navigation" },
   lang: { switchTo: "العربية", switchLabel: "Switch to Arabic" },
   demo: {
@@ -18,9 +18,9 @@ const en = {
   },
   status: { available: "Available", reserved: "Reserved", sold: "Sold" },
   home: {
-    heroTitle: "Explore the Awaed real estate masterplan",
+    heroTitle: "Discover Doha Hills by Awaed",
     heroText:
-      "View the original masterplan image, explore its amenities and contact the project team.",
+      "Explore the Doha Hills land plan, review project features and contact the Awaed sales team.",
     ctaPrimary: "Open the masterplan",
     ctaSecondary: "Contact the sales team",
     ctaProject: "Explore the project",
@@ -56,8 +56,8 @@ const en = {
     },
   },
   project: {
-    title: "Project overview",
-    intro: "A closer look at the project, its vision and key information.",
+    title: "Doha Hills",
+    intro: "Explore Doha Hills, a land development project presented by Awaed.",
     aboutTitle: "About the project",
     aboutText: "The project overview will be completed with approved details about its vision, location and features.",
     factsTitle: "Key information",
@@ -105,10 +105,10 @@ export type Dictionary = typeof en;
 
 const ar: Dictionary = {
   meta: {
-    title: "عوائد | المخطط العقاري",
-    description: "استعرض مخطط عوائد العقاري وتعرّف على توزيع الأراضي والمرافق.",
+    title: "عوائد | الدوحة هيلز",
+    description: "اكتشف مشروع الدوحة هيلز من شركة عوائد، واستعرض مخطط الأراضي وتواصل للاستفسار عن القطع.",
   },
-  brand: { name: "عوائد", tagline: "المخطط العقاري" },
+  brand: { name: "عوائد", tagline: "للتطوير العقاري" },
   nav: { home: "الرئيسية", properties: "العقارات", project: "المشروع", about: "من نحن", masterplan: "المخطط العام", services: "الخدمات", offers: "العروض", contact: "التواصل", label: "التنقل الرئيسي" },
   lang: { switchTo: "English", switchLabel: "التبديل إلى الإنجليزية" },
   demo: {
@@ -117,9 +117,9 @@ const ar: Dictionary = {
   },
   status: { available: "متاحة", reserved: "محجوزة", sold: "مباعة" },
   home: {
-    heroTitle: "اكتشف المخطط العقاري لعوائد",
+    heroTitle: "اكتشف مشروع الدوحة هيلز من عوائد",
     heroText:
-      "استعرض الصورة الجوية للمخطط وتعرّف على المرافق وطرق التواصل مع فريق المشروع.",
+      "تعرّف على مشروع الدوحة هيلز، واستعرض مخطط الأراضي والمرافق، وتواصل مع فريق عوائد للاستفسار عن القطع.",
     ctaPrimary: "افتح المخطط العام",
     ctaSecondary: "تواصل مع فريق المبيعات",
     ctaProject: "تعرّف على المشروع",
@@ -154,8 +154,8 @@ const ar: Dictionary = {
     },
   },
   project: {
-    title: "عن المشروع",
-    intro: "تعرّف أكثر على المشروع ورؤيته ومعلوماته الأساسية.",
+    title: "الدوحة هيلز",
+    intro: "اكتشف مشروع الدوحة هيلز، وتعرّف على المخطط ومكوناته ومعلوماته الأساسية.",
     aboutTitle: "نبذة عن المشروع",
     aboutText: "سيُستكمل تعريف المشروع بالمعلومات المعتمدة عن رؤيته وموقعه ومميزاته.",
     factsTitle: "معلومات أساسية",
