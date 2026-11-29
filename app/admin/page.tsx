@@ -141,17 +141,18 @@ export default async function AdminDashboard({
           ["الخدمات", servicesError],
           ["العروض", offersError],
           ["بيانات الموقع", siteProfileError],
-        ].filter((entry): entry is [string, NonNullable<typeof entry[1]>] => Boolean(entry[1]));
+        ].map(([label, error]) => error ? { label, code: error.code || "QUERY_ERROR" } : null)
+          .filter((item): item is { label: string; code: string } => item !== null);
         if (failedQueries.length === 0) return null;
         return (
           <section role="alert" aria-live="polite" className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
             <h2 className="font-bold">تعذر تحميل بعض بيانات لوحة الإدارة</h2>
             <p className="mt-1">تم تحميل بقية الأقسام بشكل مستقل. الأقسام التي تحتاج إلى مراجعة:</p>
             <ul className="mt-3 space-y-2">
-              {failedQueries.map(([label, error]) => (
+              {failedQueries.map(({ label, code }) => (
                 <li key={label} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/70 px-3 py-2">
                   <span className="font-semibold">{label}</span>
-                  <span className="font-mono text-xs" dir="ltr">{error.code || "QUERY_ERROR"}</span>
+                  <span className="font-mono text-xs" dir="ltr">{code}</span>
                 </li>
               ))}
             </ul>
