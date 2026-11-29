@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/InquiryForm";
+import { BrandIntro } from "@/components/BrandIntro";
 import { CompanyServices, ProjectLocation } from "@/components/CompanyServices";
 import { HomeHighlights } from "@/components/HomeHighlights";
 import { getDictionary } from "@/lib/dictionaries";
@@ -24,7 +25,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <main id="main-content" tabIndex={-1}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <section className="relative overflow-hidden bg-[#102c2a] text-white">
+      <BrandIntro name={dict.brand.name} tagline={dict.brand.tagline} />
+      <section className="home-hero-enter relative overflow-hidden bg-[#102c2a] text-white">
         <div className="pointer-events-none absolute -left-32 -top-40 h-[34rem] w-[34rem] rounded-full border border-white/10" />
         <div className="pointer-events-none absolute -left-16 -top-24 h-[26rem] w-[26rem] rounded-full border border-white/10" />
         <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-16 lg:px-12 lg:py-24">
