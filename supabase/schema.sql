@@ -191,9 +191,9 @@ on public.inquiries for delete to authenticated
 using (public.is_admin());
 
 drop policy if exists "Public can read project content" on public.project_content;
-create policy "Public can read project content"
+create policy "Public can read public site profile"
 on public.project_content for select to anon, authenticated
-using (true);
+using (key = 'site_profile');
 
 drop policy if exists "Admins can manage project content" on public.project_content;
 create policy "Admins can manage project content"
