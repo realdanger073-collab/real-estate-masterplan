@@ -26,36 +26,50 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <main id="main-content" tabIndex={-1}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <BrandIntro name={dict.brand.name} tagline={dict.brand.tagline} />
-      <section className="home-hero-enter relative overflow-hidden bg-[#102c2a] text-white">
-        <div className="pointer-events-none absolute -left-32 -top-40 h-[34rem] w-[34rem] rounded-full border border-white/10" />
-        <div className="pointer-events-none absolute -left-16 -top-24 h-[26rem] w-[26rem] rounded-full border border-white/10" />
-        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-16 lg:px-12 lg:py-24">
-          <div className="relative z-10">
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold tracking-wide text-[#d9c49a]"><span className="size-2 rounded-full bg-[#c6a66b]" />{dict.brand.name}</p>
-            <h1 className="max-w-2xl text-4xl font-bold leading-[1.35] tracking-tight sm:text-5xl lg:text-[3.65rem]">{t.heroTitle}</h1>
-            <p className="mt-6 max-w-xl text-base leading-8 text-white/70 sm:text-lg">{t.heroText}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href={`/${locale}/masterplan`} className="rounded-full bg-[#c6a66b] px-7 py-3.5 text-sm font-bold text-[#102c2a] shadow-lg shadow-black/10 transition hover:bg-[#d8bd8c]">{t.ctaPrimary}</Link>
-              <Link href={`/${locale}#contact`} className="rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">{t.ctaSecondary}</Link>
-            </div>
-            <div className="mt-12 grid max-w-lg grid-cols-3 gap-3 border-t border-white/15 pt-6">
-              <div><p className="text-sm font-bold text-[#d9c49a]">{ar ? "توزيع الأراضي" : "Land plots"}</p><p className="mt-1 text-xs text-white/55">{ar ? "مخطط واضح" : "Planned layout"}</p></div>
-              <div className="border-x border-white/15 px-4"><p className="text-sm font-bold text-[#d9c49a]">{ar ? "مرافق خدمية" : "Amenities"}</p><p className="mt-1 text-xs text-white/55">{ar ? "ضمن المخطط" : "On the plan"}</p></div>
-              <div className="px-2"><p className="text-sm font-bold text-[#d9c49a]">{ar ? "استفسارات" : "Inquiries"}</p><p className="mt-1 text-xs text-white/55">{ar ? "تواصل مباشر" : "Direct contact"}</p></div>
-            </div>
+      <section className="home-hero-enter relative isolate min-h-[560px] overflow-hidden bg-[#102c2a] text-white sm:min-h-[650px]">
+        <Image
+          src="/awaed-masterplan.jpg..JPG"
+          alt={ar ? "المخطط العقاري لعوائد من الأعلى" : "Aerial view of the Awaed real estate masterplan"}
+          fill
+          priority
+          sizes="100vw"
+          className="absolute inset-0 -z-20 object-cover object-center"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-l from-[#0b2422]/85 via-[#102c2a]/55 to-[#102c2a]/20" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#102c2a]/80 to-transparent" />
+        <div className="mx-auto flex min-h-[560px] max-w-[1440px] flex-col justify-end px-5 pb-14 pt-28 sm:min-h-[650px] sm:px-8 sm:pb-20 lg:px-12">
+          <p className="mb-5 flex items-center gap-2 text-xs font-semibold tracking-[.2em] text-[#e0c48d]">
+            <span className="h-px w-8 bg-[#c6a66b]" />
+            {ar ? "جدة · المملكة العربية السعودية" : "Jeddah · Saudi Arabia"}
+          </p>
+          <h1 className="max-w-3xl text-4xl font-bold leading-[1.35] tracking-tight sm:text-5xl lg:text-7xl">
+            {ar ? "عوائد.. حيث تبدأ فرصك العقارية" : "Awaed — where your real estate opportunities begin"}
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
+            {ar ? "اكتشف المخطط، تعرّف على المرافق وقطع الأراضي، وتواصل مع فريقنا لمعرفة التفاصيل." : "Explore the masterplan, discover its amenities and land plots, and contact our team for more details."}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href={`/${locale}/masterplan`} className="rounded-full bg-[#c6a66b] px-7 py-3.5 text-sm font-bold text-[#102c2a] shadow-lg transition hover:bg-[#d8bd8c]">{t.ctaPrimary}</Link>
+            <Link href={`/${locale}#contact`} className="rounded-full border border-white/50 bg-black/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/10">{t.ctaSecondary}</Link>
           </div>
-          <div className="relative">
-            <div className="absolute -inset-4 rounded-[2rem] border border-white/10" />
-            <div className="relative overflow-hidden rounded-[1.6rem] border border-white/15 bg-[#f5f5ef] p-2 shadow-2xl shadow-black/30 sm:p-3">
-              <div className="flex items-center justify-between px-3 py-3 text-[#183b36]">
-                <div><p className="text-xs font-bold">{ar ? "المخطط الجوي لعوائد" : "Awaed aerial masterplan"}</p><p className="mt-1 text-[10px] text-[#61736b]">{ar ? "الصورة الأصلية للمخطط" : "Original masterplan image"}</p></div>
-                <span className="rounded-full bg-[#e8eee7] px-3 py-1 text-[10px] font-semibold">{ar ? "عرض المخطط" : "Masterplan"}</span>
-              </div>
-              <Link href={`/${locale}/masterplan`} className="group block overflow-hidden rounded-xl border border-[#dce4dc] bg-white">
-                <Image src="/awaed-masterplan.jpg..JPG" alt={ar ? "الصورة الجوية للمخطط العقاري" : "Aerial image of the real estate masterplan"} width={1408} height={1056} priority className="h-auto w-full transition duration-500 group-hover:scale-[1.015]" sizes="(max-width: 1024px) 100vw, 55vw" />
-              </Link>
-              <div className="flex items-center justify-between px-3 py-3 text-[10px] text-[#60736b]"><span>{ar ? "المسجد · الحضانة · المركز التجاري" : "Mosque · Nursery · Commercial center"}</span><span className="font-semibold">{ar ? "عرض التفاصيل ←" : "View details →"}</span></div>
-            </div>
+          <div className="mt-12 flex items-center gap-4 text-xs text-white/75">
+            <span className="h-px w-12 bg-[#c6a66b]" />
+            {ar ? "تخطيط واضح · مرافق متكاملة · تواصل مباشر" : "Clear planning · Integrated amenities · Direct contact"}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#202321] text-white">
+        <div className="mx-auto grid max-w-[1280px] gap-6 px-5 py-14 sm:px-8 lg:grid-cols-[.35fr_1fr] lg:gap-16 lg:px-12 lg:py-20">
+          <p className="text-xs font-bold tracking-[.2em] text-[#c6a66b]">{ar ? "حياك في عوائد" : "WELCOME TO AWAED"}</p>
+          <div>
+            <h2 className="text-3xl font-bold leading-relaxed sm:text-4xl">{ar ? "مساحة تبدأ منها حكاية جديدة" : "A place to begin your next chapter"}</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-white/65 sm:text-base">
+              {ar ? "نقدّم لك نظرة واضحة على المخطط العقاري ومكوناته، من توزيع الأراضي إلى المرافق والخدمات، لتكون خطواتك القادمة مبنية على صورة متكاملة." : "Get a clear view of the masterplan and its components, from land distribution to amenities and services, so your next step starts with a complete picture."}
+            </p>
+            <Link href={`/${locale}/project`} className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-[#d9bd8a] transition hover:text-white">
+              {t.ctaProject}<span aria-hidden="true">←</span>
+            </Link>
           </div>
         </div>
       </section>
