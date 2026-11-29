@@ -1,20 +1,10 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getDictionary } from "@/lib/dictionaries";
 import { dirOf, isLocale, locales } from "@/lib/i18n";
 import { getSiteUrl } from "@/lib/site-url";
-import "../globals.css";
-
-// One family covers Arabic and Latin, so both languages share the same voice.
-const plex = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plex",
-  display: "swap",
-});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -29,10 +19,7 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const { meta } = getDictionary(locale);
   const canonicalPath = `/${locale}`;
-  const languages = {
-    ar: "/ar",
-    en: "/en",
-  };
+  const languages = { ar: "/ar", en: "/en" };
   return {
     metadataBase: new URL(getSiteUrl()),
     icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
@@ -40,11 +27,7 @@ export async function generateMetadata({
     description: meta.description,
     alternates: {
       canonical: canonicalPath,
-      languages: {
-        ar: languages.ar,
-        en: languages.en,
-        "x-default": "/ar",
-      },
+      languages: { ar: languages.ar, en: languages.en, "x-default": "/ar" },
     },
     openGraph: {
       type: "website",
@@ -55,11 +38,7 @@ export async function generateMetadata({
       alternateLocale: locale === "ar" ? ["en_US"] : ["ar_SA"],
       url: canonicalPath,
     },
-    twitter: {
-      card: "summary",
-      title: meta.title,
-      description: meta.description,
-    },
+    twitter: { card: "summary", title: meta.title, description: meta.description },
     robots: { index: true, follow: true },
   };
 }
@@ -76,15 +55,13 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
 
   return (
-    <html lang={locale} dir={dirOf(locale)} className={plex.variable}>
-      <body className="min-h-screen antialiased">
-        <a href="#main-content" className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
-          {locale === "ar" ? "تجاوز إلى المحتوى" : "Skip to content"}
-        </a>
-        <Header locale={locale} dict={dict} />
-        {children}
-        <Footer dict={dict} locale={locale} />
-      </body>
-    </html>
+    <div lang={locale} dir={dirOf(locale)} className="min-h-screen">
+      <a href="#main-content" className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        {locale === "ar" ? "تجاوز إلى المحتوى" : "Skip to content"}
+      </a>
+      <Header locale={locale} dict={dict} />
+      {children}
+      <Footer dict={dict} locale={locale} />
+    </div>
   );
 }
