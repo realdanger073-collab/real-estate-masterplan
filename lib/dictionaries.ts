@@ -56,7 +56,7 @@ const en = {
     },
   },
   project: {
-    title: "Doha Hills",
+    title: "Doha Hills | Awaed",
     intro: "Explore Doha Hills, a land development project presented by Awaed.",
     aboutTitle: "About the project",
     aboutText: "The project overview will be completed with approved details about its vision, location and features.",
@@ -66,8 +66,8 @@ const en = {
     contactCta: "Send an inquiry",
   },
   masterplan: {
-    title: "Masterplan",
-    intro: "Explore the original aerial image of the masterplan and its amenities.",
+    title: "Doha Hills Masterplan",
+    intro: "Explore the Doha Hills land plan and the facilities identified in the supplied project materials.",
     filterLabel: "Filter by status",
     filterAll: "All",
     searchLabel: "Search plot number",
@@ -154,7 +154,7 @@ const ar: Dictionary = {
     },
   },
   project: {
-    title: "الدوحة هيلز",
+    title: "الدوحة هيلز | عوائد",
     intro: "اكتشف مشروع الدوحة هيلز، وتعرّف على المخطط ومكوناته ومعلوماته الأساسية.",
     aboutTitle: "نبذة عن المشروع",
     aboutText: "سيُستكمل تعريف المشروع بالمعلومات المعتمدة عن رؤيته وموقعه ومميزاته.",
@@ -164,8 +164,8 @@ const ar: Dictionary = {
     contactCta: "إرسال استفسار",
   },
   masterplan: {
-    title: "المخطط العام",
-    intro: "استعرض الصورة الجوية الأصلية للمخطط والمرافق الموجودة فيه.",
+    title: "مخطط الدوحة هيلز",
+    intro: "استعرض مخطط أراضي الدوحة هيلز والمرافق الموضحة في مواد المشروع المرفقة.",
     filterLabel: "التصفية حسب الحالة",
     filterAll: "الكل",
     searchLabel: "البحث برقم القطعة",
