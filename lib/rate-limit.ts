@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 
 type RateLimitResult =
   | { allowed: true; configured: boolean }
-  | { allowed: false; configured: true; retryAfterSeconds: number };
+  | { allowed: false; configured: boolean; retryAfterSeconds: number };
 
 type RateLimitPolicy = {
   scope: "inquiry" | "admin-login";
@@ -47,8 +47,16 @@ function getClientAddress(headerStore: Headers): string | null {
 async function checkRateLimit(policy: RateLimitPolicy): Promise<RateLimitResult> {
   const url = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/$/, "");
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  // Protection is inactive until both server-only secrets are configured.
-  if (!url || !token) return { allowed: true, configured: false };
+  // Public inquiry submissions fail closed in production when the limiter is
+  // missing: otherwise an environment mistake silently disables abuse controls.
+  // Keep local development usable, and do not lock admins out solely because
+  // the optional login limiter has not been configured.
+  if (!url || !token) {
+    if (policy.scope === "inquiry" && process.env.NODE_ENV === "production") {
+      return { allowed: false, configured: false, retryAfterSeconds: policy.windowSeconds };
+    }
+    return { allowed: true, configured: false };
+  }
 
   const address = getClientAddress(await headers());
   if (!address) {
