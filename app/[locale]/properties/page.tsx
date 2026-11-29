@@ -22,11 +22,23 @@ export default async function PropertiesPage({ params }: { params: Promise<{ loc
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const ar = locale === "ar";
-  const supabase = await createClient();
-  const { data, error } = await supabase.from("plots")
-    .select("id,title,plot_number,block_number,area_m2,price,status,location_label,cover_image_url,description")
-    .eq("is_published", true).eq("is_demo", false).order("created_at", { ascending: false });
-  const properties = (data ?? []) as Property[];
+  let properties: Property[] = [];
+  let loadFailed = false;
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.from("plots")
+      .select("id,title,plot_number,block_number,area_m2,price,status,location_label,cover_image_url,description")
+      .eq("is_published", true).eq("is_demo", false).order("created_at", { ascending: false });
+    if (error) {
+      loadFailed = true;
+      console.error("Public properties query failed", { code: error.code, message: error.message });
+    } else {
+      properties = (data ?? []) as Property[];
+    }
+  } catch (error) {
+    loadFailed = true;
+    console.error("Public properties page could not connect to Supabase", error);
+  }
 
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#f5f7f3]">
@@ -39,7 +51,7 @@ export default async function PropertiesPage({ params }: { params: Promise<{ loc
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
-        {error ? <div role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900">{ar ? "تعذر تحميل العقارات حاليًا. حاول مرة أخرى لاحقًا." : "Listings are temporarily unavailable. Please try again later."}</div> :
+        {loadFailed ? <div role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900">{ar ? "تعذر تحميل العقارات حاليًا. حاول مرة أخرى لاحقًا." : "Listings are temporarily unavailable. Please try again later."}</div> :
         properties.length === 0 ? <div className="rounded-3xl border border-dashed border-[#cbd6ca] bg-white px-6 py-16 text-center"><h2 className="text-xl font-bold text-[#173d38]">{ar ? "لا توجد عقارات منشورة حاليًا" : "No published listings yet"}</h2><p className="mt-3 text-sm leading-7 text-[#71817b]">{ar ? "ستظهر العقارات هنا بعد إضافة بياناتها وصورها واعتماد نشرها من الإدارة." : "Listings will appear here after their details and photos are added and approved for publication."}</p></div> :
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {properties.map((property) => <article key={property.id} className="overflow-hidden rounded-2xl border border-[#e1e8df] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
