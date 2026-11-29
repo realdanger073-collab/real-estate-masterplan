@@ -27,7 +27,7 @@ const en = {
     mapCaption: "Original aerial masterplan image supplied for the project.",
     overviewTitle: "About the project",
     overviewText:
-      "The Jeddah site plan covers 442,172.86 m² and identifies internal roads and community facilities.",
+      "The Doha Hills plan in North Jeddah identifies land parcels, internal roads and community facilities.",
     factsTitle: "Project facts",
     facts: [
       { label: "Location", value: "Jeddah, Saudi Arabia" },
@@ -125,7 +125,7 @@ const ar: Dictionary = {
     ctaProject: "تعرّف على المشروع",
     mapCaption: "الصورة الجوية الأصلية للمخطط المرفق بالمشروع.",
     overviewTitle: "عن المشروع",
-    overviewText: "يقع المشروع في جدة، وتبلغ المساحة الإجمالية الموضحة في ملف المخطط 442,172.86 مترًا مربعًا، مع طرق داخلية ومرافق خدمية.",
+    overviewText: "يقع مشروع الدوحة هيلز في شمال مدينة جدة وفق الإعلان المرفق، ويظهر المخطط قطع الأراضي والطرق الداخلية والمرافق الخدمية.",
     factsTitle: "معلومات المشروع",
     facts: [
       { label: "الموقع", value: "جدة، المملكة العربية السعودية" },
