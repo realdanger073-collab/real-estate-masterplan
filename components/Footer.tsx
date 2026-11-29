@@ -27,7 +27,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   ].filter((item): item is [string, string] => Boolean(item[1]));
 
   return (
-    <footer className="mt-24 border-t border-ink/10 bg-[#102c2a] text-white">
+    <footer className="border-t border-ink/10 bg-[#102c2a] text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 md:grid-cols-2 lg:grid-cols-3 lg:px-12">
         <div>
           <p className="text-lg font-bold">{companyName}</p>
