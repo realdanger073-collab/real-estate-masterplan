@@ -52,5 +52,12 @@ jobs:
       - name: Build Cloudflare Worker
         run: npm run build:cloudflare
 
+      - name: Configure Worker runtime secrets
+        shell: bash
+        run: |
+          printf '%s' "$NEXT_PUBLIC_SUPABASE_URL" | npx wrangler secret put NEXT_PUBLIC_SUPABASE_URL --name awaed-real-estate
+          printf '%s' "$NEXT_PUBLIC_SUPABASE_ANON_KEY" | npx wrangler secret put NEXT_PUBLIC_SUPABASE_ANON_KEY --name awaed-real-estate
+          printf '%s' "$NEXT_PUBLIC_SITE_URL" | npx wrangler secret put NEXT_PUBLIC_SITE_URL --name awaed-real-estate
+
       - name: Deploy preview Worker
         run: npx wrangler deploy
