@@ -75,14 +75,13 @@ select ok(
 );
 
 select ok(
-  exists (
+  not exists (
     select 1 from pg_policies
     where schemaname = 'public' and tablename = 'profiles'
-      and policyname = 'Admins can manage profiles'
-      and cmd = 'ALL' and roles @> array['authenticated']::name[] and qual ilike '%is_admin%'
-      and with_check ilike '%is_admin%'
+      and cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL')
+      and roles @> array['authenticated']::name[]
   ),
-  'profile management is restricted by the admin predicate'
+  'profile roles cannot be changed through the application API, even by admins'
 );
 
 select ok(
