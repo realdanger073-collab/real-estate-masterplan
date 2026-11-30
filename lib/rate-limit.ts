@@ -46,6 +46,7 @@ function getClientAddress(headerStore: Headers): string | null {
 
   // Local/alternate trusted reverse-proxy fallback. Do not trust the
   // left-most X-Forwarded-For value: clients can inject it.
+  if (process.env.NODE_ENV === "production") return null;
   const realIp = headerStore.get("x-real-ip")?.trim();
   if (realIp && realIp.length <= 64) return realIp;
   return null;
@@ -67,12 +68,9 @@ async function checkRateLimit(policy: RateLimitPolicy): Promise<RateLimitResult>
 
   const url = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/$/, "");
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  // Public inquiry submissions fail closed in production when the limiter is
-  // missing: otherwise an environment mistake silently disables abuse controls.
-  // Keep local development usable, and do not lock admins out solely because
-  // the optional login limiter has not been configured.
+  // All protected operations fail closed when production rate limiting is missing.
   if (!url || !token) {
-    if (policy.scope === "inquiry" && process.env.NODE_ENV === "production") {
+    if (process.env.NODE_ENV === "production") {
       return { allowed: false, configured: false, retryAfterSeconds: policy.windowSeconds };
     }
     return { allowed: true, configured: false };
