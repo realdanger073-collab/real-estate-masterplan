@@ -1,27 +1,23 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const key = "awaed:favorites:v1";
-function read(): string[] {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
-    return Array.isArray(value) ? value.filter((id): id is string => typeof id === "string").slice(0, 200) : [];
-  } catch { return []; }
-}
+import { favoriteStorageKey, favoritesChanged, readFavorites } from "@/lib/property-selection";
+
 export default function PropertyFavorite({ id, ar }: { id: string; ar: boolean }) {
   const [saved, setSaved] = useState(false);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(false);
   useEffect(() => {
-    const sync = () => { setSaved(read().includes(id)); setReady(true); };
+    const sync = () => { setSaved(readFavorites().includes(id)); setReady(true); };
     sync();
     window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
+    window.addEventListener(favoritesChanged, sync);
+    return () => { window.removeEventListener("storage", sync); window.removeEventListener(favoritesChanged, sync); };
   }, [id]);
   function toggle() {
-    const ids = read();
+    const ids = readFavorites();
     const next = ids.includes(id) ? ids.filter(item => item !== id) : [id, ...ids].slice(0, 200);
-    try { localStorage.setItem(key, JSON.stringify(next)); setSaved(next.includes(id)); setError(false); }
+    try { localStorage.setItem(favoriteStorageKey, JSON.stringify(next)); window.dispatchEvent(new Event(favoritesChanged)); setError(false); }
     catch { setError(true); }
   }
   return <div className="mt-3">

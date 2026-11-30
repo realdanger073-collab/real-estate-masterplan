@@ -8,7 +8,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const links = [
     { href: `/${locale}`, label: dict.nav.home },
     { href: `/${locale}/properties`, label: dict.nav.properties },
-    { href: `/${locale}/project`, label: dict.nav.project },
+    { href: `/${locale}/projects`, label: dict.nav.project },
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/masterplan`, label: dict.nav.masterplan },
     { href: `/${locale}/services`, label: dict.nav.services },

@@ -6,6 +6,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { adminSections, type AdminSection } from "@/lib/admin-navigation";
 
 const icons: Record<AdminSection, string> = {
+  projects: "▤",
+  interest: "◉",
+  pricing: "﷼",
   overview: "▦", plots: "▤", masterplan: "◇", media: "▣",
   content: "≡", inquiries: "✉", settings: "⚙", audit: "◷",
 };

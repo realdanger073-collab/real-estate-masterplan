@@ -1,5 +1,5 @@
 import "server-only";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/server";
 import { DOHA_PROJECT, readApprovedShape, type Parcel } from "@/lib/parcel-plan";
 
 const columns = "id,block_number,plot_number,area_m2,price,status,title,description,cover_image_url,gallery_images,geometry";
@@ -15,19 +15,22 @@ export function toParcel(row: RawParcel): Parcel {
   };
 }
 
-export async function getPublicPlan() {
+export async function getPublicPlan(project?: string) {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const rows: Parcel[] = [];
     const batch = 300;
+    const read = (fields: string, offset: number, scope?: string) => {
+      const query = supabase.from("plots").select(fields).eq("is_published", true).eq("is_demo", false);
+      return (scope ? query.eq("project_key", scope) : query).order("id").range(offset, offset + batch - 1);
+    };
     for (let offset = 0; ; offset += batch) {
-      let result = await supabase.from("plots").select(columns + ",project_key")
-        .eq("is_published", true).eq("is_demo", false).order("id").range(offset, offset + batch - 1);
+      const result = await read(columns + ",project_key", offset, project);
       if (result.error?.code === "42703") {
-        const legacy = await supabase.from("plots").select(columns)
-          .eq("is_published", true).eq("is_demo", false).order("id").range(offset, offset + batch - 1);
+        if (project && project !== DOHA_PROJECT) return { parcels: [], unavailable: true };
+        const legacy = await read(columns, offset);
         if (legacy.error) return { parcels: [], unavailable: true };
-        rows.push(...(legacy.data as RawParcel[]).map(toParcel));
+        rows.push(...(legacy.data as unknown as RawParcel[]).map(toParcel));
         if (legacy.data.length < batch) break;
         continue;
       }
@@ -44,7 +47,7 @@ export async function getPublicPlan() {
 
 export async function getSalesWhatsapp() {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data } = await supabase.from("project_content").select("value").eq("key", "site_profile").maybeSingle();
     return typeof data?.value?.whatsapp === "string" ? data.value.whatsapp : null;
   } catch {

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/server";
+import { getPublishedProjects } from "@/lib/projects";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ar/services", "/en/services",
     "/ar/offers", "/en/offers",
     "/ar/about", "/en/about",
-    "/ar/project", "/en/project",
+    "/ar/projects", "/en/projects",
     "/ar/masterplan", "/en/masterplan",
   ];
   const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => ({
@@ -24,9 +25,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return staticEntries;
   try {
-    const supabase = await createClient();
-    const { data } = await supabase.from("plots").select("id,updated_at")
-      .eq("is_published", true).eq("is_demo", false).limit(5000);
+    const supabase = createPublicClient();
+    const [{ data }, { projects }] = await Promise.all([
+      supabase.from("plots").select("id,updated_at").eq("is_published", true).eq("is_demo", false).order("id").limit(1000),
+      getPublishedProjects(),
+    ]);
     const propertyEntries: MetadataRoute.Sitemap = (data ?? []).flatMap((property) =>
       (["ar", "en"] as const).map((locale) => ({
         url: `${baseUrl}/${locale}/properties/${property.id}`,
@@ -36,7 +39,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.75,
       })),
     );
-    return [...staticEntries, ...propertyEntries];
+    const projectEntries: MetadataRoute.Sitemap = projects.flatMap((project) => {
+      const path = "/projects/" + project.key;
+      const ar = baseUrl + "/ar" + path;
+      const en = baseUrl + "/en" + path;
+      return [ar, en].map((url) => ({ url, lastModified: project.updated_at,
+        alternates: { languages: { ar, en, "x-default": ar } } }));
+    });
+    return [...staticEntries, ...projectEntries, ...propertyEntries];
   } catch {
     return staticEntries;
   }

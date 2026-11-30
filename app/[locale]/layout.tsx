@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { InstallableSite } from "@/components/InstallableSite";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getDictionary } from "@/lib/dictionaries";
@@ -21,6 +22,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { meta } = getDictionary(locale);
+  const index = getSiteUrl() !== "https://awaed-real-estate-preview.realdanger073.workers.dev";
   const canonicalPath = `/${locale}`;
   const languages = { ar: "/ar", en: "/en" };
   const brandName = locale === "ar" ? "عوايد" : "Awaed";
@@ -42,7 +44,7 @@ export async function generateMetadata({
       url: canonicalPath,
     },
     twitter: { card: "summary", title: meta.title, description: meta.description },
-    robots: { index: true, follow: true },
+    robots: { index, follow: index },
   };
 }
 
@@ -62,6 +64,7 @@ export default async function LocaleLayout({
       <a href="#main-content" className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         {locale === "ar" ? "تجاوز إلى المحتوى" : "Skip to content"}
       </a>
+      <InstallableSite />
       <Header locale={locale} dict={dict} />
       {children}
       <Footer dict={dict} locale={locale} />

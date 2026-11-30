@@ -31,6 +31,7 @@ function filterRows(rows, params) {
   return rows.filter(row => {
     for (const [column, value] of params) {
       if (value.startsWith("eq.") && String(row[column]) !== value.slice(3)) return false;
+      if (value.startsWith("like.") && value.endsWith("%") && !String(row[column]).startsWith(value.slice(5, -1))) return false;
       if (value.startsWith("neq.") && String(row[column]) === value.slice(4)) return false;
       if (value.startsWith("in.(") && !value.slice(4, -1).split(",").includes(String(row[column]))) return false;
     }
@@ -73,6 +74,11 @@ const server = createServer(async (request, response) => {
   if (pathname === "/__fixture/reset") { reset(); return json(200, {}); }
   if (pathname === "/__fixture/fail") { failingTable = searchParams.get("table"); return json(200, {}); }
   if (pathname === "/__fixture/state") return json(200, { ...db, files: [...storage.keys()] });
+  if (pathname === "/__fixture/customer") {
+    for (let index = 2; index <= 4; index++) db.plots.push({ ...db.plots[0], id: randomUUID(), plot_number: String(100 + index), title: "Comparable plot " + index });
+    db.plots.push({ ...db.plots[0], id: randomUUID(), plot_number: "DRAFT", is_published: false });
+    return json(200, {});
+  }
   if (pathname === "/__fixture/plan") {
     db.project_content.push({ key: "site_profile", value: { whatsapp: "+966500000000" } });
     db.plots.push({ ...db.plots[0], id: randomUUID(), plot_number: "DRAFT-XX", is_published: false });
@@ -120,7 +126,9 @@ const server = createServer(async (request, response) => {
   const table = pathname.split("/").at(-1);
   if (!(table in db)) return json(404, {});
   if (table === failingTable) return json(500, { code: "fixture-unavailable", message: "Test outage" });
-  const rows = table === "profiles" && isViewer ? [{ ...db.profiles[0], role: "viewer" }] : db[table];
+  const asAdmin = request.headers.authorization === "Bearer mock-admin";
+  const rows = table === "profiles" && isViewer ? [{ ...db.profiles[0], role: "viewer" }] :
+    table === "project_content" && !asAdmin && method === "GET" ? db[table].filter((row) => row.key === "site_profile" || row.value.published === true) : db[table];
   const matching = filterRows(rows, searchParams);
   if (method === "GET" || method === "HEAD") {
     const offset = Number(searchParams.get("offset")) || 0;
@@ -130,7 +138,11 @@ const server = createServer(async (request, response) => {
     return json(200, results, matching.length);
   }
   if (method === "POST") {
-    if (table === "project_content") db[table] = [body];
+    if (table === "project_content") {
+      const row = { ...body, updated_at: new Date().toISOString() };
+      db[table] = [...rows.filter((item) => item.key !== row.key), row];
+      if (request.headers.accept?.includes("vnd.pgrst.object")) return json(201, row);
+    }
     else rows.push({ id: randomUUID(), created_at: now, ...(table === "plots" ? { geometry_version: 1, updated_at: now } : {}), ...body });
     return json(201, []);
   }
@@ -145,7 +157,7 @@ const server = createServer(async (request, response) => {
         row.geometry_version++;
       }
       Object.assign(row, body);
-      if (table === "plots") row.updated_at = new Date().toISOString();
+      if (table === "plots" || table === "project_content") row.updated_at = new Date().toISOString();
     }
     return json(200, matching);
   }

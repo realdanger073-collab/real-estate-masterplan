@@ -1,5 +1,8 @@
 export const adminSections = {
   overview: "نظرة عامة",
+  projects: "المشاريع",
+  interest: "اهتمام العملاء",
+  pricing: "التسعير المبدئي",
   plots: "الأراضي والعقارات",
   masterplan: "المخطط التفاعلي",
   media: "الصور والوسائط",

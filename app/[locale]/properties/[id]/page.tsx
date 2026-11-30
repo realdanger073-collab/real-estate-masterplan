@@ -1,38 +1,20 @@
+import { PropertyView } from "@/components/PropertyInterest";
 import Link from "next/link";
 import PropertyCostCalculator from "@/components/PropertyCostCalculator";
 import PropertyFavorite from "@/components/PropertyFavorite";
-import { cache } from "react";
+import { findSimilarProperties, getPublicProperty } from "@/lib/public-property";
 import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
 import { isLocale } from "@/lib/i18n";
 import { ParcelFacts, ParcelSales } from "@/components/ParcelFacts";
-import { getSalesWhatsapp, toParcel } from "@/lib/public-plan";
-import { parcelStatuses, type ParcelStatus } from "@/lib/parcel-plan";
-
-type Property = {
-  id: string; title: string | null; plot_number: string; block_number: string;
-  area_m2: number; price: number | null; status: ParcelStatus; geometry: unknown; project_key?: string;
-  description: string | null; location_label: string | null; google_maps_url: string | null;
-  cover_image_url: string | null; gallery_images: string[] | null;
-};
-
-const getProperty = cache(async (id: string): Promise<Property | null> => {
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return null;
-  const supabase = await createClient();
-  const columns = "id,title,plot_number,block_number,area_m2,price,status,description,location_label,google_maps_url,cover_image_url,gallery_images,geometry";
-  const read = (fields: string) => supabase.from("plots").select(fields).eq("id", id).eq("is_published", true).eq("is_demo", false).maybeSingle();
-  let { data, error } = await read(columns + ",project_key");
-  if (error?.code === "42703") ({ data, error } = await read(columns));
-  if (error || !data) return null;
-  return data as unknown as Property;
-});
+import { getSalesWhatsapp } from "@/lib/public-plan";
+import { parcelStatuses } from "@/lib/parcel-plan";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params;
   if (!isLocale(locale)) return {};
-  const property = await getProperty(id);
+  const property = await getPublicProperty(id);
   if (!property) return { title: locale === "ar" ? "العقار غير موجود" : "Property not found" };
   const title = property.title || (locale === "ar" ? `قطعة ${property.plot_number}` : `Plot ${property.plot_number}`);
   const description = property.description?.slice(0, 160) || (locale === "ar" ? "تفاصيل العقار ومواصفاته وموقعه." : "Property details, specifications and location.");
@@ -42,10 +24,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function PropertyDetailsPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
   if (!isLocale(locale)) notFound();
-  const [property, whatsapp] = await Promise.all([getProperty(id), getSalesWhatsapp()]);
+  const [property, whatsapp] = await Promise.all([getPublicProperty(id), getSalesWhatsapp()]);
   if (!property) notFound();
-  const parcel = toParcel(property);
+  const parcel = property;
   const ar = locale === "ar";
+  const track = process.env.AWAED_RATE_LIMIT_BACKEND === "durable-object";
+  const similar = await findSimilarProperties(parcel);
   const title = property.title || (ar ? `قطعة ${property.plot_number}` : `Plot ${property.plot_number}`);
   const gallery = [...new Set([property.cover_image_url, ...(property.gallery_images ?? [])].filter((url): url is string => Boolean(url)))].slice(0, 31);
   const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${title}\n${getSiteUrl()}/${locale}/properties/${id}`)}`;
@@ -53,6 +37,7 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
 
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F6F8FA]">
+      {track && <PropertyView id={id} />}
       <section className="bg-[#042A46] px-5 py-10 text-white sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <Link href={`/${locale}/properties`} className="text-sm text-white/70 hover:text-white">← {ar ? "العودة إلى العقارات" : "Back to properties"}</Link>
@@ -77,14 +62,22 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
         <aside className="h-fit rounded-2xl border border-[#E8EEF2] bg-white p-6">
           <h2 className="text-xl font-bold text-[#174D70]">{ar ? "مواصفات العقار" : "Specifications"}</h2>
           <div className="mt-5"><ParcelFacts parcel={parcel} locale={locale} /></div>
-          <div className="mt-4"><ParcelSales parcel={parcel} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} /></div>
+          <div className="mt-4"><ParcelSales parcel={parcel} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} track={track} /></div>
           {property.google_maps_url && <a href={property.google_maps_url} target="_blank" rel="noreferrer" className="mt-5 flex justify-center rounded-full border border-[#174D70]/25 px-5 py-3 text-sm font-semibold text-[#174D70] hover:bg-[#F6F8FA]">{ar ? "عرض الموقع على Google Maps" : "View on Google Maps"} ↗</a>}
+          <Link className="mt-3 block text-center underline" href={`/${locale}/properties/${id}/sheet`}>{ar ? "البطاقة العقارية PDF" : "Property PDF sheet"}</Link>
           <PropertyFavorite id={property.id} ar={ar} />
-          {property.price != null && Number.isFinite(Number(property.price)) && Number(property.price) > 0 && <PropertyCostCalculator price={Number(property.price)} ar={ar} />}
+          {property.price != null && Number.isFinite(property.price) && property.price > 0 && <PropertyCostCalculator price={property.price} ar={ar} />}
           <a href={shareUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex justify-center rounded-full border border-[#174D70]/25 px-5 py-3 text-sm font-semibold text-[#174D70]">{ar ? "مشاركة عبر واتساب" : "Share via WhatsApp"}</a>
           <Link href={`/${locale}#contact`} className="mt-3 flex justify-center rounded-full bg-[#174D70] px-5 py-3 text-sm font-semibold text-white hover:bg-[#174D70]">{ar ? "استفسر عن العقار" : "Inquire about this property"}</Link>
         </aside>
       </section>
+      {!!similar.length && <section className="mx-auto max-w-7xl px-5 pb-10 sm:px-8 lg:px-12">
+        <h2 className="mb-3 text-xl font-bold">{ar ? "قطع مشابهة" : "Similar plots"}</h2>
+        <ul className="grid gap-3 sm:grid-cols-3">{similar.map((item) => <li key={item.id} className="rounded-xl border border-stone bg-white p-4">
+          <Link className="font-semibold underline" href={`/${locale}/properties/${item.id}`}>{item.title || `${ar ? "قطعة" : "Plot"} ${item.plot_number} · ${item.block_number}`}</Link>
+          <p className="mt-1 text-sm">{Number(item.area_m2).toLocaleString(locale)} m² · {parcelStatuses[item.status]?.[locale]}</p>
+        </li>)}</ul>
+      </section>}
     </main>
   );
 }

@@ -31,10 +31,14 @@
         "AWAED_RATE_LIMIT_BACKEND": "durable-object"
       },
       "durable_objects": {
-        "bindings": [{ "name": "PREVIEW_RATE_LIMITER", "class_name": "PreviewRateLimiter" }]
+        "bindings": [
+          { "name": "PREVIEW_RATE_LIMITER", "class_name": "PreviewRateLimiter" },
+          { "name": "PREVIEW_PROPERTY_INTEREST", "class_name": "PreviewPropertyInterest" }
+        ]
       },
       "migrations": [
-        { "tag": "preview-rate-limiter-v1", "new_sqlite_classes": ["PreviewRateLimiter"] }
+        { "tag": "preview-rate-limiter-v1", "new_sqlite_classes": ["PreviewRateLimiter"] },
+        { "tag": "preview-property-interest-v1", "new_sqlite_classes": ["PreviewPropertyInterest"] }
       ],
       "secrets": {
         "required": [

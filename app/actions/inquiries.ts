@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createPublicClient } from "@/lib/supabase/server";
 import { checkInquiryRateLimit } from "@/lib/rate-limit";
 
 export type InquiryActionState = {
@@ -60,7 +60,7 @@ export async function submitInquiry(
     if (plotId) {
       const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
       if (!uuidPattern.test(plotId)) return { status: "error" };
-      const { data: plot, error: plotError } = await supabase
+      const { data: plot, error: plotError } = await createPublicClient()
         .from("plots").select("id").eq("id", plotId).eq("is_published", true).eq("is_demo", false).maybeSingle();
       if (plotError || !plot) return { status: "error" };
       verifiedPlotId = plot.id;

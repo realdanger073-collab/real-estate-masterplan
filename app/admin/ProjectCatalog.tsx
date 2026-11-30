@@ -1,0 +1,37 @@
+import type { requireAdmin } from "@/lib/supabase/admin";
+import { catalogPrefix, readProject, type ProjectEntry } from "@/lib/projects";
+import { AdminMutationForm, AdminSubmitButton } from "@/components/AdminActionButtons";
+import { Field, button, input } from "./management-forms";
+import { ProjectLicenses } from "./ProjectRegisters";
+import { saveProject } from "./project-actions";
+
+function ProjectForm({ project }: { project?: ProjectEntry }) {
+  return <AdminMutationForm action={saveProject} resetOnSuccess={!project} className="grid gap-4 p-4 sm:grid-cols-2">
+    <input type="hidden" name="version" value={project?.updated_at ?? ""} />
+    <Field label="معرّف المشروع"><input name="key" className={input} required readOnly={Boolean(project)} defaultValue={project?.key} maxLength={64} pattern="[a-z0-9]+(-[a-z0-9]+)*" dir="ltr" /></Field>
+    <Field label="رابط صورة المشروع"><input name="image_url" className={input} type="url" maxLength={512} defaultValue={project?.image_url} dir="ltr" /></Field>
+    <Field label="اسم المشروع بالعربية"><input name="name_ar" className={input} required maxLength={120} defaultValue={project?.name_ar} /></Field>
+    <Field label="اسم المشروع بالإنجليزية"><input name="name_en" className={input} required maxLength={120} defaultValue={project?.name_en} dir="ltr" /></Field>
+    <Field label="الموقع بالعربية"><input name="location_ar" className={input} maxLength={160} defaultValue={project?.location_ar} /></Field>
+    <Field label="الموقع بالإنجليزية"><input name="location_en" className={input} maxLength={160} defaultValue={project?.location_en} dir="ltr" /></Field>
+    <Field label="الوصف بالعربية"><textarea name="description_ar" className={input} maxLength={3000} defaultValue={project?.description_ar} /></Field>
+    <Field label="الوصف بالإنجليزية"><textarea name="description_en" className={input} maxLength={3000} defaultValue={project?.description_en} dir="ltr" /></Field>
+    <label className="flex items-center gap-2"><input type="checkbox" name="published" defaultChecked={project?.published} /> نشر المشروع وعرض قطعه المعتمدة المنشورة</label>
+    <AdminSubmitButton label="حفظ المشروع" className={button} />
+  </AdminMutationForm>;
+}
+
+export async function ProjectCatalog({ supabase }: { supabase: Awaited<ReturnType<typeof requireAdmin>>["supabase"] }) {
+  const { data, error } = await supabase.from("project_content").select("key,value,updated_at").like("key", "project:%").order("key").limit(100);
+  if (error) return <p role="alert">تعذر تحميل سجل المشاريع.</p>;
+  const projects = (data ?? []).flatMap((row) => readProject(row.key.slice(catalogPrefix.length), row.value, row.updated_at) ?? []);
+  return <div className="space-y-3">
+    <p>اربط العقار والمخطط بمعرّف المشروع نفسه. إخفاء المشروع يحجب قطعه عن الجمهور بعد تطبيق ترحيل الصلاحيات.</p>
+    <details className="rounded-xl border border-stone bg-white p-3"><summary className="cursor-pointer font-semibold">إضافة مشروع</summary><ProjectForm /></details>
+    {projects.map((project) => <details className="rounded-xl border border-stone bg-white p-3" key={project.key}>
+      <summary className="cursor-pointer font-semibold">{project.name_ar} · {project.published ? "منشور" : "مخفي"}</summary>
+      <ProjectForm key={project.updated_at} project={project} />
+    </details>)}
+    <ProjectLicenses supabase={supabase} projects={projects} />
+  </div>;
+}

@@ -1,3 +1,4 @@
+import { SalesLink } from "./PropertyInterest";
 import { parcelSalesLink, parcelStatuses, projectName, type Parcel } from "@/lib/parcel-plan";
 
 export function ParcelFacts({ parcel, locale }: { parcel: Parcel; locale: "ar" | "en" }) {
@@ -21,7 +22,7 @@ export function ParcelFacts({ parcel, locale }: { parcel: Parcel; locale: "ar" |
   )}</dl>;
 }
 
-export function ParcelSales({ parcel, locale, whatsapp, origin }: { parcel: Parcel; locale: "ar" | "en"; whatsapp: string | null; origin: string }) {
+export function ParcelSales({ parcel, locale, whatsapp, origin, track = false }: { parcel: Parcel; locale: "ar" | "en"; whatsapp: string | null; origin: string; track?: boolean }) {
   const url = parcelSalesLink(whatsapp, parcel, locale, new URL(`/${locale}/properties/${parcel.id}`, origin).toString());
-  return url ? <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full bg-brass px-5 py-3 text-sm font-bold text-ink hover:bg-gold-soft">{locale === "ar" ? "تواصل مع المبيعات" : "Contact sales"}</a> : null;
+  return url ? <SalesLink id={parcel.id} url={url} track={track} label={locale === "ar" ? "تواصل مع المبيعات" : "Contact sales"} /> : null;
 }

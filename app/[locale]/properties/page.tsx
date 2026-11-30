@@ -2,7 +2,7 @@ import Link from "next/link";
 import PropertyFavorite from "@/components/PropertyFavorite";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/server";
 import { isLocale } from "@/lib/i18n";
 import { parcelStatuses, type ParcelStatus } from "@/lib/parcel-plan";
 
@@ -33,8 +33,9 @@ export default async function PropertiesPage({ params, searchParams }: { params:
   const areaRange = normalized.match(/(?:مساحة|مساحتها|area)\s*(?:من|بين|from|between)?\s*(\d+(?:\.\d+)?)\s*(?:الى|و|to|and|-)\s*(\d+(?:\.\d+)?)/u);
   const area = normalized.match(/(?:مساحة|مساحتها|area)\s*(?:فوق|من|at least|اقل من|under)?\s*(\d+(?:\.\d+)?)/u);
   const upperArea = /(?:مساحة|مساحتها|area)\s*(?:اقل من|under)/u.test(normalized);
-  const naturalStatus = /غير مطروح|\bunlisted\b/u.test(normalized) ? "unlisted" : /غير متاح|not available|unavailable/u.test(normalized) ? "" : /محجوز|reserved/u.test(normalized) ? "reserved" : /مباع|(?:\bsold\b)/u.test(normalized) ? "sold" : /متاح|\bavailable\b/u.test(normalized) ? "available" : "";
-  const status = value("status") || naturalStatus;
+  const naturalStatus = /غير مطروح|\bunlisted\b/u.test(normalized) ? "not_offered" : /غير متاح|not available|unavailable/u.test(normalized) ? "" : /محجوز|reserved/u.test(normalized) ? "reserved" : /مباع|(?:\bsold\b)/u.test(normalized) ? "sold" : /متاح|\bavailable\b/u.test(normalized) ? "available" : "";
+  const statusValue = value("status");
+  const status = (statusValue === "unlisted" ? "not_offered" : statusValue) || naturalStatus;
   const budget = value("budget") || (money ? amount(money[1], money[2]) : /مليونين ونص|مليونين ونصف/u.test(normalized) ? "2500000" : /مليونين/u.test(normalized) ? "2000000" : "");
   const minArea = value("area") || areaRange?.[1] || (!upperArea ? area?.[1] : "") || "";
   const maxArea = value("maxArea") || areaRange?.[2] || (upperArea ? area?.[1] : "") || "";
@@ -46,11 +47,11 @@ export default async function PropertiesPage({ params, searchParams }: { params:
   let properties: Property[] = [];
   let loadFailed = false;
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     let query = supabase.from("plots")
       .select("id,title,plot_number,block_number,area_m2,price,status,location_label,cover_image_url,description")
       .eq("is_published", true).eq("is_demo", false);
-    if (["available", "reserved", "sold", "unlisted"].includes(status)) query = query.eq("status", status);
+    if (Object.hasOwn(parcelStatuses, status)) query = query.eq("status", status);
     if (plot) query = query.eq("plot_number", plot);
     if (block) query = query.eq("block_number", block);
     if (validNumber(budget)) query = query.lte("price", Number(budget));
@@ -75,6 +76,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
           <p className="text-xs font-bold tracking-[.18em] text-[#F7CE1C]">{ar ? "اكتشف العقارات" : "DISCOVER PROPERTIES"}</p>
           <h1 className="mt-3 text-3xl font-bold sm:text-4xl">{ar ? "الأراضي والعقارات" : "Properties & Land"}</h1>
           <p className="mt-3 max-w-2xl leading-8 text-white/70">{ar ? "تصفح العقارات المنشورة وتعرّف على مواصفاتها ومواقعها." : "Explore published listings and review their specifications and locations."}</p>
+          <Link href={`/${locale}/favorites`} className="mt-4 inline-block font-semibold text-[#F7CE1C] underline">{ar ? "المفضلة والمقارنة" : "Favorites and comparison"}</Link>
           <p className="mt-5 text-sm text-white/60">{ar ? `${properties.length} عقار منشور` : `${properties.length} published listings`}</p>
         </div>
       </section>
@@ -88,7 +90,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
         <form method="get" className="mb-8 grid gap-4 rounded-2xl border border-[#DCE5EB] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم القطعة" : "Plot number"}<input name="plot" maxLength={40} defaultValue={plot} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم البلك" : "Block number"}<input name="block" maxLength={40} defaultValue={block} className="rounded-lg border p-3" /></label>
-          <label className="grid gap-2 text-sm font-semibold">{ar ? "الحالة" : "Status"}<select name="status" defaultValue={status} className="rounded-lg border p-3"><option value="">{ar ? "الكل" : "All"}</option><option value="available">{ar ? "متاح" : "Available"}</option><option value="reserved">{ar ? "محجوز" : "Reserved"}</option><option value="sold">{ar ? "مباع" : "Sold"}</option><option value="unlisted">{ar ? "غير مطروح" : "Unlisted"}</option></select></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "الحالة" : "Status"}<select name="status" defaultValue={status} className="rounded-lg border p-3"><option value="">{ar ? "الكل" : "All"}</option>{Object.entries(parcelStatuses).map(([key, value]) => <option value={key} key={key}>{value[locale]}</option>)}</select></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى سعر (ر.س)" : "Maximum price (SAR)"}<input name="budget" type="number" min="0" defaultValue={budget} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقل مساحة (م²)" : "Minimum area (m²)"}<input name="area" type="number" min="0" step="any" defaultValue={minArea} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى مساحة (م²)" : "Maximum area (m²)"}<input name="maxArea" type="number" min="0" step="any" defaultValue={maxArea} className="rounded-lg border p-3" /></label>

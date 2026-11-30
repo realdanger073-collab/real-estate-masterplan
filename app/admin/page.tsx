@@ -3,6 +3,12 @@ import { Suspense } from "react";
 import { AdminWorkspace } from "@/components/AdminWorkspace";
 import { AdminMutationForm, AdminSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
 import { MasterplanViewer } from "@/components/MasterplanViewer";
+import { PropertyInterestReport } from "./PropertyInterestReport";
+import { PublishedInventoryValue } from "./PublishedInventoryValue";
+import { TierDrafts } from "./ProjectRegisters";
+import { ProjectCatalog } from "./ProjectCatalog";
+import { PreliminaryPricing } from "@/components/PreliminaryPricing";
+import { CadReview } from "@/components/CadReview";
 import { AdminPlanImport } from "@/components/AdminPlanImport";
 import { getDictionary } from "@/lib/dictionaries";
 import { getAdminSection, type AdminSection } from "@/lib/admin-navigation";
@@ -120,7 +126,7 @@ async function PlotSection({ supabase, section, params }: { supabase: AdminClien
   return (
     <div className="space-y-4">
       {section === "plots" && <div className="flex justify-end"><Link className={button} href={href(section, currentFilters, { mode: "new" })}>إضافة عقار</Link></div>}
-      {section === "masterplan" && <AdminPlanImport />}
+      {section === "masterplan" && <><AdminPlanImport /><CadReview /></>}
       {section === "masterplan" && (
         <details className="rounded-2xl border border-stone bg-white p-4">
           <summary className="cursor-pointer font-bold">معاينة المخطط التفاعلي الحالي</summary>
@@ -278,6 +284,9 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
     <AdminWorkspace section={section} email={user.email} signOut={signOut}>
       <Suspense key={JSON.stringify(params)} fallback={<p role="status" className="animate-pulse rounded-xl bg-white p-5 font-semibold">جارٍ تحميل بيانات القسم…</p>}>
       {section === "overview" && <Overview supabase={supabase} />}
+      {section === "pricing" && <div className="space-y-4"><PreliminaryPricing /><TierDrafts supabase={supabase} /><PublishedInventoryValue supabase={supabase} /></div>}
+      {section === "projects" && <ProjectCatalog supabase={supabase} />}
+      {section === "interest" && <PropertyInterestReport supabase={supabase} />}
       {(section === "plots" || section === "masterplan" || section === "media") && <PlotSection supabase={supabase} section={section} params={params} />}
       {section === "inquiries" && <Inquiries supabase={supabase} params={params} />}
       {section === "content" && <Content supabase={supabase} params={params} />}

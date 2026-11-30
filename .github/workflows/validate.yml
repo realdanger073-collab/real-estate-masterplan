@@ -47,6 +47,9 @@ jobs:
       - name: Validate preliminary project pricing data
         run: node --test tests/data/*.test.mjs
 
+      - name: Test preview Durable Objects
+        run: node --test tests/workers/*.test.mjs
+
       - name: TypeScript check
         run: npm run typecheck
 
