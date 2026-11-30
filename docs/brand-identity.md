@@ -1,7 +1,7 @@
 # Awaed visual identity
 
 ## Approved master logo
-Use `public/awaed-logo.svg` as the approved logo asset. Do not redraw, recolor, stretch, crop, or add effects to the logo. Keep its proportions and preserve clear space around it. On dark backgrounds, place the full logo on a clean white field rather than altering its artwork.
+Use `public/awaed-logo.webp`, rendered from the approved logo PDF. Preserve the artwork and proportions. The raster asset retains the light background for use on dark surfaces.
 
 ## Core palette sampled from the supplied logo
 | Token | Hex | Usage |

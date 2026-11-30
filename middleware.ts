@@ -4,6 +4,12 @@ import { defaultLocale, locales } from "@/lib/i18n";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  // Supabase may return the recovery code to the configured Site URL.
+  if (pathname === "/" && req.nextUrl.searchParams.has("code")) {
+    const callback = req.nextUrl.clone();
+    callback.pathname = "/admin/auth/recovery";
+    return NextResponse.rewrite(callback);
+  }
   const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/");
   const hasLocale = locales.some(
     (locale) => pathname === "/" + locale || pathname.startsWith("/" + locale + "/"),
@@ -13,7 +19,7 @@ export async function middleware(req: NextRequest) {
 
   // Public pages do not need an auth refresh. Keep Supabase middleware work
   // limited to the admin area so an auth/network issue cannot take down the site.
-  if (isAdminPath) {
+  if (isAdminPath && pathname !== "/admin/auth/recovery") {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if (url && key) {

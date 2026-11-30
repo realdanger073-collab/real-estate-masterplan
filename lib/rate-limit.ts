@@ -7,7 +7,7 @@ type RateLimitResult =
   | { allowed: false; configured: boolean; retryAfterSeconds: number };
 
 type RateLimitPolicy = {
-  scope: "inquiry" | "admin-login";
+  scope: "inquiry" | "admin-login" | "admin-recovery";
   windowSeconds: number;
   maxRequests: number;
 };
@@ -110,4 +110,8 @@ export function checkInquiryRateLimit(): Promise<RateLimitResult> {
 
 export function checkAdminLoginRateLimit(): Promise<RateLimitResult> {
   return checkRateLimit(ADMIN_LOGIN_POLICY);
+}
+
+export function checkAdminRecoveryRateLimit(): Promise<RateLimitResult> {
+  return checkRateLimit({ ...ADMIN_LOGIN_POLICY, scope: "admin-recovery" });
 }

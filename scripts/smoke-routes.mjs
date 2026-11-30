@@ -17,6 +17,8 @@ const routes = [
   { path: "/ar/about", expected: 200, label: "Arabic about" },
   { path: "/en/about", expected: 200, label: "English about" },
   { path: "/admin/login", expected: 200, label: "admin login page" },
+  { path: "/admin/forgot-password", expected: 200, label: "admin password recovery request page" },
+  { path: "/admin/auth/recovery", expected: 307, label: "recovery callback without a code redirects" },
   { path: "/admin/inquiries/export", expected: 307, label: "guest CSV export redirect" },
   { path: "/robots.txt", expected: 200, label: "robots policy" },
   { path: "/sitemap.xml", expected: 200, label: "XML sitemap" },

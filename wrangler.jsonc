@@ -39,7 +39,8 @@
       "secrets": {
         "required": [
           "NEXT_PUBLIC_SUPABASE_URL",
-          "NEXT_PUBLIC_SUPABASE_ANON_KEY"
+          "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+          "AWAED_RECOVERY_SIGNING_KEY"
         ]
       },
       "services": [

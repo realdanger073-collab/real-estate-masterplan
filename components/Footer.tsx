@@ -31,7 +31,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
     <footer className="border-t border-[#173F59] bg-[#031F35] text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 md:grid-cols-2 lg:grid-cols-3 lg:px-12">
         <div>
-          <Image src="/awaed-logo.svg" alt={ar ? "شعار عوايد" : "Awaed logo"} width={58} height={70} className="mb-4 h-[68px] w-auto rounded-md bg-white p-1 object-contain" />
+          <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد" : "Awaed logo"} width={688} height={868} unoptimized className="mb-4 h-[68px] w-auto rounded-md bg-white p-1 object-contain" />
           <p className="text-lg font-bold">{companyName}</p>
           {about && <p className="mt-3 max-w-md text-sm leading-7 text-white/70">{about}</p>}
           {address && <p className="mt-3 text-sm text-white/70">{address}</p>}

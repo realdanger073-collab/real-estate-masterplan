@@ -127,7 +127,7 @@ export default async function AdminDashboard({
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-4" aria-label="رأس لوحة الإدارة">
         <div className="flex items-center gap-4">
-          <Image src="/awaed-logo.svg" alt="شعار عوايد" width={54} height={65} className="h-[58px] w-auto object-contain" />
+          <Image src="/awaed-logo.webp" alt="شعار عوايد" width={688} height={868} unoptimized className="h-[58px] w-auto object-contain" />
           <div>
           <p className="text-sm font-semibold tracking-[0.12em] text-[#A98500]">AWAED · CONTROL PANEL</p>
           <h1 className="mt-1 text-3xl font-bold">لوحة تحكم الإدارة</h1>

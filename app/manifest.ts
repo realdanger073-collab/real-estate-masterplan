@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#FFFFFF",
     theme_color: "#042A46",
-    icons: [{ src: "/awaed-logo.svg", sizes: "any", type: "image/svg+xml" }],
+    icons: [{ src: "/awaed-logo.webp", sizes: "688x868", type: "image/webp" }],
     lang: "ar",
     dir: "rtl",
   };

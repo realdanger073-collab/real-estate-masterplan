@@ -6,7 +6,10 @@ const isPreview = process.env.NEXT_PUBLIC_SITE_URL === "https://awaed-real-estat
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
-    return [{ source: "/favicon.svg", destination: "/awaed-logo.svg", permanent: true }];
+    return [
+      { source: "/favicon.svg", destination: "/awaed-logo.webp", permanent: true },
+      { source: "/awaed-logo.svg", destination: "/awaed-logo.webp", permanent: true },
+    ];
   },
   async headers() {
     return [

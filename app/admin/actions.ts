@@ -101,7 +101,7 @@ export async function signIn(formData: FormData) {
     redirect("/admin/login?error=configuration");
   }
 
-  const email = text(formData, "email");
+  const email = text(formData, "email").toLowerCase();
   const password = String(formData.get("password") ?? "");
   if (!email || !password) redirect("/admin/login?error=missing-fields");
 
@@ -119,16 +119,18 @@ export async function signIn(formData: FormData) {
   if (loginRateLimited) redirect("/admin/login?error=rate-limited");
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) redirect("/admin/login?error=invalid-credentials");
+  const result = await supabase.auth.signInWithPassword({ email, password }).catch(() => null);
+  if (!result || (result.error && (result.error.status ?? 0) >= 500)) {
+    redirect("/admin/login?error=connection");
+  }
+  if (result.error?.code === "email_not_confirmed") redirect("/admin/login?error=email-not-confirmed");
+  if (result.error?.status === 429) redirect("/admin/login?error=rate-limited");
+  if (result.error || !result.data.user) redirect("/admin/login?error=invalid-credentials");
 
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/admin/login?error=invalid-credentials");
-
-  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  if (profile?.role !== "admin") {
-    await supabase.auth.signOut();
-    redirect("/admin/login?error=not-authorized");
+  const profile = await supabase.from("profiles").select("role").eq("id", result.data.user.id).maybeSingle();
+  if (profile.error || profile.data?.role !== "admin") {
+    await supabase.auth.signOut({ scope: "local" });
+    redirect(profile.error ? "/admin/login?error=database" : "/admin/login?error=not-authorized");
   }
   redirect("/admin");
 }
