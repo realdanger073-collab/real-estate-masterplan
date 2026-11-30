@@ -28,13 +28,13 @@ export default async function PropertiesPage({ params, searchParams }: { params:
   const natural = value("q").slice(0, 200);
   const normalized = natural.replace(/[٠-٩۰-۹]/g, d => String("٠١٢٣٤٥٦٧٨٩".includes(d) ? "٠١٢٣٤٥٦٧٨٩".indexOf(d) : "۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/٫/g, ".").replace(/٬/g, "").replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1").replace(/[أإآ]/g, "ا").replace(/[\u064b-\u065f]/g, "").toLowerCase();
   const amount = (n: string, unit?: string) => String(Number(n) * (unit === "مليون" || unit === "million" ? 1000000 : unit === "الف" || unit === "thousand" ? 1000 : 1));
-  const money = normalized.match(/(?:ميزانيتي|ميزانية|بحدود|بحد اقصى|اقل من|budget|max price|under)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(مليون|million|الف|thousand)?/u);
+  const money = normalized.match(/(?:ميزانيتي|ميزانية|بحدود|بحد اقصى|budget|max price)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(مليون|million|الف|thousand)?/u);
   const areaRange = normalized.match(/(?:مساحة|مساحتها|area)\s*(?:من|بين|from|between)?\s*(\d+(?:\.\d+)?)\s*(?:الى|و|to|and|-)\s*(\d+(?:\.\d+)?)/u);
   const area = normalized.match(/(?:مساحة|مساحتها|area)\s*(?:فوق|من|at least|اقل من|under)?\s*(\d+(?:\.\d+)?)/u);
   const upperArea = /(?:مساحة|مساحتها|area)\s*(?:اقل من|under)/u.test(normalized);
-  const naturalStatus = /غير متاح|not available|unavailable/u.test(normalized) ? "" : /محجوز|reserved/u.test(normalized) ? "reserved" : /مباع|(?:\bsold\b)/u.test(normalized) ? "sold" : /متاح|\bavailable\b/u.test(normalized) ? "available" : "";
+  const naturalStatus = /غير مطروح|\bunlisted\b/u.test(normalized) ? "unlisted" : /غير متاح|not available|unavailable/u.test(normalized) ? "" : /محجوز|reserved/u.test(normalized) ? "reserved" : /مباع|(?:\bsold\b)/u.test(normalized) ? "sold" : /متاح|\bavailable\b/u.test(normalized) ? "available" : "";
   const status = value("status") || naturalStatus;
-  const budget = value("budget") || (money ? amount(money[1], money[2]) : /مليونين/u.test(normalized) ? "2000000" : "");
+  const budget = value("budget") || (money ? amount(money[1], money[2]) : /مليونين ونص|مليونين ونصف/u.test(normalized) ? "2500000" : /مليونين/u.test(normalized) ? "2000000" : "");
   const minArea = value("area") || areaRange?.[1] || (!upperArea ? area?.[1] : "") || "";
   const maxArea = value("maxArea") || areaRange?.[2] || (upperArea ? area?.[1] : "") || "";
   const sort = value("sort") || (/ارخص|الاقل سعرا|cheapest/u.test(normalized) ? "price" : /اكبر مساحة|largest/u.test(normalized) ? "area" : "");
@@ -86,7 +86,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
         <form method="get" className="mb-8 grid gap-4 rounded-2xl border border-[#DCE5EB] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم القطعة" : "Plot number"}<input name="plot" maxLength={40} defaultValue={plot} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم البلك" : "Block number"}<input name="block" maxLength={40} defaultValue={block} className="rounded-lg border p-3" /></label>
-          <label className="grid gap-2 text-sm font-semibold">{ar ? "الحالة" : "Status"}<select name="status" defaultValue={status} className="rounded-lg border p-3"><option value="">{ar ? "الكل" : "All"}</option><option value="available">{ar ? "متاح" : "Available"}</option><option value="reserved">{ar ? "محجوز" : "Reserved"}</option><option value="sold">{ar ? "مباع" : "Sold"}</option></select></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "الحالة" : "Status"}<select name="status" defaultValue={status} className="rounded-lg border p-3"><option value="">{ar ? "الكل" : "All"}</option><option value="available">{ar ? "متاح" : "Available"}</option><option value="reserved">{ar ? "محجوز" : "Reserved"}</option><option value="sold">{ar ? "مباع" : "Sold"}</option><option value="unlisted">{ar ? "غير مطروح" : "Unlisted"}</option></select></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى سعر (ر.س)" : "Maximum price (SAR)"}<input name="budget" type="number" min="0" defaultValue={budget} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقل مساحة (م²)" : "Minimum area (m²)"}<input name="area" type="number" min="0" step="any" defaultValue={minArea} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى مساحة (م²)" : "Maximum area (m²)"}<input name="maxArea" type="number" min="0" step="any" defaultValue={maxArea} className="rounded-lg border p-3" /></label>
