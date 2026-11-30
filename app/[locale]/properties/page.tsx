@@ -18,17 +18,28 @@ type Property = {
   location_label: string | null; cover_image_url: string | null; description: string | null;
 };
 
-export default async function PropertiesPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function PropertiesPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const filters = await searchParams;
+  const value = (key: string) => typeof filters[key] === "string" ? filters[key] as string : "";
+  const status = value("status");
+  const budget = value("budget");
+  const minArea = value("area");
+  const sort = value("sort");
+  const validNumber = (v: string) => v.trim() !== "" && Number.isFinite(Number(v)) && Number(v) >= 0;
   const ar = locale === "ar";
   let properties: Property[] = [];
   let loadFailed = false;
   try {
     const supabase = await createClient();
-    const { data, error } = await supabase.from("plots")
+    let query = supabase.from("plots")
       .select("id,title,plot_number,block_number,area_m2,price,status,location_label,cover_image_url,description")
-      .eq("is_published", true).eq("is_demo", false).order("created_at", { ascending: false });
+      .eq("is_published", true).eq("is_demo", false);
+    if (["available", "reserved", "sold"].includes(status)) query = query.eq("status", status);
+    if (validNumber(budget)) query = query.lte("price", Number(budget));
+    if (validNumber(minArea)) query = query.gte("area_m2", Number(minArea));
+    const { data, error } = await (sort === "price" ? query.order("price", { ascending: true, nullsFirst: false }) : sort === "area" ? query.order("area_m2", { ascending: false }) : query.order("created_at", { ascending: false })).order("id");
     if (error) {
       loadFailed = true;
       console.error("Public properties query failed", { code: error.code, message: error.message });
@@ -51,8 +62,16 @@ export default async function PropertiesPage({ params }: { params: Promise<{ loc
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
+        <form method="get" className="mb-8 grid gap-4 rounded-2xl border border-[#DCE5EB] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "الحالة" : "Status"}<select name="status" defaultValue={status} className="rounded-lg border p-3"><option value="">{ar ? "الكل" : "All"}</option><option value="available">{ar ? "متاح" : "Available"}</option><option value="reserved">{ar ? "محجوز" : "Reserved"}</option><option value="sold">{ar ? "مباع" : "Sold"}</option></select></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى سعر (ر.س)" : "Maximum price (SAR)"}<input name="budget" type="number" min="0" defaultValue={budget} className="rounded-lg border p-3" /></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "أقل مساحة (م²)" : "Minimum area (m²)"}<input name="area" type="number" min="0" step="any" defaultValue={minArea} className="rounded-lg border p-3" /></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "الترتيب" : "Sort"}<select name="sort" defaultValue={sort} className="rounded-lg border p-3"><option value="">{ar ? "الأحدث" : "Newest"}</option><option value="price">{ar ? "الأقل سعرًا" : "Lowest price"}</option><option value="area">{ar ? "الأكبر مساحة" : "Largest area"}</option></select></label>
+          <button className="rounded-lg bg-[#042A46] p-3 font-bold text-white">{ar ? "تطبيق الفلاتر" : "Apply filters"}</button>
+          <Link href={`/${locale}/properties`} className="p-3 text-center underline">{ar ? "مسح الفلاتر" : "Clear filters"}</Link>
+        </form>
         {loadFailed ? <div role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900">{ar ? "تعذر تحميل العقارات حاليًا. حاول مرة أخرى لاحقًا." : "Listings are temporarily unavailable. Please try again later."}</div> :
-        properties.length === 0 ? <div className="rounded-3xl border border-dashed border-[#DCE5EB] bg-white px-6 py-16 text-center"><h2 className="text-xl font-bold text-[#174D70]">{ar ? "لا توجد عقارات منشورة حاليًا" : "No published listings yet"}</h2><p className="mt-3 text-sm leading-7 text-[#456074]">{ar ? "ستظهر العقارات هنا بعد إضافة بياناتها وصورها واعتماد نشرها من الإدارة." : "Listings will appear here after their details and photos are added and approved for publication."}</p></div> :
+        properties.length === 0 ? <div className="rounded-3xl border border-dashed border-[#DCE5EB] bg-white px-6 py-16 text-center"><h2 className="text-xl font-bold text-[#174D70]">{ar ? "لا توجد عقارات مطابقة" : "No matching listings"}</h2><p className="mt-3 text-sm leading-7 text-[#456074]">{ar ? "جرّب تغيير الفلاتر أو العودة لاحقًا للاطلاع على العقارات المنشورة." : "Try changing the filters or check back for published listings."}</p></div> :
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {properties.map((property) => <article key={property.id} className="overflow-hidden rounded-2xl border border-[#E8EEF2] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
             <div className="relative aspect-[16/10] bg-[#E8EEF2]">
