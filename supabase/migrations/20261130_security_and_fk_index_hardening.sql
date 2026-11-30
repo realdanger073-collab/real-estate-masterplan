@@ -5,7 +5,13 @@
 -- These SECURITY DEFINER functions are trigger-only. PostgreSQL invokes
 -- trigger/event-trigger functions through their registered triggers; API
 -- roles do not need direct EXECUTE privileges.
-revoke all on function public.rls_auto_enable() from public, anon, authenticated;
+do $$
+begin
+  if to_regprocedure('public.rls_auto_enable()') is not null then
+    revoke all on function public.rls_auto_enable() from public, anon, authenticated;
+  end if;
+end
+$$;
 revoke all on function public.validate_and_version_plot_geometry() from public, anon, authenticated;
 
 -- Cover foreign-key columns used for joins and parent-row maintenance.

@@ -11,3 +11,4 @@ out
 cloudflare-env.d.ts
 test-results/
 playwright-report/
+supabase/.temp/

@@ -46,7 +46,7 @@ export async function submitInquiry(
 
   const rateLimit = await checkInquiryRateLimit().catch(() => null);
   if (!rateLimit) {
-    console.error("Inquiry rate limiting failed", { code: "redis-unavailable" });
+    console.error("Inquiry rate limiting failed", { code: "rate-limiter-unavailable" });
     return { status: "error" };
   }
   if (!rateLimit.configured) {

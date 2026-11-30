@@ -1,6 +1,6 @@
 begin;
 
-select plan(24);
+select plan(25);
 
 select ok(
   exists (
@@ -115,12 +115,12 @@ select ok(
 );
 
 select ok(
-  not has_function_privilege('anon', 'public.rls_auto_enable()', 'EXECUTE'),
+  not coalesce(has_function_privilege('anon', to_regprocedure('public.rls_auto_enable()'), 'EXECUTE'), false),
   'anonymous role cannot directly execute the RLS event-trigger helper'
 );
 
 select ok(
-  not has_function_privilege('authenticated', 'public.rls_auto_enable()', 'EXECUTE'),
+  not coalesce(has_function_privilege('authenticated', to_regprocedure('public.rls_auto_enable()'), 'EXECUTE'), false),
   'authenticated role cannot directly execute the RLS event-trigger helper'
 );
 
@@ -178,6 +178,13 @@ select ok(
 select ok(
   exists (select 1 from pg_indexes where schemaname = 'public' and tablename = 'project_content' and indexname = 'project_content_updated_by_idx'),
   'project content updater foreign key has a supporting index'
+);
+
+select ok(
+  (select relrowsecurity from pg_class where oid = 'public.schema_migrations'::regclass)
+  and not has_table_privilege('anon', 'public.schema_migrations', 'SELECT,INSERT,UPDATE,DELETE')
+  and not has_table_privilege('authenticated', 'public.schema_migrations', 'SELECT,INSERT,UPDATE,DELETE'),
+  'Data API roles cannot access the migration ledger'
 );
 
 select * from finish();

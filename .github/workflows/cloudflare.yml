@@ -41,6 +41,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Test the preview rate limiter in workerd
+        run: npm run test:preview-rate-limit
+
       - name: Build Cloudflare Worker
         run: npm run build:cloudflare
 

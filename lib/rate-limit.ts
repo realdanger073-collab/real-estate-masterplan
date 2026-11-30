@@ -1,5 +1,6 @@
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { headers } from "next/headers";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 type RateLimitResult =
   | { allowed: true; configured: boolean }
@@ -9,6 +10,12 @@ type RateLimitPolicy = {
   scope: "inquiry" | "admin-login";
   windowSeconds: number;
   maxRequests: number;
+};
+
+type PreviewRateLimitBinding = {
+  getByName(name: string): {
+    consume(windowSeconds: number, maxRequests: number): Promise<RateLimitResult>;
+  };
 };
 
 const INQUIRY_POLICY: RateLimitPolicy = {
@@ -45,6 +52,19 @@ function getClientAddress(headerStore: Headers): string | null {
 }
 
 async function checkRateLimit(policy: RateLimitPolicy): Promise<RateLimitResult> {
+  if (process.env.AWAED_RATE_LIMIT_BACKEND === "durable-object") {
+    const { env } = getCloudflareContext();
+    const binding = (env as { PREVIEW_RATE_LIMITER?: PreviewRateLimitBinding }).PREVIEW_RATE_LIMITER;
+    if (!binding) throw new Error("Preview rate limit binding is unavailable");
+
+    const address = (await headers()).get("cf-connecting-ip")?.trim();
+    if (!address || address.length > 64) {
+      return { allowed: false, configured: true, retryAfterSeconds: policy.windowSeconds };
+    }
+    const digest = createHash("sha256").update(address).digest("hex");
+    return binding.getByName(`${policy.scope}:${digest}`).consume(policy.windowSeconds, policy.maxRequests);
+  }
+
   const url = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/$/, "");
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   // Public inquiry submissions fail closed in production when the limiter is

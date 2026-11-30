@@ -25,13 +25,21 @@
   "env": {
     "preview": {
       "name": "awaed-real-estate-preview",
+      "main": "preview-worker.mjs",
       "workers_dev": true,
+      "vars": {
+        "AWAED_RATE_LIMIT_BACKEND": "durable-object"
+      },
+      "durable_objects": {
+        "bindings": [{ "name": "PREVIEW_RATE_LIMITER", "class_name": "PreviewRateLimiter" }]
+      },
+      "migrations": [
+        { "tag": "preview-rate-limiter-v1", "new_sqlite_classes": ["PreviewRateLimiter"] }
+      ],
       "secrets": {
         "required": [
           "NEXT_PUBLIC_SUPABASE_URL",
-          "NEXT_PUBLIC_SUPABASE_ANON_KEY",
-          "UPSTASH_REDIS_REST_URL",
-          "UPSTASH_REDIS_REST_TOKEN"
+          "NEXT_PUBLIC_SUPABASE_ANON_KEY"
         ]
       },
       "services": [

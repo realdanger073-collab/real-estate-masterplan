@@ -15,5 +15,5 @@
 ## الاختبار والمعاينة
 
 - ابدأ بـ `npm ci` ثم `npm run typecheck` و`npm run build` و`npm run test:e2e` و`npm run smoke:routes`. استخدم إعدادات محلية أو خدمات معزولة لاختبارات الدخول والاستفسارات والكتابة.
-- واجهة المعاينة هي `https://awaed-real-estate-preview.realdanger073.workers.dev`. استخدم دائمًا `--env preview` مع Wrangler، وتحقق من نجاح الفحوص وعزل مشروع Supabase وقاعدة Upstash قبل النشر.
+- واجهة المعاينة هي `https://awaed-real-estate-preview.realdanger073.workers.dev`. استخدم دائمًا `--env preview` مع Wrangler، وتحقق من نجاح الفحوص وربط مشروع Supabase المعزول `kjajmbhuntdouhockaao` وDurable Object المعاينة قبل النشر. يبقى Upstash مخصصًا للإنتاج.
 - يحظر الدمج إلى `main` والنشر أو تغيير إعدادات عامل الإنتاج `awaed-real-estate` وتعديل قاعدة البيانات الحية. احفظ الأسرار في البيئة المخصصة، وتجنب كشفها وحذف ملفات المستخدم. راجع [دليل المعاينة](docs/cloudflare-deployment-readiness.md).

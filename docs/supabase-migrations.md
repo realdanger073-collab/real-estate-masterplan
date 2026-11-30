@@ -34,11 +34,15 @@ The current property-media upload flow uses the `project-media` Storage bucket. 
 
 ### 20261130 — security and foreign-key index hardening
 
-This migration revokes direct API execution of the trigger-only `SECURITY DEFINER` functions `public.rls_auto_enable()` and `public.validate_and_version_plot_geometry()`. Their registered event/row triggers continue to invoke them; anonymous and authenticated clients do not need direct execution rights.
+This migration revokes direct API execution of the trigger-only `SECURITY DEFINER` functions `public.rls_auto_enable()` and `public.validate_and_version_plot_geometry()`. Their registered event/row triggers continue to invoke them; anonymous and authenticated clients do not need direct execution rights. Fresh projects may omit the optional RLS event helper, so the migration checks for its presence.
 
 It also adds indexes for the foreign-key columns `admin_audit_logs.actor_id`, `inquiries.plot_id`, `plot_geometry_versions.changed_by`, and `project_content.updated_by`.
 
 The migration conditionally reconciles the custom ledger entry for `20261129_restrict_profile_role_writes` only when the current policy catalog shows the expected read-only profile policy and no authenticated profile write policy. It then records its own version. Review the live schema and take a backup before manually applying it. A GitHub commit does not apply this migration to Supabase.
+
+### 20261130115333 — migration ledger access
+
+Enables RLS and removes Data API access to the migration ledger. It is applied to the dedicated Awaed preview project.
 
 ## Rollback
 For the email constraint migration, rollback only if needed:
@@ -60,14 +64,14 @@ This rollback removes the constraint and ledger entry; it does not alter inquiry
 
 ### Inquiry rate-limit integration
 
-The application can use Upstash Redis as a shared rate-limit store. Configure these server-only environment variables in the hosting provider (never prefix them with `NEXT_PUBLIC_`):
+Production uses Upstash Redis as a shared rate-limit store. The dedicated Cloudflare preview uses a SQLite-backed Durable Object as described in the [preview deployment guide](cloudflare-deployment-readiness.md). Configure these server-only environment variables in the hosting provider (never prefix them with `NEXT_PUBLIC_`):
 
 - `UPSTASH_REDIS_REST_URL`
 - `UPSTASH_REDIS_REST_TOKEN`
 
 The inquiry action applies an atomic Redis increment with a one-hour expiry and allows up to five submissions per client address per window. The address is SHA-256 hashed before it is used as the Redis key; the raw address is not written to Redis. When the store is configured but unavailable, inquiry submission fails closed with the generic form error.
 
-If either variable is missing, the application remains usable but rate limiting is inactive and a server warning is emitted. Configure both values before any production release. Confirm that the hosting proxy overwrites `x-real-ip` or `x-forwarded-for`; do not trust visitor-supplied forwarding headers on a deployment that does not normalize them.
+If either variable is missing, inquiry submissions fail closed in a production build. Configure both values before any production release. Confirm that the hosting proxy overwrites `x-real-ip` or `x-forwarded-for`; do not trust visitor-supplied forwarding headers on a deployment that does not normalize them.
 
 ### RLS regression tests
 
@@ -76,4 +80,4 @@ Run `supabase test db` after applying the base schema and ordered migrations. Th
 
 ### Admin login rate limiting
 
-The admin sign-in action also uses the shared Upstash Redis store. It permits up to five sign-in attempts per client address in a 15-minute window, using a separate hashed-address key namespace from public inquiries. If Redis is configured but unavailable, sign-in fails closed and displays a temporary-unavailability message. If the Upstash variables are absent, this protection is inactive; configure both server-only variables before production. The current counter includes all sign-in attempts, including successful attempts, and expires automatically after the window.
+In production, the admin sign-in action also uses the shared Upstash Redis store. It permits up to five sign-in attempts per client address in a 15-minute window, using a separate hashed-address key namespace from public inquiries. If Redis is configured but unavailable, sign-in fails closed and displays a temporary-unavailability message. If the Upstash variables are absent, this protection is inactive; configure both server-only variables before production. The current counter includes all sign-in attempts, including successful attempts, and expires automatically after the window.

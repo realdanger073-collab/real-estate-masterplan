@@ -24,7 +24,7 @@ jobs:
     environment: cloudflare-preview
     env:
       CLOUDFLARE_ACCOUNT_ID: 0de214bb0357418d072daff6f039a74f
-      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.PREVIEW_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_URL: https://kjajmbhuntdouhockaao.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PREVIEW_SUPABASE_ANON_KEY }}
       NEXT_PUBLIC_SITE_URL: https://awaed-real-estate-preview.realdanger073.workers.dev
     steps:
@@ -32,21 +32,6 @@ jobs:
         uses: actions/checkout@v5
         with:
           persist-credentials: false
-
-      - name: Validate isolated Supabase origin
-        env:
-          PRIMARY_SUPABASE_URL: ${{ vars.PRIMARY_SUPABASE_URL }}
-        run: |
-          node --input-type=module <<'JS'
-          const preview = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
-          const primary = new URL(process.env.PRIMARY_SUPABASE_URL);
-          const isProjectOrigin = (url) => url.href === url.origin + "/" &&
-            /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url.origin);
-          if (!isProjectOrigin(preview) || !isProjectOrigin(primary) ||
-              preview.origin === primary.origin || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-            throw new Error("Configure and verify a dedicated Supabase project origin and preview key.");
-          }
-          JS
 
       - name: Set up Node.js 24
         uses: actions/setup-node@v5
@@ -60,8 +45,32 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Validate the isolated Supabase API binding
+        run: |
+          node --input-type=module <<'JS'
+          const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+          const origin = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
+          const isLegacyAnonKey = (value) => {
+            try {
+              const claims = JSON.parse(Buffer.from(value.split(".")[1], "base64url"));
+              return claims.role === "anon" && `${claims.ref}.supabase.co` === origin.hostname;
+            } catch {
+              return false;
+            }
+          };
+          if (!key?.startsWith("sb_publishable_") && !isLegacyAnonKey(key)) {
+            throw new Error("Configure a publishable or legacy anon key for the isolated Supabase project.");
+          }
+          const url = new URL("/rest/v1/plots?select=id&limit=0", origin);
+          const response = await fetch(url, { headers: { apikey: key }, signal: AbortSignal.timeout(10000) });
+          if (!response.ok) throw new Error(`Preview Supabase probe failed (HTTP ${response.status}).`);
+          JS
+
       - name: Check TypeScript
         run: npm run typecheck
+
+      - name: Test the preview rate limiter in workerd
+        run: npm run test:preview-rate-limit
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
@@ -78,13 +87,9 @@ jobs:
       - name: Deploy isolated preview Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          UPSTASH_REDIS_REST_URL: ${{ secrets.PREVIEW_UPSTASH_REDIS_REST_URL }}
-          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.PREVIEW_UPSTASH_REDIS_REST_TOKEN }}
         run: |
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN"
-          test -n "$UPSTASH_REDIS_REST_URL"
-          test -n "$UPSTASH_REDIS_REST_TOKEN"
           umask 077
           secrets_file="$(mktemp)"
           trap 'rm -f "$secrets_file"' EXIT
@@ -92,7 +97,6 @@ jobs:
           import { writeFileSync } from "node:fs";
           const names = [
             "NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY",
-            "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN",
           ];
           writeFileSync(process.argv[2], JSON.stringify(
             Object.fromEntries(names.map((name) => [name, process.env[name]])),
