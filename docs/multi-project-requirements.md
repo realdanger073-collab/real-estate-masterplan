@@ -1,0 +1,11 @@
+# Multi-project architecture — mandatory requirement
+
+Awaed is a multi-project platform. Doha Hills is one project, not a global configuration.
+
+- Inspect existing schema before proposing changes. Each project needs a stable ID, unique slug, bilingual name, location, construction status, optional progress/date, description, media, verified licenses, map geometry and publication status.
+- Associate every plot with project_id using a foreign key. Plot numbers may repeat across projects; use project-scoped uniqueness appropriate to verified block/plot identifiers. Pricing tiers, geometry versions, project-specific media, offers, inquiries and analytics must be scoped to their owning project where applicable. Company-wide settings remain separate.
+- Admin: project list, create/edit/archive, explicit project selector, scoped inventory, map import, pricing tiers, sales reports, construction progress, media and inquiries. Provide separate aggregate company overview. Confirm destructive operations; avoid cascading deletion of sales records. Enforce scope server-side and through reviewed RLS; do not trust client selection alone.
+- Public: project directory and stable project-specific URLs, project-scoped maps, filters, recommendations, comparisons and WhatsApp messages. Only published real data; never leak draft projects or inventory. Preserve existing URLs where feasible.
+- Doha Hills preliminary 71-plot pricing belongs exclusively to Doha Hills; never apply its prices, numbering or construction status to another project. Unknown areas/status remain unknown in staging.
+- Test two isolated synthetic projects with overlapping plot numbers, different tiers, map geometry, publication status and inquiries; verify no cross-project edits, reads, imports or analytics leakage. Test role authorization, migration/backfill and rollback in isolation. Synthetic fixtures must never be published.
+- This requirement supersedes single-project assumptions in prior plans. Implement on maintenance/admin-config-hardening only; no deployment, production database writes or main merge. Schema changes require reviewed migrations and isolated testing. This document is not implementation evidence.
