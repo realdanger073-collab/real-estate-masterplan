@@ -26,9 +26,10 @@ export default async function PropertiesPage({ params, searchParams }: { params:
   const filters = await searchParams;
   const value = (key: string) => typeof filters[key] === "string" ? filters[key] as string : "";
   const natural = value("q").slice(0, 200);
-  const normalized = natural.replace(/[٠-٩۰-۹]/g, d => String("٠١٢٣٤٥٦٧٨٩".includes(d) ? "٠١٢٣٤٥٦٧٨٩".indexOf(d) : "۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/٫/g, ".").replace(/٬/g, "").replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1").replace(/[أإآ]/g, "ا").replace(/[\u064b-\u065f]/g, "").toLowerCase();
+  const normalized = natural.replace(/ـ/g, "").replace(/[٠-٩۰-۹]/g, d => String("٠١٢٣٤٥٦٧٨٩".includes(d) ? "٠١٢٣٤٥٦٧٨٩".indexOf(d) : "۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/٫/g, ".").replace(/٬/g, "").replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1").replace(/[أإآ]/g, "ا").replace(/[\u064b-\u065f]/g, "").toLowerCase();
   const amount = (n: string, unit?: string) => String(Number(n) * (unit === "مليون" || unit === "million" ? 1000000 : unit === "الف" || unit === "thousand" ? 1000 : 1));
-  const money = normalized.match(/(?:ميزانيتي|ميزانية|بحدود|بحد اقصى|budget|max price)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(مليون|million|الف|thousand)?/u);
+  const moneyText = normalized.replace(/(?:مساحة|مساحتها|area)\s*(?:اقل من|under)\s*\d+(?:\.\d+)?/gu, "");
+  const money = moneyText.match(/(?:ميزانيتي|ميزانية|بحدود|بحد اقصى|سعرها|السعر|budget|max price)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(مليون|million|الف|thousand)?/u);
   const areaRange = normalized.match(/(?:مساحة|مساحتها|area)\s*(?:من|بين|from|between)?\s*(\d+(?:\.\d+)?)\s*(?:الى|و|to|and|-)\s*(\d+(?:\.\d+)?)/u);
   const area = normalized.match(/(?:مساحة|مساحتها|area)\s*(?:فوق|من|at least|اقل من|under)?\s*(\d+(?:\.\d+)?)/u);
   const upperArea = /(?:مساحة|مساحتها|area)\s*(?:اقل من|under)/u.test(normalized);
