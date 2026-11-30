@@ -2,6 +2,12 @@ name: Deploy Awaed preview to Cloudflare
 
 on:
   workflow_dispatch:
+    inputs:
+      confirm_preview_deployment:
+        description: Confirm publishing the preview Worker to workers.dev
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,6 +18,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ inputs.confirm_preview_deployment == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: cloudflare-preview
@@ -20,9 +27,9 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: 0de214bb0357418d072daff6f039a74f
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-      NEXT_PUBLIC_SITE_URL: https://awaed-real-estate.realdanger073.workers.dev
+      NEXT_PUBLIC_SITE_URL: https://awaed-real-estate-preview.realdanger073.workers.dev
     steps:
-      - name: Check out application branch
+      - name: Check out repository
         uses: actions/checkout@v5
         with:
           ref: maintenance/admin-config-hardening
@@ -43,21 +50,17 @@ jobs:
       - name: Set up npm 10.8.2
         run: npm install --global npm@10.8.2
 
-      - name: Synchronize lockfile
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
       - name: Build Cloudflare Worker
         run: npm run build:cloudflare
 
-      - name: Configure Worker runtime secrets
+      - name: Deploy isolated preview Worker
+        run: npx wrangler deploy --env preview
+
+      - name: Bind Supabase runtime secrets to preview
         shell: bash
         run: |
-          printf '%s' "$NEXT_PUBLIC_SUPABASE_URL" | npx wrangler secret put NEXT_PUBLIC_SUPABASE_URL --name awaed-real-estate
-          printf '%s' "$NEXT_PUBLIC_SUPABASE_ANON_KEY" | npx wrangler secret put NEXT_PUBLIC_SUPABASE_ANON_KEY --name awaed-real-estate
-          printf '%s' "$NEXT_PUBLIC_SITE_URL" | npx wrangler secret put NEXT_PUBLIC_SITE_URL --name awaed-real-estate
-
-      - name: Deploy preview Worker
-        run: npx wrangler deploy
+          printf '%s' "$NEXT_PUBLIC_SUPABASE_URL" | npx wrangler secret put NEXT_PUBLIC_SUPABASE_URL --env preview
+          printf '%s' "$NEXT_PUBLIC_SUPABASE_ANON_KEY" | npx wrangler secret put NEXT_PUBLIC_SUPABASE_ANON_KEY --env preview
