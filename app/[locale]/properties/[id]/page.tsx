@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { cache } from "react";
+import { getSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -11,14 +13,15 @@ type Property = {
   cover_image_url: string | null; gallery_images: string[] | null;
 };
 
-async function getProperty(id: string): Promise<Property | null> {
+const getProperty = cache(async (id: string): Promise<Property | null> => {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return null;
   const supabase = await createClient();
   const { data, error } = await supabase.from("plots")
     .select("id,title,plot_number,block_number,area_m2,price,status,description,location_label,google_maps_url,cover_image_url,gallery_images")
     .eq("id", id).eq("is_published", true).eq("is_demo", false).maybeSingle();
   if (error || !data) return null;
   return data as Property;
-}
+});
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params;
@@ -38,6 +41,7 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
   const ar = locale === "ar";
   const title = property.title || (ar ? `قطعة ${property.plot_number}` : `Plot ${property.plot_number}`);
   const gallery = [...new Set([property.cover_image_url, ...(property.gallery_images ?? [])].filter((url): url is string => Boolean(url)))].slice(0, 31);
+  const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${title}\n${getSiteUrl()}/${locale}/properties/${id}`)}`;
   const status = ar ? ({available:"متاح",reserved:"محجوز",sold:"مباع"}[property.status]) : property.status;
 
   return (
@@ -70,9 +74,11 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
             <div className="py-4"><dt className="text-sm text-[#456074]">{ar ? "رقم البلوك" : "Block"}</dt><dd className="mt-1 font-semibold text-[#174D70]">{property.block_number}</dd></div>
             <div className="py-4"><dt className="text-sm text-[#456074]">{ar ? "المساحة" : "Area"}</dt><dd className="mt-1 font-semibold text-[#174D70]">{Number(property.area_m2).toLocaleString(ar?"ar-SA":"en-US")} {ar?"م²":"m²"}</dd></div>
             <div className="py-4"><dt className="text-sm text-[#456074]">{ar ? "السعر" : "Price"}</dt><dd className="mt-1 font-semibold text-[#174D70]">{property.price == null ? (ar?"عند الاستفسار":"On request") : `${Number(property.price).toLocaleString(ar?"ar-SA":"en-US")} ${ar?"ر.س":"SAR"}`}</dd></div>
+            {property.price != null && Number(property.area_m2) > 0 && <div className="py-4"><dt className="text-sm text-[#456074]">{ar ? "سعر المتر المربع" : "Price per m²"}</dt><dd className="mt-1 font-semibold text-[#174D70]">{(Number(property.price) / Number(property.area_m2)).toLocaleString(ar ? "ar-SA" : "en-US", {maximumFractionDigits: 2})} {ar ? "ر.س" : "SAR"}</dd></div>}
             <div className="py-4"><dt className="text-sm text-[#456074]">{ar ? "الموقع" : "Location"}</dt><dd className="mt-1 font-semibold text-[#174D70]">{property.location_label || (ar?"عند الاستفسار":"On inquiry")}</dd></div>
           </dl>
           {property.google_maps_url && <a href={property.google_maps_url} target="_blank" rel="noreferrer" className="mt-5 flex justify-center rounded-full border border-[#174D70]/25 px-5 py-3 text-sm font-semibold text-[#174D70] hover:bg-[#F6F8FA]">{ar ? "عرض الموقع على Google Maps" : "View on Google Maps"} ↗</a>}
+          <a href={shareUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex justify-center rounded-full border border-[#174D70]/25 px-5 py-3 text-sm font-semibold text-[#174D70]">{ar ? "مشاركة عبر واتساب" : "Share via WhatsApp"}</a>
           <Link href={`/${locale}#contact`} className="mt-3 flex justify-center rounded-full bg-[#174D70] px-5 py-3 text-sm font-semibold text-white hover:bg-[#174D70]">{ar ? "استفسر عن العقار" : "Inquire about this property"}</Link>
         </aside>
       </section>
