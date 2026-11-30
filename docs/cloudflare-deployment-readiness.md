@@ -1,55 +1,34 @@
-# Cloudflare preview deployment readiness
+# نشر معاينة عوايد على Cloudflare
 
-## Current state
+عامل المعاينة هو `awaed-real-estate-preview`، وعنوانه https://awaed-real-estate-preview.realdanger073.workers.dev. يستخدم الإعداد `--env preview` وربط `WORKER_SELF_REFERENCE` بالمعاينة نفسها. عامل الإنتاج `awaed-real-estate` خارج نطاق النشر.
 
-- OpenNext Cloudflare build: verified in GitHub Actions.
-- Local Wrangler Worker smoke test: verified.
-- Cloudflare account workers.dev subdomain is active: `realdanger073.workers.dev`.
-- No Awaed Worker has been deployed yet.
-- Existing hosting is unchanged.
-- The account has no custom DNS zones attached, so this is a temporary preview only.
+## إعداد GitHub
 
-## Preview URL
+في البيئة `cloudflare-preview`، اضبط القيم التالية من إعدادات المستودع. احفظ القيم السرية في قسم Secrets، وأبقِ القيم خارج ملفات المشروع والسجلات.
 
-The configured Worker name and workers.dev subdomain produce:
+| النوع | الاسم | القيمة المطلوبة |
+| --- | --- | --- |
+| متغير | `PREVIEW_SUPABASE_URL` | عنوان API لمشروع Supabase معزول للمعاينة |
+| متغير | `PRIMARY_SUPABASE_URL` | عنوان API للمشروع الحي، للتحقق من اختلاف الوجهتين |
+| سر | `PREVIEW_SUPABASE_ANON_KEY` | مفتاح النشر أو anon الخاص بمشروع المعاينة |
+| سر | `PREVIEW_UPSTASH_REDIS_REST_URL` | نقطة REST لقاعدة Upstash المعزولة |
+| سر | `PREVIEW_UPSTASH_REDIS_REST_TOKEN` | رمز REST للقاعدة المعزولة بصلاحية تحديث عدادات الحد من الطلبات |
+| سر | `CLOUDFLARE_API_TOKEN` | رمز الحساب بصلاحية Workers Scripts Edit لنشر عامل المعاينة |
 
-`https://awaed-real-estate.realdanger073.workers.dev`
+تحقق من عزل الموارد ومطابقة المفاتيح قبل التشغيل. وجود أسماء الربط في Cloudflare يؤكد وجود الإعدادات فقط. جهز المخطط والسياسات وحساب الإدارة داخل بيئة الاختبار عند الحاجة.
 
-This URL will become available after the manually triggered preview deployment succeeds.
+## التنفيذ
 
-## Required GitHub repository secrets
+1. شغّل `Deploy Awaed preview to Cloudflare` من فرع `maintenance/admin-config-hardening` مع `confirm_preview_deployment`. نُفّذ إصلاح وجهة المعاينة على `main` سابقًا في `47bbf1e`. استخدم نسخة سير العمل من فرع الصيانة للاستفادة من التحقق من العزل.
+2. يتحقق سير العمل من عنوان Supabase المعزول، ثم يشغّل TypeScript وPlaywright وOpenNext. يرفع Wrangler نسخة واحدة بالربط الأربعة، ويختبر المسارات العامة عقب النشر.
+3. بعد النشر، اختبر دخول مدير المعاينة والاستفسار التجريبي وظهوره في اللوحة، وراجع سجل العامل دون تضمين بيانات الزوار.
 
-Add these under **Settings → Secrets and variables → Actions → New repository secret**:
+## تشخيص الاستفسارات
 
-| Secret | Purpose |
-| --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare API token scoped to this account with **Workers Scripts: Edit** permission |
-| `NEXT_PUBLIC_SUPABASE_URL` | Existing Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase publishable/anon key; never use the service-role key |
+يتحقق Next.js من الحقول، ثم يطلب عداد Redis، ثم يحاول إدراج الصف في Supabase باستخدام الصلاحيات العامة المقيدة بسياسات RLS. في البناء المخصص للنشر، نقص أحد إعدادات Redis يمنع الإرسال. تعطل Redis أو تجاوز الحد يمنع الوصول إلى مرحلة الإدراج. يظهر `redis-unavailable` في سجل العامل عند تعطل المحدد، ويُسجل رمز خطأ Supabase فقط عند رفض الإدراج. فحص `/api/health` يقيس استجابة العامل وحدها.
 
-The Cloudflare account ID and preview site URL are already configured in the workflow; they do not need to be entered as secrets.
+## نتيجة الصيانة في 30 نوفمبر 2026
 
-Do not place secret values in source code, issues, or chat messages.
-
-## Preview deployment gate
-
-The workflow `.github/workflows/deploy-cloudflare.yml` is manual-only and uses the GitHub environment `cloudflare-preview`. It requires choosing **yes** for `confirm_preview_deployment`; choosing **no** performs no deployment.
-
-To run it after adding the secrets:
-1. Open the repository's **Actions** tab.
-2. Select **Deploy Awaed preview to Cloudflare**.
-3. Choose **Run workflow** on branch `maintenance/admin-config-hardening`.
-4. Choose **yes** for the confirmation input.
-
-## Before production migration
-
-1. Confirm the permanent company domain and DNS plan.
-2. Apply pending Supabase migrations and verify Storage policies.
-3. Test preview admin sign-in, CRUD, image upload/delete, inquiries, Arabic/English routes, and sitemap.
-4. Configure the permanent domain and production environment separately.
-5. Keep existing hosting available until acceptance testing passes.
-
-## Notes
-
-- No production deployment is configured or scheduled.
-- The preview workflow does not disable or alter the current host.
+- نجح فحص الأنواع وبناء Next.js وتغليف OpenNext وفحص Wrangler الجاف. أكد فحص المعاينة المحلي توجيه 21 مسارًا وترويسة منع الفهرسة، ونجح فحص المسارات نفسها على المعاينة المنشورة سابقًا.
+- نجحت ثمانية اختبارات Playwright بالعربية والإنجليزية على سطح المكتب والجوال. تحقّق اختبار محلي باستخدام خدمات محاكية من دخول المدير ورفض الحساب غير المخول وتصدير CSV وإرسال الاستفسار ورفضه عند تجاوز الحد أو تعطل Redis أو رفض الإدراج.
+- تأكد وجود أسماء ربط Supabase وRedis على عامل المعاينة الحالي. لم تُظهر السجلات المتاحة خلال 24 ساعة خطأً يحدد سبب تعثر الإرسال. أظهر اتصال Supabase مشروعًا واحدًا دون فروع تطوير ظاهرة. بقي النشر والتحقق من الدخول وكتابة الاستفسار على خدمات معاينة معزولة معلقين حتى تتوافر تلك الموارد.

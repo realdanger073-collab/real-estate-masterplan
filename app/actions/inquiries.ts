@@ -44,15 +44,17 @@ export async function submitInquiry(
     return { status: "error" };
   }
 
-  try {
-    const rateLimit = await checkInquiryRateLimit();
-    if (!rateLimit.configured) {
-      console.warn("Inquiry rate limiting is inactive: Upstash Redis is not configured.");
-    }
-    if (!rateLimit.allowed) {
-      return { status: "error" };
-    }
+  const rateLimit = await checkInquiryRateLimit().catch(() => null);
+  if (!rateLimit) {
+    console.error("Inquiry rate limiting failed", { code: "redis-unavailable" });
+    return { status: "error" };
+  }
+  if (!rateLimit.configured) {
+    console.warn("Inquiry rate limiting is inactive: Upstash Redis is not configured.");
+  }
+  if (!rateLimit.allowed) return { status: "error" };
 
+  try {
     const supabase = await createClient();
     let verifiedPlotId: string | null = null;
     if (plotId) {

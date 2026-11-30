@@ -47,7 +47,7 @@ jobs:
       - name: Run Worker locally and smoke-test routes
         shell: bash
         run: |
-          npx wrangler dev --local --ip 127.0.0.1 --port 8787 \
+          npx wrangler dev --config wrangler.jsonc --env preview --local --ip 127.0.0.1 --port 8787 \
             --var NEXT_PUBLIC_SUPABASE_URL:https://example.supabase.co \
             --var NEXT_PUBLIC_SUPABASE_ANON_KEY:ci-placeholder-anon-key \
             > /tmp/awaed-wrangler.log 2>&1 &

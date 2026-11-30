@@ -1,4 +1,4 @@
-import type { User } from "@supabase/supabase-js";
+import { isAuthSessionMissingError, type User } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { createClient } from "./server";
 
@@ -22,7 +22,7 @@ export async function requireAdmin() {
   try {
     const result = await supabase.auth.getUser();
     user = result.data.user;
-    authFailed = Boolean(result.error);
+    authFailed = Boolean(result.error && !isAuthSessionMissingError(result.error));
   } catch {
     authFailed = true;
   }

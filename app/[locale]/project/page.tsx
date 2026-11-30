@@ -27,7 +27,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
       <section className="bg-[#042A46] text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[.9fr_1.1fr]">
           <div><p className="text-sm font-semibold tracking-wide text-[#F7CE1C]">{dict.brand.name}</p><h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl">{t.title}</h1><p className="mt-5 max-w-2xl text-base leading-8 text-white/70">{t.intro}</p><div className="mt-8 flex flex-wrap gap-3"><Link href={`/${locale}/masterplan`} className="rounded-full bg-[#F7CE1C] px-6 py-3 font-semibold text-[#042A46] transition hover:bg-[#F7CE1C]">{dict.home.ctaPrimary}</Link><Link href={`/${locale}#contact`} className="rounded-full border border-white/35 px-6 py-3 font-semibold text-white transition hover:bg-white/10">{t.contactCta}</Link></div></div>
-          <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-2"><Image src="/awaed-masterplan.jpg..JPG" alt={ar ? "المخطط الجوي لمشروع عوائد" : "Awaed project aerial masterplan"} width={1408} height={1056} className="h-auto w-full rounded-2xl" sizes="(max-width: 1024px) 100vw, 50vw" /></div>
+          <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-2"><Image src="/awaed-masterplan.jpg..JPG" alt={ar ? "المخطط الجوي لمشروع عوايد" : "Awaed project aerial masterplan"} width={1408} height={1056} className="h-auto w-full rounded-2xl" sizes="(max-width: 1024px) 100vw, 50vw" /></div>
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">

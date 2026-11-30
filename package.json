@@ -10,9 +10,9 @@
     "validate:plots": "node scripts/validate-plots.mjs",
     "smoke:routes": "node scripts/smoke-routes.mjs",
     "test:e2e": "playwright test",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "build:cloudflare": "opennextjs-cloudflare build"
+    "preview": "npm run build:cloudflare && opennextjs-cloudflare preview --env preview",
+    "cf-typegen": "wrangler types --env preview --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "build:cloudflare": "opennextjs-cloudflare build --env preview"
   },
   "dependencies": {
     "next": "^15.0.0",
@@ -33,6 +33,11 @@
     "wrangler": "^4.169.0"
   },
   "packageManager": "npm@10.8.2",
+  "overrides": {
+    "next": {
+      "postcss": "8.5.34"
+    }
+  },
   "engines": {
     "node": ">=24.0.0",
     "npm": ">=10.8.2 <11"

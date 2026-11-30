@@ -17,7 +17,7 @@ export default async function AboutPage({params}:{params:Promise<{locale:string}
  if(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY){
   try{const supabase=await createClient();const {data}=await supabase.from("project_content").select("value").eq("key","site_profile").maybeSingle();profile=(data?.value??{}) as Profile;}catch{profile={};}
  }
- const name=(ar?profile.company_name_ar:profile.company_name_en)|| (ar?"عوائد":"Awaed");
+ const name=(ar?profile.company_name_ar:profile.company_name_en)|| (ar?"عوايد":"Awaed");
  const about=(ar?profile.about_ar:profile.about_en)||"";
  const address=(ar?profile.address_ar:profile.address_en)||"";
  const socials=[["Instagram",profile.instagram],["X",profile.x],["Snapchat",profile.snapchat],["LinkedIn",profile.linkedin]].filter((item):item is [string,string]=>Boolean(item[1]));

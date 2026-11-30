@@ -5,13 +5,13 @@ Bilingual (Arabic RTL / English) land-plot website with an interactive masterpla
 ## Run it
 
 ```bash
-npm install
+npm ci
 npm run dev        # http://localhost:3000  (redirects to /ar)
 npm run typecheck
 npm run build
 ```
 
-Requires Node.js 24 and npm 10.8.2 (see `.nvmrc` and `packageManager` in `package.json`). Run `npm install` once to generate and commit `package-lock.json`; subsequent clean installs should use `npm ci`. Nothing is deployed or purchased by this project.
+Requires Node.js 24 and npm 10.8.2 (see `.nvmrc` and `packageManager` in `package.json`). Install from the committed lockfile with `npm ci`. See [AGENTS.md](AGENTS.md) for project scope and environment rules.
 
 ## What's here
 
@@ -31,7 +31,7 @@ Requires Node.js 24 and npm 10.8.2 (see `.nvmrc` and `packageManager` in `packag
 
 - Everything in `data/demo-plots.ts` is sample data: 24 plots, areas, statuses and the schematic layout. It is labeled "Demo data" in the UI.
 - Prices are `null`, so the UI shows "Price on request". No prices were invented.
-- The public-facing content is being prepared for the Awaed / عوائد real-estate brand. Only owner-approved company facts, property details, prices, contact details, and media should be published; unknown facts must remain unpublished rather than being invented.
+- The public-facing content is being prepared for the Awaed / عوايد real-estate brand. Only owner-approved company facts, property details, prices, contact details, and media should be published; unknown facts must remain unpublished rather than being invented.
 
 ## Replacing demo data
 
@@ -79,7 +79,7 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - SQL schema for profiles, plots, inquiries, project content, indexes, RLS policies, and project-media storage bucket.
 - Baseline security response headers and stricter environment-file ignore rules.
 
-### Supabase setup (required before runtime testing)
+### Supabase setup for an isolated test environment
 1. Create a Supabase project.
 2. Run `supabase/schema.sql` in the Supabase SQL Editor.
 3. Add the project's Project URL and anon/publishable key to a local `.env.local` using `.env.example` as the template. Never add a service-role key to this application.
@@ -101,7 +101,7 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - Supabase is not connected until the owner supplies/configures project credentials.
 - Plot geometry is stored as JSONB to support future CAD/SVG conversion; the current interactive SVG is still a schematic renderer.
 - Admin dashboard includes property image upload/removal, property listing fields, services and offers management, and company/contact/social profile editing. These features require the corresponding Supabase migrations and storage policies to be applied before runtime use.
-- End-to-end, production build, and live RLS tests require configured Supabase credentials and installed npm dependencies.
+- The production build and public browser tests use local or placeholder configuration. Live auth, storage, and RLS tests require an isolated Supabase project.
 
 
 ## Validation and maintenance commands
@@ -132,7 +132,7 @@ The current SVG is still a schematic 24-plot placeholder. Replace the geometry a
 - Public pages include property listings/details, services, offers, and company/contact information in Arabic and English; company profile fields are editable from the admin dashboard after database setup.
 - The inquiry form validates submissions on the server and uses a honeypot field to reduce automated spam.
 - The admin dashboard supports plot management and inquiry status updates after Supabase is configured and an account is assigned the `admin` role.
-- A successful GitHub commit does not mean the change is live. Confirm the corresponding Vercel deployment has a **Ready** status before testing production.
+- Cloudflare preview deployment is manual. Follow [the preview deployment guide](docs/cloudflare-deployment-readiness.md).
 
 ## Al Riyadh Plan, Jeddah — map preview
 

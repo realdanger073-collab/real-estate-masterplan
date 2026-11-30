@@ -6,6 +6,9 @@ import { getDictionary } from "@/lib/dictionaries";
 import { dirOf, isLocale, locales } from "@/lib/i18n";
 import { getSiteUrl } from "@/lib/site-url";
 
+// The shared footer reads the current site profile through the Supabase SSR client.
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
@@ -23,10 +26,6 @@ export async function generateMetadata({
   const brandName = locale === "ar" ? "عوايد" : "Awaed";
   return {
     metadataBase: new URL(getSiteUrl()),
-    icons: {
-      icon: [{ url: "/awaed-logo.svg", type: "image/svg+xml" }],
-      apple: [{ url: "/awaed-logo.svg" }],
-    },
     title: { default: meta.title, template: `%s | ${brandName}` },
     description: meta.description,
     alternates: {

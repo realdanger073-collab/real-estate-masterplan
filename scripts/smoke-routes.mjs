@@ -10,11 +10,14 @@ const routes = [
   { path: "/en/project", expected: 200, label: "English project" },
   { path: "/ar/properties", expected: 200, label: "Arabic properties" },
   { path: "/en/properties", expected: 200, label: "English properties" },
+  { path: "/ar/services", expected: 200, label: "Arabic services" },
+  { path: "/en/services", expected: 200, label: "English services" },
   { path: "/ar/offers", expected: 200, label: "Arabic offers" },
   { path: "/en/offers", expected: 200, label: "English offers" },
   { path: "/ar/about", expected: 200, label: "Arabic about" },
   { path: "/en/about", expected: 200, label: "English about" },
   { path: "/admin/login", expected: 200, label: "admin login page" },
+  { path: "/admin/inquiries/export", expected: 307, label: "guest CSV export redirect" },
   { path: "/robots.txt", expected: 200, label: "robots policy" },
   { path: "/sitemap.xml", expected: 200, label: "XML sitemap" },
   { path: "/manifest.webmanifest", expected: 200, label: "web app manifest" },
@@ -47,6 +50,16 @@ for (const route of routes) {
       if (!contentType.includes("application/json") || payload?.status !== "ok" || payload?.service !== "awaed-real-estate") {
         failed = true;
         console.error("FAIL /api/health — response did not match the expected JSON health contract.");
+        continue;
+      }
+    }
+
+    if (route.path === "/admin/inquiries/export") {
+      const location = response.headers.get("location");
+      const target = location && new URL(location, base);
+      if (!target || target.origin !== new URL(base).origin || target.pathname !== "/admin/login") {
+        failed = true;
+        console.error("FAIL /admin/inquiries/export — guests must be directed to the admin login.");
         continue;
       }
     }

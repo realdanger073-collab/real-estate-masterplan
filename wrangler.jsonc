@@ -26,6 +26,14 @@
     "preview": {
       "name": "awaed-real-estate-preview",
       "workers_dev": true,
+      "secrets": {
+        "required": [
+          "NEXT_PUBLIC_SUPABASE_URL",
+          "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+          "UPSTASH_REDIS_REST_URL",
+          "UPSTASH_REDIS_REST_TOKEN"
+        ]
+      },
       "services": [
         {
           "binding": "WORKER_SELF_REFERENCE",
