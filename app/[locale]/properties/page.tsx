@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createPublicClient } from "@/lib/supabase/server";
 import { isLocale } from "@/lib/i18n";
-import { parcelStatuses, type ParcelStatus } from "@/lib/parcel-plan";
+import { isProjectKey, parcelStatuses, type ParcelStatus } from "@/lib/parcel-plan";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -25,6 +25,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
   if (!isLocale(locale)) notFound();
   const filters = await searchParams;
   const value = (key: string) => typeof filters[key] === "string" ? filters[key] as string : "";
+  const project = value("project");
   const natural = value("q").slice(0, 200);
   const normalized = natural.replace(/ـ/g, "").replace(/[٠-٩۰-۹]/g, d => String("٠١٢٣٤٥٦٧٨٩".includes(d) ? "٠١٢٣٤٥٦٧٨٩".indexOf(d) : "۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/٫/g, ".").replace(/٬/g, "").replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1").replace(/[أإآ]/g, "ا").replace(/[\u064b-\u065f]/g, "").toLowerCase();
   const amount = (n: string, unit?: string) => String(Number(n) * (unit === "مليون" || unit === "million" ? 1000000 : unit === "الف" || unit === "thousand" ? 1000 : 1));
@@ -51,6 +52,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
     let query = supabase.from("plots")
       .select("id,title,plot_number,block_number,area_m2,price,status,location_label,cover_image_url,description")
       .eq("is_published", true).eq("is_demo", false);
+    if (isProjectKey(project)) query = query.eq("project_key", project);
     if (Object.hasOwn(parcelStatuses, status)) query = query.eq("status", status);
     if (plot) query = query.eq("plot_number", plot);
     if (block) query = query.eq("block_number", block);
@@ -82,12 +84,14 @@ export default async function PropertiesPage({ params, searchParams }: { params:
       </section>
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
         <form method="get" className="mb-5 grid gap-3 rounded-2xl border bg-white p-5">
+          {isProjectKey(project) && <input type="hidden" name="project" value={project} />}
           <label className="grid gap-2 font-semibold">{ar ? "البحث باللغة الطبيعية (تجريبي)" : "Natural language search (beta)"}<input name="q" maxLength={200} defaultValue={natural} list="natural-search-examples" placeholder={ar ? "ميزانيتي 2.5 مليون مساحة 720 متاح" : "budget 2.5 million area 720 available"} className="rounded-lg border p-3" /></label>
           <datalist id="natural-search-examples">{(ar ? ["ميزانيتي 2.5 مليون", "مساحة بين 600 و800", "ارخص ارض متاحة", "قطعة رقم 25"] : ["budget 2.5 million", "area between 600 and 800", "cheapest available", "plot 25"]).map(example => <option key={example} value={example} />)}</datalist>
           <p className="text-sm">{ar ? "يدعم الميزانية ونطاق المساحة والحالة ورقم القطعة والبلك والترتيب. راجع الفلاتر المستخرجة؛ المواصفات الأخرى لا تُطبق." : "Supports budget, area range, status, plot and block numbers, and sorting. Review extracted filters; other specifications are not applied."}</p>
           <button className="rounded-lg bg-[#042A46] p-3 font-bold text-white">{ar ? "بحث" : "Search"}</button>
         </form>
         <form method="get" className="mb-8 grid gap-4 rounded-2xl border border-[#DCE5EB] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
+          {isProjectKey(project) && <input type="hidden" name="project" value={project} />}
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم القطعة" : "Plot number"}<input name="plot" maxLength={40} defaultValue={plot} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم البلك" : "Block number"}<input name="block" maxLength={40} defaultValue={block} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "الحالة" : "Status"}<select name="status" defaultValue={status} className="rounded-lg border p-3"><option value="">{ar ? "الكل" : "All"}</option>{Object.entries(parcelStatuses).map(([key, value]) => <option value={key} key={key}>{value[locale]}</option>)}</select></label>
@@ -96,7 +100,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى مساحة (م²)" : "Maximum area (m²)"}<input name="maxArea" type="number" min="0" step="any" defaultValue={maxArea} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "الترتيب" : "Sort"}<select name="sort" defaultValue={sort} className="rounded-lg border p-3"><option value="">{ar ? "الأحدث" : "Newest"}</option><option value="price">{ar ? "الأقل سعرًا" : "Lowest price"}</option><option value="area">{ar ? "الأكبر مساحة" : "Largest area"}</option></select></label>
           <button className="rounded-lg bg-[#042A46] p-3 font-bold text-white">{ar ? "تطبيق الفلاتر" : "Apply filters"}</button>
-          <Link href={`/${locale}/properties`} className="p-3 text-center underline">{ar ? "مسح الفلاتر" : "Clear filters"}</Link>
+          <Link href={`/${locale}/properties${isProjectKey(project) ? "?project=" + project : ""}`} className="p-3 text-center underline">{ar ? "مسح الفلاتر" : "Clear filters"}</Link>
         </form>
         {loadFailed ? <div role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900">{ar ? "تعذر تحميل العقارات حاليًا. حاول مرة أخرى لاحقًا." : "Listings are temporarily unavailable. Please try again later."}</div> :
         properties.length === 0 ? <div className="rounded-3xl border border-dashed border-[#DCE5EB] bg-white px-6 py-16 text-center"><h2 className="text-xl font-bold text-[#174D70]">{ar ? "لا توجد عقارات مطابقة" : "No matching listings"}</h2><p className="mt-3 text-sm leading-7 text-[#456074]">{ar ? "جرّب زيادة الميزانية أو توسيع نطاق المساحة أو إزالة بعض الفلاتر." : "Try increasing your budget, widening the area range, or removing filters."}</p></div> :

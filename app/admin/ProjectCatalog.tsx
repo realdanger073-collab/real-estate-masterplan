@@ -10,6 +10,8 @@ function ProjectForm({ project }: { project?: ProjectEntry }) {
     <input type="hidden" name="version" value={project?.updated_at ?? ""} />
     <Field label="معرّف المشروع"><input name="key" className={input} required readOnly={Boolean(project)} defaultValue={project?.key} maxLength={64} pattern="[a-z0-9]+(-[a-z0-9]+)*" dir="ltr" /></Field>
     <Field label="رابط صورة المشروع"><input name="image_url" className={input} type="url" maxLength={512} defaultValue={project?.image_url} dir="ltr" /></Field>
+    <Field label="قسم العرض"><select name="stage" className={input} defaultValue={project?.stage ?? "upcoming"}><option value="upcoming">المشاريع القادمة</option><option value="past">المشاريع السابقة</option></select></Field>
+    <Field label="ترتيب العرض"><input name="display_order" type="number" min="0" max="9999" step="1" className={input} defaultValue={project?.display_order ?? 100} /></Field>
     <Field label="اسم المشروع بالعربية"><input name="name_ar" className={input} required maxLength={120} defaultValue={project?.name_ar} /></Field>
     <Field label="اسم المشروع بالإنجليزية"><input name="name_en" className={input} required maxLength={120} defaultValue={project?.name_en} dir="ltr" /></Field>
     <Field label="الموقع بالعربية"><input name="location_ar" className={input} maxLength={160} defaultValue={project?.location_ar} /></Field>

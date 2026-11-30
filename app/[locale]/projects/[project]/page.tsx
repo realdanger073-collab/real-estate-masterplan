@@ -2,6 +2,9 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublishedProjects } from "@/lib/projects";
+import Link from "next/link";
+import { DOHA_PROJECT } from "@/lib/parcel-plan";
+import { isAwaedPreview } from "@/lib/preview-site";
 import { PublicPlan } from "@/components/PublicPlan";
 import { isLocale } from "@/lib/i18n";
 
@@ -26,11 +29,33 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
   const { projects } = await projectsForRequest();
   const project = projects.find((item) => item.key === key);
   if (!project) notFound();
-  return <main id="main-content" tabIndex={-1} className="mx-auto max-w-7xl space-y-5 px-5 py-10 sm:px-8">
-    <h1 className="text-3xl font-bold">{project[`name_${locale}`]}</h1>
-    {project[`location_${locale}`] && <p>{project[`location_${locale}`]}</p>}
-    {project.image_url && <img src={project.image_url} alt={project[`name_${locale}`]} className="max-h-96 w-full rounded-2xl object-cover" loading="lazy" referrerPolicy="no-referrer" />}
-    {project[`description_${locale}`] && <p className="whitespace-pre-line">{project[`description_${locale}`]}</p>}
-    <PublicPlan locale={locale} project={key} />
+  const ar = locale === "ar";
+  const name = project[`name_${locale}`];
+  const image = project.image_url || (key === DOHA_PROJECT ? "/doha-hills-plan-cover.webp" : "");
+  const preview = key === DOHA_PROJECT && isAwaedPreview();
+  const Preview = preview ? (await import("@/components/DohaPreviewPlan")).DohaPreviewPlan : null;
+  return <main id="main-content" tabIndex={-1} className="bg-[#F6F8FA]">
+    <header className="bg-[#042A46] text-white">
+      <div className="mx-auto grid max-w-7xl gap-7 px-5 py-10 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-14">
+        <div>
+          <Link href={"/" + locale + "/projects"} className="text-sm font-semibold text-[#F7CE1C] underline">{ar ? "مشاريع عوايد" : "Awaed projects"}</Link>
+          <h1 className="mt-3 text-4xl font-bold sm:text-6xl">{name}</h1>
+          {project[`location_${locale}`] && <p className="mt-4 text-lg">{project[`location_${locale}`]}</p>}
+          {project[`description_${locale}`] && <p className="mt-4 whitespace-pre-line leading-8 text-white/90">{project[`description_${locale}`]}</p>}
+          <nav aria-label={ar ? "أدوات المشروع" : "Project tools"} className="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#project-plan" className="rounded-full bg-[#F7CE1C] px-5 py-3 font-bold text-[#042A46]">{ar ? "استكشف المخطط" : "Explore the plan"}</a>
+            <Link href={"/" + locale + "/properties?project=" + key} className="rounded-full border border-white/40 px-5 py-3 font-semibold">{ar ? "ابحث في عقارات المشروع" : "Find project listings"}</Link>
+            <Link href={"/" + locale + "/favorites"} className="p-2 underline">{ar ? "المفضلة والمقارنة" : "Favorites and comparison"}</Link>
+          </nav>
+        </div>
+        {image && <figure className="overflow-hidden rounded-2xl border border-white/20 bg-white/5">
+          <img src={image} alt={project.image_url ? name : ar ? "مقتطف من مخطط الدوحة هيلز الأصلي" : "Excerpt from the original Doha Hills plan"} className="h-56 w-full object-cover sm:h-72" referrerPolicy="no-referrer" />
+        </figure>}
+      </div>
+    </header>
+    <section id="project-plan" className="mx-auto max-w-7xl scroll-mt-32 space-y-5 px-5 py-10 sm:px-8">
+      <h2 className="text-3xl font-bold">{ar ? "المخطط التفاعلي" : "Interactive masterplan"}</h2>
+      {Preview ? <Preview locale={locale} /> : <PublicPlan locale={locale} project={key} />}
+    </section>
   </main>;
 }

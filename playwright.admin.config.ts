@@ -27,6 +27,7 @@ export default defineConfig({
         UPSTASH_REDIS_REST_TOKEN: "",
         AWAED_RATE_LIMIT_BACKEND: "",
         GOOGLE_MAPS_BROWSER_KEY: "local-map-fixture",
+        AWAED_LOCAL_CAD_PREVIEW: "1",
       },
     },
   ],
