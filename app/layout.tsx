@@ -10,15 +10,15 @@ const plex = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: { default: "عوائد | Awaed Real Estate", template: "%s | عوائد" },
-  description: "منصة عوائد العقارية",
+  title: { default: "عوايد | Awaed Real Estate", template: "%s | عوايد" },
+  description: "منصة عوايد العقارية",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f3f5f2",
+  themeColor: "#042A46",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
