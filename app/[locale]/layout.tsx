@@ -20,10 +20,14 @@ export async function generateMetadata({
   const { meta } = getDictionary(locale);
   const canonicalPath = `/${locale}`;
   const languages = { ar: "/ar", en: "/en" };
+  const brandName = locale === "ar" ? "عوايد" : "Awaed";
   return {
     metadataBase: new URL(getSiteUrl()),
-    icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
-    title: { default: meta.title, template: `%s | ${locale === "ar" ? "عوائد" : "Awaed"}` },
+    icons: {
+      icon: [{ url: "/awaed-logo.svg", type: "image/svg+xml" }],
+      apple: [{ url: "/awaed-logo.svg" }],
+    },
+    title: { default: meta.title, template: `%s | ${brandName}` },
     description: meta.description,
     alternates: {
       canonical: canonicalPath,
@@ -31,7 +35,7 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "website",
-      siteName: locale === "ar" ? "عوائد" : "Awaed",
+      siteName: brandName,
       title: meta.title,
       description: meta.description,
       locale: locale === "ar" ? "ar_SA" : "en_US",
