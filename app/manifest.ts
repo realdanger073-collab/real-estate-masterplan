@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "عوائد | Awaed Real Estate",
-    short_name: "عوائد",
-    description: "استعرض المخطط العقاري لعوائد ومرافقه.",
+    name: "عوايد | Awaed Real Estate",
+    short_name: "عوايد",
+    description: "استعرض المخطط العقاري لعوايد ومرافقه.",
     start_url: "/ar",
     display: "standalone",
-    background_color: "#f3f5f2",
-    theme_color: "#0e2a2b",
+    background_color: "#FFFFFF",
+    theme_color: "#042A46",
     lang: "ar",
     dir: "rtl",
   };
