@@ -32,6 +32,14 @@ Adds a geometry version counter and an admin-readable history table. New or chan
 ### Property media bucket and upload policy
 The current property-media upload flow uses the `project-media` Storage bucket. The application accepts JPEG, PNG, and WebP images up to 8 MiB per file, with a maximum of 30 gallery images per property. Property objects use the `properties/{propertyId}/` key prefix, and administrator-only Storage policies govern writes and deletes. Apply the matching current SQL migration before testing uploads or removals. Do not use the legacy `waleed-masterplan/` prefix or the former 10 MiB / AVIF instructions. Existing objects are not moved automatically; review bucket contents before applying any path-changing migration.
 
+### 20261130 — security and foreign-key index hardening
+
+This migration revokes direct API execution of the trigger-only `SECURITY DEFINER` functions `public.rls_auto_enable()` and `public.validate_and_version_plot_geometry()`. Their registered event/row triggers continue to invoke them; anonymous and authenticated clients do not need direct execution rights.
+
+It also adds indexes for the foreign-key columns `admin_audit_logs.actor_id`, `inquiries.plot_id`, `plot_geometry_versions.changed_by`, and `project_content.updated_by`.
+
+The migration conditionally reconciles the custom ledger entry for `20261129_restrict_profile_role_writes` only when the current policy catalog shows the expected read-only profile policy and no authenticated profile write policy. It then records its own version. Review the live schema and take a backup before manually applying it. A GitHub commit does not apply this migration to Supabase.
+
 ## Rollback
 For the email constraint migration, rollback only if needed:
 ```sql
