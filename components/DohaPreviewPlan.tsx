@@ -1,3 +1,4 @@
+import { PreviewRoadMap } from "@/components/PreviewRoadMap";
 import { CadReview } from "@/components/CadReview";
 import { readCadReview } from "@/lib/cad-review";
 import { DOHA_PROJECT } from "@/lib/parcel-plan";
@@ -10,6 +11,7 @@ export async function DohaPreviewPlan({ locale }: { locale: "ar" | "en" }) {
   const { parcels } = await getPublicPlan(DOHA_PROJECT);
   const datasets = source.map((item) => ({ code: item.code, parcels: readCadReview(JSON.stringify(item)) }));
   return <section aria-label={ar ? "المخطط الهندسي" : "Engineering plan"} className="space-y-5">
+    <PreviewRoadMap locale={locale} />
     <CadReview locale={locale} datasets={datasets} listings={parcels} />
     <details className="rounded-2xl border border-stone bg-white p-5">
       <summary className="cursor-pointer font-bold">{ar ? "جدول الأسعار الأولي من مصدر المشروع" : "Preliminary pricing from project records"}</summary>
