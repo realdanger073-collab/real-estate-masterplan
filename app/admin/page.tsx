@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { requireAdmin } from "@/lib/supabase/admin";
 import { AdminSubmitButton, ConfirmSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
 import { ConfirmPublishCheckbox } from "@/components/ConfirmPublishCheckbox";
@@ -125,10 +126,13 @@ export default async function AdminDashboard({
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-4" aria-label="رأس لوحة الإدارة">
-        <div>
-          <p className="text-sm font-semibold text-sea">REAL ESTATE · CONTROL PANEL</p>
+        <div className="flex items-center gap-4">
+          <Image src="/awaed-logo.svg" alt="شعار عوايد" width={54} height={65} className="h-[58px] w-auto object-contain" />
+          <div>
+          <p className="text-sm font-semibold tracking-[0.12em] text-[#A98500]">AWAED · CONTROL PANEL</p>
           <h1 className="mt-1 text-3xl font-bold">لوحة تحكم الإدارة</h1>
           <p className="mt-1 text-sm text-ink-soft">{user.email}</p>
+          </div>
         </div>
         <form action={signOut}><button className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:bg-stone">تسجيل الخروج</button></form>
       </header>
