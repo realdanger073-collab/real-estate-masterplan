@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Dictionary } from "@/lib/dictionaries";
 import { createClient } from "@/lib/supabase/server";
 
@@ -27,24 +28,25 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   ].filter((item): item is [string, string] => Boolean(item[1]));
 
   return (
-    <footer className="border-t border-ink/10 bg-[#102c2a] text-white">
+    <footer className="border-t border-[#173F59] bg-[#031F35] text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 md:grid-cols-2 lg:grid-cols-3 lg:px-12">
         <div>
+          <Image src="/awaed-logo.svg" alt={ar ? "شعار عوايد" : "Awaed logo"} width={58} height={70} className="mb-4 h-[68px] w-auto rounded-md bg-white p-1 object-contain" />
           <p className="text-lg font-bold">{companyName}</p>
           {about && <p className="mt-3 max-w-md text-sm leading-7 text-white/70">{about}</p>}
           {address && <p className="mt-3 text-sm text-white/70">{address}</p>}
         </div>
         <div>
-          <h2 className="font-semibold">{ar ? "تواصل معنا" : "Contact us"}</h2>
+          <h2 className="font-semibold text-[#F7CE1C]">{ar ? "تواصل معنا" : "Contact us"}</h2>
           <div className="mt-3 flex flex-col gap-2 text-sm text-white/75" dir="ltr">
-            {profile.phone && <a href={`tel:${profile.phone}`} className="w-fit hover:text-[#d2b783]">{profile.phone}</a>}
-            {profile.email && <a href={`mailto:${profile.email}`} className="w-fit hover:text-[#d2b783]">{profile.email}</a>}
-            {profile.whatsapp && <a href={`https://wa.me/${profile.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer" className="w-fit hover:text-[#d2b783]">WhatsApp</a>}
+            {profile.phone && <a href={`tel:${profile.phone}`} className="w-fit hover:text-[#F7CE1C]">{profile.phone}</a>}
+            {profile.email && <a href={`mailto:${profile.email}`} className="w-fit hover:text-[#F7CE1C]">{profile.email}</a>}
+            {profile.whatsapp && <a href={`https://wa.me/${profile.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer" className="w-fit hover:text-[#F7CE1C]">WhatsApp</a>}
           </div>
         </div>
         <div>
-          <h2 className="font-semibold">{ar ? "تابعنا" : "Follow us"}</h2>
-          <div className="mt-3 flex flex-wrap gap-3 text-sm text-white/75">{socials.map(([name,url])=><a key={name} href={url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-[#d2b783] hover:underline">{name}</a>)}</div>
+          <h2 className="font-semibold text-[#F7CE1C]">{ar ? "تابعنا" : "Follow us"}</h2>
+          <div className="mt-3 flex flex-wrap gap-3 text-sm text-white/75">{socials.map(([name,url])=><a key={name} href={url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-[#F7CE1C] hover:underline">{name}</a>)}</div>
         </div>
       </div>
       <div className="border-t border-white/10">
