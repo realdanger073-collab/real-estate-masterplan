@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useRef, useState, useTransition, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 
 const MutationPending = createContext(false);
@@ -16,6 +16,9 @@ export function AdminMutationForm({ action, children, className, id, resetOnSucc
   const [failed, setFailed] = useState(false);
   const [formGeneration, setFormGeneration] = useState(0);
   const locked = useRef(false);
+  const [ready, setReady] = useState(false);
+  // Prevent a native post before the client can display the action result.
+  useEffect(() => setReady(true), []);
 
   return (
     <form key={formGeneration} id={id} action={action} className={className} aria-busy={pending} onSubmit={(event) => {
@@ -25,11 +28,13 @@ export function AdminMutationForm({ action, children, className, id, resetOnSucc
       const data = new FormData(form);
       locked.current = true;
       setFailed(false);
+      try { sessionStorage.removeItem("awaed-admin-saved-at"); } catch { /* Storage may be disabled. */ }
       window.dispatchEvent(new Event("awaed-admin-saving"));
       startTransition(async () => {
         try {
           await action(data);
           if (resetOnSuccess) setFormGeneration((generation) => generation + 1);
+          try { sessionStorage.setItem("awaed-admin-saved-at", String(Date.now())); } catch { /* Storage may be disabled. */ }
           window.dispatchEvent(new Event("awaed-admin-saved"));
         } catch {
           setFailed(true);
@@ -38,7 +43,7 @@ export function AdminMutationForm({ action, children, className, id, resetOnSucc
         }
       });
     }}>
-      <MutationPending.Provider value={pending}>{children}</MutationPending.Provider>
+      <MutationPending.Provider value={!ready || pending}>{children}</MutationPending.Provider>
       {failed && (
         <p role="alert" className="col-span-full basis-full rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">
           تعذر إكمال العملية. تحقق من البيانات ثم حاول مجددًا.

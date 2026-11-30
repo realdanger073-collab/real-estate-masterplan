@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { PublicPlan } from "@/components/PublicPlan";
+import { DOHA_PROJECT } from "@/lib/parcel-plan";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -25,11 +26,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
   return (
     <main id="main-content" tabIndex={-1}>
       <section className="bg-[#042A46] text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[.9fr_1.1fr]">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 ">
           <div><p className="text-sm font-semibold tracking-wide text-[#F7CE1C]">{dict.brand.name}</p><h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl">{t.title}</h1><p className="mt-5 max-w-2xl text-base leading-8 text-white/70">{t.intro}</p><div className="mt-8 flex flex-wrap gap-3"><Link href={`/${locale}/masterplan`} className="rounded-full bg-[#F7CE1C] px-6 py-3 font-semibold text-[#042A46] transition hover:bg-[#F7CE1C]">{dict.home.ctaPrimary}</Link><Link href={`/${locale}#contact`} className="rounded-full border border-white/35 px-6 py-3 font-semibold text-white transition hover:bg-white/10">{t.contactCta}</Link></div></div>
-          <div className="overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-2"><Image src="/awaed-masterplan.jpg..JPG" alt={ar ? "المخطط الجوي لمشروع عوايد" : "Awaed project aerial masterplan"} width={1408} height={1056} className="h-auto w-full rounded-2xl" sizes="(max-width: 1024px) 100vw, 50vw" /></div>
         </div>
       </section>
+      <section className="mx-auto max-w-6xl px-5 pt-10 sm:px-8"><PublicPlan locale={locale} project={DOHA_PROJECT} /></section>
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
         <div className="max-w-3xl"><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar ? "مكونات المخطط" : "MASTERPLAN FEATURES"}</p><h2 className="mt-3 text-3xl font-bold text-[#174D70]">{t.aboutTitle}</h2><p className="mt-4 leading-8 text-[#456074]">{ar ? "يتضمن المخطط قطع أراضٍ موزعة حول شبكة من الطرق الداخلية، مع مسجد وحضانة ومركز تجاري موضحة في الصورة الجوية المرفقة." : "The plan shows land parcels arranged around internal roads, with a mosque, nursery and commercial center identified in the supplied aerial image."}</p></div>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">{amenities.map((item) => <div key={item.title} className="flex items-start gap-4 rounded-2xl border border-[#E8EEF2] bg-white p-5 shadow-sm"><span className="mt-1 size-3 shrink-0 rounded-sm" style={{ backgroundColor: item.color }} /><div><h3 className="font-bold text-[#174D70]">{item.title}</h3><p className="mt-2 text-sm leading-6 text-[#456074]">{item.detail}</p></div></div>)}</div>

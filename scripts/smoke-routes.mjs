@@ -1,5 +1,7 @@
 const base = (process.env.SMOKE_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 
+const expectNoIndex = process.env.SMOKE_EXPECT_NOINDEX === "1";
+
 const routes = [
   { path: "/", accepts: (status) => status >= 300 && status < 400, label: "locale redirect" },
   { path: "/ar", expected: 200, label: "Arabic home" },
@@ -77,11 +79,19 @@ for (const route of routes) {
 
     if (route.path === "/robots.txt") {
       const body = await response.text();
-      if (!body.toLowerCase().includes("sitemap:")) {
+      const hasSitemap = /^sitemap:/im.test(body);
+      const blocked = /^user-agent:\s*\*$/im.test(body) && /^disallow:[ \t]*\/[ \t]*$/im.test(body);
+      if (expectNoIndex ? !blocked || hasSitemap : !hasSitemap) {
         failed = true;
-        console.error("FAIL /robots.txt — sitemap declaration is missing.");
+        console.error(expectNoIndex ? "FAIL /robots.txt — preview must disallow crawling and omit the sitemap declaration." : "FAIL /robots.txt — sitemap declaration is missing.");
         continue;
       }
+    }
+
+    if (expectNoIndex && route.path === "/ar" && !/\bnoindex\b/i.test(response.headers.get("x-robots-tag") || "")) {
+      failed = true;
+      console.error("FAIL /ar — preview must send the noindex header.");
+      continue;
     }
 
     console.log(`PASS ${route.path} — HTTP ${response.status} (${route.label})`);

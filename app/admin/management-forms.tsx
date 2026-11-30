@@ -30,6 +30,7 @@ export function PlotForm({ plot }: { plot?: PlotRow }) {
       <h2 className="text-lg font-bold">{plot ? `تعديل القطعة ${plot.plot_number}` : "إضافة قطعة أرض أو عقار"}</h2>
       <AdminMutationForm action={plot ? updatePlot : createPlot} resetOnSuccess={!plot} className="mt-5 grid gap-4 sm:grid-cols-2">
         {plot && <input type="hidden" name="id" value={plot.id} />}
+        <Field label="معرّف المشروع"><input name="project_key" maxLength={64} pattern="[a-z0-9]+(-[a-z0-9]+)*" required dir="ltr" className={input} defaultValue={plot?.project_key ?? "doha-hills"} /></Field>
         <Field label="رقم القطعة"><input name="plot_number" maxLength={40} required className={input} defaultValue={plot?.plot_number} /></Field>
         <Field label="رقم البلوك"><input name="block_number" maxLength={40} required className={input} defaultValue={plot?.block_number} /></Field>
         <Field label="المساحة بالمتر المربع"><input name="area_m2" type="number" min="0.01" max="1000000" step="0.01" required className={input} defaultValue={plot?.area_m2} /></Field>
@@ -91,6 +92,7 @@ export function GeometryForm({ plot }: { plot: PlotRow }) {
         <input type="hidden" name="id" value={plot.id} />
         <input type="hidden" name="geometry_version" value={plot.geometry_version} />
         <Field label="بيانات الحدود"><textarea name="geometry" dir="ltr" rows={8} maxLength={100000} spellCheck={false} className={`${input} font-mono`} defaultValue={plot.geometry ? JSON.stringify(plot.geometry, null, 2) : ""} /></Field>
+        {plot.geometry && <label className="flex items-center gap-2 text-sm"><input name="confirm_geometry_replace" type="checkbox" required /> أؤكد استبدال الحدود أو إزالتها.</label>}
         <AdminSubmitButton label="حفظ حدود القطعة" className={button} />
       </AdminMutationForm>
     </section>

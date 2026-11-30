@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { AdminWorkspace } from "@/components/AdminWorkspace";
 import { AdminMutationForm, AdminSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
 import { MasterplanViewer } from "@/components/MasterplanViewer";
+import { AdminPlanImport } from "@/components/AdminPlanImport";
 import { getDictionary } from "@/lib/dictionaries";
 import { getAdminSection, type AdminSection } from "@/lib/admin-navigation";
 import { requireAdmin } from "@/lib/supabase/admin";
@@ -75,7 +76,7 @@ function Pagination({ section, filters, count, kind }: { section: AdminSection; 
   </nav>;
 }
 
-const plotBadge = { available: "bg-emerald-50 text-emerald-800", reserved: "bg-amber-50 text-amber-900", sold: "bg-red-50 text-red-800" };
+const plotBadge = { available: "bg-emerald-50 text-emerald-800", reserved: "bg-amber-50 text-amber-900", sold: "bg-red-50 text-red-800", not_offered: "bg-stone text-ink-soft" };
 const inquiryBadge = { new: "bg-amber-50 text-amber-900", contacted: "bg-sky-50 text-sky-900", closed: "bg-stone text-ink" };
 
 async function Overview({ supabase }: { supabase: Awaited<ReturnType<typeof requireAdmin>>["supabase"] }) {
@@ -119,6 +120,7 @@ async function PlotSection({ supabase, section, params }: { supabase: AdminClien
   return (
     <div className="space-y-4">
       {section === "plots" && <div className="flex justify-end"><Link className={button} href={href(section, currentFilters, { mode: "new" })}>إضافة عقار</Link></div>}
+      {section === "masterplan" && <AdminPlanImport />}
       {section === "masterplan" && (
         <details className="rounded-2xl border border-stone bg-white p-4">
           <summary className="cursor-pointer font-bold">معاينة المخطط التفاعلي الحالي</summary>
@@ -153,7 +155,7 @@ async function PlotSection({ supabase, section, params }: { supabase: AdminClien
         <Table label={section === "media" ? "العقارات ووسائطها" : "سجل القطع"} headers={["العقار", "البلوك", "الحالة", section === "media" ? "الصور" : section === "masterplan" ? "إصدار الحدود" : "السعر والمساحة", "الإجراء"]}>
           {rows.map((plot) => (
             <tr key={plot.id} className="hover:bg-[#F7F9FB]">
-              <td className={cell}><strong>{plot.title || "قطعة " + plot.plot_number}</strong><p className="text-xs text-ink-soft">{plot.is_demo ? "بيانات تجريبية" : "قطعة " + plot.plot_number}</p></td>
+              <td className={cell}><strong>{plot.title || "قطعة " + plot.plot_number}</strong><p className="text-xs text-ink-soft">{plot.is_demo ? "بيانات تجريبية" : "قطعة " + plot.plot_number + " · " + (plot.project_key ?? "doha-hills")}</p></td>
               <td className={cell}>{plot.block_number}</td>
               <td className={cell}><span className={statusClass + " " + plotBadge[plot.status]}>{plotStatuses[plot.status]}</span>{section === "plots" && <p className="mt-1 text-xs text-ink-soft">{plot.is_published ? "منشورة" : "مسودة"}</p>}</td>
               <td className={cell}>{section === "masterplan" ? number.format(plot.geometry_version) : section === "media" ? number.format((plot.gallery_images?.length ?? 0) + Number(Boolean(plot.cover_image_url))) : (

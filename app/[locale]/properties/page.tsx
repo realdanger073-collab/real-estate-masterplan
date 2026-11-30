@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isLocale } from "@/lib/i18n";
+import { parcelStatuses, type ParcelStatus } from "@/lib/parcel-plan";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 type Property = {
   id: string; title: string | null; plot_number: string; block_number: string;
-  area_m2: number; price: number | null; status: "available" | "reserved" | "sold";
+  area_m2: number; price: number | null; status: ParcelStatus;
   location_label: string | null; cover_image_url: string | null; description: string | null;
 };
 
@@ -76,7 +77,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
           {properties.map((property) => <article key={property.id} className="overflow-hidden rounded-2xl border border-[#E8EEF2] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
             <div className="relative aspect-[16/10] bg-[#E8EEF2]">
               {property.cover_image_url ? <img src={property.cover_image_url} alt={property.title ?? (ar ? "صورة العقار" : "Property image")} loading="lazy" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-sm text-[#456074]">{ar ? "الصورة ستضاف قريبًا" : "Property photo coming soon"}</div>}
-              <span className="absolute start-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#174D70]">{ar ? ({available:"متاح",reserved:"محجوز",sold:"مباع"}[property.status]) : property.status}</span>
+              <span className="absolute start-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#174D70]">{parcelStatuses[property.status]?.[locale]}</span>
             </div>
             <div className="p-5">
               <h2 className="text-lg font-bold text-[#174D70]">{property.title || (ar ? `قطعة ${property.plot_number}` : `Plot ${property.plot_number}`)}</h2>

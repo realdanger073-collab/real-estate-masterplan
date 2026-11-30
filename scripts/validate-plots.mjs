@@ -69,8 +69,8 @@ try {
       const price = Number(cell(row, "price"));
       if (!Number.isFinite(price) || price < 0) errors.push(`Line ${line}: price must be empty or a non-negative number.`);
     }
-    if (index.status !== undefined && cell(row, "status") && !["available", "reserved", "sold"].includes(cell(row, "status")))
-      errors.push(`Line ${line}: status must be available, reserved, or sold.`);
+    if (index.status !== undefined && cell(row, "status") && !["available", "reserved", "sold", "not_offered"].includes(cell(row, "status")))
+      errors.push(`Line ${line}: status must be available, reserved, sold, or not_offered.`);
     if (index.is_published !== undefined && cell(row, "is_published") && !["true", "false", "1", "0"].includes(cell(row, "is_published").toLowerCase()))
       errors.push(`Line ${line}: is_published must be true, false, 1, or 0.`);
     if (index.geometry !== undefined && cell(row, "geometry")) {

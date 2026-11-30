@@ -32,6 +32,9 @@ export function AdminWorkspace({ section, email, signOut, children }: {
     };
     window.addEventListener("awaed-admin-saved", show);
     window.addEventListener("awaed-admin-saving", hide);
+    try {
+      if (Date.now() - Number(sessionStorage.getItem("awaed-admin-saved-at")) < 5000) show();
+    } catch { /* Storage may be disabled. */ }
     return () => {
       window.removeEventListener("awaed-admin-saved", show);
       window.removeEventListener("awaed-admin-saving", hide);

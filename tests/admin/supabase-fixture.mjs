@@ -9,7 +9,7 @@ const storage = new Map();
 let db;
 let failingTable;
 function reset() {
-  const basePlot = { block_number: "A", status: "available", is_published: true, area_m2: 500, price: 500000, gallery_images: [], geometry: null, geometry_version: 1, updated_at: now };
+  const basePlot = { project_key: "doha-hills", block_number: "A", status: "available", is_published: true, area_m2: 500, price: 500000, gallery_images: [], geometry: null, geometry_version: 1, updated_at: now };
   db = {
     plots: [{ ...basePlot, id: plotId, plot_number: "101", title: "قطعة معتمدة", is_demo: false }, { ...basePlot, id: demoId, plot_number: "D-99", title: "بيانات تجريبية", is_demo: true, status: "sold" }],
     inquiries: Array.from({ length: 103 }, (_, index) => ({
@@ -73,6 +73,11 @@ const server = createServer(async (request, response) => {
   if (pathname === "/__fixture/reset") { reset(); return json(200, {}); }
   if (pathname === "/__fixture/fail") { failingTable = searchParams.get("table"); return json(200, {}); }
   if (pathname === "/__fixture/state") return json(200, { ...db, files: [...storage.keys()] });
+  if (pathname === "/__fixture/plan") {
+    db.project_content.push({ key: "site_profile", value: { whatsapp: "+966500000000" } });
+    db.plots.push({ ...db.plots[0], id: randomUUID(), plot_number: "DRAFT-XX", is_published: false });
+    return json(200, {});
+  }
 
   const isViewer = request.headers.authorization === "Bearer mock-viewer";
   const email = isViewer ? "viewer@example.test" : "admin@example.test";
@@ -82,6 +87,24 @@ const server = createServer(async (request, response) => {
   }
   if (pathname === "/auth/v1/user") return json(200, user);
   if (pathname === "/auth/v1/logout") return json(200, {});
+  if (pathname === "/rest/v1/rpc/apply_approved_plan") {
+    const records = db.plots.filter(row => row.project_key === body.p_project && !row.is_demo);
+    if (records.length !== Object.keys(body.p_snapshot).length ||
+      records.some(row => {
+        const seen = body.p_snapshot[row.id];
+        return !seen || seen.version !== row.geometry_version || seen.block !== row.block_number || seen.number !== row.plot_number;
+      })) {
+      return json(409, { code: "fixture_stale" });
+    }
+    for (const change of body.p_rows) {
+      const row = records.find(item => item.id === change.id);
+      if (!row) return json(400, {});
+      db.plot_geometry_versions.push({ plot_id: row.id, version: row.geometry_version, changed_at: now, geometry: row.geometry });
+      row.geometry = change.geometry;
+      row.geometry_version++;
+    }
+    return json(200, body.p_rows.length);
+  }
 
   if (pathname.startsWith("/storage/v1/object/")) {
     const key = decodeURIComponent(pathname.split("/project-media/")[1] ?? "");

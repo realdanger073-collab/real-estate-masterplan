@@ -1,0 +1,27 @@
+import { parcelSalesLink, parcelStatuses, projectName, type Parcel } from "@/lib/parcel-plan";
+
+export function ParcelFacts({ parcel, locale }: { parcel: Parcel; locale: "ar" | "en" }) {
+  const ar = locale === "ar";
+  const fields: Array<[string, string | number | undefined | null]> = [
+    [ar ? "المشروع" : "Project", projectName(parcel, locale)],
+    [ar ? "رقم القطعة" : "Plot number", parcel.plot_number],
+    [ar ? "البلك" : "Block", parcel.block_number],
+    [ar ? "المساحة" : "Area", parcel.area_m2 > 0 ? `${parcel.area_m2.toLocaleString(locale)} ${ar ? "م²" : "m²"}` : null],
+    [ar ? "سعر المتر" : "Price per m²", parcel.price !== null && parcel.area_m2 > 0 ? (parcel.price / parcel.area_m2).toLocaleString(locale, { style: "currency", currency: "SAR" }) : null],
+    [ar ? "السعر الإجمالي" : "Total price", parcel.price?.toLocaleString(locale, { style: "currency", currency: "SAR" })],
+    [ar ? "الحالة" : "Status", parcelStatuses[parcel.status]?.[locale]],
+    [ar ? "الاستخدام" : "Land use", parcel.metadata.land_use],
+    [ar ? "الواجهة" : "Frontage", parcel.metadata.frontage],
+    [ar ? "عرض الشارع" : "Street width", parcel.metadata.street_width_m ? `${parcel.metadata.street_width_m} ${ar ? "م" : "m"}` : null],
+    [ar ? "الأبعاد" : "Dimensions", parcel.metadata.dimensions],
+    [ar ? "الحدود" : "Boundaries", parcel.metadata.boundaries],
+  ];
+  return <dl className="grid gap-x-4 gap-y-3 sm:grid-cols-2">{fields.filter(([, value]) => value != null && value !== "").map(([label, value]) =>
+    <div key={label} className="min-w-0 border-b border-stone pb-2"><dt className="text-xs text-ink-soft">{label}</dt><dd className="mt-0.5 break-words font-semibold">{value}</dd></div>
+  )}</dl>;
+}
+
+export function ParcelSales({ parcel, locale, whatsapp, origin }: { parcel: Parcel; locale: "ar" | "en"; whatsapp: string | null; origin: string }) {
+  const url = parcelSalesLink(whatsapp, parcel, locale, new URL(`/${locale}/properties/${parcel.id}`, origin).toString());
+  return url ? <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full bg-brass px-5 py-3 text-sm font-bold text-ink hover:bg-gold-soft">{locale === "ar" ? "تواصل مع المبيعات" : "Contact sales"}</a> : null;
+}

@@ -7,8 +7,9 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/supabase/admin";
 import { checkAdminLoginRateLimit } from "@/lib/rate-limit";
+import { DOHA_PROJECT, isProjectKey, parcelStatuses, readApprovedShape } from "@/lib/parcel-plan";
 
-const statuses = ["available", "reserved", "sold"] as const;
+const statuses = Object.keys(parcelStatuses) as Array<keyof typeof parcelStatuses>;
 type Status = (typeof statuses)[number];
 
 function text(formData: FormData, key: string) {
@@ -151,13 +152,14 @@ export async function signOut() {
 
 export async function createPlot(formData: FormData) {
   const supabase = await requireAdminClient();
+  const project_key = text(formData, "project_key") || DOHA_PROJECT;
   const plot_number = text(formData, "plot_number");
   const block_number = text(formData, "block_number");
   const area_m2 = Number(text(formData, "area_m2"));
   const priceRaw = text(formData, "price");
   const status = text(formData, "status") as Status;
   const propertyContent = parsePropertyContent(formData);
-  if (!validPlotLabel(plot_number) || !validPlotLabel(block_number) || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
+  if (!isProjectKey(project_key) || !validPlotLabel(plot_number) || !validPlotLabel(block_number) || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
     throw new Error("Invalid plot details.");
   }
   const price = priceRaw ? Number(priceRaw) : null;
@@ -165,6 +167,7 @@ export async function createPlot(formData: FormData) {
   const { data: duplicate, error: duplicateError } = await supabase
     .from("plots")
     .select("id")
+    .eq("project_key", project_key)
     .eq("block_number", block_number)
     .eq("plot_number", plot_number)
     .limit(1)
@@ -174,7 +177,7 @@ export async function createPlot(formData: FormData) {
 
   const id = randomUUID();
   const { error } = await supabase.from("plots").insert({
-    id, plot_number, block_number, area_m2, price, status, ...propertyContent, is_demo: false, is_published: false,
+    id, project_key, plot_number, block_number, area_m2, price, status, ...propertyContent, is_demo: false, is_published: false,
   });
   if (error) {
     if (error.code === "23505") throw new Error("A plot with this number already exists in this block.");
@@ -191,25 +194,28 @@ export async function createPlot(formData: FormData) {
 export async function updatePlot(formData: FormData) {
   const supabase = await requireAdminClient();
   const id = text(formData, "id");
+  const project_key = text(formData, "project_key") || DOHA_PROJECT;
   const plot_number = text(formData, "plot_number");
   const block_number = text(formData, "block_number");
   const area_m2 = Number(text(formData, "area_m2"));
   const priceRaw = text(formData, "price");
   const status = text(formData, "status") as Status;
   const propertyContent = parsePropertyContent(formData);
-  if (!uuidPattern.test(id) || !validPlotLabel(plot_number) || !validPlotLabel(block_number) || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
+  if (!uuidPattern.test(id) || !isProjectKey(project_key) || !validPlotLabel(plot_number) || !validPlotLabel(block_number) || !Number.isFinite(area_m2) || area_m2 <= 0 || area_m2 > 1_000_000 || !statuses.includes(status)) {
     throw new Error("Invalid plot details.");
   }
   const price = priceRaw ? Number(priceRaw) : null;
   if (!validPrice(price)) throw new Error("Invalid price.");
   // Keep the illustrative masterplan records immutable, even if a request is forged.
   const { data: targetPlot, error: lookupError } = await supabase
-    .from("plots").select("is_demo").eq("id", id).maybeSingle();
+    .from("plots").select("is_demo,project_key,geometry").eq("id", id).maybeSingle();
   if (lookupError || !targetPlot) throw new Error("Plot not found.");
   if (targetPlot.is_demo) throw new Error("Demo plots are read-only.");
+  if (targetPlot.project_key !== project_key && targetPlot.geometry) throw new Error("Clear the plot boundaries before moving it to another project.");
   const { data: duplicate, error: duplicateError } = await supabase
     .from("plots")
     .select("id")
+    .eq("project_key", project_key)
     .eq("block_number", block_number)
     .eq("plot_number", plot_number)
     .neq("id", id)
@@ -220,7 +226,7 @@ export async function updatePlot(formData: FormData) {
 
   const images = await uploadPropertyImages(supabase, id, formData, propertyContent);
   const { data: updated, error } = await supabase.from("plots").update({
-    plot_number, block_number, area_m2, price, status, ...propertyContent, ...images,
+    project_key, plot_number, block_number, area_m2, price, status, ...propertyContent, ...images,
     is_published: formData.get("is_published") === "on",
   }).eq("id", id).eq("is_demo", false).select("id").maybeSingle();
   if (error) {
@@ -462,6 +468,9 @@ export async function updatePlotGeometry(formData: FormData) {
   if (geometry !== null && (typeof geometry !== "object" || Array.isArray(geometry))) {
     throw new Error("Geometry must be a JSON object.");
   }
+  if (readApprovedShape(geometry).geometry) throw new Error("Use the validated GeoJSON import to approve boundaries.");
+  const { data: prior } = await supabase.from("plots").select("geometry").eq("id", id).eq("is_demo", false).maybeSingle();
+  if (!prior || (prior.geometry && formData.get("confirm_geometry_replace") !== "on")) throw new Error("Confirm replacing existing geometry.");
   const { data, error } = await supabase.from("plots").update({ geometry })
     .eq("id", id).eq("is_demo", false).eq("geometry_version", version).select("id").maybeSingle();
   if (error || !data) throw new Error("Could not save geometry or the revision changed.");

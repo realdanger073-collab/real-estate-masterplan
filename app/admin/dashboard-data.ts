@@ -3,7 +3,7 @@ import type { requireAdmin } from "@/lib/supabase/admin";
 type AdminClient = Awaited<ReturnType<typeof requireAdmin>>["supabase"];
 export type DashboardParams = Record<string, string | string[] | undefined>;
 
-export const plotStatuses = { available: "متاحة", reserved: "محجوزة", sold: "مباعة" };
+export const plotStatuses = { available: "متاحة", reserved: "محجوزة", sold: "مباعة", not_offered: "غير مطروحة" };
 export const inquiryStatuses = { new: "جديد", contacted: "تم التواصل", closed: "مغلق" };
 export const plotSorts = { number: "البلوك ورقم القطعة", area: "الأكبر مساحة", price: "الأعلى سعرًا", recent: "آخر تحديث" };
 export const inquirySorts = { recent: "الأحدث", oldest: "الأقدم", name: "اسم العميل" };
@@ -11,7 +11,7 @@ export const contentSorts = { default: "الترتيب المعتمد", title: "
 export const pageSize = 20;
 
 export type PlotRow = {
-  id: string; plot_number: string; block_number: string; area_m2: number; price: number | null;
+  id: string; project_key?: string; plot_number: string; block_number: string; area_m2: number; price: number | null;
   status: keyof typeof plotStatuses; is_demo: boolean; is_published: boolean;
   title: string | null; description: string | null; location_label: string | null;
   google_maps_url: string | null; cover_image_url: string | null; gallery_images: string[] | null;
@@ -83,7 +83,7 @@ async function paged<T extends QueryPage>(page: number, fetchPage: (first: numbe
 
 export function getPlots(supabase: AdminClient, filters: TableFilters, section: "plots" | "media" | "masterplan") {
   const query = supabase.from("plots").select(
-    "id,plot_number,block_number,title,area_m2,price,status,is_demo,is_published,cover_image_url,gallery_images,geometry_version,updated_at",
+    "id,project_key,plot_number,block_number,title,area_m2,price,status,is_demo,is_published,cover_image_url,gallery_images,geometry_version,updated_at",
     { count: "exact" },
   );
   if (section !== "plots") query.eq("is_demo", false);
@@ -131,6 +131,7 @@ export async function getMetrics(supabase: AdminClient) {
     { label: "أراضٍ متاحة", value: realPlots().eq("status", "available") },
     { label: "أراضٍ محجوزة", value: realPlots().eq("status", "reserved") },
     { label: "أراضٍ مباعة", value: realPlots().eq("status", "sold") },
+    { label: "أراضٍ غير مطروحة", value: realPlots().eq("status", "not_offered") },
   ];
   return Promise.all(metrics.map(async ({ label, value }) => {
     const { count, error } = await value;

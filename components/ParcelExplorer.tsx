@@ -1,0 +1,89 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { DOHA_PROJECT, parcelStatuses, projectName, type Parcel } from "@/lib/parcel-plan";
+import { ParcelFacts, ParcelSales } from "./ParcelFacts";
+import { Roadmap } from "./Roadmap";
+
+const input = "w-full rounded-lg border border-stone bg-white px-3 py-2 text-sm text-ink";
+
+export function ParcelExplorer({ parcels, locale, whatsapp, origin, mapKey, unavailable, projectOnly }: {
+  parcels: Parcel[]; locale: "ar" | "en"; whatsapp: string | null; origin: string;
+  mapKey?: string; unavailable: boolean; projectOnly?: string;
+}) {
+  const ar = locale === "ar";
+  const projects = new Map(parcels.map(parcel => [parcel.project_key, projectName(parcel, locale)]));
+  const [project, setProject] = useState(projectOnly ?? (projects.has(DOHA_PROJECT) ? DOHA_PROJECT : projects.keys().next().value ?? DOHA_PROJECT));
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("");
+  const [minArea, setMinArea] = useState("");
+  const [maxArea, setMaxArea] = useState("");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [active, setActive] = useState<Parcel | null>(null);
+  const [mapRequested, setMapRequested] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const filtered = useMemo(() => {
+    const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    return parcels.filter(parcel => {
+      const identity = `${parcel.plot_number} ${parcel.block_number}`.toLocaleLowerCase();
+      return parcel.project_key === project && words.every(word => identity.includes(word))
+        && (!status || parcel.status === status)
+        && (!minArea || parcel.area_m2 >= Number(minArea)) && (!maxArea || parcel.area_m2 <= Number(maxArea))
+        && ((!minPrice && !maxPrice) || (parcel.price !== null
+          && (!minPrice || parcel.price >= Number(minPrice)) && (!maxPrice || parcel.price <= Number(maxPrice))));
+    });
+  }, [parcels, project, query, status, minArea, maxArea, minPrice, maxPrice]);
+  const knownShapes = useMemo(() => filtered.filter(parcel => parcel.geometry), [filtered]);
+  const projectShapes = useMemo(() => parcels.filter(parcel => parcel.project_key === project && parcel.geometry), [parcels, project]);
+  useEffect(() => { if (active && !dialog.current?.open) dialog.current?.showModal(); }, [active]);
+
+  if (unavailable) return <p role="alert" className="rounded-2xl border border-stone bg-white p-6 text-ink-soft">{ar ? "تعذر تحميل المخطط الآن. حاول مجددًا لاحقًا." : "The plan could not load. Try again later."}</p>;
+  if (parcels.length === 0) return <p className="rounded-2xl border border-stone bg-white p-6 text-ink-soft">{ar ? "ستظهر القطع وحدودها بعد اعتمادها ونشرها." : "Parcels and boundaries will appear after approval and publication."}</p>;
+
+  return (
+    <section aria-label={ar ? "استكشاف القطع" : "Parcel explorer"} className="overflow-hidden rounded-3xl border border-stone bg-white">
+      <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+        {!projectOnly && projects.size > 1 && <label className="text-sm font-semibold">{ar ? "المشروع" : "Project"}<select className={input} value={project} onChange={e => setProject(e.target.value)}>{Array.from(projects, ([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>}
+        <label className="text-sm font-semibold">{ar ? "رقم القطعة أو البلك" : "Plot or block number"}<input type="search" className={input} value={query} onChange={e => setQuery(e.target.value)} /></label>
+        <label className="text-sm font-semibold">{ar ? "الحالة" : "Status"}<select className={input} value={status} onChange={e => setStatus(e.target.value)}><option value="">{ar ? "كل الحالات" : "All statuses"}</option>{Object.entries(parcelStatuses).map(([value, labels]) => <option key={value} value={value}>{labels[locale]}</option>)}</select></label>
+        <label className="text-sm font-semibold">{ar ? "المساحة من (م²)" : "Minimum area (m²)"}<input type="number" min="0" className={input} value={minArea} onChange={e => setMinArea(e.target.value)} /></label>
+        <label className="text-sm font-semibold">{ar ? "المساحة إلى (م²)" : "Maximum area (m²)"}<input type="number" min="0" className={input} value={maxArea} onChange={e => setMaxArea(e.target.value)} /></label>
+        <label className="text-sm font-semibold">{ar ? "السعر من (ر.س)" : "Minimum price (SAR)"}<input type="number" min="0" className={input} value={minPrice} onChange={e => setMinPrice(e.target.value)} /></label>
+        <label className="text-sm font-semibold">{ar ? "السعر إلى (ر.س)" : "Maximum price (SAR)"}<input type="number" min="0" className={input} value={maxPrice} onChange={e => setMaxPrice(e.target.value)} /></label>
+      </div>
+      <ul aria-label={ar ? "مفتاح الحالات" : "Status legend"} className="flex flex-wrap gap-x-5 gap-y-2 border-y border-stone px-4 py-3 text-xs font-semibold">
+        {Object.values(parcelStatuses).map(item => <li key={item.en} className="flex items-center gap-2"><span aria-hidden="true" className="size-3 rounded-full" style={{ backgroundColor: item.color }} />{item[locale]}</li>)}
+      </ul>
+      {projectShapes.length > 0 && mapKey ? (
+        mapRequested ? <Roadmap apiKey={mapKey} locale={locale} parcels={knownShapes} projectParcels={projectShapes} onSelect={setActive} /> :
+          <div className="bg-[#F6F8FA] p-5"><button type="button" onClick={() => setMapRequested(true)} className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">{ar ? "عرض خريطة الطرق" : "Show road map"}</button></div>
+      ) : <p className="bg-[#F6F8FA] p-5 text-sm text-ink-soft">{ar ? "خريطة الطرق غير متاحة لهذه النتائج حاليًا." : "The road map is currently unavailable for these results."}</p>}
+      <div className="p-4">
+        <p role="status" className="mb-3 text-sm text-ink-soft">{ar ? `${filtered.length} قطعة` : `${filtered.length} parcels`}</p>
+        {filtered.length ? <ul className="grid max-h-[24rem] gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map(parcel => <li key={parcel.id}><button type="button" onClick={() => setActive(parcel)} className="flex w-full items-center justify-between gap-2 rounded-xl border border-stone px-3 py-3 text-start text-sm hover:bg-stone"><span className="font-semibold">{ar ? `قطعة ${parcel.plot_number} · بلك ${parcel.block_number}` : `Plot ${parcel.plot_number} · Block ${parcel.block_number}`}</span><span className="text-xs text-ink-soft">{parcelStatuses[parcel.status]?.[locale]}</span></button></li>)}
+        </ul> : <p className="text-sm text-ink-soft">{ar ? "لا توجد قطع تطابق عوامل التصفية." : "No parcels match these filters."}</p>}
+      </div>
+      <dialog ref={dialog} aria-labelledby="selected-parcel-title" onClose={() => setActive(null)} className="m-auto max-h-[88dvh] w-[min(94vw,40rem)] overflow-y-auto rounded-2xl bg-white p-5 text-ink shadow-2xl backdrop:bg-ink/60 sm:p-7">
+        {active && <>
+          <header className="mb-4 flex items-center justify-between gap-3">
+            <h2 id="selected-parcel-title" className="text-xl font-bold">{ar ? `تفاصيل القطعة ${active.plot_number}` : `Plot ${active.plot_number} details`}</h2>
+            <button type="button" onClick={() => dialog.current?.close()} className="rounded-full border border-stone px-4 py-2 text-sm">{ar ? "إغلاق" : "Close"}</button>
+          </header>
+          <ParcelFacts parcel={active} locale={locale} />
+          {active.description && <p className="mt-4 whitespace-pre-line text-sm leading-7 text-ink-soft">{active.description}</p>}
+          {[...new Set([active.cover_image_url, ...(active.gallery_images ?? [])].filter((url): url is string => typeof url === "string" && /^https:\/\//.test(url)))].slice(0, 4).map(url =>
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={url} src={url} alt={ar ? `صورة القطعة ${active.plot_number}` : `Plot ${active.plot_number} photo`} loading="lazy" className="mt-3 max-h-52 w-full rounded-xl object-cover" />
+          )}
+          <div className="mt-5 flex flex-wrap gap-3">
+            <ParcelSales parcel={active} locale={locale} whatsapp={whatsapp} origin={origin} />
+            <Link href={`/${locale}/properties/${active.id}`} className="rounded-full border border-stone px-5 py-3 text-sm font-semibold">{ar ? "رابط القطعة" : "Plot link"}</Link>
+          </div>
+        </>}
+      </dialog>
+    </section>
+  );
+}

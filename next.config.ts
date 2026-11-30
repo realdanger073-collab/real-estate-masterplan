@@ -29,7 +29,8 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "Cache-Control", value: "private, no-store, max-age=0" },
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
-          { key: "Referrer-Policy", value: "no-referrer" },
+          // Same-origin form submissions need an Origin header for Next.js Server Actions.
+          { key: "Referrer-Policy", value: "same-origin" },
         ],
       },
     ];
