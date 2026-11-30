@@ -1,6 +1,6 @@
 begin;
 
-select plan(20);
+select plan(24);
 
 select ok(
   exists (
@@ -157,6 +157,27 @@ select ok(
       and cmd = 'SELECT' and qual ilike '%site_profile%'
   ),
   'anonymous project content reads are limited to the public site profile'
+);
+
+
+select ok(
+  exists (select 1 from pg_indexes where schemaname = 'public' and tablename = 'admin_audit_logs' and indexname = 'admin_audit_logs_actor_id_idx'),
+  'admin audit actor foreign key has a supporting index'
+);
+
+select ok(
+  exists (select 1 from pg_indexes where schemaname = 'public' and tablename = 'inquiries' and indexname = 'inquiries_plot_id_idx'),
+  'inquiry plot foreign key has a supporting index'
+);
+
+select ok(
+  exists (select 1 from pg_indexes where schemaname = 'public' and tablename = 'plot_geometry_versions' and indexname = 'plot_geometry_versions_changed_by_idx'),
+  'geometry version actor foreign key has a supporting index'
+);
+
+select ok(
+  exists (select 1 from pg_indexes where schemaname = 'public' and tablename = 'project_content' and indexname = 'project_content_updated_by_idx'),
+  'project content updater foreign key has a supporting index'
 );
 
 select * from finish();
