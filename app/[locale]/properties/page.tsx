@@ -25,9 +25,14 @@ export default async function PropertiesPage({ params, searchParams }: { params:
   if (!isLocale(locale)) notFound();
   const filters = await searchParams;
   const value = (key: string) => typeof filters[key] === "string" ? filters[key] as string : "";
-  const status = value("status");
-  const budget = value("budget");
-  const minArea = value("area");
+  const natural = value("q").slice(0, 200);
+  const normalized = natural.replace(/[٠-٩۰-۹]/g, d => String("٠١٢٣٤٥٦٧٨٩".includes(d) ? "٠١٢٣٤٥٦٧٨٩".indexOf(d) : "۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/٫/g, ".").replace(/٬/g, "").toLowerCase();
+  const moneyMatch = normalized.match(/(?:ميزانيتي|ميزانية|budget|max price)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(مليون|million|ألف|الف|thousand)?/u);
+  const areaMatch = normalized.match(/(?:مساحة|مساحتها|area)\s*[:=]?\s*(\d+(?:\.\d+)?)/u);
+  const naturalBudget = moneyMatch ? String(Number(moneyMatch[1]) * (["مليون", "million"].includes(moneyMatch[2]) ? 1000000 : ["ألف", "الف", "thousand"].includes(moneyMatch[2]) ? 1000 : 1)) : "";
+  const status = value("status") || (/\bavailable\b|متاح/u.test(normalized) ? "available" : "");
+  const budget = value("budget") || naturalBudget;
+  const minArea = value("area") || areaMatch?.[1] || "";
   const sort = value("sort");
   const plot = value("plot").trim().slice(0, 40);
   const block = value("block").trim().slice(0, 40);
@@ -68,6 +73,11 @@ export default async function PropertiesPage({ params, searchParams }: { params:
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
+        <form method="get" className="mb-5 grid gap-3 rounded-2xl border bg-white p-5">
+          <label className="grid gap-2 font-semibold">{ar ? "البحث باللغة الطبيعية (تجريبي)" : "Natural language search (beta)"}<input name="q" maxLength={200} defaultValue={natural} placeholder={ar ? "ميزانيتي 2.5 مليون مساحة 720 متاح" : "budget 2.5 million area 720 available"} className="rounded-lg border p-3" /></label>
+          <p className="text-sm">{ar ? "يدعم الميزانية والحد الأدنى للمساحة والحالة المتاحة فقط. راجع الفلاتر المستخرجة؛ الكلمات الأخرى لا تُطبق." : "Supports budget, minimum area and available status only. Review extracted filters; other words are not applied."}</p>
+          <button className="rounded-lg bg-[#042A46] p-3 font-bold text-white">{ar ? "بحث" : "Search"}</button>
+        </form>
         <form method="get" className="mb-8 grid gap-4 rounded-2xl border border-[#DCE5EB] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم القطعة" : "Plot number"}<input name="plot" maxLength={40} defaultValue={plot} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم البلك" : "Block number"}<input name="block" maxLength={40} defaultValue={block} className="rounded-lg border p-3" /></label>
