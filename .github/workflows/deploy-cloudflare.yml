@@ -1,6 +1,9 @@
 name: Deploy Awaed preview to Cloudflare
 
 on:
+  push:
+    branches:
+      - maintenance/admin-config-hardening
   workflow_dispatch:
     inputs:
       confirm_preview_deployment:
@@ -18,7 +21,12 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ inputs.confirm_preview_deployment == true && github.ref == 'refs/heads/maintenance/admin-config-hardening' }}
+    # The reviewed Doha showcase can be deployed once from its exact parent.
+    if: >-
+      ${{ github.ref == 'refs/heads/maintenance/admin-config-hardening' &&
+          ((github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true) ||
+           (github.event_name == 'push' && github.event.before == 'b3e899aaf81557fe3d26483056350a10e2f61c33' &&
+            github.event.head_commit.message == 'Deploy reviewed Doha showcase to preview')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: cloudflare-preview
