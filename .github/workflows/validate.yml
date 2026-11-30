@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: validation-${{ github.ref }}
@@ -37,18 +37,6 @@ jobs:
 
       - name: Set up npm 10.8.2
         run: npm install --global npm@10.8.2
-
-      - name: Generate and commit npm lockfile
-        if: github.ref != 'refs/heads/main' && github.event_name != 'pull_request'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          git add package-lock.json
-          if ! git diff --cached --quiet; then
-            git commit -m "build: commit npm lockfile"
-            git push
-          fi
 
       - name: Install dependencies from lockfile
         run: npm ci --no-audit --no-fund
