@@ -1,6 +1,6 @@
 const base = (process.env.SMOKE_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 
-const expectNoIndex = process.env.SMOKE_EXPECT_NOINDEX === "1";
+const expectNoIndex = process.env.SMOKE_EXPECT_NOINDEX === "1" || new URL(base).hostname === "awaed-real-estate-preview.realdanger073.workers.dev";
 
 const routes = [
   { path: "/", accepts: (status) => status >= 300 && status < 400, label: "locale redirect" },
@@ -8,8 +8,10 @@ const routes = [
   { path: "/en", expected: 200, label: "English home" },
   { path: "/ar/masterplan", expected: 200, label: "Arabic masterplan" },
   { path: "/en/masterplan", expected: 200, label: "English masterplan" },
-  { path: "/ar/project", expected: 200, label: "Arabic project" },
-  { path: "/en/project", expected: 200, label: "English project" },
+  { path: "/ar/project", accepts: status => status === 200 || status === 307, projectTarget: "/ar/projects/doha-hills", label: "Arabic legacy project" },
+  { path: "/ar/projects", expected: 200, label: "Arabic projects" },
+  { path: "/en/project", accepts: status => status === 200 || status === 307, projectTarget: "/en/projects/doha-hills", label: "English legacy project" },
+  { path: "/en/projects", expected: 200, label: "English projects" },
   { path: "/ar/properties", expected: 200, label: "Arabic properties" },
   { path: "/en/properties", expected: 200, label: "English properties" },
   { path: "/ar/services", expected: 200, label: "Arabic services" },
@@ -41,6 +43,16 @@ for (const route of routes) {
       failed = true;
       console.error(`FAIL ${route.path} (${route.label}) — expected ${route.expected ?? "3xx redirect"}, received HTTP ${response.status}`);
       continue;
+    }
+
+    if (route.projectTarget && response.status === 307) {
+      const location = response.headers.get("location");
+      const target = location && new URL(location, base);
+      if (!target || target.origin !== new URL(base).origin || target.pathname !== route.projectTarget) throw new Error("Unexpected project redirect");
+      const destination = await fetch(target, { redirect: "manual" });
+      if (destination.status !== 200) throw new Error(`Project destination returned HTTP ${destination.status}`);
+    } else if (route.projectTarget && expectNoIndex) {
+      throw new Error("Published preview project must redirect to its detail page");
     }
 
     if (route.path === "/api/health") {
