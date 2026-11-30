@@ -9,7 +9,7 @@ import pricing from "@/docs/data/doha-hills-preliminary-pricing.json";
 export async function DohaPreviewPlan({ locale }: { locale: "ar" | "en" }) {
   const ar = locale === "ar";
   const { parcels } = await getPublicPlan(DOHA_PROJECT);
-  const datasets = source.map((item) => ({ code: item.code, parcels: readCadReview(JSON.stringify(item)) }));
+  const datasets = [{ code: "Doha Hills", parcels: source.flatMap((item) => readCadReview(JSON.stringify(item))) }];
   return <section aria-label={ar ? "المخطط الهندسي" : "Engineering plan"} className="space-y-5">
     <PreviewRoadMap locale={locale} />
     <CadReview locale={locale} datasets={datasets} listings={parcels} />
