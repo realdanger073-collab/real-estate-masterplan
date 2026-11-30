@@ -36,10 +36,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
   const Preview = preview ? (await import("@/components/DohaPreviewPlan")).DohaPreviewPlan : null;
   return <main id="main-content" tabIndex={-1} className="bg-[#F6F8FA]">
     <header className="bg-[#042A46] text-white">
-      <div className="mx-auto grid max-w-7xl gap-7 px-5 py-10 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-14">
+      <div className={`mx-auto grid max-w-7xl gap-5 px-5 sm:px-8 ${key === DOHA_PROJECT ? "py-5 lg:grid-cols-[1fr_auto] lg:items-center" : "py-10 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-14"}`}>
         <div>
           <Link href={"/" + locale + "/projects"} className="text-sm font-semibold text-[#F7CE1C] underline">{ar ? "مشاريع عوايد" : "Awaed projects"}</Link>
-          <h1 className="mt-3 text-4xl font-bold sm:text-6xl">{name}</h1>
+          <h1 className={key === DOHA_PROJECT ? "mt-2 text-3xl font-bold sm:text-4xl" : "mt-3 text-4xl font-bold sm:text-6xl"}>{name}</h1>
           {project[`location_${locale}`] && <p className="mt-4 text-lg">{project[`location_${locale}`]}</p>}
           {project[`description_${locale}`] && <p className="mt-4 whitespace-pre-line leading-8 text-white/90">{project[`description_${locale}`]}</p>}
           <nav aria-label={ar ? "أدوات المشروع" : "Project tools"} className="mt-7 flex flex-wrap items-center gap-3">
@@ -48,12 +48,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
             <Link href={"/" + locale + "/favorites"} className="p-2 underline">{ar ? "المفضلة والمقارنة" : "Favorites and comparison"}</Link>
           </nav>
         </div>
-        {image && <figure className="overflow-hidden rounded-2xl border border-white/20 bg-white/5">
+        {image && key !== DOHA_PROJECT && <figure className="overflow-hidden rounded-2xl border border-white/20 bg-white/5">
           <img src={image} alt={project.image_url ? name : ar ? "مقتطف من مخطط الدوحة هيلز الأصلي" : "Excerpt from the original Doha Hills plan"} className="h-56 w-full object-cover sm:h-72" referrerPolicy="no-referrer" />
         </figure>}
       </div>
     </header>
-    <section id="project-plan" className="mx-auto max-w-7xl scroll-mt-32 space-y-5 px-5 py-10 sm:px-8">
+    <section id="project-plan" className="mx-auto max-w-[1800px] scroll-mt-24 space-y-4 px-3 py-5 sm:px-6">
       <h2 className="text-3xl font-bold">{ar ? "المخطط التفاعلي" : "Interactive masterplan"}</h2>
       {Preview ? <Preview locale={locale} /> : <PublicPlan locale={locale} project={key} />}
     </section>
