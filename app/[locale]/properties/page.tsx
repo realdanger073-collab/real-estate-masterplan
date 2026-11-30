@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PropertyFavorite from "@/components/PropertyFavorite";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -28,6 +29,8 @@ export default async function PropertiesPage({ params, searchParams }: { params:
   const budget = value("budget");
   const minArea = value("area");
   const sort = value("sort");
+  const plot = value("plot").trim().slice(0, 40);
+  const block = value("block").trim().slice(0, 40);
   const validNumber = (v: string) => v.trim() !== "" && Number.isFinite(Number(v)) && Number(v) >= 0;
   const ar = locale === "ar";
   let properties: Property[] = [];
@@ -37,7 +40,9 @@ export default async function PropertiesPage({ params, searchParams }: { params:
     let query = supabase.from("plots")
       .select("id,title,plot_number,block_number,area_m2,price,status,location_label,cover_image_url,description")
       .eq("is_published", true).eq("is_demo", false);
-    if (["available", "reserved", "sold"].includes(status)) query = query.eq("status", status);
+    if (["available", "reserved", "sold", "unlisted"].includes(status)) query = query.eq("status", status);
+    if (plot) query = query.eq("plot_number", plot);
+    if (block) query = query.eq("block_number", block);
     if (validNumber(budget)) query = query.lte("price", Number(budget));
     if (validNumber(minArea)) query = query.gte("area_m2", Number(minArea));
     const { data, error } = await (sort === "price" ? query.order("price", { ascending: true, nullsFirst: false }) : sort === "area" ? query.order("area_m2", { ascending: false }) : query.order("created_at", { ascending: false })).order("id");
@@ -64,6 +69,8 @@ export default async function PropertiesPage({ params, searchParams }: { params:
       </section>
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
         <form method="get" className="mb-8 grid gap-4 rounded-2xl border border-[#DCE5EB] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم القطعة" : "Plot number"}<input name="plot" maxLength={40} defaultValue={plot} className="rounded-lg border p-3" /></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم البلك" : "Block number"}<input name="block" maxLength={40} defaultValue={block} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "الحالة" : "Status"}<select name="status" defaultValue={status} className="rounded-lg border p-3"><option value="">{ar ? "الكل" : "All"}</option><option value="available">{ar ? "متاح" : "Available"}</option><option value="reserved">{ar ? "محجوز" : "Reserved"}</option><option value="sold">{ar ? "مباع" : "Sold"}</option></select></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى سعر (ر.س)" : "Maximum price (SAR)"}<input name="budget" type="number" min="0" defaultValue={budget} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقل مساحة (م²)" : "Minimum area (m²)"}<input name="area" type="number" min="0" step="any" defaultValue={minArea} className="rounded-lg border p-3" /></label>
@@ -87,6 +94,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
                 <div><dt className="text-[#456074]">{ar ? "السعر" : "Price"}</dt><dd className="mt-1 font-semibold text-[#174D70]">{property.price == null ? (ar ? "عند الاستفسار" : "On request") : `${Number(property.price).toLocaleString(ar ? "ar-SA" : "en-US")} ${ar ? "ر.س" : "SAR"}`}</dd></div>
               </dl>
               <Link href={`/${locale}/properties/${property.id}`} className="mt-4 inline-flex rounded-full bg-[#174D70] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174D70]">{ar ? "عرض التفاصيل" : "View details"} ↗</Link>
+              <PropertyFavorite id={property.id} ar={ar} />
             </div>
           </article>)}
         </div>}
