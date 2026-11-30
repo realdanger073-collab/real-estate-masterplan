@@ -1,6 +1,6 @@
 begin;
 
-select plan(16);
+select plan(20);
 
 select ok(
   exists (
@@ -112,6 +112,26 @@ select ok(
 select ok(
   not has_function_privilege('anon', 'public.handle_new_auth_user()', 'EXECUTE'),
   'anonymous role cannot directly execute the auth trigger function'
+);
+
+select ok(
+  not has_function_privilege('anon', 'public.rls_auto_enable()', 'EXECUTE'),
+  'anonymous role cannot directly execute the RLS event-trigger helper'
+);
+
+select ok(
+  not has_function_privilege('authenticated', 'public.rls_auto_enable()', 'EXECUTE'),
+  'authenticated role cannot directly execute the RLS event-trigger helper'
+);
+
+select ok(
+  not has_function_privilege('anon', 'public.validate_and_version_plot_geometry()', 'EXECUTE'),
+  'anonymous role cannot directly execute the plot geometry trigger function'
+);
+
+select ok(
+  not has_function_privilege('authenticated', 'public.validate_and_version_plot_geometry()', 'EXECUTE'),
+  'authenticated role cannot directly execute the plot geometry trigger function'
 );
 
 select ok(
