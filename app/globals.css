@@ -34,15 +34,15 @@
 html {
   width: 100%;
   max-width: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
 body {
   width: 100%;
-  min-width: 320px;
+  min-width: 0;
   max-width: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
   background: var(--awaed-white);
   color: var(--awaed-navy);
   font-family: var(--font-sans);
@@ -90,3 +90,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .home-hero-enter { animation: none; }
 }
+
+/* Keep public RTL/LTR layouts inside the mobile layout viewport. */
+body > div[lang] { width: 100%; min-width: 0; max-width: 100%; }
+body > div[lang] > main { width: 100%; min-width: 0; max-width: 100%; overflow-x: hidden; }
+body > div[lang] main section { min-width: 0; max-width: 100%; }
+body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
