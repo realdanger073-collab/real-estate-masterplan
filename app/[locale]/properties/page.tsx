@@ -26,16 +26,20 @@ export default async function PropertiesPage({ params, searchParams }: { params:
   const filters = await searchParams;
   const value = (key: string) => typeof filters[key] === "string" ? filters[key] as string : "";
   const natural = value("q").slice(0, 200);
-  const normalized = natural.replace(/[٠-٩۰-۹]/g, d => String("٠١٢٣٤٥٦٧٨٩".includes(d) ? "٠١٢٣٤٥٦٧٨٩".indexOf(d) : "۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/٫/g, ".").replace(/٬/g, "").toLowerCase();
-  const moneyMatch = normalized.match(/(?:ميزانيتي|ميزانية|budget|max price)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(مليون|million|ألف|الف|thousand)?/u);
-  const areaMatch = normalized.match(/(?:مساحة|مساحتها|area)\s*[:=]?\s*(\d+(?:\.\d+)?)/u);
-  const naturalBudget = moneyMatch ? String(Number(moneyMatch[1]) * (["مليون", "million"].includes(moneyMatch[2]) ? 1000000 : ["ألف", "الف", "thousand"].includes(moneyMatch[2]) ? 1000 : 1)) : "";
-  const status = value("status") || (/\bavailable\b|متاح/u.test(normalized) ? "available" : "");
-  const budget = value("budget") || naturalBudget;
-  const minArea = value("area") || areaMatch?.[1] || "";
-  const sort = value("sort");
-  const plot = value("plot").trim().slice(0, 40);
-  const block = value("block").trim().slice(0, 40);
+  const normalized = natural.replace(/[٠-٩۰-۹]/g, d => String("٠١٢٣٤٥٦٧٨٩".includes(d) ? "٠١٢٣٤٥٦٧٨٩".indexOf(d) : "۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/٫/g, ".").replace(/٬/g, "").replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1").replace(/[أإآ]/g, "ا").replace(/[\u064b-\u065f]/g, "").toLowerCase();
+  const amount = (n: string, unit?: string) => String(Number(n) * (unit === "مليون" || unit === "million" ? 1000000 : unit === "الف" || unit === "thousand" ? 1000 : 1));
+  const money = normalized.match(/(?:ميزانيتي|ميزانية|بحدود|بحد اقصى|اقل من|budget|max price|under)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(مليون|million|الف|thousand)?/u);
+  const areaRange = normalized.match(/(?:مساحة|مساحتها|area)\s*(?:من|بين|from|between)?\s*(\d+(?:\.\d+)?)\s*(?:الى|و|to|and|-)\s*(\d+(?:\.\d+)?)/u);
+  const area = normalized.match(/(?:مساحة|مساحتها|area)\s*(?:فوق|من|at least|اقل من|under)?\s*(\d+(?:\.\d+)?)/u);
+  const upperArea = /(?:مساحة|مساحتها|area)\s*(?:اقل من|under)/u.test(normalized);
+  const naturalStatus = /غير متاح|not available|unavailable/u.test(normalized) ? "" : /محجوز|reserved/u.test(normalized) ? "reserved" : /مباع|(?:\bsold\b)/u.test(normalized) ? "sold" : /متاح|\bavailable\b/u.test(normalized) ? "available" : "";
+  const status = value("status") || naturalStatus;
+  const budget = value("budget") || (money ? amount(money[1], money[2]) : /مليونين/u.test(normalized) ? "2000000" : "");
+  const minArea = value("area") || areaRange?.[1] || (!upperArea ? area?.[1] : "") || "";
+  const maxArea = value("maxArea") || areaRange?.[2] || (upperArea ? area?.[1] : "") || "";
+  const sort = value("sort") || (/ارخص|الاقل سعرا|cheapest/u.test(normalized) ? "price" : /اكبر مساحة|largest/u.test(normalized) ? "area" : "");
+  const plot = (value("plot") || normalized.match(/(?:قطعة|القطعة|plot)\s*(?:رقم|number|#)?\s*(\d+)/u)?.[1] || "").trim().slice(0, 40);
+  const block = (value("block") || normalized.match(/(?:بلك|بلوك|block)\s*(?:رقم|number|#)?\s*(\d+)/u)?.[1] || "").trim().slice(0, 40);
   const validNumber = (v: string) => v.trim() !== "" && Number.isFinite(Number(v)) && Number(v) >= 0;
   const ar = locale === "ar";
   let properties: Property[] = [];
@@ -50,6 +54,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
     if (block) query = query.eq("block_number", block);
     if (validNumber(budget)) query = query.lte("price", Number(budget));
     if (validNumber(minArea)) query = query.gte("area_m2", Number(minArea));
+    if (validNumber(maxArea)) query = query.lte("area_m2", Number(maxArea));
     const { data, error } = await (sort === "price" ? query.order("price", { ascending: true, nullsFirst: false }) : sort === "area" ? query.order("area_m2", { ascending: false }) : query.order("created_at", { ascending: false })).order("id");
     if (error) {
       loadFailed = true;
@@ -75,7 +80,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
         <form method="get" className="mb-5 grid gap-3 rounded-2xl border bg-white p-5">
           <label className="grid gap-2 font-semibold">{ar ? "البحث باللغة الطبيعية (تجريبي)" : "Natural language search (beta)"}<input name="q" maxLength={200} defaultValue={natural} placeholder={ar ? "ميزانيتي 2.5 مليون مساحة 720 متاح" : "budget 2.5 million area 720 available"} className="rounded-lg border p-3" /></label>
-          <p className="text-sm">{ar ? "يدعم الميزانية والحد الأدنى للمساحة والحالة المتاحة فقط. راجع الفلاتر المستخرجة؛ الكلمات الأخرى لا تُطبق." : "Supports budget, minimum area and available status only. Review extracted filters; other words are not applied."}</p>
+          <p className="text-sm">{ar ? "يدعم الميزانية ونطاق المساحة والحالة ورقم القطعة والبلك والترتيب. راجع الفلاتر المستخرجة؛ المواصفات الأخرى لا تُطبق." : "Supports budget, area range, status, plot and block numbers, and sorting. Review extracted filters; other specifications are not applied."}</p>
           <button className="rounded-lg bg-[#042A46] p-3 font-bold text-white">{ar ? "بحث" : "Search"}</button>
         </form>
         <form method="get" className="mb-8 grid gap-4 rounded-2xl border border-[#DCE5EB] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -84,6 +89,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
           <label className="grid gap-2 text-sm font-semibold">{ar ? "الحالة" : "Status"}<select name="status" defaultValue={status} className="rounded-lg border p-3"><option value="">{ar ? "الكل" : "All"}</option><option value="available">{ar ? "متاح" : "Available"}</option><option value="reserved">{ar ? "محجوز" : "Reserved"}</option><option value="sold">{ar ? "مباع" : "Sold"}</option></select></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى سعر (ر.س)" : "Maximum price (SAR)"}<input name="budget" type="number" min="0" defaultValue={budget} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقل مساحة (م²)" : "Minimum area (m²)"}<input name="area" type="number" min="0" step="any" defaultValue={minArea} className="rounded-lg border p-3" /></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى مساحة (م²)" : "Maximum area (m²)"}<input name="maxArea" type="number" min="0" step="any" defaultValue={maxArea} className="rounded-lg border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "الترتيب" : "Sort"}<select name="sort" defaultValue={sort} className="rounded-lg border p-3"><option value="">{ar ? "الأحدث" : "Newest"}</option><option value="price">{ar ? "الأقل سعرًا" : "Lowest price"}</option><option value="area">{ar ? "الأكبر مساحة" : "Largest area"}</option></select></label>
           <button className="rounded-lg bg-[#042A46] p-3 font-bold text-white">{ar ? "تطبيق الفلاتر" : "Apply filters"}</button>
           <Link href={`/${locale}/properties`} className="p-3 text-center underline">{ar ? "مسح الفلاتر" : "Clear filters"}</Link>
