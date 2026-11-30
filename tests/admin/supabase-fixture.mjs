@@ -1,0 +1,131 @@
+import { createServer } from "node:http";
+import { randomUUID } from "node:crypto";
+
+const userId = "5b0a26e8-3f6d-4f02-8c60-f4c32fa8a301";
+const plotId = "ccddd250-e2f7-46b1-87dd-8ac31b26df01";
+const demoId = "ccddd250-e2f7-46b1-87dd-8ac31b26df02";
+const now = "2026-11-30T00:00:00Z";
+const storage = new Map();
+let db;
+let failingTable;
+function reset() {
+  const basePlot = { block_number: "A", status: "available", is_published: true, area_m2: 500, price: 500000, gallery_images: [], geometry: null, geometry_version: 1, updated_at: now };
+  db = {
+    plots: [{ ...basePlot, id: plotId, plot_number: "101", title: "قطعة معتمدة", is_demo: false }, { ...basePlot, id: demoId, plot_number: "D-99", title: "بيانات تجريبية", is_demo: true, status: "sold" }],
+    inquiries: Array.from({ length: 103 }, (_, index) => ({
+      id: randomUUID(), name: index === 0 ? "عميل قديم" : "عميل " + index, email: "local" + index + "@example.test",
+      message: "رسالة مخصصة للاختبار فقط", phone: index === 0 ? "+966500000000" : null, status: "new",
+      created_at: new Date(Date.UTC(2026, 0, 1, 0, index)).toISOString(),
+    })),
+    profiles: [{ id: userId, role: "admin" }],
+    services: [], offers: [], project_content: [], plot_geometry_versions: [],
+    admin_audit_logs: [{ id: 1, table_name: "plots", record_id: plotId, changed_fields: { status: { old: "reserved", new: "available" } }, created_at: now }],
+  };
+  failingTable = null;
+  storage.clear();
+}
+reset();
+
+function filterRows(rows, params) {
+  const selected = params.get("or");
+  return rows.filter(row => {
+    for (const [column, value] of params) {
+      if (value.startsWith("eq.") && String(row[column]) !== value.slice(3)) return false;
+      if (value.startsWith("neq.") && String(row[column]) === value.slice(4)) return false;
+      if (value.startsWith("in.(") && !value.slice(4, -1).split(",").includes(String(row[column]))) return false;
+    }
+    if (!selected) return true;
+    return [...selected.matchAll(/(\w+)\.ilike\.("(?:\\.|[^"\\])*")/g)].some(([, column, quoted]) => {
+      const needle = JSON.parse(quoted).slice(1, -1).replace(/\\(.)/g, "$1");
+      return String(row[column] ?? "").toLowerCase().includes(needle.toLowerCase());
+    });
+  });
+}
+
+function sortRows(rows, params) {
+  const order = (params.get("order") ?? "").split(",").filter(Boolean);
+  return [...rows].sort((left, right) => {
+    for (const item of order) {
+      const [column, direction, nulls] = item.split(".");
+      if (left[column] == null || right[column] == null) {
+        if (left[column] == null && right[column] == null) continue;
+        return left[column] == null ? (nulls === "nullsfirst" ? -1 : 1) : (nulls === "nullsfirst" ? 1 : -1);
+      }
+      const result = typeof left[column] === "number" ? left[column] - right[column] : String(left[column]).localeCompare(String(right[column]), "ar");
+      if (result) return direction === "desc" ? -result : result;
+    }
+    return 0;
+  });
+}
+
+const server = createServer(async (request, response) => {
+  const url = new URL(request.url, "http://127.0.0.1:3912");
+  const { pathname, searchParams } = url;
+  const method = request.method;
+  const chunks = [];
+  for await (const chunk of request) chunks.push(chunk);
+  const raw = Buffer.concat(chunks);
+  const body = raw.length && request.headers["content-type"]?.includes("application/json") ? JSON.parse(raw) : null;
+  const json = (code, value, count) => {
+    response.writeHead(code, { "content-type": "application/json", ...(count === undefined ? {} : { "content-range": "*/" + count }) });
+    response.end(method === "HEAD" ? undefined : JSON.stringify(value));
+  };
+  if (pathname === "/__fixture/reset") { reset(); return json(200, {}); }
+  if (pathname === "/__fixture/fail") { failingTable = searchParams.get("table"); return json(200, {}); }
+  if (pathname === "/__fixture/state") return json(200, { ...db, files: [...storage.keys()] });
+
+  const isViewer = request.headers.authorization === "Bearer mock-viewer";
+  const email = isViewer ? "viewer@example.test" : "admin@example.test";
+  const user = { id: userId, email, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: now };
+  if (pathname === "/auth/v1/token") {
+    return json(200, { access_token: body.email === "viewer@example.test" ? "mock-viewer" : "mock-admin", refresh_token: "test-refresh", expires_in: 3600, token_type: "bearer", user });
+  }
+  if (pathname === "/auth/v1/user") return json(200, user);
+  if (pathname === "/auth/v1/logout") return json(200, {});
+
+  if (pathname.startsWith("/storage/v1/object/")) {
+    const key = decodeURIComponent(pathname.split("/project-media/")[1] ?? "");
+    if (method === "POST") { storage.set(key, raw); return json(200, { Key: "project-media/" + key }); }
+    if (method === "DELETE") {
+      for (const prefix of body.prefixes) storage.delete(prefix);
+      return json(200, []);
+    }
+    if (storage.has(key)) { response.writeHead(200, { "content-type": "image/png" }); return response.end(storage.get(key)); }
+    return json(404, {});
+  }
+
+  const table = pathname.split("/").at(-1);
+  if (!(table in db)) return json(404, {});
+  if (table === failingTable) return json(500, { code: "fixture-unavailable", message: "Test outage" });
+  const rows = table === "profiles" && isViewer ? [{ ...db.profiles[0], role: "viewer" }] : db[table];
+  const matching = filterRows(rows, searchParams);
+  if (method === "GET" || method === "HEAD") {
+    const offset = Number(searchParams.get("offset")) || 0;
+    const limit = Number(searchParams.get("limit")) || matching.length;
+    const results = sortRows(matching, searchParams).slice(offset, offset + limit);
+    if (request.headers.accept?.includes("vnd.pgrst.object")) return json(200, results[0] ?? null, matching.length);
+    return json(200, results, matching.length);
+  }
+  if (method === "POST") {
+    if (table === "project_content") db[table] = [body];
+    else rows.push({ id: randomUUID(), created_at: now, ...(table === "plots" ? { geometry_version: 1, updated_at: now } : {}), ...body });
+    return json(201, []);
+  }
+  if (method === "DELETE") {
+    db[table] = rows.filter(row => !matching.includes(row));
+    return json(200, matching);
+  }
+  if (method === "PATCH") {
+    for (const row of matching) {
+      if (table === "plots" && "geometry" in body && JSON.stringify(row.geometry) !== JSON.stringify(body.geometry)) {
+        db.plot_geometry_versions.push({ plot_id: row.id, version: row.geometry_version, changed_at: now, geometry: row.geometry });
+        row.geometry_version++;
+      }
+      Object.assign(row, body);
+      if (table === "plots") row.updated_at = new Date().toISOString();
+    }
+    return json(200, matching);
+  }
+  return json(405, {});
+});
+server.listen(3912, "127.0.0.1");

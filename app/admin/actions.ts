@@ -424,3 +424,38 @@ export async function removePropertyImage(formData: FormData) {
   }
   revalidatePath("/admin"); revalidatePath("/ar/properties"); revalidatePath("/en/properties");
 }
+
+export async function updatePlotMedia(formData: FormData) {
+  const supabase = await requireAdminClient();
+  const id = text(formData, "id");
+  if (!uuidPattern.test(id)) throw new Error("Invalid property id.");
+  const { data: plot, error: lookupError } = await supabase.from("plots")
+    .select("is_demo,updated_at").eq("id", id).maybeSingle();
+  if (lookupError || !plot || plot.is_demo || plot.updated_at !== text(formData, "updated_at")) {
+    throw new Error("Property not found or changed.");
+  }
+  const { cover_image_url, gallery_images } = parsePropertyContent(formData);
+  const images = await uploadPropertyImages(supabase, id, formData, { cover_image_url, gallery_images });
+  const { data, error } = await supabase.from("plots").update(images)
+    .eq("id", id).eq("is_demo", false).eq("updated_at", plot.updated_at).select("id").maybeSingle();
+  if (error || !data) throw new Error("Could not save property images.");
+  revalidatePath("/admin"); revalidatePath("/ar/properties"); revalidatePath("/en/properties");
+}
+
+export async function updatePlotGeometry(formData: FormData) {
+  const supabase = await requireAdminClient();
+  const id = text(formData, "id");
+  const version = Number(text(formData, "geometry_version"));
+  const raw = text(formData, "geometry");
+  if (!uuidPattern.test(id) || !Number.isSafeInteger(version) || version < 1 || raw.length > 100_000) {
+    throw new Error("Invalid geometry revision.");
+  }
+  const geometry: unknown = raw ? JSON.parse(raw) : null;
+  if (geometry !== null && (typeof geometry !== "object" || Array.isArray(geometry))) {
+    throw new Error("Geometry must be a JSON object.");
+  }
+  const { data, error } = await supabase.from("plots").update({ geometry })
+    .eq("id", id).eq("is_demo", false).eq("geometry_version", version).select("id").maybeSingle();
+  if (error || !data) throw new Error("Could not save geometry or the revision changed.");
+  revalidatePath("/admin");
+}

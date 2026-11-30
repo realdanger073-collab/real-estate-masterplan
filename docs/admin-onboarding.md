@@ -35,3 +35,11 @@ Use this checklist after the Supabase project has been configured.
 Use **نسيت كلمة المرور؟** on the admin sign-in page. Open the email in the same browser that requested it so Supabase can validate the PKCE verifier. Configure the dedicated Supabase project Site URL to the preview origin and allow the exact URL `https://awaed-real-estate-preview.realdanger073.workers.dev/admin/auth/recovery`. Keep the default recovery template’s confirmation link. The Site URL root also handles a recovery code if Supabase falls back to it.
 
 The app verifies the admin profile, allows up to five recovery requests per address per 15 minutes separately from sign-in, and signs out after a successful password change. GitHub Actions creates a server-only signing key for each preview deployment. A new deployment invalidates any active ten-minute password-entry window.
+
+## Admin workspace
+
+- Open `/admin` for exact Supabase counts. The property metrics exclude demo records, and query failures display an unavailable state.
+- The sidebar links to separate URLs for property records, map boundaries, media, content, inquiries, company details, and audit history.
+- The map workspace uses the existing public map for visual reference. It saves approved geometry and its revision history for real parcels. The existing public map continues to show the source artwork.
+- Inquiry search and pagination run in Supabase across the full result set. CSV export keeps the existing status filter and 1,000-row limit.
+- Run `npm run test:e2e:admin` for desktop and mobile browser checks using a local Supabase fixture. This command does not access the preview or production databases.

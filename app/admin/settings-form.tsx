@@ -1,0 +1,29 @@
+import { AdminMutationForm, AdminSubmitButton } from "@/components/AdminActionButtons";
+import { updateSiteProfile } from "./actions";
+
+export function SettingsForm({ profile }: { profile: Record<string, string> }) {
+  const profileValue = (key: string) => profile[key] ?? "";
+  return (
+      <section id="site-profile" className="rounded-2xl border border-ink/10 bg-white p-5" aria-labelledby="site-profile-heading">
+        <h2 id="site-profile-heading" className="text-xl font-bold">بيانات الشركة والتواصل</h2>
+        <p className="mt-2 text-sm text-ink-soft">تظهر البيانات المعتمدة في واجهة الموقع. اترك الحقول غير المتوفرة فارغة بدل إدخال بيانات غير مؤكدة.</p>
+        <AdminMutationForm action={updateSiteProfile} className="mt-5 grid gap-3 sm:grid-cols-2">
+          <label className="text-sm">اسم الشركة بالعربية<input name="company_name_ar" maxLength={160} defaultValue={profileValue("company_name_ar")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">اسم الشركة بالإنجليزية<input name="company_name_en" maxLength={160} defaultValue={profileValue("company_name_en")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm sm:col-span-2">نبذة بالعربية<textarea name="about_ar" maxLength={2000} rows={3} defaultValue={profileValue("about_ar")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm sm:col-span-2">About in English<textarea name="about_en" maxLength={2000} rows={3} defaultValue={profileValue("about_en")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">رقم الهاتف<input name="phone" type="tel" maxLength={40} defaultValue={profileValue("phone")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">البريد الإلكتروني<input name="email" type="email" maxLength={254} defaultValue={profileValue("email")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">رقم WhatsApp بصيغة دولية<input name="whatsapp" type="tel" maxLength={40} defaultValue={profileValue("whatsapp")} placeholder="+9665..." className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">العنوان بالعربية<input name="address_ar" maxLength={240} defaultValue={profileValue("address_ar")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm sm:col-span-2">Address in English<input name="address_en" maxLength={240} defaultValue={profileValue("address_en")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">Instagram URL<input name="instagram" type="url" defaultValue={profileValue("instagram")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">X URL<input name="x" type="url" defaultValue={profileValue("x")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">Snapchat URL<input name="snapchat" type="url" defaultValue={profileValue("snapchat")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">LinkedIn URL<input name="linkedin" type="url" defaultValue={profileValue("linkedin")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <AdminSubmitButton label="حفظ بيانات الموقع" pendingLabel="جارٍ الحفظ…" className="rounded-lg bg-ink px-4 py-3 font-semibold text-white sm:col-span-2"/>
+        </AdminMutationForm>
+      </section>
+
+  );
+}

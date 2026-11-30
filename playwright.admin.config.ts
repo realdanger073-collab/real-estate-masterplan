@@ -1,0 +1,32 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const baseURL = "http://127.0.0.1:3100";
+
+export default defineConfig({
+  testDir: "./tests/admin",
+  workers: 1,
+  timeout: 90_000,
+  expect: { timeout: 10_000 },
+  use: { baseURL, trace: "retain-on-failure", actionTimeout: 15_000 },
+  projects: [
+    { name: "admin-desktop", use: { ...devices["Desktop Chrome"] } },
+    { name: "admin-mobile", use: { ...devices["iPhone 13"], browserName: "chromium" } },
+  ],
+  webServer: [
+    { command: "node tests/admin/supabase-fixture.mjs", url: "http://127.0.0.1:3912/__fixture/state", reuseExistingServer: false },
+    {
+      command: "node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3100",
+      url: baseURL + "/api/health",
+      reuseExistingServer: false,
+      timeout: 120_000,
+      env: {
+        NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:3912",
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: "local-admin-test-key",
+        NEXT_PUBLIC_SITE_URL: baseURL,
+        UPSTASH_REDIS_REST_URL: "",
+        UPSTASH_REDIS_REST_TOKEN: "",
+        AWAED_RATE_LIMIT_BACKEND: "",
+      },
+    },
+  ],
+});
