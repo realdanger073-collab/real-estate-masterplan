@@ -66,6 +66,13 @@ async function uploadPropertyImages(supabase: Awaited<ReturnType<typeof requireA
   if (files.some((file) => !allowedTypes.has(file.type) || file.size > 8 * 1024 * 1024)) {
     throw new Error("Images must be JPG, PNG or WebP and no larger than 8 MB each.");
   }
+  for (const file of files) {
+    const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    const jpeg = b[0] === 255 && b[1] === 216 && b[2] === 255;
+    const png = [137,80,78,71,13,10,26,10].every((v,i) => b[i] === v);
+    const webp = b.length >= 12 && String.fromCharCode(...b.slice(0,4)) === "RIFF" && String.fromCharCode(...b.slice(8,12)) === "WEBP";
+    if (!(file.type === "image/jpeg" ? jpeg : file.type === "image/png" ? png : webp)) throw new Error("Image content does not match its declared format.");
+  }
   const uploadedPaths: string[] = [];
   const upload = async (file: File) => {
     const extension = file.type === "image/jpeg" ? "jpg" : file.type === "image/png" ? "png" : "webp";
@@ -103,14 +110,15 @@ export async function signIn(formData: FormData) {
 
   const email = text(formData, "email").toLowerCase();
   const password = String(formData.get("password") ?? "");
-  if (!email || !password) redirect("/admin/login?error=missing-fields");
+  if (!email || !password || email.length > 254 || password.length > 1024) redirect("/admin/login?error=missing-fields");
 
   let loginRateLimited = false;
   try {
     const rateLimit = await checkAdminLoginRateLimit();
     loginRateLimited = !rateLimit.allowed;
-    if (!rateLimit.configured) {
-      console.warn("Admin login rate limiting is inactive: Upstash Redis is not configured.");
+    if (!rateLimit.configured && process.env.NODE_ENV === "production") {
+      loginRateLimited = true;
+      console.warn("Admin login blocked: rate limiter is not configured.");
     }
   } catch {
     // Do not allow an unavailable configured limiter to silently disable login protection.
