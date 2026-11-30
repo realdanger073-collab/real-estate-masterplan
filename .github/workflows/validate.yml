@@ -42,7 +42,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Validate preliminary project pricing data
-        run: node --test tests/data/doha-hills-pricing.test.mjs
+        run: node --test tests/data/*.test.mjs
 
       - name: TypeScript check
         run: npm run typecheck
