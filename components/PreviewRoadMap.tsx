@@ -1,7 +1,8 @@
 "use client";
+import type { CadParcel } from "@/lib/cad-review";
 import { useEffect, useRef, useState } from "react";
 
-type MapInstance = { remove(): void; addControl(control: unknown): void; on(event: string, callback: () => void): void };
+type MapInstance = { remove(): void; addSource(id: string, source: unknown): void; addLayer(layer: unknown): void; addControl(control: unknown): void; on(event: string, callback: () => void): void };
 type MapLibrary = { Map: new (options: { container: HTMLElement; style: string; center: [number, number]; zoom: number }) => MapInstance; NavigationControl: new () => unknown };
 let loading: Promise<MapLibrary> | undefined;
 function loadLibrary() {
@@ -20,7 +21,7 @@ function loadLibrary() {
   }).catch((error) => { loading = undefined; throw error; });
   return loading;
 }
-export function PreviewRoadMap({ locale }: { locale: "ar" | "en" }) {
+export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parcels: CadParcel[] }) {
   const ar = locale === "ar";
   const [active, setActive] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -31,18 +32,36 @@ export function PreviewRoadMap({ locale }: { locale: "ar" | "en" }) {
     let map: MapInstance | undefined;
     loadLibrary().then((lib) => {
       if (disposed || !host.current) return;
-      map = new lib.Map({ container: host.current, style: "https://tiles.openfreemap.org/styles/liberty", center: [39.137339883581866, 21.836464935573762], zoom: 14 });
+      map = new lib.Map({ container: host.current, style: "https://tiles.openfreemap.org/styles/liberty", center: [39.137339883581866, 21.836464935573762], zoom: 15 });
       map.addControl(new lib.NavigationControl());
+      const points = parcels.flatMap(p => p.ring);
+      if (points.length) {
+        const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+        const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+        const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+        // Experimental translation only: assumes metres and north-up; not a surveyed CRS.
+        const project = ([x,y]: [number,number]) => [39.137339883581866 + (x-cx)/(111320*Math.cos(21.836464935573762*Math.PI/180)), 21.836464935573762 + (y-cy)/110700];
+        const features = parcels.map(p => ({ type: "Feature", properties: { plot: p.plot, block: p.block }, geometry: { type: "Polygon", coordinates: [p.ring.map(project)] } }));
+        const labels = parcels.map(p => ({ type: "Feature", properties: { plot: p.plot }, geometry: { type: "Point", coordinates: project(p.label) } }));
+        map.on("load", () => {
+          if (disposed || !map) return;
+          map.addSource("preview-parcels", { type: "geojson", data: { type: "FeatureCollection", features } });
+          map.addLayer({ id: "preview-fill", type: "fill", source: "preview-parcels", paint: { "fill-color": "#D4C6A1", "fill-opacity": 0.58 } });
+          map.addLayer({ id: "preview-outline", type: "line", source: "preview-parcels", paint: { "line-color": "#806323", "line-width": 1.2 } });
+          map.addSource("preview-labels", { type: "geojson", data: { type: "FeatureCollection", features: labels } });
+          map.addLayer({ id: "preview-label", type: "symbol", source: "preview-labels", minzoom: 16, layout: { "text-field": ["get","plot"], "text-size": 11 }, paint: { "text-color": "#042A46", "text-halo-color": "#FFFFFF", "text-halo-width": 1 } });
+        });
+      }
       map.on("error", () => { if (!disposed) setFailed(true); });
     }).catch(() => { if (!disposed) setFailed(true); });
     return () => { disposed = true; map?.remove(); };
-  }, [active]);
+  }, [active, parcels]);
   return <section className="overflow-hidden rounded-2xl border border-stone bg-white">
     <div className="flex flex-wrap items-center justify-between gap-3 bg-[#042A46] p-4 text-white">
       <h3 className="font-bold">{ar ? "خريطة موقع المشروع" : "Project location map"}</h3>
       <button type="button" className="rounded-lg bg-[#F7CE1C] px-4 py-2 font-bold text-[#042A46]" onClick={() => { setFailed(false); setActive(!active); }}>{active ? (ar ? "إغلاق الخريطة" : "Close map") : (ar ? "عرض خريطة الطرق" : "Show road map")}</button>
     </div>
-    <p className="p-3 text-sm">{ar ? "موقع مرجعي أولي؛ حدود الأراضي غير معتمدة جغرافيًا وتظهر في الرسم الهندسي المنفصل أدناه." : "Preliminary reference location; unverified parcel boundaries are shown separately below."}</p>
+    <p className="p-3 text-sm">{ar ? "إسقاط بصري تقريبي غير معتمد: يفترض أن وحدات الرسم بالمتر واتجاهه شمالي، ويضع مركز الرسم عند الموقع المرجعي. لا يصلح لتحديد الملكية أو الملاحة." : "Approximate visual overlay: assumes metre units and north-up orientation, centered on the reference point. Not suitable for ownership or navigation."}</p>
     {active && <div ref={host} className="h-[60dvh] min-h-72 w-full" />}
     {failed && <p role="alert" className="p-3">{ar ? "تعذر تحميل بعض عناصر الخريطة. يمكنك استخدام الرسم الهندسي أدناه." : "Some map resources could not load. Use the engineering drawing below."}</p>}
   </section>;
