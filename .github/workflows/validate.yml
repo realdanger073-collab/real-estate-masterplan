@@ -41,6 +41,9 @@ jobs:
       - name: Install dependencies from lockfile
         run: npm ci --no-audit --no-fund
 
+      - name: Audit production dependencies for high and critical vulnerabilities
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Validate preliminary project pricing data
         run: node --test tests/data/*.test.mjs
 
