@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PropertyCostCalculator from "@/components/PropertyCostCalculator";
 import PropertyFavorite from "@/components/PropertyFavorite";
 import { cache } from "react";
 import { getSiteUrl } from "@/lib/site-url";
@@ -79,6 +80,7 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
           <div className="mt-4"><ParcelSales parcel={parcel} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} /></div>
           {property.google_maps_url && <a href={property.google_maps_url} target="_blank" rel="noreferrer" className="mt-5 flex justify-center rounded-full border border-[#174D70]/25 px-5 py-3 text-sm font-semibold text-[#174D70] hover:bg-[#F6F8FA]">{ar ? "عرض الموقع على Google Maps" : "View on Google Maps"} ↗</a>}
           <PropertyFavorite id={property.id} ar={ar} />
+          {property.price != null && Number.isFinite(Number(property.price)) && Number(property.price) > 0 && <PropertyCostCalculator price={Number(property.price)} ar={ar} />}
           <a href={shareUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex justify-center rounded-full border border-[#174D70]/25 px-5 py-3 text-sm font-semibold text-[#174D70]">{ar ? "مشاركة عبر واتساب" : "Share via WhatsApp"}</a>
           <Link href={`/${locale}#contact`} className="mt-3 flex justify-center rounded-full bg-[#174D70] px-5 py-3 text-sm font-semibold text-white hover:bg-[#174D70]">{ar ? "استفسر عن العقار" : "Inquire about this property"}</Link>
         </aside>
