@@ -5,7 +5,6 @@ import { getSiteUrl } from "@/lib/site-url";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
   const baseUrl = getSiteUrl();
   const staticPaths = [
     "/ar", "/en",
@@ -18,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: `${baseUrl}${path}`,
-    lastModified: now,
+    alternates: { languages: { ar: `${baseUrl}/ar${path.slice(3)}`, en: `${baseUrl}/en${path.slice(3)}`, "x-default": `${baseUrl}/ar${path.slice(3)}` } },
     changeFrequency: path.endsWith("/masterplan") ? "monthly" : "weekly",
     priority: path === "/ar" || path === "/en" ? 1 : path.endsWith("/properties") || path.endsWith("/offers") ? 0.8 : 0.7,
   }));
@@ -31,7 +30,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const propertyEntries: MetadataRoute.Sitemap = (data ?? []).flatMap((property) =>
       (["ar", "en"] as const).map((locale) => ({
         url: `${baseUrl}/${locale}/properties/${property.id}`,
-        lastModified: property.updated_at ? new Date(property.updated_at) : now,
+        lastModified: property.updated_at ? new Date(property.updated_at) : undefined,
+        alternates: { languages: { ar: `${baseUrl}/ar/properties/${property.id}`, en: `${baseUrl}/en/properties/${property.id}`, "x-default": `${baseUrl}/ar/properties/${property.id}` } },
         changeFrequency: "weekly" as const,
         priority: 0.75,
       })),
