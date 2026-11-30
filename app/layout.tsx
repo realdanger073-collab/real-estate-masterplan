@@ -12,6 +12,7 @@ const plex = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   title: { default: "عوايد | Awaed Real Estate", template: "%s | عوايد" },
   description: "منصة عوايد العقارية",
+  ...(process.env.NEXT_PUBLIC_SITE_URL?.trim() === "https://awaed-real-estate-preview.realdanger073.workers.dev" ? { robots: { index: false, follow: false } } : {}),
   icons: { icon: { url: "/awaed-logo.webp", type: "image/webp" } },
 };
 
