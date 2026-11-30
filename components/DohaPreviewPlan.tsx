@@ -11,7 +11,7 @@ export async function DohaPreviewPlan({ locale }: { locale: "ar" | "en" }) {
   const { parcels } = await getPublicPlan(DOHA_PROJECT);
   const datasets = [{ code: "Doha Hills", parcels: source.flatMap((item) => readCadReview(JSON.stringify(item))) }];
   return <section aria-label={ar ? "المخطط الهندسي" : "Engineering plan"} className="space-y-5">
-    <PreviewRoadMap locale={locale} />
+    <PreviewRoadMap locale={locale} parcels={datasets[0].parcels} />
     <CadReview locale={locale} datasets={datasets} listings={parcels} />
     <details className="rounded-2xl border border-stone bg-white p-5">
       <summary className="cursor-pointer font-bold">{ar ? "جدول الأسعار الأولي من مصدر المشروع" : "Preliminary pricing from project records"}</summary>
