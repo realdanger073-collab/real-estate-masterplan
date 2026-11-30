@@ -5,17 +5,30 @@
 }
 
 @theme {
-  --color-ink: #0e2a2b;
-  --color-ink-soft: #3d5557;
-  --color-paper: #f3f5f2;
-  --color-stone: #dde3de;
-  --color-sea: #1f6f78;
-  --color-sea-deep: #164f56;
-  --color-brass: #a9823f;
+  /* Awaed master brand palette — sampled from the approved logo */
+  --color-ink: #042A46;
+  --color-ink-soft: #456074;
+  --color-paper: #FFFFFF;
+  --color-stone: #E8EEF2;
+  --color-sea: #174D70;
+  --color-sea-deep: #031F35;
+  --color-brass: #F7CE1C;
+  --color-gold-soft: #FFF4B8;
 
-  --color-available: #16734a;
-  --color-reserved: #8a5700;
-  --color-sold: #a63c37;
+  /* Plot availability remains semantic, not part of the brand palette */
+  --color-available: #16734A;
+  --color-reserved: #8A5700;
+  --color-sold: #A63C37;
+}
+
+:root {
+  color-scheme: light;
+  --awaed-navy: #042A46;
+  --awaed-navy-deep: #031F35;
+  --awaed-gold: #F7CE1C;
+  --awaed-white: #FFFFFF;
+  --awaed-surface: #F6F8FA;
+  --awaed-border: #DCE5EB;
 }
 
 html {
@@ -30,21 +43,26 @@ body {
   min-width: 320px;
   max-width: 100%;
   overflow-x: clip;
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--awaed-white);
+  color: var(--awaed-navy);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-brass);
+  outline: 3px solid var(--awaed-gold);
   outline-offset: 2px;
+}
+
+::selection {
+  color: var(--awaed-navy-deep);
+  background: var(--awaed-gold);
 }
 
 /* SVG plots: visible keyboard focus + transitions that answer the user's action */
 .plot-shape:focus { outline: none; }
 .plot-shape:focus-visible > .plot-outline {
-  stroke: var(--color-brass);
+  stroke: var(--awaed-gold);
   stroke-width: 7;
 }
 .plot-shape {
