@@ -5,6 +5,7 @@ const isPreview = process.env.NEXT_PUBLIC_SITE_URL === "https://awaed-real-estat
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   async redirects() {
     return [
       { source: "/favicon.svg", destination: "/awaed-logo.webp", permanent: true },
@@ -21,6 +22,14 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           ...(isPreview ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+        ],
+      },
+      {
+        source: "/admin/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Referrer-Policy", value: "no-referrer" },
         ],
       },
     ];
