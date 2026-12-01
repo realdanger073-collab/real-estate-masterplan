@@ -20,7 +20,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <header className="sticky top-0 z-40 border-b border-[#042A46]/10 bg-white/95 backdrop-blur-xl">
       <div className="mx-auto flex w-full min-w-0 max-w-[1440px] items-center justify-between gap-4 px-5 py-3 sm:px-10">
         <Link href={`/${locale}`} aria-label={locale === "ar" ? "عوايد - الرئيسية" : "Awaed - Home"} className="flex shrink-0 items-center">
-          <Image src="/Awaed-logo2.png" alt={locale === "ar" ? "شعار عوايد" : "Awaed logo"} width={2158} height={2578} unoptimized priority className="h-[64px] w-auto object-contain" />
+          <Image src="/awaed-logo.webp" alt={locale === "ar" ? "شعار عوايد" : "Awaed logo"} width={550} height={699} unoptimized priority className="h-[64px] w-auto object-contain" />
         </Link>
 
         <nav aria-label={dict.nav.label} className="hidden items-center gap-5 whitespace-nowrap text-sm font-medium text-[#294B63] xl:flex">

@@ -55,7 +55,7 @@ export function InquiryForm({ labels, locale, plotId = "" }: { labels: InquiryLa
       <input type="hidden" name="plot_id" value={plotId} />
       <input type="hidden" name="locale" value={locale} />
       <div
-        className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+        className="sr-only"
         aria-hidden="true"
       >
         <label>

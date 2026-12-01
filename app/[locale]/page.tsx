@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import LuxuryHero from "@/components/LuxuryHero";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -43,6 +44,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </div>
       </section>
+
+      <DohaMediaGallery locale={locale} />
 
       <section className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
