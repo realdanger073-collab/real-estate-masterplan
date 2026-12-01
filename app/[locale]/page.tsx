@@ -26,7 +26,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <main id="main-content" tabIndex={-1}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <BrandIntro name={dict.brand.name} tagline={dict.brand.tagline} />
-      <section className="home-hero-enter relative isolate min-h-[560px] overflow-hidden bg-[#042A46] text-white sm:min-h-[650px]">
+      <section className="home-hero-enter relative isolate min-h-[78svh] overflow-hidden bg-[#042A46] text-white sm:min-h-[88svh]">
         <Image
           src="/awaed-masterplan.jpg..JPG"
           alt={ar ? "المخطط العقاري لعوايد من الأعلى" : "Aerial view of the Awaed real estate masterplan"}
@@ -35,32 +35,32 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           sizes="100vw"
           className="absolute inset-0 -z-20 object-cover object-center"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-l from-[#031F35]/85 via-[#042A46]/55 to-[#042A46]/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#031F35]/95 via-[#042A46]/45 to-[#042A46]/15" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#042A46]/80 to-transparent" />
-        <div className="mx-auto flex min-h-[560px] max-w-[1440px] flex-col justify-end px-5 pb-14 pt-28 sm:min-h-[650px] sm:px-8 sm:pb-20 lg:px-12">
+        <div className="mx-auto flex min-h-[78svh] max-w-[1440px] flex-col items-center justify-end px-5 pb-16 pt-28 text-center sm:min-h-[88svh] sm:px-8 sm:pb-24 lg:px-12">
           <p className="mb-5 flex items-center gap-2 text-xs font-semibold tracking-[.2em] text-[#F7CE1C]">
             <span className="h-px w-8 bg-[#F7CE1C]" />
             {ar ? "مشروع الدوحة هيلز · جدة" : "DOHA HILLS · JEDDAH"}
           </p>
-          <h1 className="max-w-3xl text-4xl font-bold leading-[1.35] tracking-tight sm:text-5xl lg:text-7xl">
+          <h1 className="max-w-5xl text-4xl font-medium leading-[1.35] tracking-tight sm:text-6xl lg:text-7xl">
             {ar ? "الدوحة هيلز من عوايد" : "Doha Hills by Awaed"}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
             {ar ? "وجهتك لاكتشاف الأراضي في مشروع الدوحة هيلز. استعرض المخطط وتعرّف على المرافق، وتواصل مع فريق عوايد للاستفسار عن القطع." : "Explore the Doha Hills land masterplan, discover its amenities and contact Awaed to enquire about plots."}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={`/${locale}/projects/doha-hills`} className="rounded-full bg-[#F7CE1C] px-7 py-3.5 text-sm font-bold text-[#042A46] shadow-lg transition hover:bg-[#F7CE1C]">{t.ctaPrimary}</Link>
-            <Link href={`/${locale}#contact`} className="rounded-full border border-white/50 bg-black/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/10">{t.ctaSecondary}</Link>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Link href={`/${locale}/projects/doha-hills`} className="rounded-sm bg-[#F7CE1C] px-9 py-4 text-sm font-bold text-[#042A46] shadow-lg transition hover:bg-[#F7CE1C]">{t.ctaPrimary}</Link>
+            <Link href={`/${locale}#contact`} className="rounded-sm border border-white/60 bg-black/10 px-9 py-4 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/10">{t.ctaSecondary}</Link>
           </div>
           <div className="mt-12 flex items-center gap-4 text-xs text-white/75">
             <span className="h-px w-12 bg-[#F7CE1C]" />
-            {ar ? "تخطيط واضح · مرافق متكاملة · تواصل مباشر" : "Clear planning · Integrated amenities · Direct contact"}
+            {ar ? "تخطيط واضح · مرافق موضحة بالمخطط · تواصل مباشر" : "Clear planning · Planned amenities · Direct contact"}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#202321] text-white">
-        <div className="mx-auto grid max-w-[1280px] gap-6 px-5 py-14 sm:px-8 lg:grid-cols-[.35fr_1fr] lg:gap-16 lg:px-12 lg:py-20">
+      <section className="bg-[#042A46] text-white">
+        <div className="mx-auto grid max-w-[1280px] gap-6 px-5 py-14 sm:px-8 lg:grid-cols-[.35fr_1fr] lg:gap-16 lg:px-12 lg:py-28">
           <p className="text-xs font-bold tracking-[.2em] text-[#F7CE1C]">{ar ? "مشروعنا المميز" : "FEATURED PROJECT"}</p>
           <div>
             <h2 className="text-3xl font-bold leading-relaxed sm:text-4xl">{ar ? "الدوحة هيلز.. مشروع الأراضي من عوايد" : "Doha Hills — Awaed’s land project"}</h2>
