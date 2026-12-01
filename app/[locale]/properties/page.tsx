@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isAwaedPreview } from "@/lib/preview-site";
 import PropertyFavorite from "@/components/PropertyFavorite";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -83,6 +84,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
+        {project === "doha-hills" && isAwaedPreview() && <Link className="mb-5 inline-block font-semibold underline" href={`/${locale}/projects/doha-hills${/^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? "?plot=" + plot : ""}#project-plan`}>{ar ? "المخطط السكني المرجعي والأسعار المبدئية" : "Reference residential plan and preliminary pricing"}</Link>}
         <form method="get" className="mb-5 grid gap-3 rounded-2xl border bg-white p-5">
           {isProjectKey(project) && <input type="hidden" name="project" value={project} />}
           <label className="grid gap-2 font-semibold">{ar ? "البحث باللغة الطبيعية (تجريبي)" : "Natural language search (beta)"}<input name="q" maxLength={200} defaultValue={natural} list="natural-search-examples" placeholder={ar ? "ميزانيتي 2.5 مليون مساحة 720 متاح" : "budget 2.5 million area 720 available"} className="rounded-lg border p-3" /></label>

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     openGraph: { title: locale === "ar" ? project.name_ar : project.name_en, url: path, images: project.image_url ? [project.image_url] : [] } };
 }
 
-export default async function ProjectPage({ params }: { params: Promise<{ locale: string; project: string }> }) {
+export default async function ProjectPage({ params, searchParams }: { params: Promise<{ locale: string; project: string }>; searchParams: Promise<{ plot?: string }> }) {
   const { locale, project: key } = await params;
   if (!isLocale(locale)) notFound();
   const { projects } = await projectsForRequest();
@@ -33,6 +33,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
   const name = project[`name_${locale}`];
   const image = project.image_url || (key === DOHA_PROJECT ? "/doha-hills-plan-cover.webp" : "");
   const preview = key === DOHA_PROJECT && isAwaedPreview();
+  const { plot } = await searchParams;
+  const initialPlot = typeof plot === "string" && /^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? plot : undefined;
   const Preview = preview ? (await import("@/components/DohaPreviewPlan")).DohaPreviewPlan : null;
   return <main id="main-content" tabIndex={-1} className="bg-[#F6F8FA]">
     <header className="bg-[#042A46] text-white">
@@ -55,7 +57,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
     </header>
     <section id="project-plan" className="mx-auto max-w-[1800px] scroll-mt-24 space-y-4 px-3 py-5 sm:px-6">
       <h2 className="text-3xl font-bold">{ar ? "المخطط التفاعلي" : "Interactive masterplan"}</h2>
-      {Preview ? <Preview locale={locale} /> : <PublicPlan locale={locale} project={key} />}
+      {Preview ? <Preview locale={locale} initialPlot={initialPlot} /> : <PublicPlan locale={locale} project={key} />}
     </section>
   </main>;
 }
