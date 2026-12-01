@@ -50,12 +50,14 @@ jobs:
       - name: Run Worker locally and smoke-test routes
         shell: bash
         run: |
+          export AWAED_RECOVERY_SIGNING_KEY="$(node -e 'process.stdout.write(require("node:crypto").randomBytes(32).toString("hex"))')"
           npx wrangler dev --config wrangler.jsonc --env preview --local --ip 127.0.0.1 --port 8787 \
             --var NEXT_PUBLIC_SUPABASE_URL:https://example.supabase.co \
             --var NEXT_PUBLIC_SUPABASE_ANON_KEY:ci-placeholder-anon-key \
             > /tmp/awaed-wrangler.log 2>&1 &
           echo $! > /tmp/awaed-wrangler.pid
           cleanup() {
+            cat /tmp/awaed-wrangler.log
             kill "$(cat /tmp/awaed-wrangler.pid)" 2>/dev/null || true
           }
           trap cleanup EXIT
@@ -65,12 +67,13 @@ jobs:
             fi
             sleep 2
           done
-          cat /tmp/awaed-wrangler.log
-          test -s /tmp/awaed-health.json
-          grep -q '"status":"ok"' /tmp/awaed-health.json
-          grep -q '"service":"awaed-real-estate"' /tmp/awaed-health.json
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; const p=JSON.parse(readFileSync("/tmp/awaed-health.json","utf8")); if(p.status!=="ok" || p.service!=="awaed-real-estate") throw new Error("Unexpected health response"); console.log("Health contract passed");'
           curl --silent --show-error --fail http://127.0.0.1:8787/ar > /tmp/awaed-home.html
-          grep -q 'Awaed' /tmp/awaed-home.html || grep -q 'عوائد' /tmp/awaed-home.html
+          if ! grep -qiE 'Awaed|عوايد' /tmp/awaed-home.html; then
+            echo "::error::Arabic homepage is missing the Awaed brand"
+            exit 1
+          fi
+          echo "Arabic homepage passed"
 
       - name: Upload Cloudflare build output
         if: success()
