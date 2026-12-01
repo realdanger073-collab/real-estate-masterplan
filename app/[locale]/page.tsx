@@ -1,4 +1,5 @@
 import Image from "next/image";
+import LuxuryHero from "@/components/LuxuryHero";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/InquiryForm";
@@ -26,38 +27,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <main id="main-content" tabIndex={-1}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <BrandIntro name={dict.brand.name} tagline={dict.brand.tagline} />
-      <section className="home-hero-enter relative isolate min-h-[calc(100svh-88px)] overflow-hidden bg-[#042A46] text-white">
-        <Image
-          src="/awaed-masterplan.jpg..JPG"
-          alt={ar ? "المخطط العقاري لعوايد من الأعلى" : "Aerial view of the Awaed real estate masterplan"}
-          fill
-          priority
-          sizes="100vw"
-          className="absolute inset-0 -z-20 object-cover object-center"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#031F35]/90 via-[#042A46]/30 to-[#042A46]/10" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#042A46]/80 to-transparent" />
-        <div className="mx-auto flex min-h-[calc(100svh-88px)] max-w-[1440px] flex-col items-start justify-end px-7 pb-16 pt-24 text-start sm:px-12 sm:pb-24 lg:px-20">
-          <p className="mb-5 flex items-center gap-2 text-xs font-semibold tracking-[.2em] text-[#F7CE1C]">
-            <span className="h-px w-8 bg-[#F7CE1C]" />
-            {ar ? "مشروع الدوحة هيلز · جدة" : "DOHA HILLS · JEDDAH"}
-          </p>
-          <h1 className="max-w-5xl text-5xl font-light leading-[1.2] tracking-tight sm:text-7xl lg:text-8xl">
-            {ar ? "الدوحة هيلز من عوايد" : "Doha Hills by Awaed"}
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
-            {ar ? "وجهتك لاكتشاف الأراضي في مشروع الدوحة هيلز. استعرض المخطط وتعرّف على المرافق، وتواصل مع فريق عوايد للاستفسار عن القطع." : "Explore the Doha Hills land masterplan, discover its amenities and contact Awaed to enquire about plots."}
-          </p>
-          <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Link href={`/${locale}/projects/doha-hills`} className="border border-white bg-white px-9 py-4 text-center text-sm font-semibold text-[#042A46] transition hover:bg-[#F7CE1C]">{t.ctaPrimary}</Link>
-            <Link href={`/${locale}#contact`} className="border border-white/80 bg-transparent px-9 py-4 text-center text-sm font-semibold text-white transition hover:bg-white/10">{t.ctaSecondary}</Link>
-          </div>
-          <div className="mt-12 flex items-center gap-4 text-xs text-white/75">
-            <span className="h-px w-12 bg-[#F7CE1C]" />
-            {ar ? "تخطيط واضح · مرافق موضحة بالمخطط · تواصل مباشر" : "Clear planning · Planned amenities · Direct contact"}
-          </div>
-        </div>
-      </section>
+      <LuxuryHero locale={locale} primary={t.ctaPrimary} secondary={t.ctaSecondary} />
 
       <section className="bg-[#F5F2ED] px-6 py-16 text-[#042A46] sm:px-12 lg:py-28">
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 lg:grid-cols-2 lg:gap-20">
