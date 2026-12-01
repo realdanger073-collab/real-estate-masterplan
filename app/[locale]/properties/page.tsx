@@ -73,11 +73,11 @@ export default async function PropertiesPage({ params, searchParams }: { params:
   }
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F6F8FA]">
-      <section className="bg-[#042A46] px-5 py-14 text-white sm:px-8 lg:px-12">
+    <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F5F2ED]">
+      <section className="bg-[#042A46] px-5 py-20 text-white sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-bold tracking-[.18em] text-[#F7CE1C]">{ar ? "اكتشف العقارات" : "DISCOVER PROPERTIES"}</p>
-          <h1 className="mt-3 text-3xl font-bold sm:text-4xl">{ar ? "الأراضي والعقارات" : "Properties & Land"}</h1>
+          <h1 className="mt-3 text-4xl font-light sm:text-6xl">{ar ? "الأراضي والعقارات" : "Properties & Land"}</h1>
           <p className="mt-3 max-w-2xl leading-8 text-white/70">{ar ? "تصفح العقارات المنشورة وتعرّف على مواصفاتها ومواقعها." : "Explore published listings and review their specifications and locations."}</p>
           <Link href={`/${locale}/favorites`} className="mt-4 inline-block font-semibold text-[#F7CE1C] underline">{ar ? "المفضلة والمقارنة" : "Favorites and comparison"}</Link>
           <p className="mt-5 text-sm text-white/60">{ar ? `${properties.length} عقار منشور` : `${properties.length} published listings`}</p>
@@ -85,32 +85,32 @@ export default async function PropertiesPage({ params, searchParams }: { params:
       </section>
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
         {project === "doha-hills" && isAwaedPreview() && <Link className="mb-5 inline-block font-semibold underline" href={`/${locale}/projects/doha-hills${/^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? "?plot=" + plot : ""}#project-plan`}>{ar ? "المخطط السكني المرجعي والأسعار المبدئية" : "Reference residential plan and preliminary pricing"}</Link>}
-        <form method="get" className="mb-5 grid gap-3 rounded-2xl border bg-white p-5">
+        <form method="get" className="mb-5 grid gap-3 rounded-none border bg-white p-5">
           {isProjectKey(project) && <input type="hidden" name="project" value={project} />}
-          <label className="grid gap-2 font-semibold">{ar ? "البحث باللغة الطبيعية (تجريبي)" : "Natural language search (beta)"}<input name="q" maxLength={200} defaultValue={natural} list="natural-search-examples" placeholder={ar ? "ميزانيتي 2.5 مليون مساحة 720 متاح" : "budget 2.5 million area 720 available"} className="rounded-lg border p-3" /></label>
+          <label className="grid gap-2 font-semibold">{ar ? "البحث باللغة الطبيعية (تجريبي)" : "Natural language search (beta)"}<input name="q" maxLength={200} defaultValue={natural} list="natural-search-examples" placeholder={ar ? "ميزانيتي 2.5 مليون مساحة 720 متاح" : "budget 2.5 million area 720 available"} className="rounded-none border p-3" /></label>
           <datalist id="natural-search-examples">{(ar ? ["ميزانيتي 2.5 مليون", "مساحة بين 600 و800", "ارخص ارض متاحة", "قطعة رقم 25"] : ["budget 2.5 million", "area between 600 and 800", "cheapest available", "plot 25"]).map(example => <option key={example} value={example} />)}</datalist>
           <p className="text-sm">{ar ? "يدعم الميزانية ونطاق المساحة والحالة ورقم القطعة والبلك والترتيب. راجع الفلاتر المستخرجة؛ المواصفات الأخرى لا تُطبق." : "Supports budget, area range, status, plot and block numbers, and sorting. Review extracted filters; other specifications are not applied."}</p>
-          <button className="rounded-lg bg-[#042A46] p-3 font-bold text-white">{ar ? "بحث" : "Search"}</button>
+          <button className="rounded-none bg-[#042A46] p-3 font-bold text-white">{ar ? "بحث" : "Search"}</button>
         </form>
-        <form method="get" className="mb-8 grid gap-4 rounded-2xl border border-[#DCE5EB] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
+        <form method="get" className="mb-8 grid gap-4 rounded-none border border-[#DCE5EB] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
           {isProjectKey(project) && <input type="hidden" name="project" value={project} />}
-          <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم القطعة" : "Plot number"}<input name="plot" maxLength={40} defaultValue={plot} className="rounded-lg border p-3" /></label>
-          <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم البلك" : "Block number"}<input name="block" maxLength={40} defaultValue={block} className="rounded-lg border p-3" /></label>
-          <label className="grid gap-2 text-sm font-semibold">{ar ? "الحالة" : "Status"}<select name="status" defaultValue={status} className="rounded-lg border p-3"><option value="">{ar ? "الكل" : "All"}</option>{Object.entries(parcelStatuses).map(([key, value]) => <option value={key} key={key}>{value[locale]}</option>)}</select></label>
-          <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى سعر (ر.س)" : "Maximum price (SAR)"}<input name="budget" type="number" min="0" defaultValue={budget} className="rounded-lg border p-3" /></label>
-          <label className="grid gap-2 text-sm font-semibold">{ar ? "أقل مساحة (م²)" : "Minimum area (m²)"}<input name="area" type="number" min="0" step="any" defaultValue={minArea} className="rounded-lg border p-3" /></label>
-          <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى مساحة (م²)" : "Maximum area (m²)"}<input name="maxArea" type="number" min="0" step="any" defaultValue={maxArea} className="rounded-lg border p-3" /></label>
-          <label className="grid gap-2 text-sm font-semibold">{ar ? "الترتيب" : "Sort"}<select name="sort" defaultValue={sort} className="rounded-lg border p-3"><option value="">{ar ? "الأحدث" : "Newest"}</option><option value="price">{ar ? "الأقل سعرًا" : "Lowest price"}</option><option value="area">{ar ? "الأكبر مساحة" : "Largest area"}</option></select></label>
-          <button className="rounded-lg bg-[#042A46] p-3 font-bold text-white">{ar ? "تطبيق الفلاتر" : "Apply filters"}</button>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم القطعة" : "Plot number"}<input name="plot" maxLength={40} defaultValue={plot} className="rounded-none border p-3" /></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم البلك" : "Block number"}<input name="block" maxLength={40} defaultValue={block} className="rounded-none border p-3" /></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "الحالة" : "Status"}<select name="status" defaultValue={status} className="rounded-none border p-3"><option value="">{ar ? "الكل" : "All"}</option>{Object.entries(parcelStatuses).map(([key, value]) => <option value={key} key={key}>{value[locale]}</option>)}</select></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى سعر (ر.س)" : "Maximum price (SAR)"}<input name="budget" type="number" min="0" defaultValue={budget} className="rounded-none border p-3" /></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "أقل مساحة (م²)" : "Minimum area (m²)"}<input name="area" type="number" min="0" step="any" defaultValue={minArea} className="rounded-none border p-3" /></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى مساحة (م²)" : "Maximum area (m²)"}<input name="maxArea" type="number" min="0" step="any" defaultValue={maxArea} className="rounded-none border p-3" /></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "الترتيب" : "Sort"}<select name="sort" defaultValue={sort} className="rounded-none border p-3"><option value="">{ar ? "الأحدث" : "Newest"}</option><option value="price">{ar ? "الأقل سعرًا" : "Lowest price"}</option><option value="area">{ar ? "الأكبر مساحة" : "Largest area"}</option></select></label>
+          <button className="rounded-none bg-[#042A46] p-3 font-bold text-white">{ar ? "تطبيق الفلاتر" : "Apply filters"}</button>
           <Link href={`/${locale}/properties${isProjectKey(project) ? "?project=" + project : ""}`} className="p-3 text-center underline">{ar ? "مسح الفلاتر" : "Clear filters"}</Link>
         </form>
-        {loadFailed ? <div role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900">{ar ? "تعذر تحميل العقارات حاليًا. حاول مرة أخرى لاحقًا." : "Listings are temporarily unavailable. Please try again later."}</div> :
-        properties.length === 0 ? <div className="rounded-3xl border border-dashed border-[#DCE5EB] bg-white px-6 py-16 text-center"><h2 className="text-xl font-bold text-[#174D70]">{ar ? "لا توجد عقارات مطابقة" : "No matching listings"}</h2><p className="mt-3 text-sm leading-7 text-[#456074]">{ar ? "جرّب زيادة الميزانية أو توسيع نطاق المساحة أو إزالة بعض الفلاتر." : "Try increasing your budget, widening the area range, or removing filters."}</p></div> :
+        {loadFailed ? <div role="alert" className="rounded-none border border-amber-200 bg-amber-50 p-6 text-amber-900">{ar ? "تعذر تحميل العقارات حاليًا. حاول مرة أخرى لاحقًا." : "Listings are temporarily unavailable. Please try again later."}</div> :
+        properties.length === 0 ? <div className="rounded-none border border-dashed border-[#DCE5EB] bg-white px-6 py-16 text-center"><h2 className="text-xl font-bold text-[#174D70]">{ar ? "لا توجد عقارات مطابقة" : "No matching listings"}</h2><p className="mt-3 text-sm leading-7 text-[#456074]">{ar ? "جرّب زيادة الميزانية أو توسيع نطاق المساحة أو إزالة بعض الفلاتر." : "Try increasing your budget, widening the area range, or removing filters."}</p></div> :
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {properties.map((property) => <article key={property.id} className="overflow-hidden rounded-2xl border border-[#E8EEF2] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+          {properties.map((property) => <article key={property.id} className="overflow-hidden rounded-none border border-[#E8EEF2] bg-white transition hover:border-[#042A46]/40">
             <div className="relative aspect-[16/10] bg-[#E8EEF2]">
               {property.cover_image_url ? <img src={property.cover_image_url} alt={property.title ?? (ar ? "صورة العقار" : "Property image")} loading="lazy" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-sm text-[#456074]">{ar ? "الصورة ستضاف قريبًا" : "Property photo coming soon"}</div>}
-              <span className="absolute start-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#174D70]">{parcelStatuses[property.status]?.[locale]}</span>
+              <span className="absolute start-3 top-3 rounded-none bg-white/95 px-3 py-1 text-xs font-semibold text-[#174D70]">{parcelStatuses[property.status]?.[locale]}</span>
             </div>
             <div className="p-5">
               <h2 className="text-lg font-bold text-[#174D70]">{property.title || (ar ? `قطعة ${property.plot_number}` : `Plot ${property.plot_number}`)}</h2>
@@ -119,7 +119,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
                 <div><dt className="text-[#456074]">{ar ? "المساحة" : "Area"}</dt><dd className="mt-1 font-semibold text-[#174D70]">{Number(property.area_m2).toLocaleString(ar ? "ar-SA" : "en-US")} {ar ? "م²" : "m²"}</dd></div>
                 <div><dt className="text-[#456074]">{ar ? "السعر" : "Price"}</dt><dd className="mt-1 font-semibold text-[#174D70]">{property.price == null ? (ar ? "عند الاستفسار" : "On request") : `${Number(property.price).toLocaleString(ar ? "ar-SA" : "en-US")} ${ar ? "ر.س" : "SAR"}`}</dd></div>
               </dl>
-              <Link href={`/${locale}/properties/${property.id}`} className="mt-4 inline-flex rounded-full bg-[#174D70] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174D70]">{ar ? "عرض التفاصيل" : "View details"} ↗</Link>
+              <Link href={`/${locale}/properties/${property.id}`} className="mt-4 inline-flex rounded-none bg-[#174D70] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174D70]">{ar ? "عرض التفاصيل" : "View details"} ↗</Link>
               <PropertyFavorite id={property.id} ar={ar} />
             </div>
           </article>)}
