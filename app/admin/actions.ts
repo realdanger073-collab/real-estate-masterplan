@@ -368,6 +368,9 @@ export async function deleteOffer(formData: FormData) {
 export async function updateSiteProfile(formData: FormData) {
   const { supabase, user } = await requireAdmin();
   const profile = {
+    brokerage_rate: text(formData, "brokerage_rate"),
+    brokerage_vat_rate: text(formData, "brokerage_vat_rate"),
+    transfer_tax_rate: text(formData, "transfer_tax_rate"),
     company_name_ar: text(formData, "company_name_ar").slice(0, 160),
     company_name_en: text(formData, "company_name_en").slice(0, 160),
     about_ar: text(formData, "about_ar").slice(0, 2000),
@@ -382,6 +385,9 @@ export async function updateSiteProfile(formData: FormData) {
     snapchat: text(formData, "snapchat").slice(0, 500),
     linkedin: text(formData, "linkedin").slice(0, 500),
   };
+  for (const rate of [profile.brokerage_rate, profile.brokerage_vat_rate, profile.transfer_tax_rate]) {
+    if (rate && (!/^\d{1,3}(\.\d{1,2})?$/.test(rate) || Number(rate) > 100)) throw new Error("Invalid transaction rate.");
+  }
   if (profile.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)) throw new Error("Invalid contact email.");
   if (profile.phone && !/^[0-9+().\-\s]{5,40}$/.test(profile.phone)) throw new Error("Invalid contact phone.");
   if (profile.whatsapp && !/^[0-9+]{8,20}$/.test(profile.whatsapp.replace(/[\s().-]/g, ""))) throw new Error("Invalid WhatsApp number.");
@@ -404,6 +410,8 @@ export async function updateSiteProfile(formData: FormData) {
   revalidatePath("/en");
   revalidatePath("/ar/project");
   revalidatePath("/en/project");
+  revalidatePath("/ar/projects/doha-hills");
+  revalidatePath("/en/projects/doha-hills");
 }
 
 export async function removePropertyImage(formData: FormData) {
