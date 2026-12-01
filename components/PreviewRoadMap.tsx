@@ -36,6 +36,19 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
       if (disposed || !host.current) return;
       map = new lib.Map({ container: host.current, style: "https://tiles.openfreemap.org/styles/liberty", center: [39.13666666666667, 21.83655555555556], zoom: 15 });
       map.addControl(new lib.NavigationControl());
+      map.on("load", () => {
+        if (disposed || !map) return;
+        map.addSource("official-reference", {type:"geojson",data:{type:"FeatureCollection",features:[
+          {type:"Feature",properties:{label:"1"},geometry:{type:"Point",coordinates:[39.1376944,21.8377222]}},
+          {type:"Feature",properties:{label:"25"},geometry:{type:"Point",coordinates:[39.1342778,21.8336111]}}
+        ]}});
+        map.addLayer({id:"reference-points",type:"circle",source:"official-reference",paint:{"circle-radius":8,"circle-color":"#F7CE1C","circle-stroke-color":"#042A46","circle-stroke-width":2}});
+        map.addLayer({id:"reference-labels",type:"symbol",source:"official-reference",layout:{"text-field":["get","label"],"text-offset":[0,1.5],"text-size":14},paint:{"text-color":"#042A46","text-halo-color":"#fff","text-halo-width":2}});
+        if (!parcels.length) {
+          reset.current = () => map?.fitBounds([[39.1342778,21.8336111],[39.1376944,21.8377222]],{padding:65,duration:0,maxZoom:17});
+          reset.current();
+        }
+      });
       const points = parcels.flatMap(p => p.ring);
       if (points.length) {
         const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
@@ -73,7 +86,7 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
       <h3 className="font-bold">{ar ? "خريطة موقع المشروع" : "Project location map"}</h3>
       <button type="button" className="rounded-lg bg-[#F7CE1C] px-4 py-2 font-bold text-[#042A46]" onClick={() => { setFailed(false); setSelected(null); setActive(!active); }}>{active ? (ar ? "إغلاق الخريطة" : "Close map") : (ar ? "عرض خريطة الطرق" : "Show road map")}</button>
     </div>
-    <p className="p-3 text-sm">{ar ? "إسقاط بصري تقريبي غير معتمد: يفترض أن وحدات الرسم بالمتر واتجاهه شمالي، ويضع مركز الرسم عند نقطة داخلية أكدها المستخدم، دون اعتماد مساحي. لا يصلح لتحديد الملكية أو الملاحة." : "Approximate visual overlay: assumes metre units and north-up orientation, centered on a user-confirmed interior reference point for visual review. Not suitable for ownership or navigation."}</p>
+    <p className="p-3 text-sm">{ar ? "المخطط 722 ج / س — النقطتان 1 و25 مرجعان تقريبيان من المستخدم، وليستا حدود ملكية. يجري التحقق من حدود القطع الـ71." : "Plan 722 J/S — points 1 and 25 are approximate user-provided references, not property boundaries. The 71 parcel boundaries remain under review."}</p>
     {active && <div className="relative">
       <div ref={host} className="h-[70dvh] min-h-72 w-full" />
       <button type="button" onClick={() => reset.current?.()} className="absolute bottom-10 start-3 rounded-lg bg-[#042A46] px-4 py-2 font-bold text-white shadow">{ar ? "عرض كامل المخطط" : "Fit plan"}</button>
