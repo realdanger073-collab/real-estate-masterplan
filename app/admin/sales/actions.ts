@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { randomUUID } from "node:crypto";
 export async function createQuote(form: FormData) {
   const {supabase,user}=await requireAdmin();
+  const customer=String(form.get("customer")??"").trim();
+  if(!customer||customer.length>120||/[\u0000-\u001f\u007f]/.test(customer)) throw new Error("Invalid customer name");
   const ids=Array.from(new Set(form.getAll("plot").map(String)));
   const days=Number(form.get("days"));
   if(!ids.length || ids.length>20 || !Number.isInteger(days)||days<1||days>90) throw new Error("Invalid quote selection");
@@ -21,7 +23,7 @@ export async function createQuote(form: FormData) {
   const transfer=round(subtotal*rates.transfer/100);
   const id=randomUUID();
   const issued=new Date();
-  const value={id,items,rates,subtotal,brokerage,vat,transfer,total:round(subtotal+brokerage+vat+transfer),issued:issued.toISOString(),expires:new Date(issued.getTime()+days*86400000).toISOString(),employee:user.email??""};
+  const value={id,customer,items,rates,subtotal,brokerage,vat,transfer,total:round(subtotal+brokerage+vat+transfer),issued:issued.toISOString(),expires:new Date(issued.getTime()+days*86400000).toISOString(),employee:user.email??""};
   const {error}=await supabase.from("project_content").insert({key:"sales-quote:"+id,value,updated_by:user.id});
   if(error) throw new Error("Could not save quote");
   redirect("/admin/sales/"+id);
