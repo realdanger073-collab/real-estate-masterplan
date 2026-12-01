@@ -32,10 +32,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="bg-[#F5F2ED] px-6 py-16 text-[#042A46] sm:px-12 lg:py-28">
         <div className="mx-auto grid max-w-[1280px] items-center gap-10 lg:grid-cols-2 lg:gap-20">
-          <div className="relative aspect-[4/3] overflow-hidden bg-[#042A46]">
-            <Image src="/awaed-masterplan.jpg..JPG" alt={ar ? "مخطط الدوحة هيلز" : "Doha Hills masterplan"} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-            <span className="absolute bottom-0 start-0 bg-white px-6 py-4 text-xs font-semibold tracking-widest">{ar ? "شمال جدة" : "NORTH JEDDAH"}</span>
-          </div>
+          <figure className="relative aspect-[4/3] overflow-hidden bg-[#042A46]">
+            <Image src="/doha-hills/concept-overview.webp" alt={ar ? "تصوّر جوي لأحياء الدوحة هيلز ومرافقها" : "Aerial concept of Doha Hills neighbourhoods and amenities"} fill unoptimized className="object-cover" />
+            <figcaption className="absolute bottom-0 start-0 bg-white px-6 py-4 text-xs font-semibold tracking-widest">{ar ? "تصوّر مستقبلي · شمال جدة" : "FUTURE CONCEPT · NORTH JEDDAH"}</figcaption>
+          </figure>
           <div>
             <p className="text-xs font-semibold tracking-[.2em] text-[#8A6B16]">{ar ? "مشروعنا المميز" : "FEATURED PROJECT"}</p>
             <h2 className="mt-5 text-4xl font-light leading-tight sm:text-6xl">{ar ? "الدوحة هيلز" : "Doha Hills"}</h2>
