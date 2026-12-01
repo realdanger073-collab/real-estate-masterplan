@@ -19,11 +19,11 @@ export async function DohaPreviewPlan({ locale, initialPlot }: { locale: "ar" | 
   const [{ parcels, unavailable }, whatsapp, plots] = await Promise.all([getPublicPlan(DOHA_PROJECT), getSalesWhatsapp(), getDohaPreviewEstimates()]);
 
   return <section aria-label={locale === "ar" ? "المخطط الهندسي" : "Engineering plan"} className="space-y-5">
-    <ParcelExplorer parcels={parcels} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()}
-      unavailable={unavailable} projectOnly={DOHA_PROJECT} locationReference={municipalReference.controlPoints} previewImagery={previewImagery} />
+
     {plots ? <>
       <DohaResidentialExplorer initialPlot={initialPlot} locale={locale} inventory={parcels} whatsapp={whatsapp} plots={plots} inquiryLabels={getDictionary(locale).home.inquiryForm} />
       <DohaResidentialAudit locale={locale} plots={plots} />
     </> : <p role="alert">{locale === "ar" ? "تعذّر تحميل تقديرات القطع. حاول مرة أخرى لاحقًا." : "Plot estimates could not be loaded. Try again later."}</p>}
+    <details className="rounded-xl border p-4"><summary className="cursor-pointer font-semibold">{locale === "ar" ? "موقع المشروع على الخريطة" : "Project location map"}</summary><ParcelExplorer parcels={parcels} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} unavailable={unavailable} projectOnly={DOHA_PROJECT} locationReference={municipalReference.controlPoints} previewImagery={previewImagery} /></details>
   </section>;
 }

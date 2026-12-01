@@ -96,7 +96,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       <p role="status" className="px-2">{shown.length} {t("قطعة مطابقة", "matching plots")}</p>
     </div>
     <div>
-    <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`h-[min(80dvh,55rem)] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-pan-y"}`}
+    <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-pan-y"}`}
       viewBox={[(1600 - width) / 2 + offset.x, (1558 - height) / 2 + offset.y, width, height].join(" ")}
       onPointerDown={(event) => { if (event.isPrimary && event.button === 0) { ignoreClick.current = false; drag.current = { x: event.clientX, y: event.clientY, moved: false }; } }}
       onPointerMove={(event) => {
@@ -126,7 +126,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
           <polygon points={row.ring.map((position) => position.join(",")).join(" ")} fill={picked ? "#F7CE1C" : fill}
             fillOpacity={picked ? .95 : enabled ? (referenceMode ? .13 : .92) : .16} stroke={picked ? "#042A46" : "#475569"} strokeOpacity={enabled ? .85 : .24}
             strokeWidth={picked ? 2.5 : 1} vectorEffect="non-scaling-stroke" />
-          {enabled && (!referenceMode || zoom < 2) && <text x={row.label[0]} y={row.label[1]} fontSize="20" fontWeight="700" textAnchor="middle" dominantBaseline="central" paintOrder="stroke" stroke="white" strokeWidth="4" fill="#042A46" pointerEvents="none">{row.number}</text>}
+          {enabled && (!referenceMode || zoom < 2) && <text x={row.label[0]} y={row.label[1]} fontSize="28" fontWeight="700" textAnchor="middle" dominantBaseline="central" paintOrder="stroke" stroke="white" strokeWidth="4" fill="#042A46" pointerEvents="none">{row.number}</text>}
         </g>;
       })}
     </svg>

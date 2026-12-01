@@ -45,6 +45,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      <section className="mx-auto grid max-w-[1280px] gap-px bg-[#DCE5EB] sm:grid-cols-3" aria-label={ar ? "استكشف عوايد" : "Explore Awaed"}>
+        {[["masterplan", ar ? "المخطط التفاعلي" : "Interactive masterplan", ar ? "استكشف القطع وتفاصيلها" : "Explore plots and details"], ["properties", ar ? "الأراضي والعقارات" : "Properties & land", ar ? "تصفح العقارات المنشورة" : "Browse published properties"], ["#contact", ar ? "تواصل مع المبيعات" : "Contact sales", ar ? "أرسل استفسارك" : "Send an enquiry"]].map(([path,title,detail],i) => <Link key={path} href={`/${locale}${path.startsWith("#") ? path : "/"+path}`} className="group flex items-center justify-between gap-4 bg-white p-6 hover:bg-[#F5F2ED] sm:p-8"><div><span className="text-xs font-semibold text-[#8A6B16]">0{i+1}</span><h2 className="mt-2 text-xl font-semibold">{title}</h2><p className="mt-2 text-sm text-[#456074]">{detail}</p></div><span aria-hidden="true" className="text-2xl text-[#8A6B16]">{ar ? "←" : "→"}</span></Link>)}
+      </section>
       <DohaMediaGallery locale={locale} />
 
       <section className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">

@@ -14,7 +14,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   const past = projects.filter((entry) => entry.key !== DOHA_PROJECT && entry.stage === "past");
   function card(project: ProjectEntry, primary = false) {
     const name = (ar ? project.name_ar : project.name_en);
-    const image = project.image_url || (project.key === DOHA_PROJECT ? "/doha-hills-plan-cover.webp" : "");
+    const image = project.key === DOHA_PROJECT ? "/doha-hills/concept-overview.webp" : (project.image_url || "");
     return <Link key={project.key} href={`/${locale}/projects/${project.key}`} className={`group relative isolate flex flex-col justify-end overflow-hidden rounded-none bg-[#042A46] p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#042A46] ${primary ? "min-h-[30rem] sm:p-10" : "min-h-52"}`}>
       {image && <img src={image} alt="" loading={primary ? "eager" : "lazy"} className="absolute inset-0 -z-20 h-full w-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105" />}
       <span className="absolute inset-0 -z-10 bg-gradient-to-t from-[#042A46] via-[#042A46]/70 to-[#042A46]/15" />

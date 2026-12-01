@@ -30,7 +30,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
 
   return (
     <footer className="border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:px-8 md:grid-cols-2 lg:grid-cols-3 lg:px-12">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:py-20 sm:px-8 md:grid-cols-2 lg:grid-cols-4 lg:px-12">
         <div>
           <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد" : "Awaed logo"} width={550} height={699} unoptimized className="mb-4 h-[68px] w-auto rounded-md bg-white p-1 object-contain" />
           <p className="text-lg font-bold">{companyName}</p>
@@ -49,7 +49,11 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
             {profile.whatsapp && <a href={`https://wa.me/${profile.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer" className="w-fit hover:text-[#F7CE1C]">WhatsApp</a>}
           </div>
         </div>
-                {socials.length > 0 && (
+        <nav aria-label={ar ? "روابط الموقع" : "Site links"}>
+          <h2 className="font-semibold text-[#F7CE1C]">{ar ? "استكشف عوايد" : "Explore Awaed"}</h2>
+          <div className="mt-4 grid gap-3 text-sm text-white/80">{[["projects",dict.nav.project],["masterplan",dict.nav.masterplan],["properties",dict.nav.properties],["about",dict.nav.about],["services",dict.nav.services],["offers",dict.nav.offers]].map(([path,label]) => <Link key={path} href={`/${locale}/${path}`} className="hover:text-[#F7CE1C]">{label}</Link>)}</div>
+        </nav>
+        {socials.length > 0 && (
           <div>
             <h2 className="font-semibold text-[#F7CE1C]">{ar ? "تابعنا" : "Follow us"}</h2>
             <div className="mt-3 flex flex-wrap gap-3 text-sm text-white/75">

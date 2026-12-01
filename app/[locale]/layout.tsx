@@ -60,7 +60,7 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
 
   return (
-    <div lang={locale} dir={dirOf(locale)} className="min-h-screen">
+    <div lang={locale} dir={dirOf(locale)} className="awaed-public min-h-screen">
       <a href="#main-content" className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         {locale === "ar" ? "تجاوز إلى المحتوى" : "Skip to content"}
       </a>

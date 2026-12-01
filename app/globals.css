@@ -96,3 +96,20 @@ body > div[lang] { width: 100%; min-width: 0; max-width: 100%; }
 body > div[lang] > main { width: 100%; min-width: 0; max-width: 100%; overflow-x: hidden; }
 body > div[lang] main section { min-width: 0; max-width: 100%; }
 body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
+
+/* Shared editorial treatment for the public site, not admin or print. */
+.awaed-public .awaed-editorial-banner { position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(3rem,8vw,7rem); background-image:linear-gradient(105deg,rgba(3,31,53,.96),rgba(4,42,70,.78)),url('/doha-hills/concept-street.webp'); background-size:cover; background-position:center; }
+.awaed-public .awaed-editorial-banner h1 { letter-spacing:-.025em; line-height:1.2; }
+.awaed-public[dir="rtl"] .awaed-editorial-banner h1 { letter-spacing:normal; }
+.awaed-public main a, .awaed-public main button { transition:background-color .18s,color .18s,border-color .18s; }
+.awaed-public main article { box-shadow:0 8px 30px rgba(4,42,70,.045); }
+.awaed-public main section[id] { scroll-margin-top:6rem; }
+@media(max-width:640px){ .awaed-public .awaed-editorial-banner { padding-block:3rem; } }
+.awaed-public header nav a[aria-current="page"] { color:#042A46; border-color:#F7CE1C; font-weight:700; }
+.awaed-public header nav a { text-underline-offset:5px; }
+.awaed-public main figure { overflow:hidden; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .awaed-public main figure img { transition:transform .65s cubic-bezier(.2,.7,.25,1); } .awaed-public main figure:hover img { transform:scale(1.035); } }
+@media (prefers-reduced-motion:no-preference) { .awaed-slide-image { animation:awaed-slide-reveal .7s ease-out both; } }
+@keyframes awaed-slide-reveal { from { opacity:.65; } to { opacity:1; } }
+
+@media(min-width:1024px){ .awaed-public [aria-roledescription] > div.absolute { background:linear-gradient(90deg,rgba(3,31,53,.85),rgba(3,31,53,.25) 70%,transparent); } .awaed-public[dir=rtl] [aria-roledescription] > div.absolute { background:linear-gradient(270deg,rgba(3,31,53,.85),rgba(3,31,53,.25) 70%,transparent); } }

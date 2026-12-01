@@ -74,11 +74,11 @@ export default async function PropertiesPage({ params, searchParams }: { params:
 
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F5F2ED]">
-      <section className="bg-[#042A46] px-5 py-20 text-white sm:px-8 lg:px-12">
+      <section className="awaed-editorial-banner bg-[#042A46] px-5 py-20 text-white sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-bold tracking-[.18em] text-[#F7CE1C]">{ar ? "اكتشف العقارات" : "DISCOVER PROPERTIES"}</p>
           <h1 className="mt-3 text-4xl font-light sm:text-6xl">{ar ? "الأراضي والعقارات" : "Properties & Land"}</h1>
-          <p className="mt-3 max-w-2xl leading-8 text-white/70">{ar ? "تصفح العقارات المنشورة وتعرّف على مواصفاتها ومواقعها." : "Explore published listings and review their specifications and locations."}</p>
+          <p className="mt-3 max-w-2xl leading-8 text-white/90">{ar ? "تصفح العقارات المنشورة وتعرّف على مواصفاتها ومواقعها." : "Explore published listings and review their specifications and locations."}</p>
           <Link href={`/${locale}/favorites`} className="mt-4 inline-block font-semibold text-[#F7CE1C] underline">{ar ? "المفضلة والمقارنة" : "Favorites and comparison"}</Link>
           <p className="mt-5 text-sm text-white/60">{ar ? `${properties.length} عقار منشور` : `${properties.length} published listings`}</p>
         </div>

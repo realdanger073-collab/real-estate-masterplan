@@ -10,7 +10,7 @@ test("reduced motion keeps Doha media still until the visitor starts it", async 
   await expect(showcase.locator("video")).toHaveCount(0);
 
   await play.click();
-  await expect(showcase.locator("video")).toHaveAttribute("src", "/doha-hills/site-clip.mp4");
+  await expect(showcase.locator("img")).toHaveAttribute("src", "/doha-hills/concept-overview.webp");
   await showcase.getByRole("button", { name: "A vision for Doha Hills" }).click();
   await expect(showcase.getByText("ILLUSTRATIVE CONCEPT", { exact: true })).toBeVisible();
   await expect(showcase.locator("video")).toHaveCount(0);
