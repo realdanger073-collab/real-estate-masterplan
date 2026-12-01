@@ -1,10 +1,11 @@
 "use server";
-import { requireAdmin } from "@/lib/supabase/admin";
+import { requireSales } from "@/lib/supabase/sales-auth";
+import { salesService } from "@/lib/supabase/sales-service";
 import { getPublicPlan, getTransactionRates } from "@/lib/public-plan";
 import { redirect } from "next/navigation";
 import { randomUUID } from "node:crypto";
 export async function createQuote(form: FormData) {
-  const {supabase,user}=await requireAdmin();
+  const {supabase,user,isAdmin}=await requireSales();
   const customer=String(form.get("customer")??"").trim();
   if(!customer||customer.length>120||/[\u0000-\u001f\u007f]/.test(customer)) throw new Error("Invalid customer name");
   const ids=Array.from(new Set(form.getAll("plot").map(String)));
@@ -24,7 +25,9 @@ export async function createQuote(form: FormData) {
   const id=randomUUID();
   const issued=new Date();
   const value={id,customer,items,rates,subtotal,brokerage,vat,transfer,total:round(subtotal+brokerage+vat+transfer),issued:issued.toISOString(),expires:new Date(issued.getTime()+days*86400000).toISOString(),employee:user.email??""};
-  const {error}=await supabase.from("project_content").insert({key:"sales-quote:"+id,value,updated_by:user.id});
+  const writer=isAdmin?supabase:salesService();
+  if(!isAdmin){const member=await writer.from("sales_members").select("active").eq("user_id",user.id).maybeSingle();if(member.error||!member.data?.active)throw new Error("Sales membership inactive");}
+  const {error}=await writer.from("project_content").insert({key:"sales-quote:"+id,value,updated_by:user.id});
   if(error) throw new Error("Could not save quote");
   redirect("/admin/sales/"+id);
 }
