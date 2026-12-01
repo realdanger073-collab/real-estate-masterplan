@@ -1,4 +1,4 @@
-import {requireAdmin} from "@/lib/supabase/admin";
+import {requireSales} from "@/lib/supabase/sales-auth";
 import {notFound} from "next/navigation";
 import qrcode from "qrcode-generator";
 import {PrintButton} from "./PrintButton";
@@ -6,7 +6,7 @@ export const dynamic="force-dynamic";
 export const metadata={robots:{index:false,follow:false}};
 type Quote={id:string;customer?:string;issued:string;expires:string;employee:string;items:{id:string;project:string;plot:string;block:string;area:number;price:number}[];subtotal:number;brokerage:number;vat:number;transfer:number;total:number};
 export default async function QuotePage({params}:{params:Promise<{id:string}>}){
- const {supabase}=await requireAdmin();const {id}=await params;
+ const {supabase}=await requireSales();const {id}=await params;
  if(!/^[0-9a-f-]{36}$/i.test(id))notFound();
  const {data,error}=await supabase.from("project_content").select("value").eq("key","sales-quote:"+id).maybeSingle();
  if(error||!data)notFound();
