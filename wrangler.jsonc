@@ -24,7 +24,7 @@
   },
   "env": {
     "preview": {
-      "name": "awaed-real-estate-preview",
+      "name": "awaed-real-estate-luxury-preview",
       "main": "preview-worker.mjs",
       "workers_dev": true,
       "vars": {
@@ -50,7 +50,7 @@
       "services": [
         {
           "binding": "WORKER_SELF_REFERENCE",
-          "service": "awaed-real-estate-preview"
+          "service": "awaed-real-estate-luxury-preview"
         }
       ]
     }
