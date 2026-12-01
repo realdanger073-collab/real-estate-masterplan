@@ -1,9 +1,6 @@
-name: Deploy Awaed preview to Cloudflare
+name: Deploy Awaed luxury preview to Cloudflare
 
 on:
-  push:
-    branches:
-      - maintenance/admin-config-hardening
   workflow_dispatch:
     inputs:
       confirm_preview_deployment:
@@ -16,17 +13,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: awaed-cloudflare-preview
+  group: awaed-cloudflare-luxury-preview
   cancel-in-progress: false
 
 jobs:
   deploy:
-    # Deploy the unified Doha preview once from its exact parent.
-    if: >-
-      ${{ github.ref == 'refs/heads/maintenance/admin-config-hardening' &&
-          ((github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true) ||
-           (github.event_name == 'push' && github.event.before == 'fb5d6000bf261acd63436bb82868db6c0acd10d1' &&
-            github.event.head_commit.message == 'Deploy unified Doha estimates to preview')) }}
+    if: ${{ github.ref == 'refs/heads/maintenance/luxury-interface' && github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: cloudflare-preview
@@ -34,7 +26,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: 0de214bb0357418d072daff6f039a74f
       NEXT_PUBLIC_SUPABASE_URL: https://kjajmbhuntdouhockaao.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PREVIEW_SUPABASE_ANON_KEY }}
-      NEXT_PUBLIC_SITE_URL: https://awaed-real-estate-preview.realdanger073.workers.dev
+      NEXT_PUBLIC_SITE_URL: https://awaed-real-estate-luxury-preview.realdanger073.workers.dev
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -125,5 +117,5 @@ jobs:
 
       - name: Verify public preview routes
         env:
-          SMOKE_BASE_URL: https://awaed-real-estate-preview.realdanger073.workers.dev
+          SMOKE_BASE_URL: https://awaed-real-estate-luxury-preview.realdanger073.workers.dev
         run: npm run smoke:routes
