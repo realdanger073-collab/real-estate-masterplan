@@ -28,8 +28,8 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   ].filter((item): item is [string, string] => Boolean(item[1]));
 
   return (
-    <footer className="border-t border-[#173F59] bg-[#031F35] text-white">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 md:grid-cols-2 lg:grid-cols-3 lg:px-12">
+    <footer className="border-t border-[#F7CE1C]/40 bg-[#042A46] text-white">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-3 lg:px-12">
         <div>
           <Image src="/Awaed-logo2.png" alt={ar ? "شعار عوايد" : "Awaed logo"} width={2158} height={2578} unoptimized className="mb-4 h-[68px] w-auto rounded-md bg-white p-1 object-contain" />
           <p className="text-lg font-bold">{companyName}</p>
