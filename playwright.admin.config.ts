@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:3100";
+const baseURL = "http://127.0.0.1:13100";
 
 export default defineConfig({
   testDir: "./tests/admin",
@@ -13,14 +13,14 @@ export default defineConfig({
     { name: "admin-mobile", use: { ...devices["iPhone 13"], browserName: "chromium" } },
   ],
   webServer: [
-    { command: "node tests/admin/supabase-fixture.mjs", url: "http://127.0.0.1:3912/__fixture/state", reuseExistingServer: false },
+    { command: "node tests/admin/supabase-fixture.mjs", url: "http://127.0.0.1:13912/__fixture/state", reuseExistingServer: false },
     {
-      command: "node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3100",
+      command: "node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 13100",
       url: baseURL + "/api/health",
       reuseExistingServer: false,
       timeout: 120_000,
       env: {
-        NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:3912",
+        NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:13912",
         NEXT_PUBLIC_SUPABASE_ANON_KEY: "local-admin-test-key",
         NEXT_PUBLIC_SITE_URL: baseURL,
         UPSTASH_REDIS_REST_URL: "",

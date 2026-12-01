@@ -1,3 +1,4 @@
+import { getDictionary } from "@/lib/dictionaries";
 import imagery from "@/data/doha-map-imagery.json";
 import type { PreviewImagery } from "@/components/Roadmap";
 import municipalReference from "@/data/doha-municipal-reference.json";
@@ -21,7 +22,7 @@ export async function DohaPreviewPlan({ locale, initialPlot }: { locale: "ar" | 
     <ParcelExplorer parcels={parcels} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()}
       unavailable={unavailable} projectOnly={DOHA_PROJECT} locationReference={municipalReference.controlPoints} previewImagery={previewImagery} />
     {plots ? <>
-      <DohaResidentialExplorer initialPlot={initialPlot} locale={locale} inventory={parcels} whatsapp={whatsapp} plots={plots} />
+      <DohaResidentialExplorer initialPlot={initialPlot} locale={locale} inventory={parcels} whatsapp={whatsapp} plots={plots} inquiryLabels={getDictionary(locale).home.inquiryForm} />
       <DohaResidentialAudit locale={locale} plots={plots} />
     </> : <p role="alert">{locale === "ar" ? "تعذّر تحميل تقديرات القطع. حاول مرة أخرى لاحقًا." : "Plot estimates could not be loaded. Try again later."}</p>}
   </section>;

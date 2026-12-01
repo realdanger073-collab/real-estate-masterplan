@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "maintenance/**"
+      - integration/awaed-unified-preview
   pull_request:
     branches:
       - main

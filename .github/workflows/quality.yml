@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - maintenance/admin-config-hardening
+      - integration/awaed-unified-preview
   pull_request:
   workflow_dispatch:
 

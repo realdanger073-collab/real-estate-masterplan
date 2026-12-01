@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { parsePlanImport } from "../../lib/plan-import";
 
-const fixture = "http://127.0.0.1:3912";
+const fixture = "http://127.0.0.1:13912";
 
 function feature(plot: string, x = 39.137, y = 21.836) {
   return {

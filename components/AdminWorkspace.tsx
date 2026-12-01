@@ -58,7 +58,7 @@ export function AdminWorkspace({ section, email, signOut, children }: {
       <aside className={`border-b border-white/10 bg-ink text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:shrink-0 lg:flex-col lg:border-b-0 ${collapsed ? "lg:w-20" : "lg:w-64"}`}>
         <div className="flex h-20 items-center justify-between gap-2 px-4">
           <Link href="/admin" aria-label="عوايد، لوحة الإدارة" className="flex min-w-0 items-center gap-3">
-            <Image src="/awaed-logo.webp" alt="" width={688} height={868} unoptimized className="h-11 w-auto shrink-0 rounded-md bg-white p-1" />
+            <Image src="/awaed-logo.webp" alt="" width={550} height={699} unoptimized className="h-11 w-auto shrink-0 rounded-md bg-white p-1" />
             <span className={`text-lg font-bold ${collapsed ? "lg:sr-only" : ""}`}>عوايد</span>
           </Link>
           <button type="button" aria-controls="admin-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)} className="rounded-lg border border-white/30 px-3 py-2 text-sm lg:hidden">

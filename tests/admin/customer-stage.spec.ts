@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { readCadReview } from "../../lib/cad-review";
 import { propertyIds } from "../../lib/property-selection";
 
-const fixture = "http://127.0.0.1:3912";
+const fixture = "http://127.0.0.1:13912";
 const first = "ccddd250-e2f7-46b1-87dd-8ac31b26df01";
 const demo = "ccddd250-e2f7-46b1-87dd-8ac31b26df02";
 const cad = { parcels: [
@@ -44,7 +44,7 @@ test("favorites compare three public parcels and property sheets use the canonic
   await expect(page.locator("output")).toContainText("510,050");
   await page.goto("/en/properties/" + first + "/sheet");
   await expect(page.locator("img[alt='QR code for the property link']")).toHaveAttribute("src", /^data:image\/gif/);
-  await expect(page.getByRole("link", { name: /127\.0\.0\.1/ })).toHaveAttribute("href", `http://127.0.0.1:3100/en/properties/${first}`);
+  await expect(page.getByRole("link", { name: /127\.0\.0\.1/ })).toHaveAttribute("href", `http://127.0.0.1:13100/en/properties/${first}`);
   if (info.project.name === "admin-desktop" && process.env.AWAED_TEST_PDF_DIR) {
     await page.emulateMedia({ media: "print" });
     await page.pdf({ path: process.env.AWAED_TEST_PDF_DIR + "/awaed-sheet-en.pdf", format: "A4", printBackground: true });

@@ -4,7 +4,7 @@ test("admin sign-in displays the approved logo and offers a recovery form", asyn
   await page.goto("/admin/login");
   const logo = page.getByRole("img", { name: "شعار عوايد" });
   await expect(logo).toBeVisible();
-  await expect(logo).toHaveAttribute("src", "/Awaed-logo2.png");
+  await expect(logo).toHaveAttribute("src", "/awaed-logo.webp");
   await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await page.getByRole("link", { name: "نسيت كلمة المرور؟" }).click();
   await expect(page.getByRole("heading", { name: "استعادة كلمة المرور" })).toBeVisible();

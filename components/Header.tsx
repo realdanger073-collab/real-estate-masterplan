@@ -17,21 +17,29 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   ];
 
   return (
-    <header className="sticky top-0 z-20 border-b border-[#DCE5EB] bg-white/95 shadow-[0_2px_18px_rgba(4,42,70,0.045)] backdrop-blur">
-      <div className="mx-auto flex w-full min-w-0 max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-2.5 sm:px-8">
+    <header className="sticky top-0 z-40 border-b border-[#042A46]/10 bg-white/95 backdrop-blur-xl">
+      <div className="mx-auto flex w-full min-w-0 max-w-[1440px] items-center justify-between gap-4 px-5 py-3 sm:px-10">
         <Link href={`/${locale}`} aria-label={locale === "ar" ? "عوايد - الرئيسية" : "Awaed - Home"} className="flex shrink-0 items-center">
-          <Image src="/Awaed-logo2.png" alt={locale === "ar" ? "شعار عوايد" : "Awaed logo"} width={2158} height={2578} unoptimized priority className="h-[58px] w-auto object-contain" />
+          <Image src="/awaed-logo.webp" alt={locale === "ar" ? "شعار عوايد" : "Awaed logo"} width={550} height={699} unoptimized priority className="h-[64px] w-auto object-contain" />
         </Link>
 
-        <nav aria-label={dict.nav.label} className="order-3 flex w-full min-w-0 max-w-full flex-nowrap gap-x-5 overflow-x-auto whitespace-nowrap pb-1 text-sm font-medium text-[#294B63] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:order-none lg:w-auto lg:gap-5 lg:pb-0">
+        <nav aria-label={dict.nav.label} className="hidden items-center gap-5 whitespace-nowrap text-sm font-medium text-[#294B63] xl:flex">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="whitespace-nowrap rounded-sm py-1 transition-colors hover:text-[#A98500] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7CE1C]">
+            <Link key={l.href} href={l.href} className="whitespace-nowrap border-b border-transparent py-2 transition-colors hover:border-[#F7CE1C] hover:text-[#A98500] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F7CE1C]">
               {l.label}
             </Link>
           ))}
         </nav>
 
-        <LanguageSwitcher locale={locale} label={dict.lang.switchTo} ariaLabel={dict.lang.switchLabel} />
+        <div className="flex items-center gap-3">
+          <LanguageSwitcher locale={locale} label={dict.lang.switchTo} ariaLabel={dict.lang.switchLabel} />
+          <details className="group xl:hidden">
+            <summary aria-label={locale === "ar" ? "القائمة" : "Menu"} className="flex size-11 cursor-pointer list-none items-center justify-center border border-[#042A46]/20 [&::-webkit-details-marker]:hidden"><span aria-hidden="true" className="text-2xl group-open:hidden">☰</span><span aria-hidden="true" className="hidden text-2xl group-open:block">×</span></summary>
+            <nav aria-label={dict.nav.label} className="absolute inset-x-0 top-full max-h-[75svh] overflow-y-auto border-t border-[#042A46]/10 bg-white px-6 py-5 shadow-xl">
+              {links.map(l => <Link key={l.href} href={l.href} className="block border-b border-[#042A46]/10 py-4 text-base text-[#042A46]">{l.label}</Link>)}
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
   );

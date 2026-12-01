@@ -19,14 +19,14 @@ type InquiryLabels = {
   sending: string;
 };
 
-export function InquiryForm({ labels, locale, plotId = "" }: { labels: InquiryLabels; locale: "ar" | "en"; plotId?: string }) {
+export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }: { labels: InquiryLabels; locale: "ar" | "en"; plotId?: string; initialMessage?: string }) {
   const [state, formAction, pending] = useActionState(
     submitInquiry,
     initialInquiryState,
   );
   const formRef = useRef<HTMLFormElement>(null);
   const feedbackRef = useRef<HTMLParagraphElement>(null);
-  const [messageLength, setMessageLength] = useState(0);
+  const [messageLength, setMessageLength] = useState(initialMessage.length);
   const [startedAt, setStartedAt] = useState(0);
 
   useEffect(() => { setStartedAt(Date.now()); }, []);
@@ -34,7 +34,7 @@ export function InquiryForm({ labels, locale, plotId = "" }: { labels: InquiryLa
   useEffect(() => {
     if (state.status === "success") {
       formRef.current?.reset();
-      setMessageLength(0);
+      setMessageLength(initialMessage.length);
       setStartedAt(Date.now());
     }
     if (state.fieldErrors && Object.keys(state.fieldErrors).length > 0) {
@@ -42,7 +42,7 @@ export function InquiryForm({ labels, locale, plotId = "" }: { labels: InquiryLa
     } else if (state.status === "success" || state.status === "error") {
       feedbackRef.current?.focus();
     }
-  }, [state]);
+  }, [state, initialMessage]);
 
   return (
     <form
@@ -55,7 +55,7 @@ export function InquiryForm({ labels, locale, plotId = "" }: { labels: InquiryLa
       <input type="hidden" name="plot_id" value={plotId} />
       <input type="hidden" name="locale" value={locale} />
       <div
-        className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+        className="sr-only"
         aria-hidden="true"
       >
         <label>
@@ -120,6 +120,7 @@ export function InquiryForm({ labels, locale, plotId = "" }: { labels: InquiryLa
         {labels.message}
         <textarea
           name="message"
+          defaultValue={initialMessage}
           required
           minLength={5}
           maxLength={5000}
