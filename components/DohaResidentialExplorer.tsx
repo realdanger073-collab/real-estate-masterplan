@@ -79,17 +79,6 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
 
   return <section aria-label={t("المخطط السكني", "Residential plan")} ref={container} className="space-y-4 rounded-2xl border border-stone bg-white p-4">
     <p className="rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950">{t("حدود مرسومة من الصورة المرجعية بإحداثياتها الأصلية. العرض تجريبي وغير معتمد مساحيًا. الألوان للفئات السعرية الأولية. الطرق والمرافق مرسومة توضيحيًا.", "Boundaries traced in the reference image coordinates. This preview is not a survey. Colors indicate preliminary pricing tiers. Roads and amenities are schematic.")}</p>
-    <div className="grid gap-3 sm:grid-cols-3">
-      <label className="grid gap-1">{t("الباحث العقاري", "Property search")}<input className="rounded border p-2" value={search} maxLength={160} list="doha-search-options" onChange={(event) => setSearch(event.target.value)} />
-      <datalist id="doha-search-options">{(ar ? ["قطعة رقم 25","أبغى أرض بحدود مليونين","أرض بين 600 و800 متر","سعر المتر أقل من 3000 ريال","أكبر أرض"] : ["plot 25","budget 2 million","land between 600 and 800 sqm","price per m² below 3000","largest land"]).map((example) => <option value={example} key={example} />)}</datalist></label>
-      <label className="grid gap-1">{t("البلوك", "Block")}<select aria-label={t("البلك", "Block")} className="rounded border p-2" value={block} onChange={(event) => setBlock(event.target.value)}><option value="">{t("الكل", "All")}</option>{Array.from({length:8},(_,i)=><option key={i+1}>{i+1}</option>)}</select></label>
-      <label className="grid gap-1">{t("الفئة السعرية", "Price tier")}<select aria-label={t("الفئة السعرية", "Price tier")} className="rounded border p-2" value={tier} onChange={(event) => setTier(event.target.value)}><option value="">{t("الكل", "All")}</option>{tierColors.map((_,i)=><option key={i+1}>{i+1}</option>)}</select></label>
-    </div>
-    {query.unsupported && <p role="note" className="rounded bg-amber-50 p-2">{t("تعذر التحقق من بعض المواصفات. جرّب رقم القطعة أو نطاق المساحة أو الميزانية أو سعر المتر.", "Some criteria could not be verified. Try a plot number, area range, budget or rate.")}</p>}
-    <label className="flex items-center gap-2">{t("وضع العرض", "Display mode")} <select aria-label={t("وضع العرض", "Display mode")} value={mode} className="rounded border p-2" onChange={(event) => setMode(event.target.value as typeof mode)}>
-      <option value="tier">{t("الفئات السعرية", "Pricing tiers")}</option><option value="sale">{t("حالات البيع", "Sale status")}</option>
-      <option value="engineering">{t("الوضع الهندسي", "Engineering")}</option><option value="facilities">{t("المرافق والخدمات", "Facilities")}</option>
-    </select></label>
     {mode === "sale" && <div className="flex flex-wrap gap-3 text-sm">{Object.entries(parcelStatuses).map(([key,value])=><span key={key} className="flex items-center gap-1"><i className="size-3 rounded" style={{ backgroundColor:key==="reserved"?"#C45C17":value.color }} />{key==="not_offered" ? t("غير مطروحة أو غير معتمدة", "Not offered or unverified") : value[locale]}</span>)}</div>}
     {mode === "facilities" && <p className="text-sm">{t("يُعرض توزيع المرافق من الصورة المرجعية. أنواع المرافق وعروض الطرق لم تُوثق رسميًا.", "Facility areas follow the reference picture. Facility types and road widths have not been officially verified.")}</p>}
     {mode === "tier" && <div className="flex flex-wrap gap-3 text-sm">{tierColors.map((color, i) => <div className="flex items-center gap-1" key={color}><span className="size-4 rounded border border-slate-600" style={{ background: color }} />{t("الفئة", "Tier")} {i+1}</div>)}</div>}
@@ -101,7 +90,6 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       <a href="/doha-residential-reference.webp" className="px-2 underline" target="_blank" rel="noreferrer">{t("الصورة المرجعية", "Reference image")}</a>
       <p role="status" className="px-2">{shown.length} {t("قطعة مطابقة", "matching plots")}</p>
     </div>
-    {query.sort && shown.length > 0 && <ol className="flex flex-wrap gap-2">{shown.slice(0, 5).map(row => <li key={row.number}><button type="button" className="rounded border px-3 py-1" onClick={() => select(row.number)}>{t("القطعة", "Plot")} {row.number}</button></li>)}</ol>}
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)]">
     <div>
     <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`h-[min(80dvh,55rem)] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-pan-y"}`}
@@ -178,5 +166,22 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       {whatsapp && /^\+?[1-9][0-9]{7,14}$/.test(whatsapp) && <a className="block underline" rel="noreferrer" target="_blank" onClick={() => { for (const id of selected) record(dohaDraftId(id), "whatsapp"); }} href={"https://wa.me/" + whatsapp.replace("+", "") + "?text=" + encodeURIComponent(t("استفسار عن قطع الدوحة هيلز: ", "Doha Hills enquiry: ") + selected.join(", "))}>{t("استفسار عبر واتساب", "Ask via WhatsApp")}</a>}
     </aside>}
     </div>
+    <details className="rounded-xl border border-stone px-4 py-3">
+      <summary className="cursor-pointer text-sm font-semibold text-[#042A46]">{t("خيارات البحث والعرض", "Search and display options")}</summary>
+      <div className="mt-3 space-y-3">
+        <div className="grid gap-3 sm:grid-cols-3">
+          <label className="grid gap-1">{t("الباحث العقاري", "Property search")}<input className="rounded border p-2" value={search} maxLength={160} list="doha-search-options" onChange={(event) => setSearch(event.target.value)} />
+          <datalist id="doha-search-options">{(ar ? ["قطعة رقم 25","أبغى أرض بحدود مليونين","أرض بين 600 و800 متر","سعر المتر أقل من 3000 ريال","أكبر أرض"] : ["plot 25","budget 2 million","land between 600 and 800 sqm","price per m² below 3000","largest land"]).map((example) => <option value={example} key={example} />)}</datalist></label>
+          <label className="grid gap-1">{t("البلوك", "Block")}<select aria-label={t("البلك", "Block")} className="rounded border p-2" value={block} onChange={(event) => setBlock(event.target.value)}><option value="">{t("الكل", "All")}</option>{Array.from({length:8},(_,i)=><option key={i+1}>{i+1}</option>)}</select></label>
+          <label className="grid gap-1">{t("الفئة السعرية", "Price tier")}<select aria-label={t("الفئة السعرية", "Price tier")} className="rounded border p-2" value={tier} onChange={(event) => setTier(event.target.value)}><option value="">{t("الكل", "All")}</option>{tierColors.map((_,i)=><option key={i+1}>{i+1}</option>)}</select></label>
+        </div>
+        {query.unsupported && <p role="note" className="rounded bg-amber-50 p-2">{t("تعذر التحقق من بعض المواصفات. جرّب رقم القطعة أو نطاق المساحة أو الميزانية أو سعر المتر.", "Some criteria could not be verified. Try a plot number, area range, budget or rate.")}</p>}
+        <label className="flex items-center gap-2">{t("وضع العرض", "Display mode")} <select aria-label={t("وضع العرض", "Display mode")} value={mode} className="rounded border p-2" onChange={(event) => setMode(event.target.value as typeof mode)}>
+          <option value="tier">{t("الفئات السعرية", "Pricing tiers")}</option><option value="sale">{t("حالات البيع", "Sale status")}</option>
+          <option value="engineering">{t("الوضع الهندسي", "Engineering")}</option><option value="facilities">{t("المرافق والخدمات", "Facilities")}</option>
+        </select></label>
+        {query.sort && shown.length > 0 && <ol className="flex flex-wrap gap-2">{shown.slice(0, 5).map(row => <li key={row.number}><button type="button" className="rounded border px-3 py-1" onClick={() => select(row.number)}>{t("القطعة", "Plot")} {row.number}</button></li>)}</ol>}
+      </div>
+    </details>
   </section>;
 }

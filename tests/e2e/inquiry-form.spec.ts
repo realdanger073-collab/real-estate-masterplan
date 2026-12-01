@@ -59,3 +59,10 @@ for (const locale of ["ar", "en"]) {
     await expect(name).toHaveAttribute("required", "");
   });
 }
+
+test("the Arabic footer contact link opens the enquiry form from another page", async ({ page }) => {
+  await page.goto("/ar/masterplan");
+  await page.getByRole("contentinfo").getByRole("link", { name: "تواصل معنا" }).click();
+  await expect(page).toHaveURL(/\/ar#contact$/, { timeout: 15_000 });
+  await expect(page.locator("#contact textarea[name=message]")).toBeVisible();
+});

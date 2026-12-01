@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Dictionary } from "@/lib/dictionaries";
 import { createClient } from "@/lib/supabase/server";
 
@@ -37,17 +38,25 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
           {address && <p className="mt-3 text-sm text-white/70">{address}</p>}
         </div>
         <div>
-          <h2 className="font-semibold text-[#F7CE1C]">{ar ? "تواصل معنا" : "Contact us"}</h2>
+          <h2>
+            <Link href={`/${locale}#contact`} className="inline-flex min-h-11 items-center rounded-lg bg-[#F7CE1C] px-4 text-sm font-bold text-[#042A46] hover:bg-white">
+              {ar ? "تواصل معنا" : "Contact us"}
+            </Link>
+          </h2>
           <div className="mt-3 flex flex-col gap-2 text-sm text-white/75" dir="ltr">
             {profile.phone && <a href={`tel:${profile.phone}`} className="w-fit hover:text-[#F7CE1C]">{profile.phone}</a>}
             {profile.email && <a href={`mailto:${profile.email}`} className="w-fit hover:text-[#F7CE1C]">{profile.email}</a>}
             {profile.whatsapp && <a href={`https://wa.me/${profile.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer" className="w-fit hover:text-[#F7CE1C]">WhatsApp</a>}
           </div>
         </div>
-        <div>
-          <h2 className="font-semibold text-[#F7CE1C]">{ar ? "تابعنا" : "Follow us"}</h2>
-          <div className="mt-3 flex flex-wrap gap-3 text-sm text-white/75">{socials.map(([name,url])=><a key={name} href={url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-[#F7CE1C] hover:underline">{name}</a>)}</div>
-        </div>
+                {socials.length > 0 && (
+          <div>
+            <h2 className="font-semibold text-[#F7CE1C]">{ar ? "تابعنا" : "Follow us"}</h2>
+            <div className="mt-3 flex flex-wrap gap-3 text-sm text-white/75">
+              {socials.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-[#F7CE1C] hover:underline">{name}</a>)}
+            </div>
+          </div>
+        )}
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
