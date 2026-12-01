@@ -1,0 +1,12 @@
+import Link from "next/link";
+import { requireAdmin } from "@/lib/supabase/admin";
+import { getPublicPlan } from "@/lib/public-plan";
+import { createQuote } from "./actions";
+export const dynamic="force-dynamic";
+export const metadata={title:"عروض أسعار عوايد",robots:{index:false,follow:false}};
+export default async function Sales(){
+ const {supabase}=await requireAdmin();
+ const [{parcels},{data,error}]=await Promise.all([getPublicPlan(),supabase.from("project_content").select("key,updated_at").like("key","sales-quote:%").order("updated_at",{ascending:false}).limit(100)]);
+ const plots=parcels.filter(p=>p.status==="available"&&p.geometry&&p.price!==null&&p.price>0&&p.area_m2>0);
+ return <main dir="rtl" className="mx-auto max-w-4xl space-y-5 p-5"><Link href="/admin">العودة للإدارة</Link><h1 className="text-3xl font-bold">بوابة عروض الأسعار</h1><form action={createQuote} className="space-y-4 rounded-xl border p-5"><h2 className="font-bold">إنشاء عرض سعر</h2><p>القطع المتاحة المعتمدة فقط. اضبط نسب الرسوم في إعدادات الإدارة أولاً.</p><div className="max-h-96 overflow-auto">{plots.map(p=><label key={p.id} className="flex gap-3 border-b p-3"><input type="checkbox" name="plot" value={p.id}/>{p.project_key} · قطعة {p.plot_number} · بلك {p.block_number} · {p.price?.toLocaleString("ar-SA")} ر.س</label>)}</div>{!plots.length&&<p>لا توجد قطع معتمدة متاحة للتسعير.</p>}<label>صلاحية العرض بالأيام <input type="number" name="days" min="1" max="90" defaultValue="7" required className="border p-2"/></label><button disabled={!plots.length} className="block rounded-lg bg-[#042A46] p-3 text-white disabled:opacity-50">إصدار العرض</button></form><h2 className="font-bold">العروض السابقة</h2>{error&&<p>تعذر تحميل السجل</p>}{data?.map(r=><Link className="block rounded border p-3" key={r.key} href={"/admin/sales/"+r.key.slice(12)}>{r.key.slice(12)} · {r.updated_at}</Link>)}</main>;
+}
