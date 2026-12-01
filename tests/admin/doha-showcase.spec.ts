@@ -15,10 +15,11 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(page.getByRole("region", { name: "Upcoming projects" }).getByRole("link", { name: /Future lot/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "Past projects" }).getByRole("link", { name: /Past estate/ })).toBeVisible();
   await page.getByRole("link", { name: /Featured project.*Doha Hills/ }).click();
+  await expect(page.getByText(/Approximate screenshot-derived sketch, not surveyed boundaries/)).toBeVisible();
+  await expect(page.getByText(/Colors indicate preliminary pricing tiers, not sale status/)).toBeVisible();
+  await page.getByText("Engineering files for review only — not matched to plan 722", { exact: true }).click();
   await expect(page.getByText(/Survey-unverified preview/)).toBeVisible();
-  await expect(page.getByRole("status")).toContainText("256");
-  await page.getByLabel("Drawing", { exact: true }).selectOption("1");
-  await expect(page.getByRole("status")).toContainText("404");
+  await expect(page.getByRole("status").filter({ hasText: "matching plots" })).toHaveText("660 matching plots");
   await page.getByRole("button", { name: /^القطعة .* بلك / }).first().focus();
   await page.keyboard.press("Enter");
   await expect(page.getByText(/No matching published listing/)).toBeVisible();
