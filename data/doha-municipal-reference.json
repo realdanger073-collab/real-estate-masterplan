@@ -1,0 +1,163 @@
+{
+  "plan": "722 ج / س",
+  "verified_wgs84": false,
+  "source": "User supplied municipal map screenshots and Google Maps pins",
+  "controlPoints": [
+    {
+      "id": 1,
+      "lat": 21.837694444444445,
+      "lng": 39.13769444444444,
+      "note": "Near northeast corner"
+    },
+    {
+      "id": 2,
+      "lat": 21.837277777777775,
+      "lng": 39.135555555555555,
+      "note": "Near northwest bend"
+    },
+    {
+      "id": 3,
+      "lat": 21.833583333333333,
+      "lng": 39.134277777777775,
+      "note": "Outside southwest corner; approximate"
+    },
+    {
+      "id": 4,
+      "lat": 21.8355,
+      "lng": 39.138194444444444,
+      "note": "Near southeast corner"
+    }
+  ],
+  "observedPlotGroups": [
+    {
+      "plots": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "note": "Top row right to left"
+    },
+    {
+      "plots": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "note": "Diagonal outer row; preserve 17 before 16 and gaps"
+    },
+    {
+      "rows": [
+        [
+          26,
+          27
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          36,
+          37
+        ]
+      ],
+      "note": "Right block"
+    },
+    {
+      "rows": [
+        [
+          38,
+          41,
+          43,
+          45
+        ],
+        [
+          39,
+          40,
+          42,
+          44,
+          46
+        ]
+      ],
+      "note": "Middle left block"
+    },
+    {
+      "rows": [
+        [
+          47,
+          49,
+          51,
+          53
+        ],
+        [
+          48,
+          50,
+          52,
+          54
+        ]
+      ],
+      "note": "Middle right block"
+    },
+    {
+      "plots": [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "note": "Lower row from right, turning down diagonal"
+    }
+  ],
+  "municipalComputedArea": {
+    "25": 918
+  },
+  "limitations": [
+    "No surveyed corner coordinates or verified CRS",
+    "CAD plot 25 areas do not match municipal reference",
+    "Do not publish or use as legal geometry",
+    "Unnumbered spaces excluded from residential plot groups"
+  ]
+}
