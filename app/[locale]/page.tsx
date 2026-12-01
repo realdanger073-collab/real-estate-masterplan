@@ -26,7 +26,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <main id="main-content" tabIndex={-1}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <BrandIntro name={dict.brand.name} tagline={dict.brand.tagline} />
-      <section className="home-hero-enter relative isolate min-h-[78svh] overflow-hidden bg-[#042A46] text-white sm:min-h-[88svh]">
+      <section className="home-hero-enter relative isolate min-h-[calc(100svh-88px)] overflow-hidden bg-[#042A46] text-white">
         <Image
           src="/awaed-masterplan.jpg..JPG"
           alt={ar ? "المخطط العقاري لعوايد من الأعلى" : "Aerial view of the Awaed real estate masterplan"}
@@ -35,22 +35,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           sizes="100vw"
           className="absolute inset-0 -z-20 object-cover object-center"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#031F35]/95 via-[#042A46]/45 to-[#042A46]/15" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#031F35]/90 via-[#042A46]/30 to-[#042A46]/10" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#042A46]/80 to-transparent" />
-        <div className="mx-auto flex min-h-[78svh] max-w-[1440px] flex-col items-center justify-end px-5 pb-16 pt-28 text-center sm:min-h-[88svh] sm:px-8 sm:pb-24 lg:px-12">
+        <div className="mx-auto flex min-h-[calc(100svh-88px)] max-w-[1440px] flex-col items-start justify-end px-7 pb-16 pt-24 text-start sm:px-12 sm:pb-24 lg:px-20">
           <p className="mb-5 flex items-center gap-2 text-xs font-semibold tracking-[.2em] text-[#F7CE1C]">
             <span className="h-px w-8 bg-[#F7CE1C]" />
             {ar ? "مشروع الدوحة هيلز · جدة" : "DOHA HILLS · JEDDAH"}
           </p>
-          <h1 className="max-w-5xl text-4xl font-medium leading-[1.35] tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-5xl text-5xl font-light leading-[1.2] tracking-tight sm:text-7xl lg:text-8xl">
             {ar ? "الدوحة هيلز من عوايد" : "Doha Hills by Awaed"}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
             {ar ? "وجهتك لاكتشاف الأراضي في مشروع الدوحة هيلز. استعرض المخطط وتعرّف على المرافق، وتواصل مع فريق عوايد للاستفسار عن القطع." : "Explore the Doha Hills land masterplan, discover its amenities and contact Awaed to enquire about plots."}
           </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link href={`/${locale}/projects/doha-hills`} className="rounded-sm bg-[#F7CE1C] px-9 py-4 text-sm font-bold text-[#042A46] shadow-lg transition hover:bg-[#F7CE1C]">{t.ctaPrimary}</Link>
-            <Link href={`/${locale}#contact`} className="rounded-sm border border-white/60 bg-black/10 px-9 py-4 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/10">{t.ctaSecondary}</Link>
+          <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Link href={`/${locale}/projects/doha-hills`} className="border border-white bg-white px-9 py-4 text-center text-sm font-semibold text-[#042A46] transition hover:bg-[#F7CE1C]">{t.ctaPrimary}</Link>
+            <Link href={`/${locale}#contact`} className="border border-white/80 bg-transparent px-9 py-4 text-center text-sm font-semibold text-white transition hover:bg-white/10">{t.ctaSecondary}</Link>
           </div>
           <div className="mt-12 flex items-center gap-4 text-xs text-white/75">
             <span className="h-px w-12 bg-[#F7CE1C]" />
@@ -59,15 +59,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="bg-[#042A46] text-white">
+      <section className="bg-[#F5F2ED] text-[#042A46]">
         <div className="mx-auto grid max-w-[1280px] gap-6 px-5 py-14 sm:px-8 lg:grid-cols-[.35fr_1fr] lg:gap-16 lg:px-12 lg:py-28">
-          <p className="text-xs font-bold tracking-[.2em] text-[#F7CE1C]">{ar ? "مشروعنا المميز" : "FEATURED PROJECT"}</p>
+          <p className="text-xs font-bold tracking-[.2em] text-[#8A6B16]">{ar ? "مشروعنا المميز" : "FEATURED PROJECT"}</p>
           <div>
-            <h2 className="text-3xl font-bold leading-relaxed sm:text-4xl">{ar ? "الدوحة هيلز.. مشروع الأراضي من عوايد" : "Doha Hills — Awaed’s land project"}</h2>
-            <p className="mt-5 max-w-3xl text-sm leading-8 text-white/65 sm:text-base">
+            <h2 className="text-3xl font-light leading-relaxed sm:text-5xl">{ar ? "الدوحة هيلز.. مشروع الأراضي من عوايد" : "Doha Hills — Awaed’s land project"}</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-[#456074] sm:text-base">
               {ar ? "تعرّف على توزيع الأراضي والطرق الداخلية والمرافق الموضحة في مخطط الدوحة هيلز. بيانات القطع والأسعار والتوفر تُعرض بعد اعتمادها من فريق المشروع." : "Explore the land layout, internal roads and facilities shown in the Doha Hills plan. Plot details, prices and availability will be displayed once verified by the project team."}
             </p>
-            <Link href={`/${locale}/projects/doha-hills`} className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-[#F7CE1C] transition hover:text-white">
+            <Link href={`/${locale}/projects/doha-hills`} className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-[#042A46] transition hover:text-[#8A6B16]">
               {t.ctaProject}<span aria-hidden="true">←</span>
             </Link>
           </div>
