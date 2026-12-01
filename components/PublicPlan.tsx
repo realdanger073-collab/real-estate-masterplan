@@ -8,5 +8,5 @@ export async function PublicPlan({ locale, project }: { locale: "ar" | "en"; pro
     ? await Promise.all([getPublicPlan(project), getSalesWhatsapp()])
     : [{ parcels: [], unavailable: false }, null] as [{ parcels: []; unavailable: false }, null];
   return <ParcelExplorer {...data} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()}
-    mapKey={process.env.GOOGLE_MAPS_BROWSER_KEY} projectOnly={project} />;
+    projectOnly={project} />;
 }

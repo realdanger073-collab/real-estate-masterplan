@@ -15,8 +15,17 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(page.getByRole("region", { name: "Upcoming projects" }).getByRole("link", { name: /Future lot/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "Past projects" }).getByRole("link", { name: /Past estate/ })).toBeVisible();
   await page.getByRole("link", { name: /Featured project.*Doha Hills/ }).click();
+  const residentialPlan = page.getByRole("region", { name: "Residential plan" });
   await expect(page.getByText(/This preview is not a survey/)).toBeVisible();
-  await expect(page.getByRole("status")).toHaveText("71 matching plots");
+  await expect(page.getByText(/points show the approximate project location/)).toBeVisible();
+  await page.route("https://tiles.openfreemap.org/styles/liberty", route => route.fulfill({
+    json: { version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf", sources: {}, layers: [] },
+  }));
+  await page.getByRole("button", { name: "Show road map" }).click();
+  await expect(page.getByRole("region", { name: "Project road map" }).locator("canvas")).toBeVisible();
+  await expect(page.getByText("Loading the map…")).toHaveCount(0);
+  await expect(page.getByText("Some map resources could not load.")).toHaveCount(0);
+  await expect(residentialPlan.getByRole("status")).toHaveText("71 matching plots");
   await page.getByRole("button", { name: "Plot 1 · Block 1", exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByText("Preliminary price 3,145,030 SAR")).toBeVisible();
@@ -24,14 +33,14 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.keyboard.press("Enter");
   await expect(page.getByText(/Combined area and preliminary price/)).toBeVisible();
   await page.getByLabel("Block", { exact: true }).selectOption("4");
-  await expect(page.getByRole("status")).toHaveText("8 matching plots");
+  await expect(residentialPlan.getByRole("status")).toHaveText("8 matching plots");
   await page.getByLabel("Price tier").selectOption("1");
-  await expect(page.getByRole("status")).toHaveText("0 matching plots");
+  await expect(residentialPlan.getByRole("status")).toHaveText("0 matching plots");
   await expect(page.getByText(/660 matching plots/)).toHaveCount(0);
   await page.getByLabel("Block", { exact: true }).selectOption("");
   await page.getByLabel("Price tier").selectOption("");
   await page.getByLabel("Property search").fill("plot 25");
-  await expect(page.getByRole("status")).toHaveText("1 matching plots");
+  await expect(residentialPlan.getByRole("status")).toHaveText("1 matching plots");
   await page.getByLabel("Property search").fill("plot 25 corner");
   await expect(page.getByRole("note")).toContainText("could not be verified");
   await page.getByLabel("Property search").fill("");
@@ -69,5 +78,5 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.getByText("Estimate calculator", { exact: true }).click();
   await expect(page.getByText(/Land price:.*3,150,000/)).toBeVisible();
   await page.getByLabel("Property search").fill("plot 1 under 3149999");
-  await expect(page.getByRole("status").first()).toHaveText("0 matching plots");
+  await expect(residentialPlan.getByRole("status").first()).toHaveText("0 matching plots");
 });
