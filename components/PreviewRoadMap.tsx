@@ -34,7 +34,7 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
     let map: MapInstance | undefined;
     loadLibrary().then((lib) => {
       if (disposed || !host.current) return;
-      map = new lib.Map({ container: host.current, style: "https://tiles.openfreemap.org/styles/liberty", center: [39.129839883581866, 21.836464935573762], zoom: 15 });
+      map = new lib.Map({ container: host.current, style: "https://tiles.openfreemap.org/styles/liberty", center: [39.13666666666667, 21.83655555555556], zoom: 15 });
       map.addControl(new lib.NavigationControl());
       const points = parcels.flatMap(p => p.ring);
       if (points.length) {
@@ -42,7 +42,7 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
         const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
         const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
         // Experimental translation only: assumes metres and north-up; not a surveyed CRS.
-        const project = ([x,y]: [number,number]) => [39.129839883581866 + (x-cx)/(111320*Math.cos(21.836464935573762*Math.PI/180)), 21.836464935573762 + (y-cy)/110700];
+        const project = ([x,y]: [number,number]) => [39.13666666666667 + (x-cx)/(111320*Math.cos(21.83655555555556*Math.PI/180)), 21.83655555555556 + (y-cy)/110700];
         const features = parcels.map(p => ({ type: "Feature", properties: { id: p.id, plot: p.plot, block: p.block }, geometry: { type: "Polygon", coordinates: [p.ring.map(project)] } }));
         const labels = parcels.map(p => ({ type: "Feature", properties: { plot: p.plot }, geometry: { type: "Point", coordinates: project(p.label) } }));
         map.on("load", () => {
@@ -73,7 +73,7 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
       <h3 className="font-bold">{ar ? "خريطة موقع المشروع" : "Project location map"}</h3>
       <button type="button" className="rounded-lg bg-[#F7CE1C] px-4 py-2 font-bold text-[#042A46]" onClick={() => { setFailed(false); setSelected(null); setActive(!active); }}>{active ? (ar ? "إغلاق الخريطة" : "Close map") : (ar ? "عرض خريطة الطرق" : "Show road map")}</button>
     </div>
-    <p className="p-3 text-sm">{ar ? "إسقاط بصري تقريبي غير معتمد: يفترض أن وحدات الرسم بالمتر واتجاهه شمالي، ويزيح الرسم غرب الموقع المرجعي حسب المعاينة. لا يصلح لتحديد الملكية أو الملاحة." : "Approximate visual overlay: assumes metre units and north-up orientation, shifted west of the reference point for visual review. Not suitable for ownership or navigation."}</p>
+    <p className="p-3 text-sm">{ar ? "إسقاط بصري تقريبي غير معتمد: يفترض أن وحدات الرسم بالمتر واتجاهه شمالي، ويضع مركز الرسم عند نقطة داخلية أكدها المستخدم، دون اعتماد مساحي. لا يصلح لتحديد الملكية أو الملاحة." : "Approximate visual overlay: assumes metre units and north-up orientation, centered on a user-confirmed interior reference point for visual review. Not suitable for ownership or navigation."}</p>
     {active && <div className="relative">
       <div ref={host} className="h-[70dvh] min-h-72 w-full" />
       <button type="button" onClick={() => reset.current?.()} className="absolute bottom-10 start-3 rounded-lg bg-[#042A46] px-4 py-2 font-bold text-white shadow">{ar ? "عرض كامل المخطط" : "Fit plan"}</button>
