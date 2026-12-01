@@ -28,12 +28,13 @@ export class PreviewPropertyInterest extends DurableObject {
     `, day, plotId, Number(event === "view"), Number(event === "whatsapp"));
   }
 
-  summary() {
-    const start = Math.floor(Date.now() / dayMs) - retentionDays + 1;
+  summary(days = retentionDays) {
+    const window = Number.isInteger(days) && days >= 1 && days <= retentionDays ? days : retentionDays;
+    const start = Math.floor(Date.now() / dayMs) - window + 1;
     return this.ctx.storage.sql.exec(`
       SELECT plot_id, SUM(views) AS views, SUM(clicks) AS clicks
       FROM interest WHERE day >= ? GROUP BY plot_id
-      ORDER BY clicks DESC, views DESC, plot_id LIMIT 100
+      ORDER BY clicks DESC, views DESC, plot_id LIMIT 1000
     `, start).toArray();
   }
 

@@ -21,12 +21,12 @@ concurrency:
 
 jobs:
   deploy:
-    # Deploy the reviewed residential reference once from its exact parent.
+    # Deploy the reviewed Doha workspace once from its exact parent.
     if: >-
       ${{ github.ref == 'refs/heads/maintenance/admin-config-hardening' &&
           ((github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true) ||
-           (github.event_name == 'push' && github.event.before == 'd2006ccc7144280f40fe90bfdd90e08faa730d6c' &&
-            github.event.head_commit.message == 'Deploy Doha residential reference to preview')) }}
+           (github.event_name == 'push' && github.event.before == '2412040f4330b564636eaefe5fd16c21f13960d3' &&
+            github.event.head_commit.message == 'Deploy Doha review workspace to preview')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: cloudflare-preview

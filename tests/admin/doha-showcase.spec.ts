@@ -28,6 +28,16 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.getByLabel("Price tier").selectOption("1");
   await expect(page.getByRole("status")).toHaveText("0 matching plots");
   await expect(page.getByText(/660 matching plots/)).toHaveCount(0);
+  await page.getByLabel("Block", { exact: true }).selectOption("");
+  await page.getByLabel("Price tier").selectOption("");
+  await page.getByLabel("Property search").fill("plot 25");
+  await expect(page.getByRole("status")).toHaveText("1 matching plots");
+  await page.getByLabel("Property search").fill("plot 25 corner");
+  await expect(page.getByRole("note")).toContainText("could not be verified");
+  await page.getByLabel("Property search").fill("");
+  await page.getByLabel("Display mode").selectOption("sale");
+  await expect(page.getByText("Not offered or unverified", { exact: true })).toBeVisible();
+  if (process.env.AWAED_UI_CAPTURE) await page.locator("#project-plan").screenshot({ path: process.env.AWAED_UI_CAPTURE + "/" + test.info().project.name + "-doha.png" });
   await expect(page.getByRole("link", { name: "Find project listings" })).toHaveAttribute("href", "/en/properties?project=doha-hills");
   await expect(page.locator("#project-plan table tbody tr")).toHaveCount(71);
 });

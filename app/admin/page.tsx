@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { AdminWorkspace } from "@/components/AdminWorkspace";
 import { AdminMutationForm, AdminSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
 import { MasterplanViewer } from "@/components/MasterplanViewer";
+import { DohaInterestMap } from "./DohaInterestMap";
 import { PropertyInterestReport } from "./PropertyInterestReport";
 import { PublishedInventoryValue } from "./PublishedInventoryValue";
 import { TierDrafts } from "./ProjectRegisters";
@@ -288,7 +289,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
       {section === "overview" && <Overview supabase={supabase} />}
       {section === "pricing" && <div className="space-y-4">{isAwaedPreview() ? <DohaResidentialAudit locale="ar" admin /> : <PreliminaryPricing />}<TierDrafts supabase={supabase} /><PublishedInventoryValue supabase={supabase} /></div>}
       {section === "projects" && <ProjectCatalog supabase={supabase} />}
-      {section === "interest" && <PropertyInterestReport supabase={supabase} />}
+      {section === "interest" && <><DohaInterestMap days={[7,14,30].includes(Number(parameter(params,"days"))) ? Number(parameter(params,"days")) : 30} /><PropertyInterestReport supabase={supabase} /></>}
       {(section === "plots" || section === "masterplan" || section === "media") && <PlotSection supabase={supabase} section={section} params={params} />}
       {section === "inquiries" && <Inquiries supabase={supabase} params={params} />}
       {section === "content" && <Content supabase={supabase} params={params} />}

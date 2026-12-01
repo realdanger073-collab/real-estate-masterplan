@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { dohaDraftId } from "@/lib/doha-draft-id";
 import { calculated, reportedBlocks, reportedTotals, residentialPlots, residentialTotals, tierColors } from "@/lib/doha-residential";
 
 export function DohaResidentialAudit({ locale, admin = false }: { locale: "ar" | "en"; admin?: boolean }) {
@@ -29,10 +30,12 @@ export function DohaResidentialAudit({ locale, admin = false }: { locale: "ar" |
     <p className="my-3 rounded-xl bg-amber-50 p-3 text-amber-950">
       {ar ? "الإجماليات السابقة أعلى بـ" : "Earlier totals exceed these sums by"} {fmt(areaGap, 3)} {ar ? "م² و" : "m² and"} {fmt(priceGap)} {ar ? "ر.س. فرق مجموع البلوك 4 عن رقمه المطبوع" : "SAR. Block 4 differs from its printed subtotal by"} {fmt(Math.round((blocks[3].reported - blocks[3].calculated) * 100) / 100)} {ar ? "م²." : "m²."}
     </p>
+    {admin && <p className="mb-3">بلدي، مخطط 722 ج / س: عينة 32 و34 سكنية. المساحة المحسوبة في المستكشف 722 و724 م² بالتتابع، مقابل 720 م² لكل منهما في المرجع. حقل المساحة الرسمية ورقم البلوك فارغان.</p>}
+    {admin && <p className="mb-3"><Link className="underline" href="/admin/pricing/reconciliation">تنزيل سجل المطابقة CSV</Link> · <Link className="underline" href="/admin/pricing/cards">مولد البطاقات المبدئية</Link></p>}
     <div className="max-h-96 overflow-auto">
       <table className="w-full text-sm"><thead><tr>{(ar ? ["القطعة","البلوك","الفئة","المساحة (م²)","السعر المبدئي (ر.س)"] : ["Plot","Block","Tier","Area (m²)","Preliminary price (SAR)"]).map((label)=><th className="p-2 text-start" scope="col" key={label}>{label}</th>)}</tr></thead>
       <tbody>{residentialPlots.map((row)=><tr key={row.number} className="border-t border-stone">
-        <th scope="row" className="p-2 text-start">{admin ? <Link className="underline" href={`/${locale}/projects/doha-hills?plot=${row.number}#project-plan`}>{row.number}</Link> : row.number}</th>
+        <th scope="row" className="p-2 text-start">{admin ? <Link className="underline" href={"/admin?section=plots&id=" + dohaDraftId(row.number)}>{row.number}</Link> : row.number}</th>
         <td>{row.block}</td><td>{row.tier}</td><td>{fmt(row.area)}</td><td>{fmt(row.priceHalalas / 100)}</td>
       </tr>)}</tbody></table>
     </div>

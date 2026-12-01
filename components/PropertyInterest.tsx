@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-function record(id: string, event: "view" | "whatsapp") {
+export function record(id: string, event: "view" | "whatsapp") {
   void fetch("/api/property-interest", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, event }), keepalive: true,
   }).catch(() => {});

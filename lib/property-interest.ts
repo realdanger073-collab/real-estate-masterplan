@@ -3,7 +3,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 type Interest = {
   record(id: string, event: "view" | "whatsapp"): Promise<void>;
-  summary(): Promise<Array<{ plot_id: string; views: number; clicks: number }>>;
+  summary(days?: number): Promise<Array<{ plot_id: string; views: number; clicks: number }>>;
 };
 type Binding = { getByName(name: string): Interest };
 

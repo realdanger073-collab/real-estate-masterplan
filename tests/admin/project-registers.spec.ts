@@ -12,7 +12,7 @@ test("pricing drafts and license revisions stay in the private register", async 
   await page.getByRole("button", { name: "دخول", exact: true }).click();
   await expect(page.getByRole("heading", { name: "نظرة عامة" })).toBeVisible();
   await page.goto("/admin?section=pricing");
-  await expect(page.getByText(/فرق الفئة الرابعة.*١١/)).toBeVisible();
+  await expect(page.getByText(/الإجماليات السابقة أعلى/)).toBeVisible();
   await page.getByLabel("سعر المتر المقترح").fill("3142");
   await page.getByRole("button", { name: "حفظ المسودة" }).click();
   await expect(page.getByText(/٣٬١٤٢.*قيد المراجعة/)).toBeVisible();
