@@ -1,4 +1,6 @@
 "use client";
+import pricing from "@/docs/data/doha-hills-preliminary-pricing.json";
+import reference from "@/data/doha-municipal-reference.json";
 import type { CadParcel } from "@/lib/cad-review";
 import { useEffect, useRef, useState } from "react";
 
@@ -38,10 +40,7 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
       map.addControl(new lib.NavigationControl());
       map.on("load", () => {
         if (disposed || !map) return;
-        map.addSource("official-reference", {type:"geojson",data:{type:"FeatureCollection",features:[
-          {type:"Feature",properties:{label:"1"},geometry:{type:"Point",coordinates:[39.1376944,21.8377222]}},
-          {type:"Feature",properties:{label:"25"},geometry:{type:"Point",coordinates:[39.1342778,21.8336111]}}
-        ]}});
+        map.addSource("official-reference", {type:"geojson",data:{type:"FeatureCollection",features:reference.controlPoints.map(p=>({type:"Feature",properties:{label:"P"+p.id},geometry:{type:"Point",coordinates:[p.lng,p.lat]}}))}});
         map.addLayer({id:"reference-points",type:"circle",source:"official-reference",paint:{"circle-radius":8,"circle-color":"#F7CE1C","circle-stroke-color":"#042A46","circle-stroke-width":2}});
         map.addLayer({id:"reference-labels",type:"symbol",source:"official-reference",layout:{"text-field":["get","label"],"text-offset":[0,1.5],"text-size":14},paint:{"text-color":"#042A46","text-halo-color":"#fff","text-halo-width":2}});
         if (!parcels.length) {
@@ -52,16 +51,13 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
       const points = parcels.flatMap(p => p.ring);
       if (points.length) {
         const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
-        const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-        const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-        // Experimental translation only: assumes metres and north-up; not a surveyed CRS.
-        const project = ([x,y]: [number,number]) => [39.13666666666667 + (x-cx)/(111320*Math.cos(21.83655555555556*Math.PI/180)), 21.83655555555556 + (y-cy)/110700];
-        const features = parcels.map(p => ({ type: "Feature", properties: { id: p.id, plot: p.plot, block: p.block }, geometry: { type: "Polygon", coordinates: [p.ring.map(project)] } }));
+        const project = ([x,y]: [number,number]) => [x,y];
+        const features = parcels.map(p => ({ type: "Feature", properties: { id: p.id, plot: p.plot, block: p.block, color: ["#CDAF73","#B2C58F","#8BB695","#347359"][(pricing.plots.find(r=>String(r.plot_number)===p.plot)?.pricing_tier ?? 1)-1] }, geometry: { type: "Polygon", coordinates: [p.ring.map(project)] } }));
         const labels = parcels.map(p => ({ type: "Feature", properties: { plot: p.plot }, geometry: { type: "Point", coordinates: project(p.label) } }));
         map.on("load", () => {
           if (disposed || !map) return;
           map.addSource("preview-parcels", { type: "geojson", data: { type: "FeatureCollection", features } });
-          map.addLayer({ id: "preview-fill", type: "fill", source: "preview-parcels", paint: { "fill-color": "#D4C6A1", "fill-opacity": 0.58 } });
+          map.addLayer({ id: "preview-fill", type: "fill", source: "preview-parcels", paint: { "fill-color": ["get","color"], "fill-opacity": 0.58 } });
           map.addLayer({ id: "preview-outline", type: "line", source: "preview-parcels", paint: { "line-color": "#806323", "line-width": 1.2 } });
           map.addLayer({ id: "preview-selected", type: "fill", source: "preview-parcels", filter: ["==", ["get","id"], -1], paint: { "fill-color": "#F7CE1C", "fill-opacity": 0.9 } });
           const bounds: [[number,number],[number,number]] = [project([Math.min(...xs),Math.min(...ys)]) as [number,number],project([Math.max(...xs),Math.max(...ys)]) as [number,number]];
@@ -86,12 +82,12 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
       <h3 className="font-bold">{ar ? "خريطة موقع المشروع" : "Project location map"}</h3>
       <button type="button" className="rounded-lg bg-[#F7CE1C] px-4 py-2 font-bold text-[#042A46]" onClick={() => { setFailed(false); setSelected(null); setActive(!active); }}>{active ? (ar ? "إغلاق الخريطة" : "Close map") : (ar ? "عرض خريطة الطرق" : "Show road map")}</button>
     </div>
-    <p className="p-3 text-sm">{ar ? "المخطط 722 ج / س — النقطتان 1 و25 مرجعان تقريبيان من المستخدم، وليستا حدود ملكية. يجري التحقق من حدود القطع الـ71." : "Plan 722 J/S — points 1 and 25 are approximate user-provided references, not property boundaries. The 71 parcel boundaries remain under review."}</p>
+    <p className="p-3 text-sm">{ar ? "المخطط 722 ج / س — رسم تقريبي من الصور، غير معتمد مساحيًا. الألوان للفئات السعرية الأولية وليست حالة البيع." : "Plan 722 J/S — Approximate screenshot-derived sketch, not surveyed boundaries. Colors indicate preliminary pricing tiers, not sale status."}</p>
     {active && <div className="relative">
       <div ref={host} className="h-[70dvh] min-h-72 w-full" />
       <button type="button" onClick={() => reset.current?.()} className="absolute bottom-10 start-3 rounded-lg bg-[#042A46] px-4 py-2 font-bold text-white shadow">{ar ? "عرض كامل المخطط" : "Fit plan"}</button>
     </div>}
-    {active && selected && <div className="border-t border-stone p-4" aria-live="polite"><h4 className="font-bold">{ar ? "قطعة " : "Plot "}{selected.plot} · {ar ? "بلوك " : "Block "}{selected.block}</h4><p>{ar ? "المساحة حسب الرسم: " : "Drawing area: "}{selected.area || "—"}</p><p className="text-sm">{ar ? "بيانات هندسية أولية؛ السعر والتوفر غير مربوطين بعد." : "Preliminary engineering data; price and availability not linked."}</p></div>}
+    {active && selected && <div className="border-t border-stone p-4" aria-live="polite"><h4 className="font-bold">{ar ? "قطعة " : "Plot "}{selected.plot}</h4><p>{ar ? "سعر المتر الأولي: " : "Preliminary SAR/m²: "}{pricing.plots.find(r=>String(r.plot_number)===selected.plot)?.price_per_m2_sar.toLocaleString(locale) ?? "—"}</p><p className="text-sm">{ar ? "حدود تقريبية؛ السعر أولي والتوفر غير مؤكد." : "Approximate boundaries; preliminary rate, availability unconfirmed."}</p></div>}
     {failed && <p role="alert" className="p-3">{ar ? "تعذر تحميل بعض عناصر الخريطة. يمكنك استخدام الرسم الهندسي أدناه." : "Some map resources could not load. Use the engineering drawing below."}</p>}
   </section>;
 }
