@@ -54,3 +54,14 @@ export async function getSalesWhatsapp() {
     return null;
   }
 }
+
+export async function getTransactionRates() {
+  try {
+    const {data} = await createPublicClient().from("project_content").select("value").eq("key","site_profile").maybeSingle();
+    const rate = (key:string): number|null => {
+      const value = data?.value?.[key];
+      return typeof value === "string" && /^\d{1,3}(\.\d{1,2})?$/.test(value) && Number(value)<=100 ? Number(value) : null;
+    };
+    return {brokerage:rate("brokerage_rate"),vat:rate("brokerage_vat_rate"),transfer:rate("transfer_tax_rate")};
+  } catch { return {brokerage:null,vat:null,transfer:null}; }
+}
