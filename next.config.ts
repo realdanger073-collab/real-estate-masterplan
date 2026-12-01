@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-const isPreview = process.env.NEXT_PUBLIC_SITE_URL === "https://awaed-real-estate-luxury-preview.realdanger073.workers.dev";
+const isPreview = process.env.NEXT_PUBLIC_SITE_URL === "https://awaed-real-estate-preview.realdanger073.workers.dev";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

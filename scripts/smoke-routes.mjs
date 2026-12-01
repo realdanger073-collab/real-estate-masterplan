@@ -1,6 +1,6 @@
 const base = (process.env.SMOKE_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 
-const expectNoIndex = process.env.SMOKE_EXPECT_NOINDEX === "1" || new URL(base).hostname === "awaed-real-estate-luxury-preview.realdanger073.workers.dev";
+const expectNoIndex = process.env.SMOKE_EXPECT_NOINDEX === "1" || new URL(base).hostname === "awaed-real-estate-preview.realdanger073.workers.dev";
 
 const routes = [
   { path: "/", accepts: (status) => status >= 300 && status < 400, label: "locale redirect" },
