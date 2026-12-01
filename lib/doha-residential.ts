@@ -5,6 +5,7 @@ export const residentialPlots = source.map((plot) => ({
   ...plot, areaHundredths: Math.round(plot.area * 100),
   priceHalalas: Math.round(plot.area * 100) * plot.rate,
 }));
+export type DohaPlot = (typeof residentialPlots)[number];
 export const tierColors = ["#CDAF73", "#B2C58F", "#8BB695", "#347359"];
 export const reportedBlocks = [6967.20, 8983.37, 5057.82, 5167.28, 5923.59, 5820, 5999.55, 10775.10];
 

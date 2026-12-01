@@ -40,4 +40,34 @@ test("Doha is featured and its review geometry stays separate from published inv
   if (process.env.AWAED_UI_CAPTURE) await page.locator("#project-plan").screenshot({ path: process.env.AWAED_UI_CAPTURE + "/" + test.info().project.name + "-doha.png" });
   await expect(page.getByRole("link", { name: "Find project listings" })).toHaveAttribute("href", "/en/properties?project=doha-hills");
   await expect(page.locator("#project-plan table tbody tr")).toHaveCount(71);
+
+  const id = "da722001-0510-4000-8000-000000000001";
+  const draft = await request.post(fixture + "/rest/v1/plots", { data: {
+    id, project_key: "doha-hills", block_number: "1", plot_number: "1", area_m2: 898.58,
+    price: 3145030, status: "not_offered", is_demo: false, is_published: false,
+  } });
+  expect(draft.ok()).toBeTruthy();
+  await page.goto("/admin/login");
+  await page.locator("[name=email]").fill("admin@example.test");
+  await page.locator("[name=password]").fill("local-test-password");
+  await page.getByRole("button", { name: "دخول", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "نظرة عامة" })).toBeVisible();
+  await page.goto("/admin?section=plots&id=" + id);
+  const form = page.getByRole("region", { name: "تعديل العقار" });
+  await expect(form.getByLabel("نشر للعامة")).toHaveCount(0);
+  await form.getByLabel("المساحة بالمتر المربع").fill("899.01");
+  await form.getByLabel("السعر بالريال السعودي").fill("3150000");
+  await form.getByRole("button", { name: "حفظ العقار" }).click();
+  await expect.poll(async () => {
+    const db = await (await request.get(fixture + "/__fixture/state")).json();
+    const row = db.plots.find((plot: { id: string }) => plot.id === id);
+    return [row?.area_m2, row?.price, row?.is_published];
+  }).toEqual([899.01, 3150000, false]);
+  await page.goto("/en/projects/doha-hills?plot=1");
+  await expect(page.getByText("Recorded area 899.01 m²")).toBeVisible();
+  await expect(page.getByText("Preliminary price 3,150,000 SAR")).toBeVisible();
+  await page.getByText("Estimate calculator", { exact: true }).click();
+  await expect(page.getByText(/Land price:.*3,150,000/)).toBeVisible();
+  await page.getByLabel("Property search").fill("plot 1 under 3149999");
+  await expect(page.getByRole("status").first()).toHaveText("0 matching plots");
 });

@@ -9,9 +9,9 @@ import { parcelStatuses, type Parcel } from "@/lib/parcel-plan";
 import { ParcelFacts } from "./ParcelFacts";
 import PropertyFavorite from "./PropertyFavorite";
 import PropertyCostCalculator from "./PropertyCostCalculator";
-import { residentialPlots, residentialTotals, tierColors } from "@/lib/doha-residential";
+import { residentialTotals, tierColors, type DohaPlot } from "@/lib/doha-residential";
 
-export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = [], whatsapp = null }: { locale: "ar" | "en"; initialPlot?: string; inventory?: Parcel[]; whatsapp?: string | null }) {
+export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = [], whatsapp = null, plots }: { locale: "ar" | "en"; initialPlot?: string; inventory?: Parcel[]; whatsapp?: string | null; plots: DohaPlot[] }) {
   const ar = locale === "ar";
   const t = (a: string, b: string) => ar ? a : b;
   const [search, setSearch] = useState(initialPlot);
@@ -27,7 +27,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const query = parseDohaSearch(search);
   const published = new Map(inventory.filter((row) => row.geometry).map((row) => [row.block_number + ":" + row.plot_number, row]));
   const listing = (row: { block: number; number: number }) => published.get(row.block + ":" + row.number);
-  const shown = query.unsupported ? [] : residentialPlots.filter((row) => {
+  const shown = query.unsupported ? [] : plots.filter((row) => {
     if (!((query.plot === undefined || row.number === query.plot)
       && (query.block === undefined || row.block === query.block)
       && (query.budget === undefined || row.priceHalalas <= Math.round(query.budget * 100))
@@ -39,7 +39,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   });
   if (query.sort) shown.sort((a,b) => query.sort === "largest" ? b.area - a.area : a.priceHalalas - b.priceHalalas);
   const visible = new Set(shown.map((row) => row.number));
-  const selection = selected.flatMap((id) => residentialPlots.find((row) => row.number === id) ?? []);
+  const selection = selected.flatMap((id) => plots.find((row) => row.number === id) ?? []);
   const total = residentialTotals(selection);
   const fmt = (value: number) => value.toLocaleString(locale, { maximumFractionDigits: 2 });
   const width = 1600 / zoom;
@@ -95,7 +95,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       onPointerCancel={() => { drag.current = null; }}
       onPointerLeave={() => { if (!drag.current?.moved) drag.current = null; }}>
       <image href="/doha-residential-reference.webp" width="1600" height="1558" />
-      {residentialPlots.map((row) => {
+      {plots.map((row) => {
         const enabled = visible.has(row.number);
         const picked = selected.includes(row.number);
         const status = listing(row)?.status ?? "not_offered";
@@ -131,7 +131,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
             <Link className="block underline" href={"/" + locale + "/properties/" + record.id + "/sheet"}>{t("بطاقة PDF ورمز QR", "PDF fact sheet and QR")}</Link>
           </div> : <p className="text-sm">{t("حالة البيع والأبعاد النظامية غير معتمدة.", "Sale status and official dimensions are unverified.")}</p>;
         })()}
-        <details><summary>{t("الحاسبة التقديرية", "Estimate calculator")}</summary><PropertyCostCalculator ar={ar} price={listing(row)?.price ?? row.priceHalalas / 100} /></details>
+        <details><summary>{t("الحاسبة التقديرية", "Estimate calculator")}</summary><PropertyCostCalculator ar={ar} price={row.priceHalalas / 100} /></details>
         <button type="button" className="mt-2 underline" onClick={() => select(row.number)}>{t("إزالة من المقارنة", "Remove from comparison")}</button>
       </article>)}</div>
       {selection.length > 1 && <p>{t("مجموع المساحات والأسعار المبدئية", "Combined area and preliminary price")} · {fmt(total.area / 100)} {t("م²", "m²")} · {fmt(total.price / 100)} {t("ر.س", "SAR")}</p>}

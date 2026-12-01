@@ -6,6 +6,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/supabase/admin";
+import { dohaReferenceNumber } from "@/lib/doha-draft-id";
+import { residentialPlots } from "@/lib/doha-residential";
 import { checkAdminLoginRateLimit } from "@/lib/rate-limit";
 import { DOHA_PROJECT, isProjectKey, parcelStatuses, readApprovedShape } from "@/lib/parcel-plan";
 
@@ -215,6 +217,15 @@ export async function updatePlot(formData: FormData) {
     .from("plots").select("is_demo,project_key,geometry,price").eq("id", id).maybeSingle();
   if (lookupError || !targetPlot) throw new Error("Plot not found.");
   if (targetPlot.is_demo) throw new Error("Demo plots are read-only.");
+  const referenceNumber = dohaReferenceNumber(id);
+  if (referenceNumber !== null) {
+    const reference = residentialPlots[referenceNumber - 1];
+    if (project_key !== DOHA_PROJECT || plot_number !== String(reference.number) ||
+        block_number !== String(reference.block) || status !== "not_offered" ||
+        price === null || formData.get("is_published") === "on") {
+      throw new Error("تظل هوية قطعة الدوحة هيلز ثابتة، وتبقى مسودة غير مطروحة حتى اعتمادها.");
+    }
+  }
   if (targetPlot.price != null && (price === null || price < Number(targetPlot.price))) throw new Error("Price reduction requires owner approval.");
   if (targetPlot.project_key !== project_key && targetPlot.geometry) throw new Error("Clear the plot boundaries before moving it to another project.");
   const { data: duplicate, error: duplicateError } = await supabase
@@ -240,12 +251,17 @@ export async function updatePlot(formData: FormData) {
   }
   if (!updated) throw new Error("Plot not found or protected as demo data.");
   revalidatePath("/admin"); revalidatePath("/ar/properties"); revalidatePath("/en/properties");
+  if (referenceNumber !== null) {
+    revalidatePath("/ar/projects/doha-hills");
+    revalidatePath("/en/projects/doha-hills");
+  }
 }
 
 export async function deletePlot(formData: FormData) {
   const supabase = await requireAdminClient();
   const id = text(formData, "id");
   if (!uuidPattern.test(id)) throw new Error("Invalid plot id.");
+  if (dohaReferenceNumber(id) !== null) throw new Error("لا يمكن حذف قطعة من سجل الدوحة هيلز المرجعي.");
   // Capture media references before deleting the row so its owned storage objects can be cleaned up.
   const { data: target, error: lookupError } = await supabase
     .from("plots").select("is_demo,cover_image_url,gallery_images").eq("id", id).maybeSingle();

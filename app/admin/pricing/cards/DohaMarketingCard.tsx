@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import qrcode from "qrcode-generator";
 import { PrintProperty } from "@/components/PrintProperty";
-import { residentialPlots } from "@/lib/doha-residential";
+import type { DohaPlot } from "@/lib/doha-residential";
 
 const formats = [
   { name: "إنستغرام وواتساب", width: 1080, height: 1080 },
@@ -12,14 +12,14 @@ const formats = [
   { name: "بطاقة أفقية", width: 1200, height: 628 },
 ];
 
-export function DohaMarketingCard({ origin, whatsapp }: { origin: string; whatsapp: string | null }) {
+export function DohaMarketingCard({ origin, whatsapp, plots }: { origin: string; whatsapp: string | null; plots: DohaPlot[] }) {
   const [number, setNumber] = useState(1);
   const [format, setFormat] = useState(0);
   const [error, setError] = useState(false);
   const [working, setWorking] = useState(false);
   const logo = useRef<HTMLImageElement>(null);
   const reference = useRef<HTMLImageElement>(null);
-  const row = residentialPlots[number - 1];
+  const row = plots[number - 1];
   const permalink = origin + "/ar/projects/doha-hills?plot=" + row.number;
   const qr = qrcode(0, "M"); qr.addData(permalink); qr.make();
   const fmt = (number: number) => number.toLocaleString("ar-SA", { maximumFractionDigits: 2 });
@@ -73,7 +73,7 @@ export function DohaMarketingCard({ origin, whatsapp }: { origin: string; whatsa
   }
   return <div className="space-y-4">
     <div className="flex flex-wrap items-center gap-3 print:hidden">
-      <label>القطعة <select className="rounded border p-2" value={number} onChange={(e)=>setNumber(Number(e.target.value))}>{residentialPlots.map((plot)=><option key={plot.number}>{plot.number}</option>)}</select></label>
+      <label>القطعة <select className="rounded border p-2" value={number} onChange={(e)=>setNumber(Number(e.target.value))}>{plots.map((plot)=><option key={plot.number}>{plot.number}</option>)}</select></label>
       <label>المقاس <select className="rounded border p-2" value={format} onChange={(e)=>setFormat(Number(e.target.value))}>{formats.map((item,i)=><option key={item.name} value={i}>{item.name} · {item.width}×{item.height}</option>)}</select></label>
       <button type="button" disabled={working} onClick={download} className="rounded bg-ink px-4 py-2 text-white">{working ? "جارٍ التجهيز…" : "تنزيل PNG"}</button>
       <PrintProperty ar />

@@ -9,6 +9,7 @@ import { PublishedInventoryValue } from "./PublishedInventoryValue";
 import { TierDrafts } from "./ProjectRegisters";
 import { ProjectCatalog } from "./ProjectCatalog";
 import { DohaResidentialAudit } from "@/components/DohaResidentialAudit";
+import { getDohaPreviewEstimates } from "@/lib/doha-preview-estimates";
 import { isAwaedPreview } from "@/lib/preview-site";
 import { PreliminaryPricing } from "@/components/PreliminaryPricing";
 import { CadReview } from "@/components/CadReview";
@@ -287,7 +288,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
     <AdminWorkspace section={section} email={user.email} signOut={signOut}>
       <Suspense key={JSON.stringify(params)} fallback={<p role="status" className="animate-pulse rounded-xl bg-white p-5 font-semibold">جارٍ تحميل بيانات القسم…</p>}>
       {section === "overview" && <Overview supabase={supabase} />}
-      {section === "pricing" && <div className="space-y-4">{isAwaedPreview() ? <DohaResidentialAudit locale="ar" admin /> : <PreliminaryPricing />}<TierDrafts supabase={supabase} /><PublishedInventoryValue supabase={supabase} /></div>}
+      {section === "pricing" && <div className="space-y-4">{isAwaedPreview() ? <DohaResidentialAudit locale="ar" admin plots={await getDohaPreviewEstimates()} /> : <PreliminaryPricing />}<TierDrafts supabase={supabase} /><PublishedInventoryValue supabase={supabase} /></div>}
       {section === "projects" && <ProjectCatalog supabase={supabase} />}
       {section === "interest" && <><DohaInterestMap days={[7,14,30].includes(Number(parameter(params,"days"))) ? Number(parameter(params,"days")) : 30} /><PropertyInterestReport supabase={supabase} /></>}
       {(section === "plots" || section === "masterplan" || section === "media") && <PlotSection supabase={supabase} section={section} params={params} />}

@@ -21,12 +21,12 @@ concurrency:
 
 jobs:
   deploy:
-    # Deploy the reviewed Doha workspace once from its exact parent.
+    # Deploy the unified Doha preview once from its exact parent.
     if: >-
       ${{ github.ref == 'refs/heads/maintenance/admin-config-hardening' &&
           ((github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true) ||
-           (github.event_name == 'push' && github.event.before == '2412040f4330b564636eaefe5fd16c21f13960d3' &&
-            github.event.head_commit.message == 'Deploy Doha review workspace to preview')) }}
+           (github.event_name == 'push' && github.event.before == 'fb5d6000bf261acd63436bb82868db6c0acd10d1' &&
+            github.event.head_commit.message == 'Deploy unified Doha estimates to preview')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: cloudflare-preview
@@ -72,6 +72,13 @@ jobs:
           const url = new URL("/rest/v1/plots?select=id&limit=0", origin);
           const response = await fetch(url, { headers: { apikey: key }, signal: AbortSignal.timeout(10000) });
           if (!response.ok) throw new Error(`Preview Supabase probe failed (HTTP ${response.status}).`);
+          const estimates = await fetch(new URL("/rest/v1/rpc/doha_preview_estimates", origin), {
+            method: "POST", headers: { apikey: key, "Content-Type": "application/json" },
+            body: "{}", signal: AbortSignal.timeout(10000),
+          });
+          if (!estimates.ok || (await estimates.json())?.length !== 71) {
+            throw new Error("The protected 71-plot estimate projection is unavailable.");
+          }
           JS
 
       - name: Check TypeScript

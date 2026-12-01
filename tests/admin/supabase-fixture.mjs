@@ -1,5 +1,7 @@
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+const dohaReference = JSON.parse(readFileSync(new URL("../../data/doha-residential-plan.json", import.meta.url), "utf8"));
 
 const userId = "5b0a26e8-3f6d-4f02-8c60-f4c32fa8a301";
 const plotId = "ccddd250-e2f7-46b1-87dd-8ac31b26df01";
@@ -93,6 +95,13 @@ const server = createServer(async (request, response) => {
   }
   if (pathname === "/auth/v1/user") return json(200, user);
   if (pathname === "/auth/v1/logout") return json(200, {});
+  if (pathname === "/rest/v1/rpc/doha_preview_estimates") {
+    return json(200, dohaReference.map((plot) => {
+      const draft = db.plots.find((row) => row.id === "da722001-0510-4000-8000-" + String(plot.number).padStart(12, "0"));
+      return {plot_number: String(plot.number), block_number: String(plot.block),
+        area_m2: draft?.area_m2 ?? plot.area, price: draft?.price ?? Math.round(plot.area * 100) * plot.rate / 100};
+    }));
+  }
   if (pathname === "/rest/v1/rpc/apply_approved_plan") {
     const records = db.plots.filter(row => row.project_key === body.p_project && !row.is_demo);
     if (records.length !== Object.keys(body.p_snapshot).length ||

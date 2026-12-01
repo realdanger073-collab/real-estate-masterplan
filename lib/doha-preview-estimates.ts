@@ -1,0 +1,28 @@
+import "server-only";
+import { createPublicClient } from "@/lib/supabase/server";
+import { residentialPlots, type DohaPlot } from "@/lib/doha-residential";
+import { isAwaedPreview } from "@/lib/preview-site";
+
+export async function getDohaPreviewEstimates(): Promise<DohaPlot[] | null> {
+  if (!isAwaedPreview()) return null;
+  try {
+    const { data, error } = await createPublicClient().rpc("doha_preview_estimates");
+    if (error || !Array.isArray(data) || data.length !== residentialPlots.length) return null;
+    const index = new Map(data.map((row) => [String(row.plot_number), row]));
+    return residentialPlots.map((reference) => {
+      const row = index.get(String(reference.number));
+      const area = Number(row?.area_m2);
+      const price = row?.price == null ? NaN : Number(row.price);
+      if (!row || String(row.block_number) !== String(reference.block) ||
+          !Number.isFinite(area) || area <= 0 || !Number.isFinite(price) || price < 0) {
+        throw new Error("Invalid preview estimate");
+      }
+      return {
+        ...reference, area, areaHundredths: Math.round(area * 100),
+        priceHalalas: Math.round(price * 100), rate: price / area,
+      };
+    });
+  } catch {
+    return null;
+  }
+}
