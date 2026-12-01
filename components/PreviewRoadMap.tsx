@@ -1,6 +1,7 @@
 "use client";
 import pricing from "@/docs/data/doha-hills-preliminary-pricing.json";
 import reference from "@/data/doha-municipal-reference.json";
+import { parcelStatuses, type Parcel } from "@/lib/parcel-plan";
 import type { CadParcel } from "@/lib/cad-review";
 import { useEffect, useRef, useState } from "react";
 
@@ -23,12 +24,22 @@ function loadLibrary() {
   }).catch((error) => { loading = undefined; throw error; });
   return loading;
 }
-export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parcels: CadParcel[] }) {
+export function PreviewRoadMap({ locale, parcels, inventory = [], whatsapp = null }: { locale: "ar" | "en"; parcels: CadParcel[]; inventory?: Parcel[]; whatsapp?: string | null }) {
   const ar = locale === "ar";
   const [active, setActive] = useState(true);
   const [selected, setSelected] = useState<CadParcel[]>([]);
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const records = selected.map(p => pricing.plots.find(r => String(r.plot_number) === p.plot));
+  const matched = (p: CadParcel) => {
+    const candidates = inventory.filter(r => r.plot_number === p.plot);
+    return p.block && candidates.length === 1 && candidates[0].block_number === p.block && candidates[0].geometry ? candidates[0] : undefined;
+  };
+  const records = selected.map(p => {
+    const r = matched(p);
+    return r ? {area_m2:r.area_m2, estimated_price_sar:r.price, price_per_m2_sar:r.price !== null && r.area_m2 > 0 ? r.price/r.area_m2 : null} : pricing.plots.find(r => String(r.plot_number) === p.plot);
+  });
+  const confirmed = selected.map(matched);
+  const phone = whatsapp?.replace(/[^0-9]/g,"") ?? "";
+  const contact = /^[1-9][0-9]{7,14}$/.test(phone) ? "https://wa.me/"+phone+"?text="+encodeURIComponent((ar?"استفسار عن قطع الدوحة هيلز: ":"Doha Hills plot inquiry: ")+selected.map(p=>p.plot).join(", ")) : null;
   const area = records.every(r => r?.area_m2 != null) ? records.reduce((s,r)=>s+(r?.area_m2 ?? 0),0) : null;
   const total = records.every(r => r?.estimated_price_sar != null) ? records.reduce((s,r)=>s+(r?.estimated_price_sar ?? 0),0) : null;
   const fmt = (n:number|null) => n === null ? (ar ? "غير مكتمل" : "Incomplete") : n.toLocaleString(locale,{maximumFractionDigits:2});
@@ -116,8 +127,9 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
       <section role="dialog" aria-modal="true" aria-label={ar?"تفاصيل القطع":"Plot details"} className="max-h-[85dvh] w-full max-w-xl overflow-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl" onClick={e=>e.stopPropagation()} onKeyDown={e=>{if(e.key==="Escape")setDetailsOpen(false);}}>
         <header className="border-b-4 border-[#F7CE1C] bg-[#042A46] p-5 text-white"><div className="flex items-center justify-between"><h3 className="text-xl font-bold">{ar?"تفاصيل القطع":"Plot details"}</h3><button autoFocus type="button" aria-label={ar?"إغلاق":"Close"} onClick={()=>setDetailsOpen(false)} className="text-3xl">×</button></div><p className="mt-3 rounded-xl border border-[#F7CE1C]/50 p-3 text-sm">{ar?"أغلق النافذة لاختيار المزيد من القطع من الخريطة.":"Close to select more plots on the map."}</p></header>
         <div className="space-y-2 p-4">
-          {[[ar?"رقم القطعة":"Plot number",selected.map(p=>p.plot).join("، ")],[ar?"رقم البلك":"Block",ar?"غير مؤكد":"Unconfirmed"],[ar?"الحالة":"Status",ar?"غير مؤكدة":"Unconfirmed"],[ar?"المساحة (م²)":"Area (m²)",fmt(area)],[ar?"سعر المتر (ر.س)":"Rate (SAR/m²)",Array.from(new Set(records.map(r=>r?.price_per_m2_sar))).map(n=>fmt(n??null)).join("، ")],[ar?"إجمالي سعر الشراء (ر.س)":"Purchase total (SAR)",fmt(total)]].map(([label,value],i)=><div key={label} className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3 ${i===5?"border-[#F7CE1C] bg-amber-50":"border-slate-200 bg-slate-50"}`}><span>{label}</span><strong>{value}</strong></div>)}
+          {[[ar?"رقم القطعة":"Plot number",selected.map(p=>p.plot).join("، ")],[ar?"رقم البلك":"Block",confirmed.map(r=>r?.block_number ?? (ar?"غير مؤكد":"Unconfirmed")).join("، ")],[ar?"الحالة":"Status",confirmed.map(r=>r ? parcelStatuses[r.status][locale] : (ar?"غير مؤكدة":"Unconfirmed")).join("، ")],[ar?"المساحة (م²)":"Area (m²)",fmt(area)],[ar?"سعر المتر (ر.س)":"Rate (SAR/m²)",Array.from(new Set(records.map(r=>r?.price_per_m2_sar))).map(n=>fmt(n??null)).join("، ")],[ar?"إجمالي سعر الشراء (ر.س)":"Purchase total (SAR)",fmt(total)]].map(([label,value],i)=><div key={label} className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3 ${i===5?"border-[#F7CE1C] bg-amber-50":"border-slate-200 bg-slate-50"}`}><span>{label}</span><strong>{value}</strong></div>)}
           <p className="rounded-xl bg-amber-50 p-3 text-sm">{ar?"أسعار أولية وحدود تقريبية. السعي والضريبة والإجمالي النهائي غير محسوبة حتى اعتماد الرسوم والبيانات.":"Preliminary rates and approximate boundaries. Fees, tax and final total require confirmed inputs."}</p>
+          {contact && <a href={contact} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-green-700 p-3 text-center font-bold text-white">{ar?"التواصل عبر واتساب":"Contact via WhatsApp"}</a>}
           <button type="button" className="w-full rounded-xl bg-[#042A46] p-3 font-bold text-white" onClick={()=>setDetailsOpen(false)}>{ar?"متابعة تحديد القطع":"Continue selecting"}</button>
           <button type="button" className="w-full rounded-xl border p-3" onClick={()=>{setSelected([]);setDetailsOpen(false);}}>{ar?"مسح التحديد":"Clear selection"}</button>
         </div>
