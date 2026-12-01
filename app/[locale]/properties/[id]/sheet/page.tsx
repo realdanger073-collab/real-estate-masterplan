@@ -25,7 +25,7 @@ export default async function PropertySheet({ params }: { params: Promise<{ loca
   return <main id="main-content" className="property-sheet mx-auto max-w-3xl p-5 sm:p-10" tabIndex={-1}>
     <article className="rounded-3xl border border-stone bg-white shadow-sm print:rounded-none print:shadow-none">
       <header className="flex items-center gap-5 border-b-4 border-brass bg-ink p-6 text-white print:bg-white print:text-ink">
-        <img src="/awaed-logo.webp" alt={ar ? "شعار عوايد" : "Awaed logo"} width="58" height="74" className="rounded bg-white p-1" />
+        <img src="/Awaed-logo2.png" alt={ar ? "شعار عوايد" : "Awaed logo"} width="58" height="69" className="rounded bg-white p-1" />
         <div><p>{ar ? "البطاقة العقارية" : "Property fact sheet"}</p><h1 className="text-2xl font-bold">{parcel.title || `${ar ? "قطعة" : "Plot"} ${parcel.plot_number}`}</h1></div>
       </header>
       <section className="p-6"><ParcelFacts parcel={parcel} locale={locale} />{parcel.description && <p className="my-4 whitespace-pre-line break-words">{parcel.description}</p>}</section>
