@@ -75,6 +75,7 @@ export function AdminWorkspace({ section, email, signOut, children }: {
               <span className={collapsed ? "lg:sr-only" : ""}>{title}</span>
             </Link>
           ))}
+          <Link href="/admin/sales" className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-white/85 hover:bg-white/10" title="عروض الأسعار"><span aria-hidden="true">﷼</span><span className={collapsed ? "lg:sr-only" : ""}>عروض الأسعار</span></Link>
         </nav>
         <button type="button" aria-label={collapsed ? "توسيع القائمة الجانبية" : "طي القائمة الجانبية"} aria-expanded={!collapsed} aria-controls="admin-navigation"
           onClick={() => setCollapsed(!collapsed)} className="m-3 hidden rounded-lg border border-white/20 px-2 py-2 text-sm text-white/85 hover:bg-white/10 lg:block">
