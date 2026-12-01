@@ -137,6 +137,10 @@ export async function signIn(formData: FormData) {
   if (result.error || !result.data.user) redirect("/admin/login?error=invalid-credentials");
 
   const profile = await supabase.from("profiles").select("role").eq("id", result.data.user.id).maybeSingle();
+  if (!profile.error && profile.data?.role !== "admin") {
+    const member = await supabase.from("sales_members").select("active").eq("user_id", result.data.user.id).maybeSingle();
+    if (!member.error && member.data?.active) redirect("/admin/sales");
+  }
   if (profile.error || profile.data?.role !== "admin") {
     await supabase.auth.signOut({ scope: "local" });
     redirect(profile.error ? "/admin/login?error=database" : "/admin/login?error=not-authorized");
