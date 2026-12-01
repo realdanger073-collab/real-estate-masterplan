@@ -22,8 +22,8 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const [block, setBlock] = useState("");
   const [selected, setSelected] = useState<number[]>(initialPlot ? [Number(initialPlot)] : []);
   const [inquiry, setInquiry] = useState<number | null>(null);
-  const [revealDetails, setRevealDetails] = useState(0);
-  const details = useRef<HTMLElement>(null);
+  const [detailsOpen, setDetailsOpen] = useState(Boolean(initialPlot));
+  const details = useRef<HTMLDialogElement>(null);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
@@ -52,18 +52,23 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const inquiryPlot = selection.find((row) => row.number === inquiry);
   const inquiryMessage = (number: number) => t("أرغب في الاستفسار عن قطعة رقم ", "I would like to enquire about plot ") + number + t(" في مشروع الدوحة هيلز.", " at Doha Hills.");
   useEffect(() => {
-    if (revealDetails && window.matchMedia("(max-width: 1279px)").matches) {
-      details.current?.scrollIntoView({ block: "nearest" });
-    }
-  }, [revealDetails]);
+    const dialog = details.current;
+    if (!dialog) return;
+    if (detailsOpen && !dialog.open) dialog.showModal();
+    if (!detailsOpen && dialog.open) dialog.close();
+  }, [detailsOpen]);
   const fmt = (value: number) => value.toLocaleString(locale, { maximumFractionDigits: 2 });
   const width = 1600 / zoom;
   const height = 1558 / zoom;
   function select(id: number) {
-    const removing = selected.includes(id);
-    setSelected((current) => current.includes(id) ? current.filter((value) => value !== id) : [id, ...current].slice(0, 3));
+    setSelected((current) => [id, ...current.filter((value) => value !== id)].slice(0, 3));
     setInquiry(null);
-    if (!removing) setRevealDetails((current) => current + 1);
+    setDetailsOpen(true);
+  }
+  function removePlot(id: number) {
+    setSelected((current) => current.filter((value) => value !== id));
+    if (inquiry === id) setInquiry(null);
+    if (selected.length === 1) setDetailsOpen(false);
   }
   function limitOffset(x: number, y: number, scale: number) {
     const horizontal = (1600 - 1600 / scale) / 2;
@@ -90,7 +95,6 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       <a href="/doha-residential-reference.webp" className="px-2 underline" target="_blank" rel="noreferrer">{t("الصورة المرجعية", "Reference image")}</a>
       <p role="status" className="px-2">{shown.length} {t("قطعة مطابقة", "matching plots")}</p>
     </div>
-    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)]">
     <div>
     <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`h-[min(80dvh,55rem)] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-pan-y"}`}
       viewBox={[(1600 - width) / 2 + offset.x, (1558 - height) / 2 + offset.y, width, height].join(" ")}
@@ -128,13 +132,20 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
     </svg>
     <p className="text-sm text-ink-soft">{t("اضغط على قطعة لعرض بطاقتها. كبّر المخطط واسحبه لاستكشافه. اختر حتى ثلاث قطع للمقارنة.", "Select a plot to open its card. Zoom in and drag to explore. Select up to three plots to compare.")}</p>
     </div>
-    {selection.length === 0 && <p className="hidden rounded-xl border border-stone bg-[#F6F8FA] p-4 text-sm text-ink-soft xl:block xl:self-start">
-      {t("اختر قطعة من الخريطة لعرض مساحتها وتفاصيلها وخيارات التواصل.", "Select a plot on the map to see its area, details and enquiry options.")}
-    </p>}
-    {selection.length > 0 && <aside ref={details} aria-label={t("مقارنة القطع المحددة", "Selected plot comparison")} className="sticky bottom-0 z-10 max-h-[45dvh] space-y-3 overflow-auto rounded-xl border border-stone bg-white p-3 shadow-lg xl:top-20 xl:max-h-[75dvh] xl:self-start">
-      <p className="sr-only" aria-live="polite">{t("القطعة المعروضة", "Showing plot")} {selection[0].number}</p>
+    {selection.length > 0 && (
+      <button type="button" className="rounded-lg border border-[#042A46] px-4 py-2 text-sm font-semibold" onClick={() => setDetailsOpen(true)}>
+        {t("عرض القطع المحددة", "View selected plots")} ({selection.length})
+      </button>
+    )}
+    <dialog ref={details} aria-labelledby="doha-plot-details-title" onClose={() => setDetailsOpen(false)}
+      className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-1.5rem)] max-w-lg overflow-auto overscroll-contain rounded-2xl border border-[#042A46]/15 bg-white text-[#042A46] shadow-xl backdrop:bg-[#031F35]/65">
+      <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b-2 border-[#F7CE1C] bg-[#042A46] px-4 py-3 text-white">
+        <h2 id="doha-plot-details-title" className="text-lg font-bold">{t("تفاصيل القطع", "Plot details")}</h2>
+        <button type="button" autoFocus aria-label={t("إغلاق تفاصيل القطع", "Close plot details")} onClick={() => setDetailsOpen(false)} className="grid size-11 place-items-center rounded-full border border-white/40 text-2xl hover:bg-white/15">×</button>
+      </header>
+      <div className="space-y-3 p-3 sm:p-4">
       <div className="grid gap-3">{selection.map((row) => <article key={row.number} className="rounded-xl border border-stone bg-[#F6F8FA] p-3">
-        <PropertyView id={dohaDraftId(row.number)} />
+        {detailsOpen && <PropertyView id={dohaDraftId(row.number)} />}
         <h3 className="font-bold">{t("القطعة", "Plot")} {row.number} · {t("البلوك", "Block")} {row.block}</h3>
         <p>{t("المساحة المدونة", "Recorded area")} {fmt(row.area)} {t("م²", "m²")}</p>
         <p>{fmt(row.rate)} {t("ر.س/م²", "SAR/m²")} · {t("الفئة", "Tier")} {row.tier}</p>
@@ -159,13 +170,13 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
           </div> : <p className="text-sm">{t("حالة البيع والأبعاد النظامية غير معتمدة.", "Sale status and official dimensions are unverified.")}</p>;
         })()}
         <details><summary>{t("الحاسبة التقديرية", "Estimate calculator")}</summary><PropertyCostCalculator ar={ar} price={row.priceHalalas / 100} /></details>
-        <button type="button" className="mt-2 underline" onClick={() => select(row.number)}>{t("إزالة من المقارنة", "Remove from comparison")}</button>
+        <button type="button" className="mt-2 underline" onClick={() => removePlot(row.number)}>{t("إزالة من المقارنة", "Remove from comparison")}</button>
       </article>)}</div>
       {selection.length > 1 && <p>{t("مجموع المساحات والأسعار المبدئية", "Combined area and preliminary price")} · {fmt(total.area / 100)} {t("م²", "m²")} · {fmt(total.price / 100)} {t("ر.س", "SAR")}</p>}
       <Link className="inline-block underline" href={"/" + locale + "/properties?project=doha-hills"}>{t("البحث في العقارات المنشورة", "Search published listings")}</Link>
       {whatsapp && /^\+?[1-9][0-9]{7,14}$/.test(whatsapp) && <a className="block underline" rel="noreferrer" target="_blank" onClick={() => { for (const id of selected) record(dohaDraftId(id), "whatsapp"); }} href={"https://wa.me/" + whatsapp.replace("+", "") + "?text=" + encodeURIComponent(t("استفسار عن قطع الدوحة هيلز: ", "Doha Hills enquiry: ") + selected.join(", "))}>{t("استفسار عبر واتساب", "Ask via WhatsApp")}</a>}
-    </aside>}
-    </div>
+      </div>
+    </dialog>
     <details className="rounded-xl border border-stone px-4 py-3">
       <summary className="cursor-pointer text-sm font-semibold text-[#042A46]">{t("خيارات البحث والعرض", "Search and display options")}</summary>
       <div className="mt-3 space-y-3">

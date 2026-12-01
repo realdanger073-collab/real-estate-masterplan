@@ -32,11 +32,16 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(map).toHaveAttribute("viewBox", "0 0 1600 1558");
   await page.getByRole("button", { name: "Plot 1 · Block 1", exact: true }).focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByText("Preliminary price 3,145,030 SAR")).toBeVisible();
+  const plotDetails = page.getByRole("dialog", { name: "Plot details" });
+  await expect(plotDetails).toBeVisible();
+  await expect(plotDetails.getByText("Preliminary price 3,145,030 SAR")).toBeVisible();
   await page.getByRole("button", { name: "Enquire about this plot" }).click();
   await expect(page.locator("textarea[name='message']")).toHaveValue("I would like to enquire about plot 1 at Doha Hills.");
+  await page.keyboard.press("Escape");
+  await expect(plotDetails).toBeHidden();
   await page.getByRole("button", { name: "Plot 2 · Block 1", exact: true }).click();
-  await expect(page.getByText(/Combined area and preliminary price/)).toBeVisible();
+  await expect(plotDetails.getByText(/Combined area and preliminary price/)).toBeVisible();
+  await plotDetails.getByRole("button", { name: "Close plot details" }).click();
   await expect(page.getByLabel("Property search")).toBeHidden();
   await page.getByText("Search and display options", { exact: true }).click();
   await page.getByLabel("Block", { exact: true }).selectOption("4");
@@ -84,6 +89,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(page.getByText("Preliminary price 3,150,000 SAR")).toBeVisible();
   await page.getByText("Estimate calculator", { exact: true }).click();
   await expect(page.getByText(/Land price:.*3,150,000/)).toBeVisible();
+  await plotDetails.getByRole("button", { name: "Close plot details" }).click();
   await page.getByText("Search and display options", { exact: true }).click();
   await page.getByLabel("Property search").fill("plot 1 under 3149999");
   await expect(page.getByRole("status").first()).toHaveText("0 matching plots");
