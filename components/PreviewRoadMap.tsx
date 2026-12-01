@@ -26,7 +26,13 @@ function loadLibrary() {
 export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parcels: CadParcel[] }) {
   const ar = locale === "ar";
   const [active, setActive] = useState(true);
-  const [selected, setSelected] = useState<CadParcel | null>(null);
+  const [selected, setSelected] = useState<CadParcel[]>([]);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const records = selected.map(p => pricing.plots.find(r => String(r.plot_number) === p.plot));
+  const area = records.every(r => r?.area_m2 != null) ? records.reduce((s,r)=>s+(r?.area_m2 ?? 0),0) : null;
+  const total = records.every(r => r?.estimated_price_sar != null) ? records.reduce((s,r)=>s+(r?.estimated_price_sar ?? 0),0) : null;
+  const fmt = (n:number|null) => n === null ? (ar ? "غير مكتمل" : "Incomplete") : n.toLocaleString(locale,{maximumFractionDigits:2});
+  const highlight = useRef<((ids:number[])=>void)|null>(null);
   const reset = useRef<(() => void) | null>(null);
   const [search, setSearch] = useState("");
   const choose = useRef<((id:number)=>void) | null>(null);
@@ -65,10 +71,12 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
           const bounds: [[number,number],[number,number]] = [project([Math.min(...xs),Math.min(...ys)]) as [number,number],project([Math.max(...xs),Math.max(...ys)]) as [number,number]];
           reset.current = () => map?.fitBounds(bounds, { padding: 22, duration: 0, maxZoom: 18 });
           reset.current();
+          highlight.current = ids => map?.setFilter("preview-selected", ["in", ["get","id"], ["literal",ids]]);
           choose.current = (id) => {
             const parcel = parcels.find(p => p.id === Number(id)) ?? null;
-            setSelected(parcel);
-            map?.setFilter("preview-selected", ["==", ["get","id"], parcel?.id ?? -1]);
+            if (!parcel) return;
+            setSelected(prev => prev.some(p=>p.id===parcel.id) ? prev : [...prev,parcel]);
+            setDetailsOpen(true);
           };
           map.on("click", "preview-fill", (event) => {
             const id = map?.queryRenderedFeatures(event.point, {layers:["preview-fill"]})[0]?.properties?.id;
@@ -84,12 +92,17 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
       }
       map.on("error", () => { if (!disposed) setFailed(true); });
     }).catch(() => { if (!disposed) setFailed(true); });
-    return () => { disposed = true; reset.current = null; choose.current = null; map?.remove(); };
+    return () => { disposed = true; reset.current = null; choose.current = null; highlight.current = null; map?.remove(); };
   }, [active, parcels]);
+  useEffect(() => {
+    if (!active) return;
+    // Selection highlighting is synchronized through the map callback below.
+    highlight.current?.(selected.map(p=>p.id));
+  }, [selected, active]);
   return <section className="overflow-hidden rounded-2xl border border-stone bg-white">
     <div className="flex flex-wrap items-center justify-between gap-3 bg-[#042A46] p-4 text-white">
       <h3 className="font-bold">{ar ? "خريطة موقع المشروع" : "Project location map"}</h3>
-      <button type="button" className="rounded-lg bg-[#F7CE1C] px-4 py-2 font-bold text-[#042A46]" onClick={() => { setFailed(false); setSelected(null); setActive(!active); }}>{active ? (ar ? "إغلاق الخريطة" : "Close map") : (ar ? "عرض خريطة الطرق" : "Show road map")}</button>
+      <button type="button" className="rounded-lg bg-[#F7CE1C] px-4 py-2 font-bold text-[#042A46]" onClick={() => { setFailed(false); setSelected([]); setDetailsOpen(false); setActive(!active); }}>{active ? (ar ? "إغلاق الخريطة" : "Close map") : (ar ? "عرض خريطة الطرق" : "Show road map")}</button>
     </div>
     <p className="p-3 text-sm">{ar ? "المخطط 722 ج / س — رسم تقريبي من الصور، غير معتمد مساحيًا. الألوان للفئات السعرية الأولية وليست حالة البيع." : "Plan 722 J/S — Approximate screenshot-derived sketch, not surveyed boundaries. Colors indicate preliminary pricing tiers, not sale status."}</p>
     <div className="grid grid-cols-2 gap-2 px-3 pb-3 sm:grid-cols-4">{[2800,3000,3200,3500].map((rate,i)=><div key={rate} className="flex items-center gap-2 text-sm"><span className="h-4 w-4 rounded border border-stone" style={{background:["#CDAF73","#B2C58F","#8BB695","#347359"][i]}} />{rate.toLocaleString(locale)} {ar ? "ر.س/م²" : "SAR/m²"}</div>)}</div>
@@ -98,7 +111,18 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
       <div ref={host} className="h-[78dvh] min-h-72 w-full" />
       <button type="button" onClick={() => reset.current?.()} className="absolute bottom-10 start-3 rounded-lg bg-[#042A46] px-4 py-2 font-bold text-white shadow">{ar ? "عرض كامل المخطط" : "Fit plan"}</button>
     </div>}
-    {active && selected && <div className="border-t border-stone p-4" aria-live="polite"><h4 className="font-bold">{ar ? "قطعة " : "Plot "}{selected.plot}</h4><p>{ar ? "سعر المتر الأولي: " : "Preliminary SAR/m²: "}{pricing.plots.find(r=>String(r.plot_number)===selected.plot)?.price_per_m2_sar.toLocaleString(locale) ?? "—"}</p><p className="text-sm">{ar ? "حدود تقريبية؛ السعر أولي والتوفر غير مؤكد." : "Approximate boundaries; preliminary rate, availability unconfirmed."}</p></div>}
+    {active && selected.length > 0 && <div className="flex gap-2 p-3"><button type="button" onClick={()=>setDetailsOpen(true)} className="flex-1 rounded-xl bg-[#042A46] p-3 font-bold text-white">{ar?"تفاصيل القطع":"Plot details"} ({selected.length})</button><button type="button" onClick={()=>{setSelected([]);setDetailsOpen(false);}} className="rounded-xl border p-3">{ar?"مسح التحديد":"Clear selection"}</button></div>}
+    {active && detailsOpen && selected.length > 0 && <div className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/60 sm:items-center" onClick={()=>setDetailsOpen(false)}>
+      <section role="dialog" aria-modal="true" aria-label={ar?"تفاصيل القطع":"Plot details"} className="max-h-[85dvh] w-full max-w-xl overflow-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl" onClick={e=>e.stopPropagation()} onKeyDown={e=>{if(e.key==="Escape")setDetailsOpen(false);}}>
+        <header className="border-b-4 border-[#F7CE1C] bg-[#042A46] p-5 text-white"><div className="flex items-center justify-between"><h3 className="text-xl font-bold">{ar?"تفاصيل القطع":"Plot details"}</h3><button autoFocus type="button" aria-label={ar?"إغلاق":"Close"} onClick={()=>setDetailsOpen(false)} className="text-3xl">×</button></div><p className="mt-3 rounded-xl border border-[#F7CE1C]/50 p-3 text-sm">{ar?"أغلق النافذة لاختيار المزيد من القطع من الخريطة.":"Close to select more plots on the map."}</p></header>
+        <div className="space-y-2 p-4">
+          {[[ar?"رقم القطعة":"Plot number",selected.map(p=>p.plot).join("، ")],[ar?"رقم البلك":"Block",ar?"غير مؤكد":"Unconfirmed"],[ar?"الحالة":"Status",ar?"غير مؤكدة":"Unconfirmed"],[ar?"المساحة (م²)":"Area (m²)",fmt(area)],[ar?"سعر المتر (ر.س)":"Rate (SAR/m²)",Array.from(new Set(records.map(r=>r?.price_per_m2_sar))).map(n=>fmt(n??null)).join("، ")],[ar?"إجمالي سعر الشراء (ر.س)":"Purchase total (SAR)",fmt(total)]].map(([label,value],i)=><div key={label} className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3 ${i===5?"border-[#F7CE1C] bg-amber-50":"border-slate-200 bg-slate-50"}`}><span>{label}</span><strong>{value}</strong></div>)}
+          <p className="rounded-xl bg-amber-50 p-3 text-sm">{ar?"أسعار أولية وحدود تقريبية. السعي والضريبة والإجمالي النهائي غير محسوبة حتى اعتماد الرسوم والبيانات.":"Preliminary rates and approximate boundaries. Fees, tax and final total require confirmed inputs."}</p>
+          <button type="button" className="w-full rounded-xl bg-[#042A46] p-3 font-bold text-white" onClick={()=>setDetailsOpen(false)}>{ar?"متابعة تحديد القطع":"Continue selecting"}</button>
+          <button type="button" className="w-full rounded-xl border p-3" onClick={()=>{setSelected([]);setDetailsOpen(false);}}>{ar?"مسح التحديد":"Clear selection"}</button>
+        </div>
+      </section>
+    </div>}
     {failed && <p role="alert" className="p-3">{ar ? "تعذر تحميل بعض عناصر الخريطة. يمكنك استخدام الرسم الهندسي أدناه." : "Some map resources could not load. Use the engineering drawing below."}</p>}
   </section>;
 }
