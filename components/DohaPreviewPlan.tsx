@@ -1,20 +1,16 @@
 import { PreviewRoadMap } from "@/components/PreviewRoadMap";
 import { CadReview } from "@/components/CadReview";
 import { readCadReview } from "@/lib/cad-review";
-import { DOHA_PROJECT } from "@/lib/parcel-plan";
-import { getPublicPlan } from "@/lib/public-plan";
 import source from "@/data/doha-cad-review.json";
 import pricing from "@/docs/data/doha-hills-preliminary-pricing.json";
 
 export async function DohaPreviewPlan({ locale }: { locale: "ar" | "en" }) {
   const ar = locale === "ar";
-  const { parcels } = await getPublicPlan(DOHA_PROJECT);
   const datasets = [{ code: "Doha Hills", parcels: source.flatMap((item) => readCadReview(JSON.stringify(item))) }];
   const colors = ["#CDAF73", "#B2C58F", "#8BB695", "#347359"];
   const summary = pricing.reported_summary;
   return <section aria-label={ar ? "المخطط الهندسي" : "Engineering plan"} className="space-y-5">
-    <PreviewRoadMap locale={locale} parcels={datasets[0].parcels} />
-    <CadReview locale={locale} datasets={datasets} listings={parcels} />
+    <PreviewRoadMap locale={locale} parcels={[]} />
     <details open className="rounded-2xl border border-stone bg-white p-5">
       <summary className="cursor-pointer font-bold">{ar ? "جدول الأسعار الأولي من مصدر المشروع" : "Preliminary pricing from project records"}</summary>
       <p className="my-3 text-sm text-ink-soft">{ar ? "الأسعار قيد المراجعة. معروض هنا الرقم كما ورد في الجدول دون ربط بالحدود أو بحالات البيع." : "Rates are under review. References are shown as recorded, without linking them to boundaries or sale status."}</p>
@@ -41,5 +37,6 @@ export async function DohaPreviewPlan({ locale }: { locale: "ar" | "en" }) {
         </table>
       </div>
     </details>
+    <details className="rounded-2xl border border-stone p-4"><summary className="cursor-pointer font-bold">{ar ? "ملفات هندسية للمراجعة فقط — غير مطابقة للمخطط 722" : "Engineering files for review only — not matched to plan 722"}</summary><CadReview locale={locale} datasets={datasets} listings={[]} /></details>
   </section>;
 }
