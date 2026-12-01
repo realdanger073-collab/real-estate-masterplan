@@ -5,7 +5,7 @@ import type { CadParcel } from "@/lib/cad-review";
 import { useEffect, useRef, useState } from "react";
 
 type MapInstance = { remove(): void; fitBounds(bounds: [[number,number],[number,number]], options: {padding:number; duration:number; maxZoom:number}): void; setFilter(layer:string, filter:unknown): void; queryRenderedFeatures(point: unknown, options: {layers:string[]}): {properties?: {id?: number}}[]; addSource(id: string, source: unknown): void; addLayer(layer: unknown): void; addControl(control: unknown): void; on(event: string, callback: () => void): void; on(event: string, layer: string, callback: (event: {point:unknown}) => void): void };
-type MapLibrary = { Map: new (options: { container: HTMLElement; style: string; center: [number, number]; zoom: number }) => MapInstance; NavigationControl: new () => unknown };
+type MapLibrary = { Marker: new (options: {element: HTMLElement}) => {setLngLat(position: [number,number]): {addTo(map: MapInstance): unknown}}; Map: new (options: { container: HTMLElement; style: string; center: [number, number]; zoom: number }) => MapInstance; NavigationControl: new () => unknown };
 let loading: Promise<MapLibrary> | undefined;
 function loadLibrary() {
   if (!loading) loading = new Promise<MapLibrary>((resolve, reject) => {
@@ -55,15 +55,15 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
         const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
         const project = ([x,y]: [number,number]) => [x,y];
         const features = parcels.map(p => ({ type: "Feature", properties: { id: p.id, plot: p.plot, block: p.block, color: ["#CDAF73","#B2C58F","#8BB695","#347359"][(pricing.plots.find(r=>String(r.plot_number)===p.plot)?.pricing_tier ?? 0)-1] ?? "#D4D4D4" }, geometry: { type: "Polygon", coordinates: [p.ring.map(project)] } }));
-        const labels = parcels.map(p => ({ type: "Feature", properties: { plot: p.plot }, geometry: { type: "Point", coordinates: project(p.label) } }));
+        
         map.on("load", () => {
           if (disposed || !map) return;
           map.addSource("preview-parcels", { type: "geojson", data: { type: "FeatureCollection", features } });
-          map.addLayer({ id: "preview-fill", type: "fill", source: "preview-parcels", paint: { "fill-color": ["get","color"], "fill-opacity": 0.58 } });
-          map.addLayer({ id: "preview-outline", type: "line", source: "preview-parcels", paint: { "line-color": "#FFFFFF", "line-width": 1.2 } });
+          map.addLayer({ id: "preview-fill", type: "fill", source: "preview-parcels", paint: { "fill-color": ["get","color"], "fill-opacity": 0.43 } });
+          map.addLayer({ id: "preview-outline", type: "line", source: "preview-parcels", paint: { "line-color": "#FFFFFF", "line-width": 1.5 } });
           map.addLayer({ id: "preview-selected", type: "fill", source: "preview-parcels", filter: ["==", ["get","id"], -1], paint: { "fill-color": "#F7CE1C", "fill-opacity": 0.9 } });
           const bounds: [[number,number],[number,number]] = [project([Math.min(...xs),Math.min(...ys)]) as [number,number],project([Math.max(...xs),Math.max(...ys)]) as [number,number]];
-          reset.current = () => map?.fitBounds(bounds, { padding: 36, duration: 0, maxZoom: 17 });
+          reset.current = () => map?.fitBounds(bounds, { padding: 22, duration: 0, maxZoom: 18 });
           reset.current();
           choose.current = (id) => {
             const parcel = parcels.find(p => p.id === Number(id)) ?? null;
@@ -74,8 +74,12 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
             const id = map?.queryRenderedFeatures(event.point, {layers:["preview-fill"]})[0]?.properties?.id;
             if (id !== undefined) choose.current?.(Number(id));
           });
-          map.addSource("preview-labels", { type: "geojson", data: { type: "FeatureCollection", features: labels } });
-          map.addLayer({ id: "preview-label", type: "symbol", source: "preview-labels", minzoom: 15, layout: { "text-field": ["get","plot"], "text-size": 13 }, paint: { "text-color": "#042A46", "text-halo-color": "#FFFFFF", "text-halo-width": 1 } });
+          for (const parcel of parcels) {
+            const label = document.createElement("span");
+            label.textContent = parcel.plot;
+            label.style.cssText = "font:700 11px system-ui;color:#042A46;text-shadow:0 0 3px white,0 0 2px white;pointer-events:none";
+            new lib.Marker({element:label}).setLngLat(parcel.label).addTo(map);
+          }
         });
       }
       map.on("error", () => { if (!disposed) setFailed(true); });
@@ -91,7 +95,7 @@ export function PreviewRoadMap({ locale, parcels }: { locale: "ar" | "en"; parce
     <div className="grid grid-cols-2 gap-2 px-3 pb-3 sm:grid-cols-4">{[2800,3000,3200,3500].map((rate,i)=><div key={rate} className="flex items-center gap-2 text-sm"><span className="h-4 w-4 rounded border border-stone" style={{background:["#CDAF73","#B2C58F","#8BB695","#347359"][i]}} />{rate.toLocaleString(locale)} {ar ? "ر.س/م²" : "SAR/m²"}</div>)}</div>
     {active && <form className="flex gap-2 px-3 pb-3" onSubmit={e=>{e.preventDefault();const id=Number(search.replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d))));if(parcels.some(p=>p.id===id)) choose.current?.(id);}}><input aria-label={ar?"رقم القطعة":"Plot number"} placeholder={ar?"رقم القطعة 1–71":"Plot number 1–71"} value={search} onChange={e=>setSearch(e.target.value)} inputMode="numeric" className="min-w-0 flex-1 rounded-lg border p-2"/><button className="rounded-lg bg-[#042A46] px-4 text-white">{ar?"تحديد":"Select"}</button></form>}
     {active && <div className="relative">
-      <div ref={host} className="h-[70dvh] min-h-72 w-full" />
+      <div ref={host} className="h-[78dvh] min-h-72 w-full" />
       <button type="button" onClick={() => reset.current?.()} className="absolute bottom-10 start-3 rounded-lg bg-[#042A46] px-4 py-2 font-bold text-white shadow">{ar ? "عرض كامل المخطط" : "Fit plan"}</button>
     </div>}
     {active && selected && <div className="border-t border-stone p-4" aria-live="polite"><h4 className="font-bold">{ar ? "قطعة " : "Plot "}{selected.plot}</h4><p>{ar ? "سعر المتر الأولي: " : "Preliminary SAR/m²: "}{pricing.plots.find(r=>String(r.plot_number)===selected.plot)?.price_per_m2_sar.toLocaleString(locale) ?? "—"}</p><p className="text-sm">{ar ? "حدود تقريبية؛ السعر أولي والتوفر غير مؤكد." : "Approximate boundaries; preliminary rate, availability unconfirmed."}</p></div>}
