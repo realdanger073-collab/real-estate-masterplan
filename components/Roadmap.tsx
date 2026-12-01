@@ -8,21 +8,26 @@ import { parcelStatuses, type Parcel, type Position } from "@/lib/parcel-plan";
 const style = "https://tiles.openfreemap.org/styles/liberty";
 const parcelSource = "awaed-parcels";
 const fillLayer = "awaed-parcel-fill";
+type ImageOverlay = { url: string; coordinates: [Position, Position, Position, Position] };
+export type PreviewImagery = { plan: ImageOverlay; satellite: ImageOverlay & { date: string } };
 type ReferencePoint = { id: number; lng: number; lat: number };
 const noReference: ReferencePoint[] = [];
 
-export function Roadmap({ locale, parcels, projectParcels, onSelect, reference = noReference }: {
+export function Roadmap({ locale, parcels, projectParcels, onSelect, reference = noReference, imagery }: {
   locale: "ar" | "en";
   parcels: Parcel[];
   projectParcels: Parcel[];
   onSelect: (parcel: Parcel) => void;
   reference?: ReferencePoint[];
+  imagery?: PreviewImagery;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<MapInstance | null>(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const ar = locale === "ar";
+  const [satellite, setSatellite] = useState(true);
+  const [showPlan, setShowPlan] = useState(true);
 
   useEffect(() => {
     let disposed = false;
@@ -50,6 +55,15 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
       current.addControl(new AttributionControl({ compact: false }), "bottom-right");
       current.on("error", () => setError(true));
       current.on("load", () => {
+        if (imagery) {
+          for (const [id, image] of Object.entries({ "awaed-satellite": imagery.satellite, "awaed-plan-image": imagery.plan })) {
+            current.addSource(id, { type: "image", url: image.url, coordinates: image.coordinates });
+            current.addLayer({ id, type: "raster", source: id, paint: {
+              "raster-opacity": id === "awaed-plan-image" ? 0.72 : 1,
+              "raster-fade-duration": 0,
+            } });
+          }
+        }
         current.addSource(parcelSource, { type: "geojson", data: { type: "FeatureCollection", features: [] } });
         current.addLayer({
           id: fillLayer, source: parcelSource, type: "fill",
@@ -76,7 +90,7 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
       disposed = true;
       instance?.remove();
     };
-  }, [ar, attempt]);
+  }, [ar, attempt, imagery]);
 
   useEffect(() => {
     if (!map) return;
@@ -127,19 +141,40 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
     };
   }, [map, parcels, onSelect]);
 
+  useEffect(() => {
+    if (!map || !imagery) return;
+    map.setLayoutProperty("awaed-satellite", "visibility", satellite ? "visible" : "none");
+    map.setLayoutProperty("awaed-plan-image", "visibility", showPlan ? "visible" : "none");
+  }, [map, imagery, satellite, showPlan]);
+
   return (
-    <div className="relative bg-[#F6F8FA]" dir="ltr">
-      <div ref={host} role="region" aria-label={ar ? "خريطة طرق المشروع" : "Project road map"} className="h-[26rem] md:h-[34rem]" />
-      {(!map || error) && <div dir={ar ? "rtl" : "ltr"} className="absolute start-3 top-3 max-w-[75%] rounded-lg bg-white px-3 py-2 text-sm text-ink shadow">
-        <p role={error ? "alert" : "status"}>{error
-          ? (ar ? "تعذّر تحميل بعض عناصر الخريطة." : "Some map resources could not load.")
-          : (ar ? "جارٍ تحميل الخريطة…" : "Loading the map…")}</p>
-        {error && <button type="button" className="mt-1 font-semibold underline" onClick={() => {
-          setMap(null);
-          setError(false);
-          setAttempt(value => value + 1);
-        }}>{ar ? "إعادة المحاولة" : "Retry"}</button>}
+    <div className="bg-[#F6F8FA]">
+      {imagery && <div className="flex flex-wrap gap-2 border-b border-stone p-3 text-sm">
+        <button type="button" aria-pressed={!satellite} onClick={() => setSatellite(false)} className="rounded-lg border px-3 py-1.5 aria-pressed:bg-[#042A46] aria-pressed:text-white">
+          {ar ? "الطرق" : "Roads"}
+        </button>
+        <button type="button" aria-pressed={satellite} onClick={() => setSatellite(true)} className="rounded-lg border px-3 py-1.5 aria-pressed:bg-[#042A46] aria-pressed:text-white">
+          {ar ? "الأقمار الصناعية" : "Satellite"}
+        </button>
+        <button type="button" aria-pressed={showPlan} onClick={() => setShowPlan(value => !value)} className="rounded-lg border px-3 py-1.5 aria-pressed:bg-[#042A46] aria-pressed:text-white">
+          {ar ? "صورة المخطط" : "Plan image"}
+        </button>
+        {showPlan && <p className="basis-full text-ink-soft">{ar ? "موضع صورة المخطط تقريبي." : "The plan image is approximately aligned."}</p>}
       </div>}
+      <div className="relative" dir="ltr">
+        <div ref={host} role="region" aria-label={ar ? "خريطة طرق المشروع" : "Project road map"} className="h-[26rem] md:h-[34rem]" />
+        {(!map || error) && <div dir={ar ? "rtl" : "ltr"} className="absolute start-3 top-3 max-w-[75%] rounded-lg bg-white px-3 py-2 text-sm text-ink shadow">
+          <p role={error ? "alert" : "status"}>{error
+            ? (ar ? "تعذّر تحميل بعض عناصر الخريطة." : "Some map resources could not load.")
+            : (ar ? "جارٍ تحميل الخريطة…" : "Loading the map…")}</p>
+          {error && <button type="button" className="mt-1 font-semibold underline" onClick={() => {
+            setMap(null);
+            setError(false);
+            setAttempt(value => value + 1);
+          }}>{ar ? "إعادة المحاولة" : "Retry"}</button>}
+        </div>}
+      </div>
+      {imagery && satellite && <p className="px-3 py-2 text-xs text-ink-soft" dir="ltr">Contains modified Copernicus Sentinel data {imagery.satellite.date.slice(0, 4)} · <time dateTime={imagery.satellite.date}>{imagery.satellite.date}</time></p>}
     </div>
   );
 }

@@ -21,10 +21,19 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.route("https://tiles.openfreemap.org/styles/liberty", route => route.fulfill({
     json: { version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf", sources: {}, layers: [] },
   }));
-  await page.getByRole("button", { name: "Show road map" }).click();
+  const satelliteImage = page.waitForResponse(response => response.url().endsWith("/doha-sentinel-2.webp") && response.ok());
+  const planImage = page.waitForResponse(response => response.url().endsWith("/doha-plan-overlay.webp") && response.ok());
+  await page.getByRole("button", { name: "Show project map" }).click();
+  await Promise.all([satelliteImage, planImage]);
   await expect(page.getByRole("region", { name: "Project road map" }).locator("canvas")).toBeVisible();
   await expect(page.getByText("Loading the map…")).toHaveCount(0);
   await expect(page.getByText("Some map resources could not load.")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Satellite", pressed: true })).toBeVisible();
+  await expect(page.getByText(/Contains modified Copernicus Sentinel data/)).toBeVisible();
+  await page.getByRole("button", { name: "Roads", exact: true }).click();
+  await expect(page.getByText(/Contains modified Copernicus Sentinel data/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Plan image", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Plan image", pressed: false })).toBeVisible();
   await expect(residentialPlan.getByRole("status")).toHaveText("71 matching plots");
   await page.getByRole("button", { name: "Plot 1 · Block 1", exact: true }).focus();
   await page.keyboard.press("Enter");

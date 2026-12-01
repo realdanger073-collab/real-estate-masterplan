@@ -1,3 +1,5 @@
+import imagery from "@/data/doha-map-imagery.json";
+import type { PreviewImagery } from "@/components/Roadmap";
 import municipalReference from "@/data/doha-municipal-reference.json";
 import { ParcelExplorer } from "@/components/ParcelExplorer";
 import { DOHA_PROJECT } from "@/lib/parcel-plan";
@@ -7,12 +9,17 @@ import { DohaResidentialExplorer } from "@/components/DohaResidentialExplorer";
 import { DohaResidentialAudit } from "@/components/DohaResidentialAudit";
 import { getDohaPreviewEstimates } from "@/lib/doha-preview-estimates";
 
+const previewImagery = {
+  plan: { ...imagery.plan, coordinates: imagery.plan.coordinates as PreviewImagery["plan"]["coordinates"] },
+  satellite: { ...imagery.satellite, coordinates: imagery.satellite.coordinates as PreviewImagery["plan"]["coordinates"] },
+};
+
 export async function DohaPreviewPlan({ locale, initialPlot }: { locale: "ar" | "en"; initialPlot?: string }) {
   const [{ parcels, unavailable }, whatsapp, plots] = await Promise.all([getPublicPlan(DOHA_PROJECT), getSalesWhatsapp(), getDohaPreviewEstimates()]);
 
   return <section aria-label={locale === "ar" ? "المخطط الهندسي" : "Engineering plan"} className="space-y-5">
     <ParcelExplorer parcels={parcels} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()}
-      unavailable={unavailable} projectOnly={DOHA_PROJECT} locationReference={municipalReference.controlPoints} />
+      unavailable={unavailable} projectOnly={DOHA_PROJECT} locationReference={municipalReference.controlPoints} previewImagery={previewImagery} />
     {plots ? <>
       <DohaResidentialExplorer initialPlot={initialPlot} locale={locale} inventory={parcels} whatsapp={whatsapp} plots={plots} />
       <DohaResidentialAudit locale={locale} plots={plots} />
