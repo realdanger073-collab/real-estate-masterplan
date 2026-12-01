@@ -1,4 +1,4 @@
-import { getPublicPlan, getSalesWhatsapp } from "@/lib/public-plan";
+import { getPublicPlan, getSalesWhatsapp, getTransactionRates } from "@/lib/public-plan";
 import { DOHA_PROJECT } from "@/lib/parcel-plan";
 import { municipalSketch } from "@/lib/doha-municipal-sketch";
 import { PreviewRoadMap } from "@/components/PreviewRoadMap";
@@ -9,12 +9,12 @@ import pricing from "@/docs/data/doha-hills-preliminary-pricing.json";
 
 export async function DohaPreviewPlan({ locale }: { locale: "ar" | "en" }) {
   const ar = locale === "ar";
-  const [inventory, whatsapp] = await Promise.all([getPublicPlan(DOHA_PROJECT), getSalesWhatsapp()]);
+  const [inventory, whatsapp, rates] = await Promise.all([getPublicPlan(DOHA_PROJECT), getSalesWhatsapp(), getTransactionRates()]);
   const datasets = [{ code: "Doha Hills", parcels: source.flatMap((item) => readCadReview(JSON.stringify(item))) }];
   const colors = ["#CDAF73", "#B2C58F", "#8BB695", "#347359"];
   const summary = pricing.reported_summary;
   return <section aria-label={ar ? "المخطط الهندسي" : "Engineering plan"} className="space-y-5">
-    <PreviewRoadMap locale={locale} parcels={municipalSketch} inventory={inventory.parcels} whatsapp={whatsapp} />
+    <PreviewRoadMap locale={locale} parcels={municipalSketch} inventory={inventory.parcels} whatsapp={whatsapp} rates={rates} />
     <details open className="rounded-2xl border border-stone bg-white p-5">
       <summary className="cursor-pointer font-bold">{ar ? "جدول الأسعار الأولي من مصدر المشروع" : "Preliminary pricing from project records"}</summary>
       <p className="my-3 text-sm text-ink-soft">{ar ? "الأسعار قيد المراجعة. معروض هنا الرقم كما ورد في الجدول دون ربط بالحدود أو بحالات البيع." : "Rates are under review. References are shown as recorded, without linking them to boundaries or sale status."}</p>
