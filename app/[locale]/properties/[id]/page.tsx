@@ -71,6 +71,10 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
           <Link href={`/${locale}#contact`} className="mt-3 flex justify-center rounded-full bg-[#174D70] px-5 py-3 text-sm font-semibold text-white hover:bg-[#174D70]">{ar ? "استفسر عن العقار" : "Inquire about this property"}</Link>
         </aside>
       </section>
+      {parcel.project_key === "doha-hills" && <section className="mx-auto max-w-7xl space-y-8 px-5 pb-12 sm:px-8 lg:px-12">
+        <div><p className="text-xs font-bold tracking-widest text-[#A68B48]">DOHA HILLS</p><h2 className="mt-2 text-2xl font-bold text-[#042A46]">{ar?"اكتشف مشروع الدوحة هيلز":"Discover Doha Hills"}</h2><Link href={`/${locale}/masterplan`} className="mt-4 inline-block rounded-full bg-[#042A46] px-6 py-3 text-white">{ar?"استكشف المخطط التفاعلي":"Explore the interactive masterplan"}</Link></div>
+        {[{title:ar?"صور المشروع الواقعية":"Actual project photographs",files:["site-overview.webp","site-roads.webp","site-center.webp"]},{title:ar?"التصورات المستقبلية للمشروع":"Future project concepts",files:["concept-overview.webp","concept-park.webp","concept-street.webp"]}].map((group,i)=><div key={group.title}><h3 className="mb-3 text-xl font-bold text-[#042A46]">{group.title}</h3>{i===1&&<p className="mb-3 text-sm text-[#456074]">{ar?"تصورات معمارية توضيحية وليست صورًا للتنفيذ الفعلي.":"Illustrative architectural concepts, not completed construction."}</p>}<div className="grid gap-4 sm:grid-cols-3">{group.files.map((file,index)=><img key={file} src={"/doha-hills/"+file} alt={group.title+" "+(index+1)} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover"/>)}</div></div>)}
+      </section>}
       {!!similar.length && <section className="mx-auto max-w-7xl px-5 pb-10 sm:px-8 lg:px-12">
         <h2 className="mb-3 text-xl font-bold">{ar ? "قطع مشابهة" : "Similar plots"}</h2>
         <ul className="grid gap-3 sm:grid-cols-3">{similar.map((item) => <li key={item.id} className="rounded-xl border border-stone bg-white p-4">
