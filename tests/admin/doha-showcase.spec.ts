@@ -85,12 +85,15 @@ test("Doha is featured and its review geometry stays separate from published inv
   const form = page.getByRole("region", { name: "تعديل العقار" });
   await form.getByLabel("المساحة بالمتر المربع").fill("899.01");
   await form.getByLabel("السعر بالريال السعودي").fill("3150000");
+  await form.locator('select[name="status"]').selectOption("reserved");
   await form.getByRole("button", { name: "حفظ العقار" }).click();
   await expect.poll(async () => {
     const db = await (await request.get(fixture + "/__fixture/state")).json();
     const row = db.plots.find((plot: { id: string }) => plot.id === id);
-    return [row?.area_m2, row?.price, row?.is_published];
-  }).toEqual([899.01, 3150000, true]);
+    return [row?.area_m2, row?.price, row?.is_published, row?.status];
+  }).toEqual([899.01, 3150000, true, "reserved"]);
+  await page.goto("/doha?plot=1");
+  await expect(page.getByRole("dialog").getByText("محجوزة", { exact: true })).toBeVisible();
   await page.goto("/en/projects/doha-hills?plot=1");
   await expect(page.getByText("Recorded area 899.01 m²")).toBeVisible();
   await expect(page.getByText("Preliminary price 3,150,000 SAR")).toBeVisible();

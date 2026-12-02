@@ -255,6 +255,13 @@ export async function updatePlot(formData: FormData) {
   if (referenceNumber !== null) {
     revalidatePath("/ar/projects/doha-hills");
     revalidatePath("/en/projects/doha-hills");
+    revalidatePath("/doha");
+    revalidatePath("/ar/masterplan");
+    revalidatePath("/en/masterplan");
+    revalidatePath("/ar/properties/" + id);
+    revalidatePath("/en/properties/" + id);
+    revalidatePath("/ar/properties/" + id + "/sheet");
+    revalidatePath("/en/properties/" + id + "/sheet");
   }
 }
 
