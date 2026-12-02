@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { createPublicClient } from "@/lib/supabase/server";
 import { getSiteUrl } from "@/lib/site-url";
 
-const title = "افتتاح منصة عوايد العقارية — مشروع الدوحة هيلز";
+const title = "افتتاح مشروع الدوحة هيلز — عوايد العقارية";
 const description = "الجمعة 11 ديسمبر 2026 · الدوحة هيلز، شمال جدة. استكشف المشروع وسجّل اهتمامك.";
 
 export const metadata: Metadata = {

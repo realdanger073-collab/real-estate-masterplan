@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import qrcode from "qrcode-generator";
 export function InvitationEditor() {
   const [greeting, setGreeting] = useState(
-    "يسر شركة عوايد العقارية دعوتكم لحضور حفل افتتاح منصتها العقارية وإطلاق مشروع الدوحة هيلز.",
+    "يسر شركة عوايد العقارية دعوتكم لحضور حفل افتتاح مشروع الدوحة هيلز.",
   );
   const [guest, setGuest] = useState("");
   const [kind, setKind] = useState("private");

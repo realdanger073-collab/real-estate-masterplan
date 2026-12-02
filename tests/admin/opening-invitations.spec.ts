@@ -23,6 +23,8 @@ test("a personalized opening invitation is shared as a one-page PDF", async ({ p
   await page.getByLabel("وقت الافتتاح (اختياري)").fill("16:30");
   await page.getByLabel("رابط الموقع الجغرافي المعتمد (اختياري)").fill("https://example.test/doha");
   await expect(page.locator("#invitation-sheet")).toContainText("الأستاذ / أحمد محمد");
+  await expect(page.locator("#invitation-sheet")).toContainText("حفل افتتاح مشروع الدوحة هيلز");
+  await expect(page.locator("#invitation-sheet")).not.toContainText("منصتها العقارية");
   await expect(page.locator("#invitation-sheet").getByRole("img", { name: "رمز الموقع" })).toBeVisible();
   await page.getByRole("button", { name: "إصدار الدعوة PDF" }).click();
   for (const name of ["واتساب", "البريد الإلكتروني"]) {
