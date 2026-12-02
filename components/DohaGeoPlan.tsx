@@ -5,6 +5,7 @@ import type {Map as MapInstance, GeoJSONSource} from "maplibre-gl";
 import type {DohaPlot} from "@/lib/doha-residential";
 import imagery from "@/data/doha-map-imagery.json";
 import cad from "@/data/doha-cad-geometry.json";
+import labels from "@/data/doha-cad-labels.json";
 const cadPlots:Record<string,{ring:number[][];label:number[]}>=cad.plots;
 type Item={plot:DohaPlot;color:string;enabled:boolean;picked:boolean};
 const corners=imagery.plan.coordinates;
@@ -34,6 +35,9 @@ export function DohaGeoPlan({items,onSelect,ar}:{items:Item[];onSelect:(n:number
  m.addLayer({id:"doha-fill",type:"fill",source:"doha",filter:["==",["geometry-type"],"Polygon"],paint:{"fill-color":["get","color"],"fill-opacity":["get","opacity"]}});
  m.addLayer({id:"doha-line",type:"line",source:"doha",filter:["==",["geometry-type"],"Polygon"],paint:{"line-color":"#A68B48","line-width":["interpolate",["linear"],["zoom"],15,1.1,18,2.1,20,3]}});
  m.addLayer({id:"doha-label",type:"symbol",source:"doha",filter:["all",["==",["geometry-type"],"Point"],["==",["get","enabled"],true]],layout:{"text-field":["step",["zoom"],["to-string",["get","number"]],17.5,["concat",["to-string",["get","number"]],"\n",["to-string",["get","area"]]," m²"]],"text-font":["Noto Sans Regular"],"text-size":["interpolate",["linear"],["zoom"],15,9,18,12,20,16],"text-allow-overlap":false},paint:{"text-color":"#202820","text-halo-color":"#fff","text-halo-width":0.35}});
+ m.addSource("cad-annotations",{type:"geojson",data:{type:"FeatureCollection",features:[...labels.roads.map((r):GeoJSON.Feature=>({type:"Feature",properties:{kind:"road",angle:r.angle,label:ar?(r.width===6?"ممر عرض 6 متر":"شارع عرض "+r.width+" متر"):(r.width===6?"Path ":"Road ")+r.width+" m"},geometry:{type:"Point",coordinates:position(r.point)}})),...labels.dimensions.map((d):GeoJSON.Feature=>({type:"Feature",properties:{kind:"dimension",label:d.length.toFixed(2)},geometry:{type:"Point",coordinates:position(d.point)}}))]}});
+ m.addLayer({id:"cad-road-labels",type:"symbol",source:"cad-annotations",filter:["==",["get","kind"],"road"],minzoom:16.5,layout:{"text-field":["get","label"],"text-font":["Noto Sans Regular"],"text-size":["interpolate",["linear"],["zoom"],17,10,20,15],"text-rotate":["get","angle"],"text-rotation-alignment":"map","text-padding":2},paint:{"text-color":"#72592F","text-halo-color":"#FFFDF7","text-halo-width":1}});
+ m.addLayer({id:"cad-dimensions",type:"symbol",source:"cad-annotations",filter:["==",["get","kind"],"dimension"],minzoom:19.5,layout:{"text-field":["get","label"],"text-font":["Noto Sans Regular"],"text-size":10,"text-padding":2},paint:{"text-color":"#72592F","text-halo-color":"#FFFDF7","text-halo-width":0.7}});
  m.on("click","doha-fill",e=>{const p=e.features?.[0]?.properties;if(p?.enabled)latest.current.onSelect(Number(p.number));});
  m.on("mouseenter","doha-fill",()=>{m.getCanvas().style.cursor="pointer";});m.on("mouseleave","doha-fill",()=>{m.getCanvas().style.cursor="";});
  });
