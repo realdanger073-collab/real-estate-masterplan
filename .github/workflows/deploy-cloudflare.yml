@@ -64,12 +64,12 @@ jobs:
           const url = new URL("/rest/v1/plots?select=id&limit=0", origin);
           const response = await fetch(url, { headers: { apikey: key }, signal: AbortSignal.timeout(10000) });
           if (!response.ok) throw new Error(`Preview Supabase probe failed (HTTP ${response.status}).`);
-          const estimates = await fetch(new URL("/rest/v1/rpc/doha_preview_estimates", origin), {
-            method: "POST", headers: { apikey: key, "Content-Type": "application/json" },
-            body: "{}", signal: AbortSignal.timeout(10000),
+          const inventory = await fetch(new URL("/rest/v1/plots?select=id,status,price,area_m2&project_key=eq.doha-hills&is_published=eq.true&is_demo=eq.false", origin), {
+            headers: { apikey: key }, signal: AbortSignal.timeout(10000),
           });
-          if (!estimates.ok || (await estimates.json())?.length !== 71) {
-            throw new Error("The protected 71-plot estimate projection is unavailable.");
+          const rows = inventory.ok ? await inventory.json() : [];
+          if (!Array.isArray(rows) || rows.length !== 71 || rows.some(row => row.status !== "available" || !(Number(row.price) > 0) || !(Number(row.area_m2) > 0))) {
+            throw new Error("The approved 71-plot inventory is unavailable or incomplete.");
           }
           JS
 
