@@ -3,11 +3,11 @@ import { createPublicClient } from "@/lib/supabase/server";
 import { residentialPlots, type DohaPlot } from "@/lib/doha-residential";
 import { isAwaedPreview } from "@/lib/preview-site";
 
-export async function getDohaPreviewEstimates(): Promise<DohaPlot[] | null> {
+export async function getDohaPreviewEstimates(allowReferenceFallback = false): Promise<DohaPlot[] | null> {
   if (!isAwaedPreview()) return null;
   try {
     const { data, error } = await createPublicClient().rpc("doha_preview_estimates");
-    if (error || !Array.isArray(data) || data.length !== residentialPlots.length) return null;
+    if (error || !Array.isArray(data) || data.length !== residentialPlots.length) return allowReferenceFallback ? residentialPlots : null;
     const index = new Map(data.map((row) => [String(row.plot_number), row]));
     return residentialPlots.map((reference) => {
       const row = index.get(String(reference.number));
@@ -23,6 +23,6 @@ export async function getDohaPreviewEstimates(): Promise<DohaPlot[] | null> {
       };
     });
   } catch {
-    return null;
+    return allowReferenceFallback ? residentialPlots : null;
   }
 }
