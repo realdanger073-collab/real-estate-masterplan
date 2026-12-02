@@ -22,6 +22,7 @@ export default defineConfig({
       env: {
         NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:13912",
         NEXT_PUBLIC_SUPABASE_ANON_KEY: "local-admin-test-key",
+        SUPABASE_SALES_ADMIN_KEY: "local-sales-service-key",
         NEXT_PUBLIC_SITE_URL: baseURL,
         UPSTASH_REDIS_REST_URL: "",
         UPSTASH_REDIS_REST_TOKEN: "",

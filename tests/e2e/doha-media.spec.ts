@@ -20,6 +20,7 @@ test("the Arabic homepage distinguishes site photos from future concepts", async
   await page.goto("/ar");
   const photos = page.getByRole("region", { name: "لقطات جوية للموقع" });
   const concepts = page.getByRole("region", { name: "تصوّرات مستقبلية توضيحية" });
+  await expect(page.locator("section[aria-labelledby=concept-images] ~ section[aria-labelledby=site-photos]")).toHaveCount(1);
   await expect(photos.locator("figure")).toHaveCount(3);
   await expect(concepts.locator("figure")).toHaveCount(3);
   await concepts.scrollIntoViewIfNeeded();

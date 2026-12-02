@@ -10,7 +10,7 @@ const icons: Record<AdminSection, string> = {
   interest: "◉",
   pricing: "﷼",
   overview: "▦", plots: "▤", masterplan: "◇", media: "▣",
-  content: "≡", inquiries: "✉", settings: "⚙", audit: "◷",
+  content: "≡", inquiries: "✉", invitations: "✉", settings: "⚙", audit: "◷",
 };
 
 export function AdminWorkspace({ section, email, signOut, children }: {
@@ -67,7 +67,7 @@ export function AdminWorkspace({ section, email, signOut, children }: {
         </div>
         <nav id="admin-navigation" aria-label="أقسام لوحة الإدارة" className={`${mobileOpen ? "block" : "hidden"} space-y-1 px-3 pb-4 lg:block lg:flex-1 lg:overflow-y-auto`}>
           {Object.entries(adminSections).map(([id, title]) => (
-            <Link key={id} href={id === "overview" ? "/admin" : `/admin?section=${id}`}
+            <Link key={id} href={id === "overview" ? "/admin" : id === "invitations" ? "/admin/invitations" : `/admin?section=${id}`}
               onClick={() => setMobileOpen(false)} aria-current={section === id ? "page" : undefined}
               title={collapsed ? title : undefined}
               className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium ${collapsed ? "lg:justify-center" : ""} ${section === id ? "bg-brass text-ink" : "text-white/85 hover:bg-white/10"}`}>

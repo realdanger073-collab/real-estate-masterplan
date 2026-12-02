@@ -100,7 +100,6 @@ jobs:
       - name: Deploy isolated preview Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          GOOGLE_MAPS_BROWSER_KEY: ${{ secrets.PREVIEW_GOOGLE_MAPS_BROWSER_KEY }}
         run: |
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN"
@@ -116,7 +115,6 @@ jobs:
           writeFileSync(process.argv[2], JSON.stringify({
             ...Object.fromEntries(names.map((name) => [name, process.env[name]])),
             AWAED_RECOVERY_SIGNING_KEY: randomBytes(32).toString("hex"),
-            ...(process.env.GOOGLE_MAPS_BROWSER_KEY ? { GOOGLE_MAPS_BROWSER_KEY: process.env.GOOGLE_MAPS_BROWSER_KEY } : {}),
           }));
           JS
           npx wrangler deploy --config wrangler.jsonc --env preview --secrets-file "$secrets_file"

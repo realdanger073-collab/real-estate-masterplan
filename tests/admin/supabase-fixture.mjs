@@ -20,7 +20,7 @@ function reset() {
       created_at: new Date(Date.UTC(2026, 0, 1, 0, index)).toISOString(),
     })),
     profiles: [{ id: userId, role: "admin" }],
-    services: [], offers: [], project_content: [], plot_geometry_versions: [],
+    services: [], offers: [], sales_members: [], project_content: [], plot_geometry_versions: [],
     admin_audit_logs: [{ id: 1, table_name: "plots", record_id: plotId, changed_fields: { status: { old: "reserved", new: "available" } }, created_at: now }],
   };
   failingTable = null;
@@ -96,6 +96,22 @@ const server = createServer(async (request, response) => {
   const user = { id: userId, email, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: now };
   if (pathname === "/auth/v1/token") {
     return json(200, { access_token: body.email === "viewer@example.test" ? "mock-viewer" : "mock-admin", refresh_token: "test-refresh", expires_in: 3600, token_type: "bearer", user });
+  }
+  if (pathname === "/auth/v1/invite") {
+    if (request.headers.authorization !== "Bearer local-sales-service-key") return json(403, {});
+    return json(200, { ...user, id: randomUUID(), email: body.email });
+  }
+  if (pathname === "/auth/v1/verify" && method === "POST") {
+    const member = db.sales_members[0];
+    if (!member || body.type !== "invite" || body.token_hash !== "valid-fixture-invitation-token-hash") {
+      return json(400, { code: "otp_expired", message: "Invalid fixture invite" });
+    }
+    return json(200, { access_token: "mock-sales", refresh_token: "test-refresh", expires_in: 3600,
+      token_type: "bearer", user: { ...user, id: member.user_id, email: member.email } });
+  }
+  if (pathname === "/auth/v1/user" && method === "PUT") {
+    if (request.headers.authorization !== "Bearer mock-sales" || !body.password) return json(403, {});
+    return json(200, { ...user, id: db.sales_members[0].user_id, email: db.sales_members[0].email });
   }
   if (pathname === "/auth/v1/user") return json(200, user);
   if (pathname === "/auth/v1/logout") return json(200, {});

@@ -16,8 +16,8 @@ const concepts = [
 export function DohaMediaGallery({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
   const groups = [
-    { id: "site-photos", heading: ar ? "لقطات جوية للموقع" : "Aerial site photography", items: sitePhotos },
     { id: "concept-images", heading: ar ? "تصوّرات مستقبلية توضيحية" : "Illustrative future concepts", items: concepts },
+    { id: "site-photos", heading: ar ? "لقطات جوية للموقع" : "Aerial site photography", items: sitePhotos },
   ];
 
   return (
