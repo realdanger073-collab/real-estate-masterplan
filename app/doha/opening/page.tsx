@@ -2,10 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { createPublicClient } from "@/lib/supabase/server";
+import { httpsLink, isOpeningTime } from "@/lib/opening-settings";
 import { getSiteUrl } from "@/lib/site-url";
 
 const title = "افتتاح مشروع الدوحة هيلز — عوايد العقارية";
 const description = "الجمعة 11 ديسمبر 2026 · الدوحة هيلز، شمال جدة. استكشف المشروع وسجّل اهتمامك.";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -14,16 +17,6 @@ export const metadata: Metadata = {
   openGraph: { title, description, images: [new URL("/doha-hills/concept-overview.webp", getSiteUrl())] },
   twitter: { card: "summary_large_image", title, description, images: [new URL("/doha-hills/concept-overview.webp", getSiteUrl())] },
 };
-
-function httpsLink(value: unknown) {
-  if (typeof value !== "string") return undefined;
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password ? url.href : undefined;
-  } catch {
-    return undefined;
-  }
-}
 
 async function openingProfile() {
   try {
@@ -50,6 +43,7 @@ export default async function OpeningAnnouncement() {
           <Image src="/awaed-logo.webp" alt="عوايد العقارية" width={55} height={70} unoptimized className="rounded bg-white p-1" />
           <h1 className="text-3xl font-bold sm:text-5xl">{title}</h1>
           <p className="text-xl text-brass"><time dateTime="2026-12-11">الجمعة، 11 ديسمبر 2026</time></p>
+          {isOpeningTime(profile.opening_time) && <p>وقت الافتتاح <time dateTime={profile.opening_time} dir="ltr">{profile.opening_time}</time> بتوقيت جدة</p>}
           <p>الدوحة هيلز · شمال جدة</p>
           <div className="flex flex-wrap gap-5">
             <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} dir="ltr" className="underline">{phone}</a>

@@ -2,6 +2,14 @@ import { expect, test } from "@playwright/test";
 
 test("a personalized opening invitation is shared as a one-page PDF", async ({ page, request }) => {
   await request.post("http://127.0.0.1:13912/__fixture/reset");
+  const savedProfile = await request.post("http://127.0.0.1:13912/rest/v1/project_content", {
+    headers: { authorization: "Bearer mock-admin" },
+    data: { key: "site_profile", value: { opening_time: "17:45", opening_location_url: "https://example.test/opening" } },
+  });
+  expect(savedProfile.ok()).toBeTruthy();
+  await page.goto("/doha/opening");
+  await expect(page.getByText("17:45", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "موقع الافتتاح" })).toHaveAttribute("href", "https://example.test/opening");
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "canShare", { value: () => true });
     Object.defineProperty(navigator, "share", { value: async ({ files }: ShareData) => {
@@ -20,6 +28,8 @@ test("a personalized opening invitation is shared as a one-page PDF", async ({ p
   await page.goto("/admin/invitations/opening");
   await expect(page.getByLabel("نوع الدعوة")).toHaveValue("private");
   await page.getByLabel("اسم الضيف").fill("أحمد محمد");
+  await expect(page.getByLabel("وقت الافتتاح (اختياري)")).toHaveValue("17:45");
+  await expect(page.getByLabel("رابط الموقع الجغرافي المعتمد (اختياري)")).toHaveValue("https://example.test/opening");
   await page.getByLabel("وقت الافتتاح (اختياري)").fill("16:30");
   await page.getByLabel("رابط الموقع الجغرافي المعتمد (اختياري)").fill("https://example.test/doha");
   await expect(page.locator("#invitation-sheet")).toContainText("الأستاذ / أحمد محمد");

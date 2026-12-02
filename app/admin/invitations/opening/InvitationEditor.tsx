@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 
 import qrcode from "qrcode-generator";
-export function InvitationEditor() {
+export function InvitationEditor({ initialTime, initialLocation }: { initialTime: string; initialLocation: string }) {
   const [greeting, setGreeting] = useState(
     "يسر شركة عوايد العقارية دعوتكم لحضور حفل افتتاح مشروع الدوحة هيلز.",
   );
@@ -10,8 +10,8 @@ export function InvitationEditor() {
   const [kind, setKind] = useState("private");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [time, setTime] = useState("");
-  const [location, setLocation] = useState("");
+  const [time, setTime] = useState(initialTime);
+  const [location, setLocation] = useState(initialLocation);
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
@@ -293,7 +293,7 @@ export function InvitationEditor() {
           />
           <p className="text-xs">تصور مستقبلي للمشروع</p>
           <p className="my-4 text-[#F7CE1C]">الجمعة | 11 ديسمبر 2026</p>
-          {time && <p>{time}</p>}
+          {time && <p><bdi>{time}</bdi> بتوقيت جدة</p>}
           <p>شمال جدة</p>
           <p>حضوركم يشرفنا ويزيد افتتاحنا تميزًا.</p>
           <p>عوايد العقارية · Awaed Real Estate</p>
