@@ -60,7 +60,7 @@ test("admin imports approved boundaries and the road map, filters, details and s
   await expect(page.getByRole("button", { name: /قطعة 101/ })).toBeVisible();
   await expect(page.getByText("DRAFT-XX")).toHaveCount(0);
   await expect(page.getByText("D-99")).toHaveCount(0);
-  await page.getByRole("button", { name: "عرض خريطة الطرق" }).click();
+  await page.getByRole("button", { name: "عرض خريطة المشروع" }).click();
   const map = page.getByRole("region", { name: "خريطة طرق المشروع" });
   const canvas = map.locator("canvas.maplibregl-canvas");
   await expect(canvas).toBeVisible();
