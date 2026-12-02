@@ -1,0 +1,23 @@
+export const quoteRateFields = [
+  { key: "brokerage", label: "السعي", basis: "قيمة الأراضي" },
+  { key: "vat", label: "ضريبة السعي", basis: "مبلغ السعي" },
+  { key: "transfer", label: "ضريبة التصرفات العقارية", basis: "قيمة الأراضي" },
+] as const;
+
+export type QuoteRates = Record<(typeof quoteRateFields)[number]["key"], number>;
+
+export function parseQuoteRate(value: unknown) {
+  if (typeof value !== "string" || !/^\d{1,3}(?:\.\d{1,2})?$/.test(value.trim())) return null;
+  const rate = Number(value);
+  return rate <= 100 ? rate : null;
+}
+
+export function quoteTotals(prices: number[], rates: QuoteRates) {
+  const subtotal = prices.reduce((sum, price) => sum + Math.round(price * 100), 0);
+  const fee = (base: number, rate: number) => Math.round(base * Math.round(rate * 100) / 10000);
+  const brokerage = fee(subtotal, rates.brokerage);
+  const vat = fee(brokerage, rates.vat);
+  const transfer = fee(subtotal, rates.transfer);
+  return { subtotal: subtotal / 100, brokerage: brokerage / 100, vat: vat / 100,
+    transfer: transfer / 100, total: (subtotal + brokerage + vat + transfer) / 100 };
+}

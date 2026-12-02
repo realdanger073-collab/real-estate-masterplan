@@ -52,7 +52,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
       <RiwaProjects locale={locale} />
       <DohaMediaGallery locale={locale} />
-      {ar && <p className="mx-auto max-w-7xl px-5 text-sm font-semibold"><Link href="/doha/opening" className="underline underline-offset-4">إعلان افتتاح مشروع الدوحة هيلز — 15–17 ديسمبر 2026</Link></p>}
+      {ar && <p className="mx-auto max-w-7xl px-5 text-sm font-semibold"><Link href="/doha/opening" className="underline underline-offset-4">إعلان افتتاح مشروع الدوحة هيلز — 11 ديسمبر 2026</Link></p>}
 
       <section className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">

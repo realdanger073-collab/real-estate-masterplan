@@ -1,17 +1,21 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { createCustomerRequest } from "@/app/actions/customer-requests";
 import { partnershipTypes, type DemandProject } from "@/lib/lead-options";
 import type { Locale } from "@/lib/i18n";
 
 const input = "mt-1 block w-full rounded border border-ink/25 bg-white px-3 py-2 text-ink";
 
-export function CustomerRequestForm({ locale, project }: { locale: Locale; project?: DemandProject }) {
+export function CustomerRequestForm({ locale, project, plotId }: { locale: Locale; project?: DemandProject; plotId?: string }) {
   const [result, action, pending] = useActionState(createCustomerRequest, "idle");
   const ar = locale === "ar";
+  const [submissionId, setSubmissionId] = useState("");
+  useEffect(() => setSubmissionId((id) => id || crypto.randomUUID()), []);
   return (
     <form action={action} className="mt-5 grid gap-4 sm:grid-cols-2">
+      <input type="hidden" name="submission_id" value={submissionId} />
+      {plotId && <input type="hidden" name="plot_id" value={plotId} />}
       <input type="hidden" name="category" value={project ? "interest" : "partnership"} />
       {project && <input type="hidden" name="project" value={project} />}
       <div className="sr-only" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
@@ -25,7 +29,7 @@ export function CustomerRequestForm({ locale, project }: { locale: Locale; proje
       </>}
       <label className="sm:col-span-2">{ar ? "ملاحظات إضافية" : "Additional notes"}<textarea name="notes" maxLength={1000} rows={3} className={input} /></label>
       <p className="text-sm sm:col-span-2">{ar ? "نستخدم بياناتك للتواصل بخصوص هذا الطلب." : "We use your details to follow up on this request."}</p>
-      <button disabled={pending} className="rounded bg-brass px-5 py-2 font-semibold text-ink disabled:opacity-50">
+      <button disabled={pending || !submissionId || result === "success"} className="rounded bg-brass px-5 py-2 font-semibold text-ink disabled:opacity-50">
         {pending ? (ar ? "جارٍ الإرسال…" : "Sending…") : project ? (ar ? "تسجيل رغبة الشراء" : "Register purchase interest") : (ar ? "إرسال طلب الشراكة" : "Submit partnership request")}
       </button>
       {result !== "idle" && <p role={result === "success" ? "status" : "alert"} className="sm:col-span-2">{result === "success" ? (ar ? "تم تسجيل طلبك." : "Your request was received.") : (ar ? "تعذر تسجيل الطلب. تحقق من الحقول وحاول مجددًا." : "We could not submit your request. Check the fields and try again.")}</p>}

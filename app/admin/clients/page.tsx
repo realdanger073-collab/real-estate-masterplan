@@ -5,10 +5,13 @@ import { requireAdmin } from "@/lib/supabase/admin";
 import { getPublicPlan } from "@/lib/public-plan";
 import { demandProjects, type DemandProject } from "@/lib/lead-options";
 import { clientStages, matchesCustomer, type Customer } from "@/lib/customer-records";
+import { riyadhDate } from "../OperationsOverview";
 import { signOut } from "../actions";
 import { saveCustomer } from "../customer-record-actions";
 
-function CustomerForm({ entry }: { entry?: { key: string; version: string; value: Customer } }) {
+type Staff = { user_id: string; name: string; active: boolean };
+
+function CustomerForm({ entry, staff }: { entry?: { key: string; version: string; value: Customer }; staff: Staff[] }) {
   const value = entry?.value;
   return (
     <form action={saveCustomer} className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -26,7 +29,11 @@ function CustomerForm({ entry }: { entry?: { key: string; version: string; value
       <label>الحالة<select name="stage" defaultValue={value?.stage ?? "potential"} className={recordInput}>
         {Object.entries(clientStages).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
       </select></label>
-      <RecordField label="الموظف المسؤول" name="assignedTo" maxLength={160} defaultValue={value?.assignedTo} />
+      <label>الموظف المسؤول<select name="assignedTo" defaultValue={staff.some((member) => member.user_id === value?.assignedTo) ? value?.assignedTo : ""} className={recordInput}>
+        <option value="">غير معيّن</option>
+        {staff.filter((member) => member.active || member.user_id === value?.assignedTo).map((member) =>
+          <option key={member.user_id} value={member.user_id} disabled={!member.active}>{member.name}</option>)}
+      </select></label>
       <RecordField label="موعد المتابعة" name="followup" type="date" defaultValue={value?.followup} />
       <label className="self-end p-2"><input type="checkbox" name="vip" defaultChecked={value?.vip} /> عميل مميز</label>
       <RecordNote label="المواصفات المطلوبة" name="requirements" value={value?.requirements} />
@@ -40,13 +47,15 @@ function CustomerForm({ entry }: { entry?: { key: string; version: string; value
 export default async function ClientsPage({ searchParams }: { searchParams: Promise<{ filter?: string; q?: string; result?: string }> }) {
   const { user, supabase } = await requireAdmin();
   const { filter, q, result } = await searchParams;
-  const [{ data, error }, { parcels }] = await Promise.all([
+  const [{ data, error }, { parcels }, { data: staff, error: staffError }] = await Promise.all([
     supabase.from("project_content").select("key,value,updated_at").like("key", "crm:%").order("updated_at", { ascending: false }).limit(200),
     getPublicPlan(),
+    supabase.from("sales_members").select("user_id,name,active").order("name"),
   ]);
   const search = q?.slice(0, 120).toLocaleLowerCase().trim();
+  const today = riyadhDate();
   const records = (data ?? []).map(({ key, updated_at, value }) => ({ key, version: updated_at, value: value as Customer }))
-    .filter(({ value }) => (filter === "vip" ? value.vip : !filter || value.stage === filter) &&
+    .filter(({ value }) => (filter === "vip" ? value.vip : filter === "due" ? value.followup && value.followup <= today : !filter || value.stage === filter) &&
       (!search || [value.name, value.phone, value.email].some((part) => part.toLocaleLowerCase().includes(search))));
 
   return (
@@ -54,12 +63,12 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
       <div className="space-y-4">
         {result === "saved" && <p role="status">تم حفظ العميل.</p>}
         {result === "stale" && <p role="alert">تعذر الحفظ. حدّث الصفحة وأعد المحاولة.</p>}
-        {error ? <p role="alert">تعذر تحميل العملاء.</p> : <>
-          <RecordCard title="إضافة عميل"><CustomerForm /></RecordCard>
+        {error || staffError ? <p role="alert">تعذر تحميل العملاء أو حسابات الموظفين.</p> : <>
+          <RecordCard title="إضافة عميل"><CustomerForm staff={staff ?? []} /></RecordCard>
           <form className="flex flex-wrap items-end gap-3 rounded border bg-white p-4">
             <RecordField label="البحث" name="q" maxLength={120} defaultValue={q} />
             <label>الفئة<select name="filter" defaultValue={filter ?? ""} className={recordInput}>
-              <option value="">الكل</option><option value="vip">العملاء المميزون</option>
+              <option value="">الكل</option><option value="vip">العملاء المميزون</option><option value="due">المتابعات المستحقة</option>
               {Object.entries(clientStages).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
             </select></label>
             <button className="rounded border px-4 py-2">تصفية</button>
@@ -74,7 +83,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
               <RecordCard key={entry.key} title={`${customer.name} · ${clientStages[customer.stage]}${customer.vip ? " · مميز" : ""}`}>
                 <p className="mt-3">{demandProjects[customer.project as DemandProject]?.ar} · <a className="underline" dir="ltr" href={`tel:${customer.phone}`}>{customer.phone}</a></p>
                 {matches.length > 0 && <p className="mt-2">قطع مطابقة للمشروع والميزانية والمساحة: {matches.map((plot) => `${plot.plot_number} / ${plot.block_number}`).join("، ")}</p>}
-                <CustomerForm entry={entry} />
+                <CustomerForm entry={entry} staff={staff ?? []} />
                 {customer.contacts.length > 0 && <section className="mt-6">
                   <h2 className="font-semibold">سجل التواصل</h2>
                   <ul className="mt-2 space-y-2">{[...customer.contacts].reverse().map((contact, time) =>

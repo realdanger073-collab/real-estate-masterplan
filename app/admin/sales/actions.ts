@@ -2,7 +2,8 @@
 import {getDohaPreviewEstimates} from "@/lib/doha-preview-estimates";
 import { requireSales } from "@/lib/supabase/sales-auth";
 import { salesService } from "@/lib/supabase/sales-service";
-import { getPublicPlan, getTransactionRates } from "@/lib/public-plan";
+import { getPublicPlan } from "@/lib/public-plan";
+import { parseQuoteRate, quoteTotals } from "@/lib/quote-rates";
 import { redirect } from "next/navigation";
 import { randomUUID } from "node:crypto";
 export async function createQuote(form: FormData) {
@@ -21,17 +22,16 @@ export async function createQuote(form: FormData) {
   const demoItems=demo?(estimates??[]).filter(p=>ids.includes("preview-"+p.number)&&p.priceHalalas>0).map(p=>({id:"preview-"+p.number,project:"doha-hills",plot:String(p.number),block:String(p.block),area:p.area,price:p.priceHalalas/100})):[];
   if(demo&&demoItems.length!==ids.length)throw new Error("Invalid preview selection");
   if(!demo&&(unavailable || plots.some(p=>!p||p.status!=="available"||!p.geometry||!Number.isFinite(p.area_m2)||p.area_m2<=0||p.price===null||!Number.isFinite(p.price)||p.price<=0))) throw new Error("Only available, verified and priced plots can be quoted");
-  const rates=await getTransactionRates();
-  if(rates.brokerage===null||rates.vat===null||rates.transfer===null) throw new Error("Configure transaction rates first");
+  const brokerageRate = parseQuoteRate(form.get("brokerage"));
+  const vatRate = parseQuoteRate(form.get("vat"));
+  const transferRate = parseQuoteRate(form.get("transfer"));
+  if (brokerageRate === null || vatRate === null || transferRate === null) throw new Error("Invalid quote rates");
+  const rates = { brokerage: brokerageRate, vat: vatRate, transfer: transferRate };
   const items=demo?demoItems:plots.flatMap(p=>p?[{id:p.id,project:p.project_key,plot:p.plot_number,block:p.block_number,area:p.area_m2,price:p.price!}]:[]);
-  const round=(n:number)=>Math.round(n*100)/100;
-  const subtotal=round(items.reduce((s,p)=>s+p.price,0));
-  const brokerage=round(subtotal*rates.brokerage/100);
-  const vat=round(brokerage*rates.vat/100);
-  const transfer=round(subtotal*rates.transfer/100);
+  const totals = quoteTotals(items.map(({ price }) => price), rates);
   const id=randomUUID();
   const issued=new Date();
-  const value={id,demo,customer,phone,items,rates,subtotal,brokerage,vat,transfer,total:round(subtotal+brokerage+vat+transfer),issued:issued.toISOString(),expires:new Date(issued.getTime()+days*86400000).toISOString(),employee:user.email??""};
+  const value={id,demo,customer,phone,items,rates,...totals,issued:issued.toISOString(),expires:new Date(issued.getTime()+days*86400000).toISOString(),employee:user.email??""};
   const writer=isAdmin?supabase:salesService();
   if(!isAdmin){const member=await writer.from("sales_members").select("active").eq("user_id",user.id).maybeSingle();if(member.error||!member.data?.active)throw new Error("Sales membership inactive");}
   const {error}=await writer.from("project_content").insert({key:"sales-quote:"+id,value,updated_by:user.id});

@@ -20,6 +20,7 @@ import { requireAdmin } from "@/lib/supabase/admin";
 import { bulkUpdateInquiryStatus, signOut, updateInquiryStatus } from "./actions";
 import { contentSorts, getContent, getInquiries, getMetrics, getPlots, inquirySorts, inquiryStatuses, pageSize, parameter, plotId, plotSorts, plotStatuses, tableFilters, type DashboardParams, type InquiryRow, type OfferRow, type PlotRow, type ServiceRow, type TableFilters } from "./dashboard-data";
 import { button, ContentForm, Field, GeometryForm, input, MediaForm, PlotForm, secondary } from "./management-forms";
+import { OperationsOverview } from "./OperationsOverview";
 import { SettingsForm } from "./settings-form";
 
 export const dynamic = "force-dynamic";
@@ -107,6 +108,7 @@ async function Overview({ supabase }: { supabase: Awaited<ReturnType<typeof requ
           </article>
         ))}
       </section>
+      <OperationsOverview supabase={supabase} />
     </div>
   );
 }

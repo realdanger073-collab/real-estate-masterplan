@@ -1,4 +1,5 @@
 import { AdminMutationForm, AdminSubmitButton } from "@/components/AdminActionButtons";
+import { openingSite } from "@/lib/opening-settings";
 import { updateSiteProfile } from "./actions";
 
 export function SettingsForm({ profile }: { profile: Record<string, string> }) {
@@ -19,8 +20,7 @@ export function SettingsForm({ profile }: { profile: Record<string, string> }) {
           <label className="text-sm sm:col-span-2">Address in English<input name="address_en" maxLength={240} defaultValue={profileValue("address_en")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
           <label className="text-sm">Instagram URL<input name="instagram" type="url" defaultValue={profileValue("instagram")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
           <label className="text-sm">X URL<input name="x" type="url" defaultValue={profileValue("x")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
-          <label className="text-sm">وقت افتتاح الدوحة هيلز (بتوقيت جدة)<input name="opening_time" type="time" defaultValue={profileValue("opening_time")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
-          <label className="text-sm">رابط موقع الافتتاح<input name="opening_location_url" type="url" maxLength={500} defaultValue={profileValue("opening_location_url")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
+          <label className="text-sm">رابط موقع الافتتاح<input name="opening_location_url" type="url" maxLength={500} defaultValue={openingSite(profileValue("opening_location_url"))} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
           <label className="text-sm">Snapchat URL<input name="snapchat" type="url" defaultValue={profileValue("snapchat")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
           <label className="text-sm">LinkedIn URL<input name="linkedin" type="url" defaultValue={profileValue("linkedin")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
           <div className="sm:col-span-2 border-t pt-4"><h3 className="font-bold">إعدادات تقدير تكاليف الشراء</h3><p className="text-sm">أدخل النسب المعتمدة فقط. الفراغ يعني غير محدد، والصفر يعني عدم احتساب الرسم.</p></div>

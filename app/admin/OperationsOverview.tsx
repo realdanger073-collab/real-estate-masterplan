@@ -1,0 +1,49 @@
+import Link from "next/link";
+import type { requireAdmin } from "@/lib/supabase/admin";
+
+type AdminClient = Awaited<ReturnType<typeof requireAdmin>>["supabase"];
+
+export function riyadhDate() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+
+export async function OperationsOverview({ supabase }: { supabase: AdminClient }) {
+  const today = riyadhDate();
+  const [interest, partnership, clients, vip, followups, resale, latest] = await Promise.all([
+    supabase.from("customer_requests").select("id", { count: "exact", head: true }).eq("category", "interest").is("read_at", null),
+    supabase.from("customer_requests").select("id", { count: "exact", head: true }).eq("category", "partnership").is("read_at", null),
+    supabase.from("project_content").select("key", { count: "exact", head: true }).like("key", "crm:%"),
+    supabase.from("project_content").select("key", { count: "exact", head: true }).like("key", "crm:%").eq("value->>vip", "true"),
+    supabase.from("project_content").select("key", { count: "exact", head: true }).like("key", "crm:%").gt("value->>followup", "").lte("value->>followup", today),
+    supabase.from("project_content").select("key", { count: "exact", head: true }).like("key", "resale:%"),
+    supabase.from("customer_requests").select("id,category").is("read_at", null).order("created_at", { ascending: false }).limit(6),
+  ]);
+
+  return (
+    <section aria-label="متابعة العملاء والطلبات" className="space-y-3">
+      <h2 className="text-xl font-bold">متابعة العملاء والطلبات</h2>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {([
+          ["رغبات شراء غير مقروءة", interest.count, "/admin/purchase-interest"],
+          ["طلبات شراكة غير مقروءة", partnership.count, "/admin/partnerships"],
+          ["العملاء المسجلون", clients.count, "/admin/clients"],
+          ["العملاء المميزون", vip.count, "/admin/clients?filter=vip"],
+          ["المتابعات المستحقة", followups.count, "/admin/clients?filter=due"],
+          ["طلبات إعادة البيع", resale.count, "/admin/resale"],
+        ] as const).map(([label, count, href]) => (
+          <Link key={href} href={href} className="rounded-xl border bg-white p-4">
+            <span className="block font-semibold">{label}</span>
+            <strong className="text-lg">{count === null ? "غير متاح" : count.toLocaleString("ar-SA")}</strong>
+          </Link>
+        ))}
+      </div>
+      {!!latest.data?.length && <ul className="space-y-2 rounded-xl border bg-white p-4">
+        {latest.data.map(({ id, category }, index) => <li key={id}>
+          <Link className="underline" href={`/admin/${category === "interest" ? "purchase-interest" : "partnerships"}?id=${id}`}>
+            {category === "interest" ? "فتح رغبة شراء جديدة" : "فتح طلب شراكة جديد"} ({index + 1})
+          </Link>
+        </li>)}
+      </ul>}
+    </section>
+  );
+}

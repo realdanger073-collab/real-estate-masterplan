@@ -1,0 +1,34 @@
+import { expect, test } from "@playwright/test";
+
+test("quote prices remain fixed and quoted rates apply independently", async ({ page, request }) => {
+  const fixture = "http://127.0.0.1:13912";
+  await request.post(fixture + "/__fixture/reset");
+  await request.post(fixture + "/__fixture/doha-published");
+  await page.goto("/admin/login");
+  await page.getByLabel("البريد الإلكتروني").fill("admin@example.test");
+  await page.getByLabel("كلمة المرور").fill("local-test-password");
+  await page.getByRole("button", { name: "دخول", exact: true }).click();
+  await page.waitForURL(/\/admin(?:\?|$)/);
+  await page.goto("/admin/sales");
+  await page.locator('input[value="preview-1"]').check();
+  await page.locator('input[value="preview-2"]').check();
+  await page.getByLabel("اسم العميل").fill("عميل الاختبار");
+  await page.getByLabel("رقم جوال العميل").fill("0500000000");
+  await page.locator('input[name="brokerage"]').fill("-1");
+  expect(await page.locator('input[name="brokerage"]').evaluate((node: HTMLInputElement) => node.validity.rangeUnderflow)).toBe(true);
+  await page.locator('input[name="brokerage"]').fill("2.50");
+  await page.locator('input[name="vat"]').fill("15");
+  await page.locator('input[name="transfer"]').fill("0");
+  await expect(page.getByText("الإجمالي", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "إصدار العرض" }).click();
+  await expect(page).toHaveURL(/\/admin\/sales\/[a-f0-9-]{36}$/);
+  await expect(page.getByText(/ضريبة السعي \(15% من مبلغ السعي\)/)).toBeVisible();
+  const { project_content, plots } = await (await request.get(fixture + "/__fixture/state")).json();
+  const quote = project_content.find((row: {key: string}) => row.key.startsWith("sales-quote:")).value;
+  expect(quote.items).toHaveLength(2);
+  expect(quote.rates).toEqual({ brokerage: 2.5, vat: 15, transfer: 0 });
+  expect(quote.brokerage).toBe(Math.round(quote.subtotal * 2.5) / 100);
+  expect(quote.vat).toBe(Math.round(quote.brokerage * 15) / 100);
+  expect(quote.total).toBeCloseTo(quote.subtotal + quote.brokerage + quote.vat, 2);
+  expect(quote.items[0].price).toBe(plots[0].price);
+});

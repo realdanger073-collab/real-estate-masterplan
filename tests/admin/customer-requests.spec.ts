@@ -26,7 +26,8 @@ test("purchase and partnership requests stay private and retain project context"
   await page.getByLabel("كلمة المرور").fill("local-test-password");
   await page.getByRole("button", { name: "دخول", exact: true }).click();
   await page.waitForURL(/\/admin(?:\?|$)/);
-  await page.goto("/admin/purchase-interest?project=riwa-2");
+  await page.getByRole("link", { name: /فتح رغبة شراء جديدة/ }).click();
+  await expect(page).toHaveURL(/purchase-interest\?id=/);
   await expect(page.getByRole("heading", { name: "عميل الاختبار" })).toBeVisible();
   await page.goto("/admin/partnerships");
   await page.getByLabel("الحالة").selectOption("contacted");

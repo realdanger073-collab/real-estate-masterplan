@@ -21,7 +21,7 @@ export async function DohaPreviewPlan({ locale, initialPlot }: { locale: "ar" | 
   return <section aria-label={locale === "ar" ? "المخطط الهندسي" : "Engineering plan"} className="space-y-5">
 
     {plots ? <>
-      <DohaResidentialExplorer initialPlot={initialPlot} locale={locale} inventory={parcels} whatsapp={whatsapp} plots={plots} inquiryLabels={getDictionary(locale).home.inquiryForm} />
+      <DohaResidentialExplorer initialPlot={initialPlot} locale={locale} inventory={parcels} whatsapp={whatsapp} plots={plots} origin={getSiteUrl()} inquiryLabels={getDictionary(locale).home.inquiryForm} />
       <DohaResidentialAudit locale={locale} plots={plots} />
     </> : <p role="alert">{locale === "ar" ? "تعذّر تحميل تقديرات القطع. حاول مرة أخرى لاحقًا." : "Plot estimates could not be loaded. Try again later."}</p>}
     <details className="rounded-xl border p-4"><summary className="cursor-pointer font-semibold">{locale === "ar" ? "موقع المشروع على الخريطة" : "Project location map"}</summary><ParcelExplorer parcels={parcels} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} unavailable={unavailable} projectOnly={DOHA_PROJECT} locationReference={municipalReference.controlPoints} previewImagery={previewImagery} /></details>

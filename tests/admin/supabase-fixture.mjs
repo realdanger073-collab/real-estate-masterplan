@@ -32,6 +32,7 @@ function filterRows(rows, params) {
   const selected = params.get("or");
   return rows.filter(row => {
     for (const [column, value] of params) {
+      if (value === "is.null" && row[column] != null) return false;
       if (value.startsWith("eq.") && String(row[column]) !== value.slice(3)) return false;
       if (value.startsWith("like.") && value.endsWith("%") && !String(row[column]).startsWith(value.slice(5, -1))) return false;
       if (value.startsWith("neq.") && String(row[column]) === value.slice(4)) return false;
@@ -174,6 +175,7 @@ const server = createServer(async (request, response) => {
   }
   if (method === "POST") {
     if (table === "customer_requests") {
+      if (rows.some((row) => row.id === body.id)) return json(409, { code: "23505", message: "customer_requests_pkey" });
       rows.push({ id: randomUUID(), status: "new", created_at: new Date().toISOString(), ...body });
       return json(201, []);
     }

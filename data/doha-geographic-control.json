@@ -1,0 +1,14 @@
+{
+  "source": "User-supplied coordinates from the municipal explorer, 2026-12-01",
+  "sourceUrl": "https://umaps.momah.gov.sa/",
+  "plan": "722 ج / س",
+  "pointType": "unknown",
+  "coordinateOrder": "longitude, latitude",
+  "points": [
+    { "plot": 1, "wgs84": [39.13758, 21.83756] },
+    { "plot": 25, "wgs84": [39.13437, 21.83373] },
+    { "plot": 32, "wgs84": [39.13755, 21.83643] },
+    { "plot": 55, "wgs84": [39.13807, 21.83561] },
+    { "plot": 71, "wgs84": [39.13504, 21.83405] }
+  ]
+}

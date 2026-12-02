@@ -46,12 +46,18 @@ export async function saveCustomer(form: FormData) {
   const note = field(form, "contactNote", 1000);
   const prior = id ? await supabase.from("project_content").select("value,updated_at").eq("key", key).single() : null;
   if (prior && (prior.error || !prior.data || prior.data.updated_at !== form.get("version"))) redirect("/admin/clients?result=stale");
+  const assignedTo = field(form, "assignedTo", 36);
+  if (assignedTo && assignedTo !== prior?.data?.value.assignedTo) {
+    if (!uuidPattern.test(assignedTo)) throw new Error("Invalid sales assignee");
+    const { data, error } = await supabase.from("sales_members").select("user_id").eq("user_id", assignedTo).eq("active", true).maybeSingle();
+    if (error || !data) throw new Error("Invalid sales assignee");
+  }
   const contacts: Customer["contacts"] = prior?.data?.value.contacts ?? [];
   if (note && contacts.length >= 250) throw new Error("Contact history limit reached");
   const value: Customer = {
     name, project, stage, followup, ...contact(form), budget: amount(form, "budget"), area: amount(form, "area"),
     propertyType: field(form, "propertyType"), requirements: field(form, "requirements", 1200),
-    plots: field(form, "plots", 500), assignedTo: field(form, "assignedTo"), notes: field(form, "notes", 1200),
+    plots: field(form, "plots", 500), assignedTo, notes: field(form, "notes", 1200),
     vip: form.get("vip") === "on", contacts: note ? [...contacts, { note, date: new Date().toISOString() }] : contacts,
   };
   const write = { value, updated_by: user.id };
