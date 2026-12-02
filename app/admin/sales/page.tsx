@@ -9,7 +9,7 @@ export const metadata={title:"عروض أسعار عوايد",robots:{index:fals
 export default async function Sales(){
  const {supabase,isAdmin}=await requireSales();
  const [{parcels},{data,error}]=await Promise.all([getPublicPlan(),supabase.from("project_content").select("key,updated_at").like("key","sales-quote:%").order("updated_at",{ascending:false}).limit(100)]);
- const estimates=await getDohaPreviewEstimates();
+ const estimates=await getDohaPreviewEstimates(true);
  const plots=parcels.filter(p=>p.status==="available"&&p.geometry&&p.price!==null&&p.price>0&&p.area_m2>0);
  const demo=(estimates??[]).filter(p=>p.priceHalalas>0).map(p=>({id:"preview-"+p.number,project_key:"doha-hills",plot_number:p.number,block_number:p.block,price:p.priceHalalas/100}));
  const choices=[...plots,...demo];
