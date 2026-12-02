@@ -131,7 +131,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
           <polygon points={row.ring.map((position) => position.join(",")).join(" ")} fill={fill}
             fillOpacity={picked ? .95 : enabled ? (referenceMode ? .13 : .92) : .16} stroke={picked ? "#042A46" : "#475569"} strokeOpacity={enabled ? .85 : .24}
             strokeWidth={picked ? 2.5 : 1} vectorEffect="non-scaling-stroke" />
-          {enabled && (!referenceMode || zoom < 2) && <text x={row.label[0]} y={row.label[1]} fontSize="28" fontWeight="700" textAnchor="middle" dominantBaseline="central" paintOrder="stroke" stroke="white" strokeWidth="4" fill="#042A46" pointerEvents="none">{row.number}</text>}
+          {enabled && (!referenceMode || zoom < 2) && <text x={row.label[0]} y={row.label[1]} fontSize="28" fontWeight="700" textAnchor="middle" dominantBaseline="central" paintOrder="stroke" stroke="#173B30" strokeWidth="3" fill="#FFFFFF" pointerEvents="none">{row.number}</text>}
         </g>;
       })}
     </svg>}

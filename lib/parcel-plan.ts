@@ -1,7 +1,7 @@
 export const DOHA_PROJECT = "doha-hills";
 export const DOHA_REFERENCE = { lat: 21.836464935573762, lng: 39.137339883581866 };
 export const parcelStatuses = {
-  available: { ar: "متاحة", en: "Available", color: "#16734A" },
+  available: { ar: "متاحة", en: "Available", color: "#398A64" },
   reserved: { ar: "محجوزة", en: "Reserved", color: "#E9B914" },
   sold: { ar: "مباعة", en: "Sold", color: "#B5363B" },
   not_offered: { ar: "غير مطروحة", en: "Not offered", color: "#657586" },
