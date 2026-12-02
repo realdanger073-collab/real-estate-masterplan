@@ -56,6 +56,7 @@ test("admin imports approved boundaries and the road map, filters, details and s
   }));
   await page.route("https://tiles.openfreemap.org/fonts/**", route => route.fulfill({ body: "" }));
   await page.goto("/ar/masterplan");
+  await page.getByText("موقع المشروع على الخريطة", { exact: true }).click();
   await expect(page.getByRole("button", { name: /قطعة 101/ })).toBeVisible();
   await expect(page.getByText("DRAFT-XX")).toHaveCount(0);
   await expect(page.getByText("D-99")).toHaveCount(0);
@@ -98,5 +99,6 @@ test("admin imports approved boundaries and the road map, filters, details and s
   await page.goto(property ?? "/");
   await expect(page.getByRole("link", { name: "تواصل مع المبيعات" })).toBeVisible();
   await page.goto("/en/masterplan");
+  await page.getByText("Project location map", { exact: true }).click();
   await expect(page.getByRole("button", { name: /Plot 101/ })).toBeVisible();
 });
