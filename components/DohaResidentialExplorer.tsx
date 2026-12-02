@@ -33,7 +33,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const [mode, setMode] = useState<"tier" | "sale" | "engineering" | "facilities">("sale");
   const container = useRef<HTMLElement>(null);
   const query = parseDohaSearch(search);
-  const published = new Map(inventory.filter((row) => row.geometry).map((row) => [row.block_number + ":" + row.plot_number, row]));
+  const published = new Map(inventory.map((row) => [row.block_number + ":" + row.plot_number, row]));
   const [demo,setDemo]=useState(false); useEffect(()=>{setDemo(window.location.hostname==="awaed-real-estate-preview.realdanger073.workers.dev"&&new URLSearchParams(window.location.search).get("demo")==="1");},[]);
   const listing = (row: { block: number; number: number }) => published.get(row.block + ":" + row.number);
   const statusFor=(row:{block:number;number:number})=>demo?(["available","available","reserved","sold","not_offered"] as const)[row.number%5]:(listing(row)?.status??"not_offered");
