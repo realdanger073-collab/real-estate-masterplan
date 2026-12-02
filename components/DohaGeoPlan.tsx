@@ -41,8 +41,8 @@ export function DohaGeoPlan({items,onSelect,ar}:{items:Item[];onSelect:(n:number
  const [failed,setFailed]=useState(false); const [satellite,setSatellite]=useState(false);
  useEffect(()=>{
  let disposed=false;
- import("maplibre-gl").then(({Map,NavigationControl})=>{
- if(disposed||!host.current)return;
+ import("maplibre-gl").then(async ({Map,NavigationControl,setRTLTextPlugin,getRTLTextPluginStatus})=>{
+ if(getRTLTextPluginStatus()==="unavailable") await setRTLTextPlugin("/vendor/mapbox-gl-rtl-text.js",false); if(disposed||!host.current)return;
  const m=new Map({container:host.current,style:"https://tiles.openfreemap.org/styles/liberty",bounds:[[corners[3][0],corners[3][1]],[corners[1][0],corners[1][1]]],fitBoundsOptions:{padding:12},dragRotate:false,cooperativeGestures:false});
  map.current=m;m.touchZoomRotate.disableRotation();m.addControl(new NavigationControl({showCompass:false}));
  m.on("load",()=>{ for(const layer of m.getStyle().layers){if(layer.type==="background")m.setPaintProperty(layer.id,"background-color","#F7F3E9"); if(layer.type==="line"&&/road|street|highway/i.test(layer.id)&&!/rail|bridge|tunnel/i.test(layer.id)){m.setPaintProperty(layer.id,"line-color",/casing|outline/i.test(layer.id)?"#B49B62":"#FFFFFF");} }
