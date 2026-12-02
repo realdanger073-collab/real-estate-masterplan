@@ -8,8 +8,10 @@ test("a personalized opening invitation is shared as a one-page PDF", async ({ p
   });
   expect(savedProfile.ok()).toBeTruthy();
   await page.goto("/doha/opening");
-  await expect(page.getByText("17:45", { exact: true })).toBeVisible();
+  await expect(page.getByText("يوميًا من 5 مساءً إلى 9 مساءً بتوقيت جدة", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "موقع الافتتاح" })).toHaveAttribute("href", "https://example.test/opening");
+  await expect(page.getByRole("link", { name: /سناب شات/ })).toHaveAttribute("href", "https://www.snapchat.com/add/fahd-amer01");
+  await expect(page.getByText("الثلاثاء إلى الخميس، 15–17 ديسمبر 2026")).toBeVisible();
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "canShare", { value: () => true });
     Object.defineProperty(navigator, "share", { value: async ({ files }: ShareData) => {

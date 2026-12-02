@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 
+import { dohaOpening, openingHours } from "@/lib/opening-settings";
 import qrcode from "qrcode-generator";
 export function InvitationEditor({ initialTime, initialLocation }: { initialTime: string; initialLocation: string }) {
   const [greeting, setGreeting] = useState(
@@ -292,8 +293,8 @@ export function InvitationEditor({ initialTime, initialLocation }: { initialTime
             className="w-full rounded"
           />
           <p className="text-xs">تصور مستقبلي للمشروع</p>
-          <p className="my-4 text-[#F7CE1C]">الجمعة | 11 ديسمبر 2026</p>
-          {time && <p><bdi>{time}</bdi> بتوقيت جدة</p>}
+          <p className="my-4 text-[#F7CE1C]">{dohaOpening.dateLabel}</p>
+          <p>{openingHours(time)}</p>
           <p>شمال جدة</p>
           <p>حضوركم يشرفنا ويزيد افتتاحنا تميزًا.</p>
           <p>عوايد العقارية · Awaed Real Estate</p>

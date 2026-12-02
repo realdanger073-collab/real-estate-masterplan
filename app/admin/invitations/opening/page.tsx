@@ -1,5 +1,5 @@
 import { AdminWorkspace } from "@/components/AdminWorkspace";
-import { httpsLink, isOpeningTime } from "@/lib/opening-settings";
+import { dohaOpening, httpsLink, isOpeningTime } from "@/lib/opening-settings";
 import { requireAdmin } from "@/lib/supabase/admin";
 import { signOut } from "../../actions";
 import { InvitationEditor } from "./InvitationEditor";
@@ -12,7 +12,7 @@ export default async function OpeningInvitations() {
   const time = data?.value?.opening_time;
   return (
     <AdminWorkspace section="openingInvitations" email={user.email} signOut={signOut}>
-      <InvitationEditor initialTime={isOpeningTime(time) ? time : ""} initialLocation={httpsLink(data?.value?.opening_location_url) ?? ""} />
+      <InvitationEditor initialTime={isOpeningTime(time) ? time : dohaOpening.startsAt} initialLocation={httpsLink(data?.value?.opening_location_url) ?? ""} />
     </AdminWorkspace>
   );
 }
