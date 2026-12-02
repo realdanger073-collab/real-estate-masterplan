@@ -88,6 +88,12 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
         run: npm run test:e2e
 
+      - name: Test administration and property workflows
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ""
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
+        run: npm run test:e2e:admin
+
       - name: Build Cloudflare Worker
         run: npm run build:cloudflare
 
