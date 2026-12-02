@@ -6,11 +6,11 @@ for (const locale of ["ar", "en"]) {
     const contact = page.locator("#contact");
     await expect(contact).toBeVisible();
 
-    const name = page.getByRole("textbox", { name: locale === "ar" ? /الاسم/ : /name/i });
-    const email = page.getByRole("textbox", { name: locale === "ar" ? /البريد الإلكتروني/ : /email/i });
-    const phone = page.getByRole("textbox", { name: locale === "ar" ? /الجوال/ : /phone/i });
-    const message = page.getByRole("textbox", { name: locale === "ar" ? /نص الاستفسار/ : /message/i });
-    const submit = page.getByRole("button", { name: locale === "ar" ? /إرسال/ : /send/i });
+    const name = contact.getByRole("textbox", { name: locale === "ar" ? /الاسم/ : /name/i });
+    const email = contact.getByRole("textbox", { name: locale === "ar" ? /البريد الإلكتروني/ : /email/i });
+    const phone = contact.getByRole("textbox", { name: locale === "ar" ? /الجوال/ : /phone/i });
+    const message = contact.getByRole("textbox", { name: locale === "ar" ? /نص الاستفسار/ : /message/i });
+    const submit = contact.getByRole("button", { name: locale === "ar" ? /إرسال/ : /send/i });
     const skipLink = page.getByRole("link", { name: locale === "ar" ? /تجاوز إلى المحتوى/ : /skip to content/i });
 
     // Start at the document beginning and reach the form using keyboard input only.
