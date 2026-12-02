@@ -6,7 +6,7 @@ import { isAwaedPreview } from "@/lib/preview-site";
 export async function getDohaPreviewEstimates(allowReferenceFallback = false): Promise<DohaPlot[] | null> {
   if (!isAwaedPreview()) return null;
   try {
-    const { data, error } = await createPublicClient().rpc("doha_preview_estimates");
+    const { data, error } = await createPublicClient().from("plots").select("plot_number,block_number,area_m2,price").eq("project_key", "doha-hills").eq("is_published", true).eq("is_demo", false);
     if (error || !Array.isArray(data) || data.length !== residentialPlots.length) return allowReferenceFallback ? residentialPlots : null;
     const index = new Map(data.map((row) => [String(row.plot_number), row]));
     return residentialPlots.map((reference) => {
