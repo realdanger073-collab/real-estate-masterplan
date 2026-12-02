@@ -25,17 +25,17 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const [inquiry, setInquiry] = useState<number | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(Boolean(initialPlot));
   const details = useRef<HTMLDialogElement>(null);
-  const [geo,setGeo] = useState(true);
+  const [statusFilter,setStatusFilter]=useState("all"); const [geo,setGeo] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const ignoreClick = useRef(false);
-  const [mode, setMode] = useState<"tier" | "sale" | "engineering" | "facilities">("tier");
+  const [mode, setMode] = useState<"tier" | "sale" | "engineering" | "facilities">("sale");
   const container = useRef<HTMLElement>(null);
   const query = parseDohaSearch(search);
   const published = new Map(inventory.filter((row) => row.geometry).map((row) => [row.block_number + ":" + row.plot_number, row]));
   const listing = (row: { block: number; number: number }) => published.get(row.block + ":" + row.number);
-  const shown = query.unsupported ? [] : plots.filter((row) => {
+  const shown = query.unsupported ? [] : plots.filter((row) => { if(statusFilter!=="all" && (listing(row)?.status??"not_offered")!==statusFilter)return false;
     if (!((query.plot === undefined || row.number === query.plot)
       && (query.block === undefined || row.block === query.block)
       && (query.budget === undefined || row.priceHalalas <= Math.round(query.budget * 100))
@@ -84,12 +84,12 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   }
   function reset() { setZoom(1); setOffset({ x: 0, y: 0 }); }
 
-  return <section aria-label={t("المخطط السكني", "Residential plan")} ref={container} className="space-y-4 rounded-2xl border border-stone bg-white p-4">
-    <p className="rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950">{t("حدود مرسومة من الصورة المرجعية بإحداثياتها الأصلية. العرض تجريبي وغير معتمد مساحيًا. الألوان للفئات السعرية الأولية. الطرق والمرافق مرسومة توضيحيًا.", "Boundaries traced in the reference image coordinates. This preview is not a survey. Colors indicate preliminary pricing tiers. Roads and amenities are schematic.")}</p>
-    {mode === "sale" && <div className="flex flex-wrap gap-3 text-sm">{Object.entries(parcelStatuses).map(([key,value])=><span key={key} className="flex items-center gap-1"><i className="size-3 rounded" style={{ backgroundColor:key==="reserved"?"#C45C17":value.color }} />{key==="not_offered" ? t("غير مطروحة أو غير معتمدة", "Not offered or unverified") : value[locale]}</span>)}</div>}
+  return <section aria-label={t("المخطط السكني", "Residential plan")} ref={container} className={geo?"relative space-y-2 bg-white":"space-y-4 rounded-2xl border border-stone bg-white p-4"}>
+    <p className={`${geo?"hidden":""} rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950`}>{t("حدود مرسومة من الصورة المرجعية بإحداثياتها الأصلية. العرض تجريبي وغير معتمد مساحيًا. الألوان للفئات السعرية الأولية. الطرق والمرافق مرسومة توضيحيًا.", "Boundaries traced in the reference image coordinates. This preview is not a survey. Colors indicate preliminary pricing tiers. Roads and amenities are schematic.")}</p>
+    {!geo && mode === "sale" && <div className="flex flex-wrap gap-3 text-sm">{Object.entries(parcelStatuses).map(([key,value])=><span key={key} className="flex items-center gap-1"><i className="size-3 rounded" style={{ backgroundColor:key==="reserved"?"#C45C17":value.color }} />{key==="not_offered" ? t("غير مطروحة أو غير معتمدة", "Not offered or unverified") : value[locale]}</span>)}</div>}
     {mode === "facilities" && <p className="text-sm">{t("يُعرض توزيع المرافق من الصورة المرجعية. أنواع المرافق وعروض الطرق لم تُوثق رسميًا.", "Facility areas follow the reference picture. Facility types and road widths have not been officially verified.")}</p>}
     {mode === "tier" && <div className="flex flex-wrap gap-3 text-sm">{tierColors.map((color, i) => <div className="flex items-center gap-1" key={color}><span className="size-4 rounded border border-slate-600" style={{ background: color }} />{t("الفئة", "Tier")} {i+1}</div>)}</div>}
-    <div className="flex flex-wrap items-center gap-2 [&_button]:rounded-lg [&_button]:bg-[#042A46] [&_button]:px-3 [&_button]:py-2 [&_button]:text-white [&_button:disabled]:opacity-50">
+    <div className={`${geo?"hidden":"flex"} flex-wrap items-center gap-2 [&_button]:rounded-lg [&_button]:bg-[#042A46] [&_button]:px-3 [&_button]:py-2 [&_button]:text-white [&_button:disabled]:opacity-50`}>
       <button type="button" disabled={zoom >= 8} onClick={() => adjustZoom(1.5)}>{t("تكبير", "Zoom in")}</button>
       <button type="button" disabled={zoom <= 1} onClick={() => adjustZoom(1 / 1.5)}>{t("تصغير", "Zoom out")}</button>
       <button type="button" onClick={reset}>{t("إعادة ضبط", "Reset view")}</button>
@@ -98,8 +98,8 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       <p role="status" className="px-2">{shown.length} {t("قطعة مطابقة", "matching plots")}</p>
     </div>
     <div>
-    <div className="mb-3 flex gap-2"><button type="button" aria-pressed={geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(true)}>{t("الخريطة الجغرافية","Geographic map")}</button><button type="button" aria-pressed={!geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(false)}>{t("المخطط المرسوم","Schematic plan")}</button></div>
-    {geo ? <DohaGeoPlan ar={ar} onSelect={select} items={plots.map(plot=>({plot,enabled:visible.has(plot.number),picked:selected.includes(plot.number),color:mode==="sale"?parcelStatuses[listing(plot)?.status??"not_offered"].color:tierColors[plot.tier-1]}))}/> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-pan-y"}`}
+    <div className="flex gap-2 bg-white/95 rounded-lg shadow"><button type="button" aria-pressed={geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(true)}>{t("الخريطة الجغرافية","Geographic map")}</button><button type="button" aria-pressed={!geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(false)}>{t("المخطط المرسوم","Schematic plan")}</button></div>
+    {geo ? <div className="relative"><DohaGeoPlan ar={ar} onSelect={select} items={plots.map(plot=>({plot,enabled:visible.has(plot.number),picked:selected.includes(plot.number),color:mode==="sale"?({available:"#F9FFF9",reserved:"#FFB32C",sold:"#F66C65",not_offered:"#E5DDC5"}[listing(plot)?.status??"not_offered"]??"#E5DDC5"):tierColors[plot.tier-1]}))}/><div className="absolute inset-x-2 bottom-10 z-10 flex flex-wrap justify-center gap-2">{["all","available","reserved","sold","not_offered"].map((key)=><button key={key} type="button" aria-pressed={statusFilter===key} className={`rounded-xl px-3 py-2 text-xs font-bold shadow ${statusFilter===key?"bg-[#042A46] text-white":"bg-white text-[#042A46]"}`} onClick={()=>{setMode("sale");setStatusFilter(key)}}>{key==="all"?t("الكل","All"):parcelStatuses[key as keyof typeof parcelStatuses][locale]}</button>)}</div></div> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-pan-y"}`}
       viewBox={[(1600 - width) / 2 + offset.x, (1558 - height) / 2 + offset.y, width, height].join(" ")}
       onPointerDown={(event) => { if (event.isPrimary && event.button === 0) { ignoreClick.current = false; drag.current = { x: event.clientX, y: event.clientY, moved: false }; } }}
       onPointerMove={(event) => {
