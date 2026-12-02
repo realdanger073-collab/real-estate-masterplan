@@ -9,6 +9,7 @@ import { parcelStatuses, type Parcel } from "@/lib/parcel-plan";
 import { ParcelFacts } from "./ParcelFacts";
 import PropertyFavorite from "./PropertyFavorite";
 import PropertyCostCalculator from "./PropertyCostCalculator";
+import { DohaGeoPlan } from "./DohaGeoPlan";
 import { DohaRoadLayout } from "./DohaRoadLayout";
 import { InquiryForm } from "./InquiryForm";
 import type { getDictionary } from "@/lib/dictionaries";
@@ -24,6 +25,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const [inquiry, setInquiry] = useState<number | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(Boolean(initialPlot));
   const details = useRef<HTMLDialogElement>(null);
+  const [geo,setGeo] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
@@ -96,7 +98,8 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       <p role="status" className="px-2">{shown.length} {t("قطعة مطابقة", "matching plots")}</p>
     </div>
     <div>
-    <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-pan-y"}`}
+    <div className="mb-3 flex gap-2"><button type="button" aria-pressed={geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(true)}>{t("الخريطة الجغرافية","Geographic map")}</button><button type="button" aria-pressed={!geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(false)}>{t("المخطط المرسوم","Schematic plan")}</button></div>
+    {geo ? <DohaGeoPlan ar={ar} onSelect={select} items={plots.map(plot=>({plot,enabled:visible.has(plot.number),picked:selected.includes(plot.number),color:mode==="sale"?parcelStatuses[listing(plot)?.status??"not_offered"].color:tierColors[plot.tier-1]}))}/> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-pan-y"}`}
       viewBox={[(1600 - width) / 2 + offset.x, (1558 - height) / 2 + offset.y, width, height].join(" ")}
       onPointerDown={(event) => { if (event.isPrimary && event.button === 0) { ignoreClick.current = false; drag.current = { x: event.clientX, y: event.clientY, moved: false }; } }}
       onPointerMove={(event) => {
@@ -129,7 +132,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
           {enabled && (!referenceMode || zoom < 2) && <text x={row.label[0]} y={row.label[1]} fontSize="28" fontWeight="700" textAnchor="middle" dominantBaseline="central" paintOrder="stroke" stroke="white" strokeWidth="4" fill="#042A46" pointerEvents="none">{row.number}</text>}
         </g>;
       })}
-    </svg>
+    </svg>}
     <p className="text-sm text-ink-soft">{t("اضغط على قطعة لعرض بطاقتها. كبّر المخطط واسحبه لاستكشافه. اختر حتى ثلاث قطع للمقارنة.", "Select a plot to open its card. Zoom in and drag to explore. Select up to three plots to compare.")}</p>
     </div>
     {selection.length > 0 && (

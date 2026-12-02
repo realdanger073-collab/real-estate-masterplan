@@ -17,6 +17,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.getByRole("link", { name: /Featured project.*Doha Hills/ }).click();
   const residentialPlan = page.getByRole("region", { name: "Residential plan" });
   await expect(page.getByText(/This preview is not a survey/)).toBeVisible();
+  await residentialPlan.getByRole("button", { name: "Schematic plan" }).click();
   await page.getByText("Project location map", { exact: true }).click();
   await expect(page.getByText(/points show the approximate project location/)).toBeVisible();
   await page.route("https://tiles.openfreemap.org/styles/liberty", route => route.fulfill({
