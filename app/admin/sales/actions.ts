@@ -1,4 +1,5 @@
 "use server";
+import {getDohaPreviewEstimates} from "@/lib/doha-preview-estimates";
 import { requireSales } from "@/lib/supabase/sales-auth";
 import { salesService } from "@/lib/supabase/sales-service";
 import { getPublicPlan, getTransactionRates } from "@/lib/public-plan";
@@ -14,11 +15,15 @@ export async function createQuote(form: FormData) {
   const days=Number(form.get("days"));
   if(!ids.length || ids.length>20 || !Number.isInteger(days)||days<1||days>90) throw new Error("Invalid quote selection");
   const {parcels,unavailable}=await getPublicPlan();
+  const estimates=await getDohaPreviewEstimates();
+  const demo=ids.every(id=>id.startsWith("preview-"));
   const plots=ids.map(id=>parcels.find(p=>p.id===id));
-  if(unavailable || plots.some(p=>!p||p.status!=="available"||!p.geometry||!Number.isFinite(p.area_m2)||p.area_m2<=0||p.price===null||!Number.isFinite(p.price)||p.price<=0)) throw new Error("Only available, verified and priced plots can be quoted");
+  const demoItems=demo?(estimates??[]).filter(p=>ids.includes("preview-"+p.number)&&p.priceHalalas>0).map(p=>({id:"preview-"+p.number,project:"doha-hills",plot:String(p.number),block:String(p.block),area:p.area,price:p.priceHalalas/100})):[];
+  if(demo&&demoItems.length!==ids.length)throw new Error("Invalid preview selection");
+  if(!demo&&(unavailable || plots.some(p=>!p||p.status!=="available"||!p.geometry||!Number.isFinite(p.area_m2)||p.area_m2<=0||p.price===null||!Number.isFinite(p.price)||p.price<=0))) throw new Error("Only available, verified and priced plots can be quoted");
   const rates=await getTransactionRates();
   if(rates.brokerage===null||rates.vat===null||rates.transfer===null) throw new Error("Configure transaction rates first");
-  const items=plots.flatMap(p=>p?[{id:p.id,project:p.project_key,plot:p.plot_number,block:p.block_number,area:p.area_m2,price:p.price!}]:[]);
+  const items=demo?demoItems:plots.flatMap(p=>p?[{id:p.id,project:p.project_key,plot:p.plot_number,block:p.block_number,area:p.area_m2,price:p.price!}]:[]);
   const round=(n:number)=>Math.round(n*100)/100;
   const subtotal=round(items.reduce((s,p)=>s+p.price,0));
   const brokerage=round(subtotal*rates.brokerage/100);
@@ -26,7 +31,7 @@ export async function createQuote(form: FormData) {
   const transfer=round(subtotal*rates.transfer/100);
   const id=randomUUID();
   const issued=new Date();
-  const value={id,customer,phone,items,rates,subtotal,brokerage,vat,transfer,total:round(subtotal+brokerage+vat+transfer),issued:issued.toISOString(),expires:new Date(issued.getTime()+days*86400000).toISOString(),employee:user.email??""};
+  const value={id,demo,customer,phone,items,rates,subtotal,brokerage,vat,transfer,total:round(subtotal+brokerage+vat+transfer),issued:issued.toISOString(),expires:new Date(issued.getTime()+days*86400000).toISOString(),employee:user.email??""};
   const writer=isAdmin?supabase:salesService();
   if(!isAdmin){const member=await writer.from("sales_members").select("active").eq("user_id",user.id).maybeSingle();if(member.error||!member.data?.active)throw new Error("Sales membership inactive");}
   const {error}=await writer.from("project_content").insert({key:"sales-quote:"+id,value,updated_by:user.id});
