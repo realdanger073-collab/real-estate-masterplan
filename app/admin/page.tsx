@@ -94,7 +94,7 @@ async function Overview({ supabase }: { supabase: Awaited<ReturnType<typeof requ
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ink p-5 text-white sm:p-7">
-        <div><h2 className="text-xl font-bold">ملخص العمليات العقارية</h2><p className="mt-1 text-sm text-white/75">مؤشرات من سجلات عوايد، مع استبعاد القطع التجريبية.</p></div>
+        <div><h2 className="text-xl font-bold">ملخص العمليات العقارية</h2><p className="mt-1 text-sm text-white/75">مؤشرات من سجلات عوايد العقارية، مع استبعاد القطع التجريبية.</p></div>
         <Link href={href("plots", undefined, { mode: "new" })} className="rounded-lg bg-brass px-4 py-2 text-sm font-bold text-ink">إضافة عقار</Link>
       </div>
       {metrics.some((metric) => metric.value === null) && <QueryError label="بعض المؤشرات" />}
@@ -206,7 +206,7 @@ async function Inquiries({ supabase, params }: { supabase: AdminClient; params: 
         <Table label="الاستفسارات والعملاء" headers={["تحديد", "العميل والتواصل", "التاريخ", "الحالة", "الرسالة والإجراء"]}>
           {rows.map((row) => <tr key={row.id}>
             <td className={cell}><input type="checkbox" form="bulk-inquiry-status" name="inquiry_ids" value={row.id} aria-label={`تحديد استفسار ${row.name}`} /></td>
-            <td className={cell}><strong>{row.name}</strong><div className="mt-2 grid gap-1"><a dir="ltr" className="break-all underline" href={"mailto:" + row.email + "?subject=" + encodeURIComponent("استفسار مخطط عوايد")}>{row.email}</a><CopyValueButton label="البريد" value={row.email} />{row.phone && <><a dir="ltr" className="underline" href={"tel:" + row.phone}>{row.phone}</a><CopyValueButton label="رقم الجوال" value={row.phone} /></>}</div></td>
+            <td className={cell}><strong>{row.name}</strong><div className="mt-2 grid gap-1"><a dir="ltr" className="break-all underline" href={"mailto:" + row.email + "?subject=" + encodeURIComponent("استفسار مخطط عوايد العقارية")}>{row.email}</a><CopyValueButton label="البريد" value={row.email} />{row.phone && <><a dir="ltr" className="underline" href={"tel:" + row.phone}>{row.phone}</a><CopyValueButton label="رقم الجوال" value={row.phone} /></>}</div></td>
             <td className={cell}><time dateTime={row.created_at}>{date.format(new Date(row.created_at))}</time></td>
             <td className={cell}><span className={statusClass + " " + inquiryBadge[row.status]}>{inquiryStatuses[row.status]}</span></td>
             <td className={cell}>

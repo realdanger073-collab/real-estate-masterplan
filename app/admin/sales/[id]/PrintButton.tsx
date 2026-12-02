@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 export function PrintButton({phone,customer}:{phone?:string;customer?:string}){
  const digits=(phone??"").replace(/\D/g,"");
  const number=/^05\d{8}$/.test(digits)?"966"+digits.slice(1):digits.startsWith("00")?digits.slice(2):digits;
- const title="عرض سعر عوايد";
+ const title="عرض سعر عوايد العقارية";
  const body=`السلام عليكم ${customer??""}، مرفق عرض السعر من شركة عوايد العقارية.`;
  const whatsapp=/^[1-9]\d{7,14}$/.test(number)?`https://wa.me/${number}?text=${encodeURIComponent(body)}`:null;
  const [file,setFile]=useState<File|null>(null);

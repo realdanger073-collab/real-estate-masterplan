@@ -5,7 +5,7 @@ import { signOut } from "../actions";
 import { getPublicPlan } from "@/lib/public-plan";
 import { createQuote } from "./actions";
 export const dynamic="force-dynamic";
-export const metadata={title:"عروض أسعار عوايد",robots:{index:false,follow:false}};
+export const metadata={title:"عروض أسعار عوايد العقارية",robots:{index:false,follow:false}};
 export default async function Sales(){
  const {supabase,isAdmin}=await requireSales();
  const [{parcels},{data,error}]=await Promise.all([getPublicPlan(),supabase.from("project_content").select("key,updated_at").like("key","sales-quote:%").order("updated_at",{ascending:false}).limit(100)]);

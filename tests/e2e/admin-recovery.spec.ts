@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("admin sign-in displays the approved logo and offers a recovery form", async ({ page }) => {
   await page.goto("/admin/login");
-  const logo = page.getByRole("img", { name: "شعار عوايد" });
+  const logo = page.getByRole("img", { name: "شعار عوايد العقارية" });
   await expect(logo).toBeVisible();
   await expect(logo).toHaveAttribute("src", "/awaed-logo.webp");
   await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

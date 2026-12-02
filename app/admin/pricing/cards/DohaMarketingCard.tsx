@@ -80,7 +80,7 @@ export function DohaMarketingCard({ origin, whatsapp, plots }: { origin: string;
       {error && <p role="alert">تعذر تنزيل البطاقة.</p>}
     </div>
     <article className="doha-print-card mx-auto max-w-3xl space-y-4 rounded-2xl border border-stone bg-white p-5">
-      <header className="flex items-center gap-4 border-b-4 border-brass pb-3"><img ref={logo} src="/awaed-logo.webp" width={55} height={70} alt="عوايد" /><h2 className="text-xl font-bold">الدوحة هيلز · القطعة {row.number} · البلوك {row.block}</h2></header>
+      <header className="flex items-center gap-4 border-b-4 border-brass pb-3"><img ref={logo} src="/awaed-logo.webp" width={55} height={70} alt="عوايد العقارية" /><h2 className="text-xl font-bold">الدوحة هيلز · القطعة {row.number} · البلوك {row.block}</h2></header>
       <img ref={reference} src="/doha-residential-reference.webp" alt="الصورة المرجعية لمخطط الدوحة هيلز" className="mx-auto max-h-80 max-w-full object-contain" />
       {facts.map((line)=><p className="font-semibold" key={line}>{line}</p>)}
       <p>أسعار أولية ومخطط غير معتمد مساحيًا. تخضع القطعة للمراجعة.</p>

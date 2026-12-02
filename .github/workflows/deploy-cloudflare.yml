@@ -68,8 +68,8 @@ jobs:
             headers: { apikey: key }, signal: AbortSignal.timeout(10000),
           });
           const rows = inventory.ok ? await inventory.json() : [];
-          if (!Array.isArray(rows) || rows.length !== 71 || rows.some(row => row.status !== "available" || !(Number(row.price) > 0) || !(Number(row.area_m2) > 0))) {
-            throw new Error("The approved 71-plot inventory is unavailable or incomplete.");
+          if (!Array.isArray(rows) || rows.length !== 71 || rows.some(row => !["available", "reserved", "sold", "not_offered"].includes(row.status) || !(Number(row.price) > 0) || !(Number(row.area_m2) > 0))) {
+            throw new Error("The approved 71-plot inventory is incomplete or invalid.");
           }
           JS
 

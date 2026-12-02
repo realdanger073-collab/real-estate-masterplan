@@ -36,7 +36,7 @@ export async function ProjectLicenses({ supabase, projects }: { supabase: Client
   const names = new Map(projects.map((project) => [project.key, project.name_ar]));
   return <details className="rounded-xl border border-stone bg-white p-3">
     <summary className="cursor-pointer font-semibold">التراخيص والتوثيق الداخلي</summary>
-    <p className="my-3">سجّل أرقام التراخيص والسندات من مستندات عوايد. تبقى السجلات داخل الإدارة لحين التحقق والاعتماد.</p>
+    <p className="my-3">سجّل أرقام التراخيص والسندات من مستندات عوايد العقارية. تبقى السجلات داخل الإدارة لحين التحقق والاعتماد.</p>
     <AdminMutationForm action={saveProjectLicense} resetOnSuccess className="grid gap-3 sm:grid-cols-2">
       <Field label="المشروع"><select name="project_key" className={input}>{projects.map((project) => <option value={project.key} key={project.key}>{project.name_ar}</option>)}</select></Field>
       <Field label="نوع الترخيص"><select name="kind" className={input}><option value="advertisement">ترخيص الإعلان</option><option value="brokerage">رخصة الوساطة</option></select></Field>

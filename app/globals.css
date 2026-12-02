@@ -113,3 +113,12 @@ body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
 @keyframes awaed-slide-reveal { from { opacity:.65; } to { opacity:1; } }
 
 @media(min-width:1024px){ .awaed-public [aria-roledescription] > div.absolute { background:linear-gradient(90deg,rgba(3,31,53,.85),rgba(3,31,53,.25) 70%,transparent); } .awaed-public[dir=rtl] [aria-roledescription] > div.absolute { background:linear-gradient(270deg,rgba(3,31,53,.85),rgba(3,31,53,.25) 70%,transparent); } }
+
+@keyframes awaed-intro-fade {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+.awaed-intro-image {
+  animation: awaed-intro-fade 700ms ease-out;
+}

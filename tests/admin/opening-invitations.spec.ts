@@ -1,0 +1,35 @@
+import { expect, test } from "@playwright/test";
+
+test("a personalized opening invitation is shared as a one-page PDF", async ({ page, request }) => {
+  await request.post("http://127.0.0.1:13912/__fixture/reset");
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "canShare", { value: () => true });
+    Object.defineProperty(navigator, "share", { value: async ({ files }: ShareData) => {
+      const file = files?.[0];
+      const content = await file?.text();
+      document.body.dataset.share = JSON.stringify({ name: file?.name, type: file?.type,
+        pdf: content?.startsWith("%PDF-"), pages: content?.match(/\/Type \/Page\b/g)?.length });
+    } });
+  });
+  await page.goto("/admin/invitations/opening");
+  await expect(page).toHaveURL(/\/admin\/login/);
+  await page.getByLabel("البريد الإلكتروني").fill("admin@example.test");
+  await page.getByLabel("كلمة المرور").fill("local-test-password");
+  await page.getByRole("button", { name: "دخول", exact: true }).click();
+  await page.waitForURL(/\/admin(?:\?|$)/);
+  await page.goto("/admin/invitations/opening");
+  await expect(page.getByLabel("نوع الدعوة")).toHaveValue("private");
+  await page.getByLabel("اسم الضيف").fill("أحمد محمد");
+  await page.getByLabel("وقت الافتتاح (اختياري)").fill("16:30");
+  await page.getByLabel("رابط الموقع الجغرافي المعتمد (اختياري)").fill("https://example.test/doha");
+  await expect(page.locator("#invitation-sheet")).toContainText("الأستاذ / أحمد محمد");
+  await expect(page.locator("#invitation-sheet").getByRole("img", { name: "رمز الموقع" })).toBeVisible();
+  await page.getByRole("button", { name: "إصدار الدعوة PDF" }).click();
+  for (const name of ["واتساب", "البريد الإلكتروني"]) {
+    await page.getByRole("button", { name, exact: true }).click({ timeout: 45000 });
+    await expect.poll(() => page.locator("body").getAttribute("data-share")).toBe(
+      JSON.stringify({ name: "دعوة خاصة - أحمد محمد.pdf", type: "application/pdf", pdf: true, pages: 1 }),
+    );
+    await page.locator("body").evaluate((body) => delete body.dataset.share);
+  }
+});

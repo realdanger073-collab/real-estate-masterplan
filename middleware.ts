@@ -52,7 +52,7 @@ export async function middleware(req: NextRequest) {
   }
 
   // Admin URLs are deliberately not locale-prefixed.
-  if (isAdminPath || hasLocale || pathname === "/invite") return response;
+  if (isAdminPath || hasLocale || pathname === "/invite" || (pathname === "/doha" || pathname.startsWith("/doha/"))) return response;
 
   const redirectUrl = req.nextUrl.clone();
   redirectUrl.pathname = "/" + defaultLocale + (pathname === "/" ? "" : pathname);

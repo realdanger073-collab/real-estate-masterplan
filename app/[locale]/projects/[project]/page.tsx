@@ -1,3 +1,4 @@
+import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import { DohaProjectIntro } from "@/components/DohaProjectIntro";
 import { cache } from "react";
 import type { Metadata } from "next";
@@ -42,7 +43,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
     <header className="bg-[#042A46] text-white">
       <div className="mx-auto grid max-w-7xl gap-5 px-5 py-10 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-14">
         <div>
-          <Link href={"/" + locale + "/projects"} className="text-sm font-semibold text-[#F7CE1C] underline">{ar ? "مشاريع عوايد" : "Awaed projects"}</Link>
+          <Link href={"/" + locale + "/projects"} className="text-sm font-semibold text-[#F7CE1C] underline">{ar ? "مشاريع عوايد العقارية" : "Awaed Real Estate projects"}</Link>
           <h1 className="mt-3 text-4xl font-bold sm:text-6xl">{name}</h1>
           {project[`location_${locale}`] && <p className="mt-4 text-lg">{project[`location_${locale}`]}</p>}
           {project[`description_${locale}`] && <p className="mt-4 whitespace-pre-line leading-8 text-white/90">{project[`description_${locale}`]}</p>}
@@ -57,6 +58,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
         </figure>}
       </div>
     </header>}
+    {key === DOHA_PROJECT && <DohaMediaGallery locale={locale} />}
     <section id="project-plan" className="mx-auto max-w-[1800px] scroll-mt-24 space-y-4 px-3 py-5 sm:px-6">
       <h2 className="text-3xl font-bold">{ar ? "المخطط التفاعلي" : "Interactive masterplan"}</h2>
       {Preview ? <Preview locale={locale} initialPlot={initialPlot} /> : <PublicPlan locale={locale} project={key} />}

@@ -28,7 +28,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   return <main id="main-content" tabIndex={-1} className="min-h-[75vh] bg-[#F5F2ED]">
     <header className="border-b border-stone bg-white">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
-        <h1 className="text-4xl font-light text-[#042A46] sm:text-6xl">{ar ? "مشاريع عوايد" : "Awaed projects"}</h1>
+        <h1 className="text-4xl font-light text-[#042A46] sm:text-6xl">{ar ? "مشاريع عوايد العقارية" : "Awaed Real Estate projects"}</h1>
       </div>
     </header>
     <div className="mx-auto max-w-7xl space-y-12 px-5 py-8 sm:px-8">

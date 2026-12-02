@@ -73,8 +73,8 @@ export function parcelSalesLink(whatsapp: unknown, parcel: Parcel, locale: "ar" 
   const ar = locale === "ar";
   const project = projectName(parcel, locale);
   const lines = ar
-    ? [`السلام عليكم، أرغب بالاستفسار عن قطعة الأرض رقم ${parcel.plot_number}، بلك ${parcel.block_number}، في مشروع ${project} التابع لشركة عوايد.`]
-    : [`Hello, I would like to inquire about plot ${parcel.plot_number}, block ${parcel.block_number}, in Awaed’s ${project} project.`];
+    ? [`السلام عليكم، أرغب بالاستفسار عن قطعة الأرض رقم ${parcel.plot_number}، بلك ${parcel.block_number}، في مشروع ${project} التابع لشركة عوايد العقارية.`]
+    : [`Hello, I would like to inquire about plot ${parcel.plot_number}, block ${parcel.block_number}, in Awaed Real Estate’s ${project} project.`];
   lines.push("");
   if (parcel.area_m2 > 0) lines.push(ar ? `المساحة: ${parcel.area_m2} م²` : `Area: ${parcel.area_m2} m²`);
   if (parcel.price !== null) lines.push(ar ? `السعر: ${parcel.price} ر.س` : `Price: SAR ${parcel.price}`);

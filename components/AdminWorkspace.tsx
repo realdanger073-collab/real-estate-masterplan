@@ -8,6 +8,7 @@ import { adminSections, type AdminSection } from "@/lib/admin-navigation";
 const icons: Record<AdminSection, string> = {
   projects: "▤",
   interest: "◉",
+  openingInvitations: "✦",
   guestInvitations: "✉",
   pricing: "﷼",
   overview: "▦", plots: "▤", masterplan: "◇", media: "▣",
@@ -58,9 +59,9 @@ export function AdminWorkspace({ section, email, signOut, children }: {
     <div className="min-h-screen bg-[#F4F7FA] lg:flex" dir="rtl">
       <aside className={`border-b border-white/10 bg-ink text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:shrink-0 lg:flex-col lg:border-b-0 ${collapsed ? "lg:w-20" : "lg:w-64"}`}>
         <div className="flex h-20 items-center justify-between gap-2 px-4">
-          <Link href="/admin" aria-label="عوايد، لوحة الإدارة" className="flex min-w-0 items-center gap-3">
+          <Link href="/admin" aria-label="عوايد العقارية، لوحة الإدارة" className="flex min-w-0 items-center gap-3">
             <Image src="/awaed-logo.webp" alt="" width={550} height={699} unoptimized className="h-11 w-auto shrink-0 rounded-md bg-white p-1" />
-            <span className={`text-lg font-bold ${collapsed ? "lg:sr-only" : ""}`}>عوايد</span>
+            <span className={`text-lg font-bold ${collapsed ? "lg:sr-only" : ""}`}>عوايد العقارية</span>
           </Link>
           <button type="button" aria-controls="admin-navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)} className="rounded-lg border border-white/30 px-3 py-2 text-sm lg:hidden">
             {mobileOpen ? "إغلاق القائمة" : "فتح القائمة"}
@@ -68,7 +69,7 @@ export function AdminWorkspace({ section, email, signOut, children }: {
         </div>
         <nav id="admin-navigation" aria-label="أقسام لوحة الإدارة" className={`${mobileOpen ? "block" : "hidden"} space-y-1 px-3 pb-4 lg:block lg:flex-1 lg:overflow-y-auto`}>
           {Object.entries(adminSections).map(([id, title]) => (
-            <Link key={id} href={id === "overview" ? "/admin" : id === "invitations" ? "/admin/invitations" : id === "guestInvitations" ? "/admin/guest-invitations" : `/admin?section=${id}`}
+            <Link key={id} href={id === "overview" ? "/admin" : id === "invitations" ? "/admin/invitations" : id === "guestInvitations" ? "/admin/guest-invitations" : id === "openingInvitations" ? "/admin/invitations/opening" : `/admin?section=${id}`}
               onClick={() => setMobileOpen(false)} aria-current={section === id ? "page" : undefined}
               title={collapsed ? title : undefined}
               className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium ${collapsed ? "lg:justify-center" : ""} ${section === id ? "bg-brass text-ink" : "text-white/85 hover:bg-white/10"}`}>

@@ -25,7 +25,7 @@ export async function generateMetadata({
   const index = getSiteUrl() !== "https://awaed-real-estate-preview.realdanger073.workers.dev";
   const canonicalPath = `/${locale}`;
   const languages = { ar: "/ar", en: "/en" };
-  const brandName = locale === "ar" ? "عوايد" : "Awaed";
+  const brandName = locale === "ar" ? "عوايد العقارية" : "Awaed Real Estate";
   return {
     metadataBase: new URL(getSiteUrl()),
     title: { default: meta.title, template: `%s | ${brandName}` },

@@ -1,38 +1,55 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
-export function BrandIntro({ name, tagline }: { name: string; tagline: string }) {
-  const [visible, setVisible] = useState(false);
-  const [mounted, setMounted] = useState(false);
+const concepts = ["concept-overview", "concept-park", "concept-street"];
+
+export function BrandIntro({ name, tagline, locale = "ar" }: {
+  name: string;
+  tagline: string;
+  locale?: "ar" | "en";
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [slide, setSlide] = useState(0);
+  const ar = locale === "ar";
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    try { if (sessionStorage.getItem('awaed-luxury-intro')) return; sessionStorage.setItem('awaed-luxury-intro', '1'); } catch { /* storage unavailable */ }
-    setMounted(true);
-    setVisible(true);
-    const fade = window.setTimeout(() => setVisible(false), 900);
-    const remove = window.setTimeout(() => setMounted(false), 1600);
+    const element = dialog.current;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      if (sessionStorage.getItem("awaed-doha-intro")) return;
+
+    } catch {
+      return;
+    }
+    const start = window.setTimeout(() => {
+      element.showModal();
+      try { sessionStorage.setItem("awaed-doha-intro", "1"); } catch { /* Storage unavailable. */ }
+    }, 0);
+    const second = window.setTimeout(() => setSlide(1), 3200);
+    const third = window.setTimeout(() => setSlide(2), 6500);
+    const end = window.setTimeout(() => element.close(), 10000);
     return () => {
-      window.clearTimeout(fade);
-      window.clearTimeout(remove);
+      window.clearTimeout(start);
+      window.clearTimeout(second);
+      window.clearTimeout(third);
+      window.clearTimeout(end);
+      element.close();
     };
   }, []);
 
-  if (!mounted) return null;
-
   return (
-    <div
-      aria-hidden="true"
-      className={`brand-intro fixed inset-0 z-[100] grid place-items-center pointer-events-none bg-white transition-opacity duration-700 ease-out ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
-    >
-      <div className={`brand-intro-mark flex flex-col items-center text-center text-[#042A46] transition-all duration-1000 ease-[cubic-bezier(.2,.75,.25,1)] ${visible ? "translate-y-0 scale-100 opacity-100" : "translate-y-5 scale-[.97] opacity-0"}`}>
-        <Image src="/awaed-logo.webp" alt="" width={550} height={699} unoptimized className="mb-5 h-[128px] w-auto object-contain" />
-        <span className="text-4xl font-bold tracking-wide sm:text-5xl">{name}</span>
-        <span className="mt-3 text-sm tracking-[.12em] text-[#042A46]/70">{tagline}</span>
-        <span className="mt-8 h-px w-16 origin-center bg-[#F7CE1C]/80" />
+    <dialog ref={dialog} aria-label={ar ? "مقدمة الدوحة هيلز" : "Doha Hills introduction"} className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-ink text-white">
+      <div className="relative isolate grid h-full content-end px-6 pb-16 sm:px-12">
+        <Image key={concepts[slide]} src={`/doha-hills/${concepts[slide]}.webp`} alt="" fill unoptimized className="awaed-intro-image -z-20 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/65 to-ink/25" />
+        <button type="button" onClick={() => dialog.current?.close()} className="absolute end-6 top-6 rounded border border-white/70 bg-ink px-5 py-3">{ar ? "تخطي المقدمة" : "Skip introduction"}</button>
+        <p className="font-semibold text-brass">{name}</p>
+        <p className="mt-2 text-5xl font-bold">{ar ? "الدوحة هيلز" : "Doha Hills"}</p>
+        <p className="mt-2">{tagline}</p>
+        <p className="mt-4 text-sm">{ar ? "تصوّرات مستقبلية توضيحية" : "Illustrative future concepts"}</p>
       </div>
-    </div>
+    </dialog>
   );
 }

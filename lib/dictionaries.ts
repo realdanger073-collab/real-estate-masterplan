@@ -6,10 +6,10 @@ import type { Locale } from "./i18n";
  */
 const en = {
   meta: {
-    title: "Awaed | Doha Hills",
-    description: "Discover Doha Hills by Awaed, explore the land masterplan and enquire about available plots.",
+    title: "Awaed Real Estate | Doha Hills",
+    description: "Discover Doha Hills by Awaed Real Estate, explore the land masterplan and enquire about available plots.",
   },
-  brand: { name: "Awaed", tagline: "Real Estate Development" },
+  brand: { name: "Awaed Real Estate", tagline: "Real Estate Development" },
   nav: { home: "Home", properties: "Properties", project: "Project", about: "About us", masterplan: "Masterplan", services: "Services", offers: "Offers", contact: "Contact", label: "Main navigation" },
   lang: { switchTo: "العربية", switchLabel: "Switch to Arabic" },
   demo: {
@@ -18,9 +18,9 @@ const en = {
   },
   status: { available: "Available", reserved: "Reserved", sold: "Sold" },
   home: {
-    heroTitle: "Discover Doha Hills by Awaed",
+    heroTitle: "Discover Doha Hills by Awaed Real Estate",
     heroText:
-      "Explore the Doha Hills land plan, review project features and contact the Awaed sales team.",
+      "Explore the Doha Hills land plan, review project features and contact the Awaed Real Estate sales team.",
     ctaPrimary: "Open the masterplan",
     ctaSecondary: "Contact the sales team",
     ctaProject: "Explore the project",
@@ -56,8 +56,8 @@ const en = {
     },
   },
   project: {
-    title: "Doha Hills | Awaed",
-    intro: "Explore Doha Hills, a land development project presented by Awaed.",
+    title: "Doha Hills | Awaed Real Estate",
+    intro: "Explore Doha Hills, a land development project presented by Awaed Real Estate.",
     aboutTitle: "About the project",
     aboutText: "The project overview will be completed with approved details about its vision, location and features.",
     factsTitle: "Key information",
@@ -96,7 +96,7 @@ const en = {
     mapLabel: "Interactive masterplan map",
   },
   footer: {
-    rights: "Awaed. All rights reserved.",
+    rights: "Awaed Real Estate. All rights reserved.",
     demoNote: "Project information is subject to confirmation by the project team.",
   },
 };
@@ -105,10 +105,10 @@ export type Dictionary = typeof en;
 
 const ar: Dictionary = {
   meta: {
-    title: "عوايد | الدوحة هيلز",
-    description: "اكتشف مشروع الدوحة هيلز من شركة عوايد، واستعرض مخطط الأراضي وتواصل للاستفسار عن القطع.",
+    title: "عوايد العقارية | الدوحة هيلز",
+    description: "اكتشف مشروع الدوحة هيلز من شركة عوايد العقارية، واستعرض مخطط الأراضي وتواصل للاستفسار عن القطع.",
   },
-  brand: { name: "عوايد", tagline: "للتطوير العقاري" },
+  brand: { name: "عوايد العقارية", tagline: "للتطوير العقاري" },
   nav: { home: "الرئيسية", properties: "العقارات", project: "المشروع", about: "من نحن", masterplan: "المخطط العام", services: "الخدمات", offers: "العروض", contact: "التواصل", label: "التنقل الرئيسي" },
   lang: { switchTo: "English", switchLabel: "التبديل إلى الإنجليزية" },
   demo: {
@@ -117,9 +117,9 @@ const ar: Dictionary = {
   },
   status: { available: "متاحة", reserved: "محجوزة", sold: "مباعة" },
   home: {
-    heroTitle: "اكتشف مشروع الدوحة هيلز من عوايد",
+    heroTitle: "اكتشف مشروع الدوحة هيلز من عوايد العقارية",
     heroText:
-      "تعرّف على مشروع الدوحة هيلز، واستعرض مخطط الأراضي والمرافق، وتواصل مع فريق عوايد للاستفسار عن القطع.",
+      "تعرّف على مشروع الدوحة هيلز، واستعرض مخطط الأراضي والمرافق، وتواصل مع فريق عوايد العقارية للاستفسار عن القطع.",
     ctaPrimary: "افتح المخطط العام",
     ctaSecondary: "تواصل مع فريق المبيعات",
     ctaProject: "تعرّف على المشروع",
@@ -154,7 +154,7 @@ const ar: Dictionary = {
     },
   },
   project: {
-    title: "الدوحة هيلز | عوايد",
+    title: "الدوحة هيلز | عوايد العقارية",
     intro: "اكتشف مشروع الدوحة هيلز، وتعرّف على المخطط ومكوناته ومعلوماته الأساسية.",
     aboutTitle: "نبذة عن المشروع",
     aboutText: "سيُستكمل تعريف المشروع بالمعلومات المعتمدة عن رؤيته وموقعه ومميزاته.",
@@ -194,7 +194,7 @@ const ar: Dictionary = {
     mapLabel: "خريطة المخطط العام التفاعلية",
   },
   footer: {
-    rights: "عوايد. جميع الحقوق محفوظة.",
+    rights: "عوايد العقارية. جميع الحقوق محفوظة.",
     demoNote: "تُعتمد معلومات المشروع النهائية من فريق المشروع.",
   },
 };

@@ -26,6 +26,7 @@ export function DohaMediaGallery({ locale }: { locale: Locale }) {
       {groups.map(({ id, heading, items }) => (
         <section key={id} aria-labelledby={id}>
           <h3 id={id} className="mb-4 text-xl font-semibold text-[#042A46]">{heading}</h3>
+          {id === "concept-images" && <p className="mb-4 text-sm text-ink-soft">{ar ? "هذه التصوّرات لأغراض توضيحية ولا تمثّل الوضع الحالي للموقع." : "These concepts are illustrative and do not depict the site today."}</p>}
           <div className="grid gap-4 sm:grid-cols-3">
             {items.map(({ file, ...caption }) => (
               <figure key={file} className="overflow-hidden rounded-xl bg-white shadow-sm">
@@ -36,6 +37,7 @@ export function DohaMediaGallery({ locale }: { locale: Locale }) {
               </figure>
             ))}
           </div>
+          {id === "site-photos" && <video src="/doha-hills/site-clip.mp4" poster="/doha-hills/site-overview.webp" controls playsInline preload="none" className="mt-5 w-full bg-ink" aria-label={ar ? "فيديو جوي للموقع" : "Aerial site video"} />}
         </section>
       ))}
     </section>
