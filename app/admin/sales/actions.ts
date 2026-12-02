@@ -15,7 +15,7 @@ export async function createQuote(form: FormData) {
   const days=Number(form.get("days"));
   if(!ids.length || ids.length>20 || !Number.isInteger(days)||days<1||days>90) throw new Error("Invalid quote selection");
   const {parcels,unavailable}=await getPublicPlan();
-  const estimates=await getDohaPreviewEstimates();
+  const estimates=await getDohaPreviewEstimates(true);
   const demo=ids.every(id=>id.startsWith("preview-"));
   const plots=ids.map(id=>parcels.find(p=>p.id===id));
   const demoItems=demo?(estimates??[]).filter(p=>ids.includes("preview-"+p.number)&&p.priceHalalas>0).map(p=>({id:"preview-"+p.number,project:"doha-hills",plot:String(p.number),block:String(p.block),area:p.area,price:p.priceHalalas/100})):[];
