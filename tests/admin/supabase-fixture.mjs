@@ -20,7 +20,7 @@ function reset() {
       created_at: new Date(Date.UTC(2026, 0, 1, 0, index)).toISOString(),
     })),
     profiles: [{ id: userId, role: "admin" }],
-    services: [], offers: [], sales_members: [], project_content: [], plot_geometry_versions: [],
+    services: [], offers: [], sales_members: [], guest_invitations: [], project_content: [], plot_geometry_versions: [],
     admin_audit_logs: [{ id: 1, table_name: "plots", record_id: plotId, changed_fields: { status: { old: "reserved", new: "available" } }, created_at: now }],
   };
   failingTable = null;
@@ -115,6 +115,11 @@ const server = createServer(async (request, response) => {
   }
   if (pathname === "/auth/v1/user") return json(200, user);
   if (pathname === "/auth/v1/logout") return json(200, {});
+  if (pathname === "/rest/v1/rpc/read_guest_invitation") {
+    const invitations = db.guest_invitations.filter(row => row.token === body.invite_token &&
+      !row.revoked_at && Date.parse(row.expires_at) > Date.now());
+    return json(200, invitations.map(({ guest_name, message, expires_at }) => ({ guest_name, message, expires_at })));
+  }
   if (pathname === "/rest/v1/rpc/doha_preview_estimates") {
     return json(200, dohaReference.map((plot) => {
       const draft = db.plots.find((row) => row.id === "da722001-0510-4000-8000-" + String(plot.number).padStart(12, "0"));
@@ -167,6 +172,11 @@ const server = createServer(async (request, response) => {
     return json(200, results, matching.length);
   }
   if (method === "POST") {
+    if (table === "guest_invitations") {
+      const row = { id: randomUUID(), token: randomUUID(), created_at: new Date().toISOString(), revoked_at: null, ...body };
+      rows.push(row);
+      return json(201, row);
+    }
     if (table === "project_content") {
       const row = { ...body, updated_at: new Date().toISOString() };
       db[table] = [...rows.filter((item) => item.key !== row.key), row];

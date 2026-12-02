@@ -8,6 +8,7 @@ export const adminSections = {
   media: "الصور والوسائط",
   content: "الخدمات والعروض",
   inquiries: "الاستفسارات والعملاء",
+  guestInvitations: "دعوات العملاء والزوار",
   invitations: "دعوات الموظفين",
   settings: "الشركة والتواصل",
   audit: "سجل التغييرات",

@@ -20,6 +20,8 @@ const routes = [
   { path: "/en/offers", expected: 200, label: "English offers" },
   { path: "/ar/about", expected: 200, label: "Arabic about" },
   { path: "/en/about", expected: 200, label: "English about" },
+  { path: "/invite", expected: 200, label: "private invitation landing page" },
+  { path: "/admin/guest-invitations", expected: 307, label: "guest redirect from invitation management" },
   { path: "/admin/login", expected: 200, label: "admin login page" },
   { path: "/admin/forgot-password", expected: 200, label: "admin password recovery request page" },
   { path: "/admin/auth/recovery", expected: 307, label: "recovery callback without a code redirects" },
