@@ -31,7 +31,7 @@ function position(p:number[]):[number,number]{
 function data(items:Item[]):GeoJSON.FeatureCollection{
  return {type:"FeatureCollection",features:items.flatMap(({plot,color,enabled,picked}):GeoJSON.Feature[]=>{
  const exact=cadPlots[String(plot.number)]; const ring=(exact?.ring??plot.ring).map(position);ring.push(ring[0]);
- const properties={number:plot.number,area:plot.area,color:picked?"#F7CE1C":color,opacity:enabled?1:.18,enabled,picked};
+ const properties={number:plot.number,area:plot.area,color,opacity:enabled?1:.18,enabled,picked};
  return [{type:"Feature",properties,geometry:{type:"Polygon",coordinates:[ring]}},{type:"Feature",properties,geometry:{type:"Point",coordinates:position(exact?.label??plot.label)}}];
  })};
 }
