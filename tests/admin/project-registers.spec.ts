@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("pricing drafts and license revisions stay in the private register", async ({ page, request }) => {
   const fixture = "http://127.0.0.1:13912";
   await request.post(fixture + "/__fixture/reset");
+  await request.post("http://127.0.0.1:13912/__fixture/doha-published");
   await request.post(fixture + "/rest/v1/project_content", { data: {
     key: "project:doha-hills", value: { name_ar: "الدوحة هيلز", name_en: "Doha Hills", published: true },
   } });

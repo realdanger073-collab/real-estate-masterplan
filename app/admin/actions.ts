@@ -214,15 +214,14 @@ export async function updatePlot(formData: FormData) {
   if (!validPrice(price)) throw new Error("Invalid price.");
   // Keep the illustrative masterplan records immutable, even if a request is forged.
   const { data: targetPlot, error: lookupError } = await supabase
-    .from("plots").select("is_demo,project_key,geometry,price").eq("id", id).maybeSingle();
+    .from("plots").select("is_demo,project_key,geometry,price,is_published").eq("id", id).maybeSingle();
   if (lookupError || !targetPlot) throw new Error("Plot not found.");
   if (targetPlot.is_demo) throw new Error("Demo plots are read-only.");
   const referenceNumber = dohaReferenceNumber(id);
   if (referenceNumber !== null) {
     const reference = residentialPlots[referenceNumber - 1];
     if (project_key !== DOHA_PROJECT || plot_number !== String(reference.number) ||
-        block_number !== String(reference.block) || status !== "not_offered" ||
-        price === null || formData.get("is_published") === "on") {
+        block_number !== String(reference.block) || price === null || (!targetPlot.is_published && (status !== "not_offered" || formData.get("is_published") === "on")) || (targetPlot.is_published && formData.get("is_published") !== "on")) {
       throw new Error("تظل هوية قطعة الدوحة هيلز ثابتة، وتبقى مسودة غير مطروحة حتى اعتمادها.");
     }
   }

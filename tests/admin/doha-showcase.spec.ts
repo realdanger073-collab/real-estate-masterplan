@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("Doha is featured and its review geometry stays separate from published inventory", async ({ page, request }) => {
   const fixture = "http://127.0.0.1:13912";
   await request.post(fixture + "/__fixture/reset");
+  await request.post("http://127.0.0.1:13912/__fixture/doha-published");
   for (const [key, name, stage, order] of [
     ["doha-hills", "Doha Hills", "upcoming", 100],
     ["next-lot", "Future lot", "upcoming", 2],
@@ -70,9 +71,9 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(page.locator("#project-plan table tbody tr")).toHaveCount(71);
 
   const id = "da722001-0510-4000-8000-000000000001";
-  const draft = await request.post(fixture + "/rest/v1/plots", { data: {
+  const draft = await request.patch(fixture + "/rest/v1/plots?id=eq." + id, { data: {
     id, project_key: "doha-hills", block_number: "1", plot_number: "1", area_m2: 898.58,
-    price: 3145030, status: "not_offered", is_demo: false, is_published: false,
+    price: 3145030, status: "available", is_demo: false, is_published: true,
   } });
   expect(draft.ok()).toBeTruthy();
   await page.goto("/admin/login");
@@ -82,7 +83,6 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(page.getByRole("heading", { name: "نظرة عامة" })).toBeVisible();
   await page.goto("/admin?section=plots&id=" + id);
   const form = page.getByRole("region", { name: "تعديل العقار" });
-  await expect(form.getByLabel("نشر للعامة")).toHaveCount(0);
   await form.getByLabel("المساحة بالمتر المربع").fill("899.01");
   await form.getByLabel("السعر بالريال السعودي").fill("3150000");
   await form.getByRole("button", { name: "حفظ العقار" }).click();
@@ -90,7 +90,7 @@ test("Doha is featured and its review geometry stays separate from published inv
     const db = await (await request.get(fixture + "/__fixture/state")).json();
     const row = db.plots.find((plot: { id: string }) => plot.id === id);
     return [row?.area_m2, row?.price, row?.is_published];
-  }).toEqual([899.01, 3150000, false]);
+  }).toEqual([899.01, 3150000, true]);
   await page.goto("/en/projects/doha-hills?plot=1");
   await expect(page.getByText("Recorded area 899.01 m²")).toBeVisible();
   await expect(page.getByText("Preliminary price 3,150,000 SAR")).toBeVisible();

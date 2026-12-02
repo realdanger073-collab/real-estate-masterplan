@@ -76,6 +76,10 @@ const server = createServer(async (request, response) => {
   if (pathname === "/__fixture/reset") { reset(); return json(200, {}); }
   if (pathname === "/__fixture/fail") { failingTable = searchParams.get("table"); return json(200, {}); }
   if (pathname === "/__fixture/state") return json(200, { ...db, files: [...storage.keys()] });
+  if (pathname === "/__fixture/doha-published") {
+    db.plots = dohaReference.map(plot => ({id: "da722001-0510-4000-8000-" + String(plot.number).padStart(12,"0"), project_key:"doha-hills", plot_number:String(plot.number), block_number:String(plot.block), area_m2:plot.area, price:Math.round(plot.area*100)*plot.rate/100, status:"available", is_published:true, is_demo:false, geometry:null, geometry_version:1, gallery_images:[], updated_at:now}));
+    return json(200, {});
+  }
   if (pathname === "/__fixture/customer") {
     for (let index = 2; index <= 4; index++) db.plots.push({ ...db.plots[0], id: randomUUID(), plot_number: String(100 + index), title: "Comparable plot " + index });
     db.plots.push({ ...db.plots[0], id: randomUUID(), plot_number: "DRAFT", is_published: false });

@@ -37,13 +37,13 @@ export function PlotForm({ plot }: { plot?: PlotRow }) {
         <Field label="رقم البلوك"><input name="block_number" readOnly={reference} maxLength={40} required className={input} defaultValue={plot?.block_number} /></Field>
         <Field label="المساحة بالمتر المربع"><input name="area_m2" type="number" min="0.01" max="1000000" step="0.01" required className={input} defaultValue={plot?.area_m2} /></Field>
         <Field label="السعر بالريال السعودي"><input name="price" type="number" min="0" max="999999999999.99" step="0.01" className={input} defaultValue={plot?.price ?? ""} /></Field>
-        <Field label="الحالة"><select name="status" className={input} defaultValue={plot?.status ?? "available"}>{Object.entries(plotStatuses).filter(([value]) => !reference || value === "not_offered").map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field>
+        <Field label="الحالة"><select name="status" className={input} defaultValue={plot?.status ?? "available"}>{Object.entries(plotStatuses).filter(([value]) => !reference || plot?.is_published || value === "not_offered").map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field>
         <Field label="عنوان العقار"><input name="title" minLength={3} maxLength={160} className={input} defaultValue={plot?.title ?? ""} /></Field>
         <Field label="الموقع الوصفي"><input name="location_label" maxLength={240} className={input} defaultValue={plot?.location_label ?? ""} /></Field>
         <Field label="رابط خرائط Google"><input name="google_maps_url" type="url" className={input} defaultValue={plot?.google_maps_url ?? ""} /></Field>
         <Field label="وصف العقار" wide><textarea name="description" maxLength={8000} rows={3} className={input} defaultValue={plot?.description ?? ""} /></Field>
         <MediaFields plot={plot} />
-        {reference ? <p className="text-sm">مسودة الدوحة هيلز. تظهر المساحة والسعر المبدئي في المعاينة فقط. النشر التجاري يتطلب اعتماد المطابقة.</p> : <label className="flex items-center gap-2 text-sm font-semibold"><ConfirmPublishCheckbox defaultChecked={plot?.is_published ?? false} /> نشر للعامة</label>}
+        {reference && plot?.is_published ? <input type="hidden" name="is_published" value="on" /> : reference ? <p className="text-sm">مسودة الدوحة هيلز. تظهر المساحة والسعر المبدئي في المعاينة فقط. النشر التجاري يتطلب اعتماد المطابقة.</p> : <label className="flex items-center gap-2 text-sm font-semibold"><ConfirmPublishCheckbox defaultChecked={plot?.is_published ?? false} /> نشر للعامة</label>}
         <AdminSubmitButton label={plot ? "حفظ العقار" : "إضافة القطعة"} className={button} />
       </AdminMutationForm>
       {plot && !reference && <AdminMutationForm action={deletePlot} className="mt-4 space-y-2 border-t border-stone pt-4">

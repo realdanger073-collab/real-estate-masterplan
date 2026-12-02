@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 
 test("private reconciliation export and branded marketing PNG", async ({ page, request }) => {
   await request.post("http://127.0.0.1:13912/__fixture/reset");
+  await request.post("http://127.0.0.1:13912/__fixture/doha-published");
   await page.goto("/admin/login");
   await page.locator("[name=email]").fill("admin@example.test");
   await page.locator("[name=password]").fill("local-test-password");
