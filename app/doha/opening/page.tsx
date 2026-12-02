@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { createPublicClient } from "@/lib/supabase/server";
 import { getSiteUrl } from "@/lib/site-url";
 
 const title = "افتتاح منصة عوايد العقارية — مشروع الدوحة هيلز";
@@ -14,7 +15,30 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [new URL("/doha-hills/concept-overview.webp", getSiteUrl())] },
 };
 
-export default function OpeningAnnouncement() {
+function httpsLink(value: unknown) {
+  if (typeof value !== "string") return undefined;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+async function openingProfile() {
+  try {
+    const { data } = await createPublicClient().from("project_content").select("value").eq("key", "site_profile").maybeSingle();
+    return data?.value ?? {};
+  } catch {
+    return {};
+  }
+}
+
+export default async function OpeningAnnouncement() {
+  const profile = await openingProfile();
+  const phone = typeof profile.phone === "string" && /^[0-9+().\-\s]{5,40}$/.test(profile.phone) ? profile.phone : "0566874411";
+  const location = httpsLink(profile.opening_location_url);
+  const snapchat = httpsLink(profile.snapchat) ?? "https://www.snapchat.com/add/test";
   return (
     <main dir="rtl" className="mx-auto max-w-5xl px-5 py-10 text-ink">
       <article className="overflow-hidden bg-ink text-white">
@@ -28,8 +52,9 @@ export default function OpeningAnnouncement() {
           <p className="text-xl text-brass"><time dateTime="2026-12-11">الجمعة، 11 ديسمبر 2026</time></p>
           <p>الدوحة هيلز · شمال جدة</p>
           <div className="flex flex-wrap gap-5">
-            <a href="tel:+966566874411" dir="ltr" className="underline">0566874411</a>
-            <a href="https://www.snapchat.com/add/test" className="underline">سناب شات <span dir="ltr">test</span></a>
+            <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} dir="ltr" className="underline">{phone}</a>
+            <a href={snapchat} className="underline">سناب شات</a>
+            {location && <a href={location} className="underline">موقع الافتتاح</a>}
             <span dir="ltr">awaedreal.sa</span>
           </div>
           <div className="flex flex-wrap gap-3">

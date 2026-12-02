@@ -20,7 +20,7 @@ function reset() {
       created_at: new Date(Date.UTC(2026, 0, 1, 0, index)).toISOString(),
     })),
     profiles: [{ id: userId, role: "admin" }],
-    services: [], offers: [], sales_members: [], guest_invitations: [], project_content: [], plot_geometry_versions: [],
+    services: [], offers: [], sales_members: [], guest_invitations: [], customer_requests: [], project_content: [], plot_geometry_versions: [],
     admin_audit_logs: [{ id: 1, table_name: "plots", record_id: plotId, changed_fields: { status: { old: "reserved", new: "available" } }, created_at: now }],
   };
   failingTable = null;
@@ -161,6 +161,7 @@ const server = createServer(async (request, response) => {
   if (!(table in db)) return json(404, {});
   if (table === failingTable) return json(500, { code: "fixture-unavailable", message: "Test outage" });
   const asAdmin = request.headers.authorization === "Bearer mock-admin";
+  if (table === "customer_requests" && (method === "POST" ? request.headers.authorization !== "Bearer local-sales-service-key" : !asAdmin)) return json(403, {});
   const rows = table === "profiles" && isViewer ? [{ ...db.profiles[0], role: "viewer" }] :
     table === "project_content" && !asAdmin && method === "GET" ? db[table].filter((row) => row.key === "site_profile" || row.value.published === true) : db[table];
   const matching = filterRows(rows, searchParams);
@@ -172,6 +173,10 @@ const server = createServer(async (request, response) => {
     return json(200, results, matching.length);
   }
   if (method === "POST") {
+    if (table === "customer_requests") {
+      rows.push({ id: randomUUID(), status: "new", created_at: new Date().toISOString(), ...body });
+      return json(201, []);
+    }
     if (table === "guest_invitations") {
       const row = { id: randomUUID(), token: randomUUID(), created_at: new Date().toISOString(), revoked_at: null, ...body };
       rows.push(row);
@@ -181,6 +186,7 @@ const server = createServer(async (request, response) => {
       const row = { ...body, updated_at: new Date().toISOString() };
       db[table] = [...rows.filter((item) => item.key !== row.key), row];
       if (request.headers.accept?.includes("vnd.pgrst.object")) return json(201, row);
+      if (request.headers.prefer?.includes("return=representation")) return json(201, [row]);
     }
     else rows.push({ id: randomUUID(), created_at: now, ...(table === "plots" ? { geometry_version: 1, updated_at: now } : {}), ...body });
     return json(201, []);

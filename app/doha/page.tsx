@@ -1,3 +1,4 @@
+import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { BrandIntro } from "@/components/BrandIntro";
@@ -69,7 +70,9 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       <section id="contact" className="bg-ink px-6 py-12 text-white">
         <div className="mx-auto max-w-2xl">
           <h2 className="text-3xl font-bold">سجّل اهتمامك بالدوحة هيلز</h2>
-          <div className="mt-6 rounded bg-white p-5 text-ink"><InquiryForm labels={dictionary.home.inquiryForm} locale="ar" /></div>
+          <CustomerRequestForm locale="ar" project={DOHA_PROJECT} />
+          <h3 className="mt-8 text-xl font-bold">استفسار عن المشروع</h3>
+          <div className="mt-3 rounded bg-white p-5 text-ink"><InquiryForm labels={dictionary.home.inquiryForm} locale="ar" /></div>
         </div>
       </section>
       <footer className="px-6 py-6 text-center font-semibold">عوايد العقارية · Awaed Real Estate</footer>

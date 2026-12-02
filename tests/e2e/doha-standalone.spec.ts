@@ -10,7 +10,7 @@ test("the standalone Doha page offers a skippable, once-per-session introduction
   await expect(page.getByRole("heading", { name: "الدوحة هيلز", exact: true })).toBeVisible();
   await expect(page.locator("section[aria-labelledby=concept-images] ~ section[aria-labelledby=site-photos]")).toHaveCount(1);
   await expect(page.locator("#project-plan")).toBeAttached();
-  await expect(page.locator("#contact form")).toBeAttached();
+  await expect(page.locator("#contact form").last()).toBeAttached();
   await page.reload();
   await expect(intro).toBeHidden();
 });

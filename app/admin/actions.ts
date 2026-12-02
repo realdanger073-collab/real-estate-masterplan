@@ -253,6 +253,7 @@ export async function updatePlot(formData: FormData) {
   if (referenceNumber !== null) {
     revalidatePath("/ar/projects/doha-hills");
     revalidatePath("/en/projects/doha-hills");
+  revalidatePath("/doha/opening");
   }
 }
 
@@ -401,6 +402,7 @@ export async function updateSiteProfile(formData: FormData) {
     address_en: text(formData, "address_en").slice(0, 240),
     instagram: text(formData, "instagram").slice(0, 500),
     x: text(formData, "x").slice(0, 500),
+    opening_location_url: text(formData, "opening_location_url").slice(0, 500),
     snapchat: text(formData, "snapchat").slice(0, 500),
     linkedin: text(formData, "linkedin").slice(0, 500),
   };
@@ -410,12 +412,12 @@ export async function updateSiteProfile(formData: FormData) {
   if (profile.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)) throw new Error("Invalid contact email.");
   if (profile.phone && !/^[0-9+().\-\s]{5,40}$/.test(profile.phone)) throw new Error("Invalid contact phone.");
   if (profile.whatsapp && !/^[0-9+]{8,20}$/.test(profile.whatsapp.replace(/[\s().-]/g, ""))) throw new Error("Invalid WhatsApp number.");
-  for (const key of ["instagram", "x", "snapchat", "linkedin"] as const) {
+  for (const key of ["instagram", "x", "snapchat", "linkedin", "opening_location_url"] as const) {
     const value = profile[key];
     if (value) {
       let url: URL;
-      try { url = new URL(value); } catch { throw new Error("Social media links must be valid HTTPS URLs."); }
-      if (url.protocol !== "https:") throw new Error("Social media links must use HTTPS.");
+      try { url = new URL(value); } catch { throw new Error("Public contact URLs must be valid HTTPS URLs."); }
+      if (url.protocol !== "https:" || url.username || url.password) throw new Error("Public contact URLs must use HTTPS.");
     }
   }
   const { error } = await supabase.from("project_content").upsert({
@@ -431,6 +433,7 @@ export async function updateSiteProfile(formData: FormData) {
   revalidatePath("/en/project");
   revalidatePath("/ar/projects/doha-hills");
   revalidatePath("/en/projects/doha-hills");
+  revalidatePath("/doha/opening");
 }
 
 export async function removePropertyImage(formData: FormData) {

@@ -22,6 +22,8 @@ const routes = [
   { path: "/en/about", expected: 200, label: "English about" },
   { path: "/doha", expected: 200, label: "standalone Doha Hills page" },
   { path: "/doha/opening", expected: 200, label: "Doha Hills opening announcement" },
+  { path: "/ar/upcoming/riwa-1", expected: 200, label: "Arabic Riwa 1 interest page" },
+  { path: "/en/upcoming/riwa-2", expected: 200, label: "English Riwa 2 interest page" },
   { path: "/invite", expected: 200, label: "private invitation landing page" },
   { path: "/admin/guest-invitations", accepts: status => status === 200 || status === 307, label: "guest redirect from invitation management" },
   { path: "/admin/login", expected: 200, label: "admin login page" },

@@ -21,7 +21,7 @@ export async function createQuote(form: FormData) {
   const demoItems=demo?(estimates??[]).filter(p=>ids.includes("preview-"+p.number)&&p.priceHalalas>0).map(p=>({id:"preview-"+p.number,project:"doha-hills",plot:String(p.number),block:String(p.block),area:p.area,price:p.priceHalalas/100})):[];
   if(demo&&demoItems.length!==ids.length)throw new Error("Invalid preview selection");
   if(!demo&&(unavailable || plots.some(p=>!p||p.status!=="available"||!p.geometry||!Number.isFinite(p.area_m2)||p.area_m2<=0||p.price===null||!Number.isFinite(p.price)||p.price<=0))) throw new Error("Only available, verified and priced plots can be quoted");
-  const rates=demo?{brokerage:2.5,vat:15,transfer:5}:await getTransactionRates();
+  const rates=await getTransactionRates();
   if(rates.brokerage===null||rates.vat===null||rates.transfer===null) throw new Error("Configure transaction rates first");
   const items=demo?demoItems:plots.flatMap(p=>p?[{id:p.id,project:p.project_key,plot:p.plot_number,block:p.block_number,area:p.area_m2,price:p.price!}]:[]);
   const round=(n:number)=>Math.round(n*100)/100;

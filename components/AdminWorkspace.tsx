@@ -8,11 +8,26 @@ import { adminSections, type AdminSection } from "@/lib/admin-navigation";
 const icons: Record<AdminSection, string> = {
   projects: "▤",
   interest: "◉",
+  purchaseInterest: "◇",
+  clients: "◎",
+  resale: "↻",
+  partnerships: "↔",
   openingInvitations: "✦",
   guestInvitations: "✉",
   pricing: "﷼",
   overview: "▦", plots: "▤", masterplan: "◇", media: "▣",
   content: "≡", inquiries: "✉", invitations: "✉", settings: "⚙", audit: "◷",
+};
+
+const sectionPaths: Partial<Record<AdminSection, string>> = {
+  overview: "/admin",
+  invitations: "/admin/invitations",
+  guestInvitations: "/admin/guest-invitations",
+  openingInvitations: "/admin/invitations/opening",
+  purchaseInterest: "/admin/purchase-interest",
+  partnerships: "/admin/partnerships",
+  clients: "/admin/clients",
+  resale: "/admin/resale",
 };
 
 export function AdminWorkspace({ section, email, signOut, children }: {
@@ -69,7 +84,7 @@ export function AdminWorkspace({ section, email, signOut, children }: {
         </div>
         <nav id="admin-navigation" aria-label="أقسام لوحة الإدارة" className={`${mobileOpen ? "block" : "hidden"} space-y-1 px-3 pb-4 lg:block lg:flex-1 lg:overflow-y-auto`}>
           {Object.entries(adminSections).map(([id, title]) => (
-            <Link key={id} href={id === "overview" ? "/admin" : id === "invitations" ? "/admin/invitations" : id === "guestInvitations" ? "/admin/guest-invitations" : id === "openingInvitations" ? "/admin/invitations/opening" : `/admin?section=${id}`}
+            <Link key={id} href={sectionPaths[id as AdminSection] ?? `/admin?section=${id}`}
               onClick={() => setMobileOpen(false)} aria-current={section === id ? "page" : undefined}
               title={collapsed ? title : undefined}
               className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium ${collapsed ? "lg:justify-center" : ""} ${section === id ? "bg-brass text-ink" : "text-white/85 hover:bg-white/10"}`}>

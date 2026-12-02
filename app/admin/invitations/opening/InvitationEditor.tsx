@@ -23,7 +23,7 @@ export function InvitationEditor() {
   let qr = "";
   try {
     const url = new URL(location);
-    if (url.protocol === "https:") {
+    if (url.protocol === "https:" && !url.username && !url.password) {
       const q = qrcode(0, "M");
       q.addData(url.href);
       q.make();
@@ -32,6 +32,10 @@ export function InvitationEditor() {
   } catch {}
   async function generate() {
     if (!sheet.current || (kind === "private" && !guest.trim())) return;
+    if (location.trim() && !qr) {
+      setStatus("أدخل رابط موقع صالحًا يبدأ بـ HTTPS.");
+      return;
+    }
     setBusy(true);
     setStatus("");
     try {
