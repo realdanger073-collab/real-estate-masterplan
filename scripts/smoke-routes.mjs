@@ -21,7 +21,7 @@ const routes = [
   { path: "/ar/about", expected: 200, label: "Arabic about" },
   { path: "/en/about", expected: 200, label: "English about" },
   { path: "/invite", expected: 200, label: "private invitation landing page" },
-  { path: "/admin/guest-invitations", expected: 307, label: "guest redirect from invitation management" },
+  { path: "/admin/guest-invitations", accepts: status => status === 200 || status === 307, label: "guest redirect from invitation management" },
   { path: "/admin/login", expected: 200, label: "admin login page" },
   { path: "/admin/forgot-password", expected: 200, label: "admin password recovery request page" },
   { path: "/admin/auth/recovery", expected: 307, label: "recovery callback without a code redirects" },
@@ -45,6 +45,13 @@ for (const route of routes) {
       failed = true;
       console.error(`FAIL ${route.path} (${route.label}) — expected ${route.expected ?? "3xx redirect"}, received HTTP ${response.status}`);
       continue;
+    }
+
+    if (route.path === "/admin/guest-invitations") {
+      const redirectsToLogin = response.status === 307
+        ? new URL(response.headers.get("location") ?? "/", base).pathname === "/admin/login"
+        : (await response.text()).includes("NEXT_REDIRECT;replace;/admin/login;307;");
+      if (!redirectsToLogin) throw new Error("Guests must be directed to the admin login.");
     }
 
     if (route.projectTarget && response.status === 307) {
