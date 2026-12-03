@@ -31,7 +31,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
     <main dir="rtl" lang="ar" className="bg-white text-ink">
       <BrandIntro name="عوايد العقارية" tagline="شمال جدة" />
       <header className="relative isolate grid min-h-[66svh] content-end overflow-hidden bg-ink">
-        <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><Image src="/doha-hills/concept-overview.webp" alt="" fill priority unoptimized className="-z-20 object-cover" /></picture>
+        <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt="" fill priority unoptimized className="-z-20 object-cover" /></picture>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/65 to-transparent" />
         <div className="mx-auto w-full max-w-7xl space-y-5 px-6 py-12 text-white sm:py-20">
           <Image src="/awaed-logo.webp" alt="عوايد العقارية" width={55} height={70} unoptimized className="rounded bg-white p-1" />
@@ -73,7 +73,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
               ))}
             </div>
             <div className="relative mx-auto max-w-3xl overflow-hidden rounded-xl border border-[#d7b66d]/60 shadow-2xl">
-              <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><Image src="/doha-hills/concept-overview.webp" alt="تصور مستقبلي للدوحة هيلز" width={1200} height={675} unoptimized className="h-auto w-full" /></picture>
+              <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt="تصور مستقبلي للدوحة هيلز" width={1200} height={675} unoptimized className="h-auto w-full" /></picture>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071c32] to-transparent px-4 pb-4 pt-12 text-center"><p className="text-xl font-bold sm:text-3xl">الدوحة هيلز</p><p className="text-xs text-[#e6c77e]">تصور مستقبلي للمشروع</p></div>
             </div>
             <p className="mt-5 text-center text-xs text-white/70">عرض توضيحي للمعالم المحيطة، وليس خريطة جغرافية بمقياس رسم.</p>

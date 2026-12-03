@@ -42,7 +42,7 @@ export function BrandIntro({ name, tagline, locale = "ar" }: {
   return (
     <dialog ref={dialog} aria-label={ar ? "مقدمة الدوحة هيلز" : "Doha Hills introduction"} className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-ink text-white">
       <div className="relative isolate grid h-full content-end px-6 pb-16 sm:px-12">
-        <picture><source media="(max-width: 767px)" srcSet={`/doha-hills/${concepts[slide]}-mobile.webp`} /><Image key={concepts[slide]} src={`/doha-hills/${concepts[slide]}.webp`} alt="" fill unoptimized className="awaed-intro-image -z-20 object-cover" /></picture>
+        <picture><source media="(max-width: 767px)" srcSet={`/doha-hills/${concepts[slide]}-mobile.webp`} /><source media="(max-width: 1440px)" srcSet={`/doha-hills/${concepts[slide]}-medium.webp`} /><Image key={concepts[slide]} src={`/doha-hills/${concepts[slide]}.webp`} alt="" fill unoptimized className="awaed-intro-image -z-20 object-cover" /></picture>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/65 to-ink/25" />
         <button type="button" onClick={() => dialog.current?.close()} className="absolute end-6 top-6 rounded border border-white/70 bg-ink px-5 py-3">{ar ? "تخطي المقدمة" : "Skip introduction"}</button>
         <p className="font-semibold text-brass">{name}</p>

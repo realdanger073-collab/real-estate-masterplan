@@ -31,7 +31,7 @@ export function DohaMediaGallery({ locale }: { locale: Locale }) {
             {items.map(({ file, ...caption }) => (
               <figure key={file} className="overflow-hidden rounded-xl bg-white shadow-sm">
                 <div className="relative aspect-video bg-[#042A46]">
-                  <picture><source media="(max-width: 767px)" srcSet={`/doha-hills/${file}-mobile.webp`} /><Image src={`/doha-hills/${file}.webp`} alt="" fill unoptimized sizes="(min-width: 1280px) 400px, (min-width: 640px) 33vw, 100vw" className="object-cover" /></picture>
+                  <picture><source media="(max-width: 1280px)" srcSet={`/doha-hills/${file}-mobile.webp`} /><source media="(max-width: 1600px)" srcSet={`/doha-hills/${file}-medium.webp`} /><Image src={`/doha-hills/${file}.webp`} alt="" fill unoptimized sizes="(min-width: 1280px) 400px, (min-width: 640px) 33vw, 100vw" className="object-cover" /></picture>
                 </div>
                 <figcaption className="px-4 py-3 text-sm text-[#042A46]">{caption[locale]}</figcaption>
               </figure>
