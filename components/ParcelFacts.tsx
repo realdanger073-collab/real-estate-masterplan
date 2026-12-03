@@ -18,7 +18,7 @@ export function ParcelFacts({ parcel, locale }: { parcel: Parcel; locale: "ar" |
     [ar ? "الحدود" : "Boundaries", parcel.metadata.boundaries],
   ];
   return <dl className="grid gap-x-4 gap-y-3 sm:grid-cols-2">{fields.filter(([, value]) => value != null && value !== "").map(([label, value]) =>
-    <div key={label} className="min-w-0 border-b border-stone pb-2"><dt className="text-xs text-ink-soft">{label}</dt><dd className="mt-0.5 break-words font-semibold">{value}</dd></div>
+    <div key={label} className="min-w-0 border-b border-stone pb-2"><dt className="text-xs text-ink-soft">{label}</dt><dd className={`mt-1 break-words font-semibold ${label === (ar ? "السعر الإجمالي" : "Total price") ? "text-2xl lg:text-3xl font-bold tabular-nums text-sea" : label === (ar ? "سعر المتر" : "Price per m²") ? "text-lg tabular-nums" : ""}`}>{value}</dd></div>
   )}</dl>;
 }
 
