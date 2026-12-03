@@ -59,7 +59,7 @@ export default function LuxuryHero({ locale, primary, secondary }: { locale: Loc
       <div className="mx-auto flex min-h-[clamp(480px,calc(100svh-76px),960px)] max-w-[1760px] flex-col justify-end px-7 pb-12 pt-20 sm:px-12 lg:justify-center lg:px-20">
         <div className="max-w-3xl" aria-live={playing ? "off" : "polite"}>
           <p className="mb-5 text-xs font-semibold tracking-[.2em] text-[#F7CE1C]">{slide.label}</p>
-          <h1 className="text-[clamp(2rem,4.5vw,5.5rem)] font-light leading-tight">{slide.title}</h1>
+          <h2 className="text-[clamp(2rem,4.5vw,5.5rem)] font-light leading-tight">{slide.title}</h2>
           <p className="mt-5 max-w-2xl text-[clamp(1rem,1.2vw,1.375rem)] leading-relaxed">{slide.detail}</p>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">

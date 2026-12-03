@@ -51,6 +51,13 @@ export async function middleware(req: NextRequest) {
     }
   }
 
+  const riwaRoute = pathname.match(/^\/(?:(ar|en)\/)?riwa([12])$/);
+  if (riwaRoute) {
+    const destination = req.nextUrl.clone();
+    destination.pathname = `/${riwaRoute[1] ?? defaultLocale}/upcoming/riwa-${riwaRoute[2]}`;
+    return NextResponse.rewrite(destination);
+  }
+
   // Admin URLs are deliberately not locale-prefixed.
   if (isAdminPath || hasLocale || pathname === "/invite" || (pathname === "/doha" || pathname.startsWith("/doha/"))) return response;
 

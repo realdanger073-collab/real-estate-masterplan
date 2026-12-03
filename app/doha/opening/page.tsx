@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { OpeningCountdown } from "@/components/OpeningCountdown";
 import Link from "next/link";
 import qrcode from "qrcode-generator";
 import type { Metadata } from "next";
@@ -6,8 +7,8 @@ import { createPublicClient } from "@/lib/supabase/server";
 import { dohaOpening, openingSite } from "@/lib/opening-settings";
 import { getSiteUrl } from "@/lib/site-url";
 
-const title = "افتتاح منصة عوايد العقارية — مشروع الدوحة هيلز";
-const description = "الجمعة 11 ديسمبر 2026 · الدوحة هيلز، شمال جدة. استكشف المشروع وسجّل اهتمامك.";
+const title = "افتتاح مشروع الدوحة هيلز | عوايد العقارية";
+const description = `${dohaOpening.dateLabel}، ${dohaOpening.hoursLabel}. الدوحة هيلز، شمال جدة.`;
 
 export const dynamic = "force-dynamic";
 
@@ -46,7 +47,9 @@ export default async function OpeningAnnouncement() {
         <div className="space-y-5 p-6 sm:p-10">
           <Image src="/awaed-logo.webp" alt="عوايد العقارية" width={55} height={70} unoptimized className="rounded bg-white p-1" />
           <h1 className="text-3xl font-bold sm:text-5xl">{title}</h1>
-          <p className="text-xl text-brass"><time dateTime={dohaOpening.startsOn}>{dohaOpening.dateLabel}</time></p>
+          <p className="text-xl text-brass">{dohaOpening.dateLabel} · {dohaOpening.hoursLabel}</p>
+          <p lang="en" dir="ltr">{dohaOpening.englishDate} · {dohaOpening.englishHours}</p>
+          <OpeningCountdown />
           <p>الدوحة هيلز · شمال جدة</p>
           <div className="flex flex-wrap gap-5">
             <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} dir="ltr" className="underline">{phone}</a>

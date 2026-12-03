@@ -16,7 +16,8 @@ export function LanguageSwitcher({
   const pathname = usePathname() || `/${locale}`;
   const target: Locale = locale === "ar" ? "en" : "ar";
   const rest = pathname.replace(/^\/(ar|en)/, "");
-  const href = `/${target}${rest}`;
+  const projectPath = rest.replace(/^\/upcoming\/riwa-([12])$/, "/riwa$1");
+  const href = target === "ar" && /^\/riwa[12]$/.test(projectPath) ? projectPath : `/${target}${projectPath}`;
 
   return (
     <Link

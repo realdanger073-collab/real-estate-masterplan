@@ -3,6 +3,7 @@ import { RiwaProjects } from "@/components/RiwaProjects";
 import Image from "next/image";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import LuxuryHero from "@/components/LuxuryHero";
+import { dohaOpening } from "@/lib/opening-settings";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/InquiryForm";
@@ -28,7 +29,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <main id="main-content" tabIndex={-1}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <LuxuryHero locale={locale} primary={t.ctaPrimary} secondary={t.ctaSecondary} />
+      <section className="bg-ink text-white">
+        <div className="mx-auto max-w-[1600px] px-6 py-14 sm:px-12 lg:py-20">
+          <h1 className="text-[clamp(2.75rem,6vw,6rem)] font-bold leading-tight">{ar ? "عوايد العقارية" : "Awaed Real Estate"}</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">{ar ? "نعمل في الاستثمار والتطوير العقاري والمقاولات العامة. تعرّف على مشاريعنا وخدماتنا وتواصل مع فريق عوايد." : "We work in real estate investment, property development and general contracting. Explore our projects and services, and get in touch with the Awaed team."}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#projects" className="bg-brass px-6 py-3 font-bold text-ink">{ar ? "استكشف مشاريعنا" : "Explore our projects"}</a>
+            <a href="#services" className="border border-white/70 px-6 py-3 font-semibold">{ar ? "تعرّف على خدماتنا" : "Explore our services"}</a>
+          </div>
+        </div>
+      </section>
+      <div id="projects" className="scroll-mt-24">
+        <LuxuryHero locale={locale} primary={t.ctaPrimary} secondary={t.ctaSecondary} />
+      </div>
 
       <section className="bg-[#F5F2ED] px-6 py-16 text-[#042A46] sm:px-12 lg:py-28">
         <div className="mx-auto grid max-w-[1600px] items-center gap-10 lg:grid-cols-2 lg:gap-20">
@@ -50,7 +63,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
       <RiwaProjects locale={locale} />
       <DohaMediaGallery locale={locale} />
-      {ar && <p className="mx-auto max-w-7xl px-5 text-sm font-semibold"><Link href="/doha/opening" className="underline underline-offset-4">إعلان افتتاح مشروع الدوحة هيلز — 11 ديسمبر 2026</Link></p>}
+      <p className="mx-auto max-w-7xl px-5 text-sm font-semibold"><Link href="/doha/opening" className="underline underline-offset-4">{ar ? `افتتاح الدوحة هيلز · ${dohaOpening.dateLabel}` : `Doha Hills opening · ${dohaOpening.englishDate}`}</Link></p>
 
       <section className="mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
