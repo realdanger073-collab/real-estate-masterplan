@@ -16,7 +16,7 @@ export function CustomerRequestForm({ locale, project, plotId }: { locale: Local
   useEffect(() => {
     if (project && result === "success" && !tracked.current) {
       tracked.current = true;
-      trackAwaedEvent("awaed_purchase_interest");
+      trackAwaedEvent("awaed_generate_lead");
     }
   }, [project, result]);
   const [submissionId, setSubmissionId] = useState("");
