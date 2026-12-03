@@ -53,14 +53,14 @@ export default function LuxuryHero({ locale, primary, secondary }: { locale: Loc
   const slide = slides[index];
 
   return (
-    <section aria-roledescription={ar ? "عرض شرائح" : "carousel"} aria-label={ar ? "عرض المشروع" : "Project showcase"} className="relative isolate min-h-[calc(100svh-88px)] overflow-hidden bg-[#042A46] text-white">
+    <section aria-roledescription={ar ? "عرض شرائح" : "carousel"} aria-label={ar ? "عرض المشروع" : "Project showcase"} className="relative isolate min-h-[clamp(480px,calc(100svh-76px),960px)] overflow-hidden bg-[#042A46] text-white">
       <picture><source media="(max-width: 767px)" srcSet={slide.image.replace(".webp", "-mobile.webp")} /><source media="(max-width: 1440px)" srcSet={slide.image.replace(".webp", "-medium.webp")} /><Image key={slide.image} src={slide.image} alt="" fill unoptimized loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} sizes="100vw" className="awaed-slide-image -z-20 object-cover" /></picture>
       <div className="absolute inset-0 -z-[5] bg-gradient-to-t from-[#031F35]/90 via-[#042A46]/45 to-[#042A46]/15" />
-      <div className="mx-auto flex min-h-[calc(100svh-88px)] max-w-[1440px] flex-col justify-end px-7 pb-12 pt-20 sm:px-12 lg:justify-center lg:px-20">
+      <div className="mx-auto flex min-h-[clamp(480px,calc(100svh-76px),960px)] max-w-[1760px] flex-col justify-end px-7 pb-12 pt-20 sm:px-12 lg:justify-center lg:px-20">
         <div className="max-w-3xl" aria-live={playing ? "off" : "polite"}>
           <p className="mb-5 text-xs font-semibold tracking-[.2em] text-[#F7CE1C]">{slide.label}</p>
-          <h1 className="text-4xl font-light leading-tight sm:text-7xl lg:text-8xl">{slide.title}</h1>
-          <p className="mt-5 max-w-xl text-lg leading-8">{slide.detail}</p>
+          <h1 className="text-[clamp(2rem,4.5vw,5.5rem)] font-light leading-tight">{slide.title}</h1>
+          <p className="mt-5 max-w-2xl text-[clamp(1rem,1.2vw,1.375rem)] leading-relaxed">{slide.detail}</p>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={`/${locale}/masterplan`} className="bg-[#F7CE1C] px-8 py-4 text-sm font-semibold text-[#042A46] hover:bg-white">{primary}</Link>
