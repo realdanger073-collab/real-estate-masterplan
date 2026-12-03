@@ -133,3 +133,14 @@ body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
 .awaed-public main select { min-height: 44px; font-size: 16px; border-radius: 6px; padding-inline: 12px; }
 .awaed-public main select:focus-visible { outline-offset: 2px; }
 .awaed-public main input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]) { font-size: 16px; }
+
+/* Fluid public layout: bounded content on ultrawide and 4K viewports. */
+@media (min-width: 1600px) {
+  .awaed-public main > .max-w-7xl, .awaed-public main > section > .max-w-7xl { max-width: 1600px; }
+  .awaed-public main > .max-w-6xl { max-width: 1440px; }
+  .awaed-public main { font-size: clamp(17px, 1vw, 19px); }
+}
+@media (max-width: 374px) {
+  .awaed-public header > div { gap: 8px; padding-inline: 12px; }
+  .awaed-public header nav { overflow-wrap: anywhere; }
+}
