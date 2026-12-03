@@ -116,7 +116,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
               <h2 className="text-lg font-bold text-[#174D70]">{property.title || (ar ? `قطعة ${property.plot_number}` : `Plot ${property.plot_number}`)}</h2>
               <p className="mt-2 text-sm text-[#456074]">{property.location_label || (ar ? "الموقع يحدد عند الاستفسار" : "Location available on inquiry")}</p>
               <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-[#E8EEF2] py-4 text-sm">
-                <div><dt className="text-[#456074]">{ar ? "المساحة" : "Area"}</dt><dd className="mt-1 font-semibold text-[#174D70]">{Number(property.area_m2).toLocaleString(ar ? "ar-SA" : "en-US")} {ar ? "م²" : "m²"}</dd></div>
+                <div><dt className="text-[#456074]">{ar ? "المساحة" : "Area"}</dt><dd className="mt-2 text-2xl lg:text-3xl font-bold tabular-nums text-[#174D70]">{Number(property.area_m2).toLocaleString(ar ? "ar-SA" : "en-US")} {ar ? "م²" : "m²"}</dd></div>
                 <div><dt className="text-[#456074]">{ar ? "السعر" : "Price"}</dt><dd className="mt-1 font-semibold text-[#174D70]">{property.price == null ? (ar ? "عند الاستفسار" : "On request") : `${Number(property.price).toLocaleString(ar ? "ar-SA" : "en-US")} ${ar ? "ر.س" : "SAR"}`}</dd></div>
               </dl>
               <Link href={`/${locale}/properties/${property.id}`} className="mt-4 inline-flex rounded-none bg-[#174D70] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#174D70]">{ar ? "عرض التفاصيل" : "View details"} ↗</Link>
