@@ -30,12 +30,12 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
 
   return (
     <footer className="border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:py-20 sm:px-8 md:grid-cols-2 lg:grid-cols-4 lg:px-12">
+      <div className="mx-auto grid max-w-7xl gap-7 px-6 py-9 sm:py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-4 lg:px-12">
         <div>
-          <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized className="mb-4 h-[68px] w-auto rounded-md bg-white p-1 object-contain" />
+          <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized className="mb-3 h-[64px] w-auto rounded-sm bg-white p-1.5 object-contain" />
           <p className="text-lg font-bold">{companyName}</p>
-          {about && <p className="mt-3 max-w-md text-sm leading-7 text-white/70">{about}</p>}
-          {address && <p className="mt-3 text-sm text-white/70">{address}</p>}
+          {about && <p className="mt-3 max-w-md text-base leading-8 text-white/70">{about}</p>}
+          {address && <p className="mt-3 text-base text-white/70">{address}</p>}
         </div>
         <div>
           <h2>
@@ -43,7 +43,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
               {ar ? "تواصل معنا" : "Contact us"}
             </Link>
           </h2>
-          <div className="mt-3 flex flex-col gap-2 text-sm text-white/75" dir="ltr">
+          <div className="mt-3 flex flex-col gap-2 text-base text-white/75" dir="ltr">
             {profile.phone && <a href={`tel:${profile.phone}`} className="w-fit hover:text-[#F7CE1C]">{profile.phone}</a>}
             {profile.email && <a href={`mailto:${profile.email}`} className="w-fit hover:text-[#F7CE1C]">{profile.email}</a>}
             {profile.whatsapp && <a href={`https://wa.me/${profile.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer" className="w-fit hover:text-[#F7CE1C]">WhatsApp</a>}
@@ -51,19 +51,19 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
         </div>
         <nav aria-label={ar ? "روابط الموقع" : "Site links"}>
           <h2 className="font-semibold text-[#F7CE1C]">{ar ? "استكشف عوايد العقارية" : "Explore Awaed Real Estate"}</h2>
-          <div className="mt-4 grid gap-3 text-sm text-white/80">{[["projects",dict.nav.project],["masterplan",dict.nav.masterplan],["properties",dict.nav.properties],["about",dict.nav.about],["services",dict.nav.services],["offers",dict.nav.offers]].map(([path,label]) => <Link key={path} href={`/${locale}/${path}`} className="hover:text-[#F7CE1C]">{label}</Link>)}</div>
+          <div className="mt-4 grid gap-3 text-base text-white/80">{[["projects",dict.nav.project],["masterplan",dict.nav.masterplan],["properties",dict.nav.properties],["about",dict.nav.about],["services",dict.nav.services],["offers",dict.nav.offers]].map(([path,label]) => <Link key={path} href={`/${locale}/${path}`} className="hover:text-[#F7CE1C]">{label}</Link>)}</div>
         </nav>
         {socials.length > 0 && (
           <div>
             <h2 className="font-semibold text-[#F7CE1C]">{ar ? "تابعنا" : "Follow us"}</h2>
-            <div className="mt-3 flex flex-wrap gap-3 text-sm text-white/75">
+            <div className="mt-3 flex flex-wrap gap-3 text-base text-white/75">
               {socials.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-[#F7CE1C] hover:underline">{name}</a>)}
             </div>
           </div>
         )}
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4 text-sm text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
           <p>© {new Date().getFullYear()} {dict.footer.rights}</p>
           <p>{dict.footer.demoNote}</p>
         </div>
