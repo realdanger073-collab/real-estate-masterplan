@@ -5,7 +5,7 @@ Work branch: feature/visual-refinement. Local worktree: C:\Users\HP\Documents\Ch
 ## Batch 1 — responsive design and local tools
 
 - [x] Check git status, origin and branch; preserve local changes.
-- [ ] Review docs/ui-ux-skill-setup.md; verify upstream package/version before installing UI/UX Pro Max for Codex. Inspect generated files. Verify discovery. Check Python availability.
+- [x] Review docs/ui-ux-skill-setup.md; verify upstream package/version before installing UI/UX Pro Max for Codex. Inspect generated files. Verify discovery. Check Python availability.
 - [x] Verify Node 24/npm 10.8.2, existing dependencies and Playwright; install missing tools only. Run Lighthouse locally. Report CPU/RAM/GPU and Ollama suitability; no model download until selected.
 - [x] Run npm run typecheck.
 - [x] Run npx playwright test tests/e2e/responsive-layout.spec.ts --project=chromium-desktop. Matrix: 320,390,768,1024,1366,1920,2560,3440,3840 widths; routes /ar,/en,/ar/properties,/doha. Inspect screenshots, not just overflow assertions.
@@ -18,13 +18,27 @@ Acceptance: all nine viewport checks pass, screenshots reviewed, no clipping or 
 ## Batch 1 verification
 
 - العمل في مساحة منفصلة من الفرع المطلوب. بقيت التعديلات السابقة في مساحة الصيانة.
-- ثُبّت UI/UX Pro Max CLI 2.15.0 محليًا بعد مطابقة وسم المصدر مع npm. روجعت الملفات المولدة في .agents وشُغّل البحث عبر Python 3.13.17. تأكيد ظهور المهارة داخل Codex يتطلب إعادة فتح المشروع في جلسة جديدة.
+- ثُبّت UI/UX Pro Max CLI 2.15.0 محليًا بعد مطابقة وسم المصدر مع npm. روجعت الملفات المولدة في .agents وشُغّل البحث عبر Python 3.13.17. أكد Codex اكتشاف المهارة وتمكينها على مستوى المستودع بعد فتح جلسة App Server جديدة وإعادة مسح المهارات.
 - Node 24.23.0 وnpm 10.8.2 وPlaywright 1.65.1. نتيجة Lighthouse للتطوير المحلي على /ar هي 68 للأداء و97 لإمكانية الوصول و100 لأفضل الممارسات و92 للسيو. الجهاز Intel Core 5 120U مع Intel Graphics وذاكرة 8 GB تقريبًا. يناسب تجربة نموذج Ollama صغير مضغوط على المعالج. لم يُنزّل نموذج.
 - نجحت المقاسات التسعة في chromium-desktop وراجعت 36 لقطة. نجح فحص التنقل بلوحة المفاتيح واتجاها RTL وLTR. روجع سعر العقار التجريبي من خدمة الاختبار عند عرضَي 320 و1366.
 - نجحت حزمة الاختبارات العامة بـ31 اختبارًا، وتخطّت 9 حالات من المصفوفة مخصصة لمشروع سطح المكتب. نجح فحص المسارات بعد ربط الخدمة المحلية المعزولة.
 - نجح 38 من 40 اختبار إدارة في التشغيل الكامل. نجحت الحالتان المتبقيتان عند إعادة تشغيل اختبار الدوحة بعد ضبط محدد السعر على بنية العرض الحالية.
 - نجح بناء Next.js وبناء OpenNext لبيئة preview محليًا. ظهرت تحذيرات توافق Windows وإعداد keep_secrets واعتماد Supabase في Edge وحزمة JavaScript المولّدة.
 - اللقطات والسجلات في C:\Users\HP\Documents\ChatGPT\Awaed-visual-results خارج ملفات المصدر.
+
+## Lighthouse follow-up
+
+- أكّد App Server اكتشاف `ui-ux-pro-max` وتمكينها بنطاق المستودع بعد إعادة فتح مساحة العمل في جلسة محلية جديدة وإعادة المسح. أكّد `uipro --version` الإصدار 2.15.0.
+- سُجّلت نتيجة 68 على خادم التطوير. بلغ حجب الخيط الرئيسي 1,560 ms، وبلغ حجم ملف JavaScript الرئيسي للتطوير نحو 1.76 MB. أُجريت المقارنة التالية على `next start` محليًا باستخدام Lighthouse 13.7.0 بمحاكاة الجوال، ثلاث جولات لكل لغة قبل التعديل وثلاث بعدها.
+- استُخدمت نسخة أصغر من شعار عوايد نفسه في رأس الصفحات العامة، وصورة الغلاف المتوسطة الموجودة مسبقًا للفيديو. بقيت أبعاد العرض وملف الفيديو والتحكم بالتشغيل كما هي.
+
+| المسار | وسيط الأداء قبل ← بعد | وسيط LCP قبل ← بعد | وسيط البيانات المنقولة قبل ← بعد |
+| --- | --- | --- | --- |
+| /ar | 95 ← 95 | 2.94 ← 2.93 ثانية | 1,184 ← 947 KiB |
+| /en | 95 ← 96 | 2.94 ← 2.86 ثانية | 1,085 ← 849 KiB |
+
+- نجح TypeScript وبناء Cloudflare المحلي بإعداد preview. نجح 27 اختبارًا من المجموعة المتأثرة على نسخة الإنتاج المحلية، مع 9 حالات مصفوفة مخصصة لسطح المكتب. شملت الفحوص تشغيل الفيديو وإغلاقه والتنقل والاستفسارات والمقاسات التسعة.
+- تراوحت نتائج الجولات الست بعد التعديل من 93 إلى 96. بقي وسيط CLS عند صفر للمسارين. تُحفظ تقارير JSON والسجلات خارج المستودع في مجلد Awaed-visual-results.
 
 ## Deferred
 All other project work awaits a separate assignment. No broad audit, analytics publication, database changes, or production launch in this batch.

@@ -14,6 +14,18 @@ test("reduced motion keeps Doha media still until the visitor starts it", async 
   await showcase.getByRole("button", { name: "A vision for Doha Hills" }).click();
   await expect(showcase.getByText("ILLUSTRATIVE CONCEPT", { exact: true })).toBeVisible();
   await expect(showcase.locator("video")).toHaveCount(0);
+
+  await showcase.getByRole("button", { name: "Watch aerial site video" }).click();
+  const video = showcase.locator("video");
+  await expect(video).toHaveAttribute("poster", "/doha-hills/site-overview-medium.webp");
+  await expect(video).toHaveAttribute("controls", "");
+  await video.evaluate((element: HTMLVideoElement) => {
+    element.muted = true;
+    return element.play();
+  });
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
+  await showcase.getByRole("button", { name: "Hide aerial video" }).click();
+  await expect(video).toHaveCount(0);
 });
 
 test("the Arabic homepage distinguishes site photos from future concepts", async ({ page }) => {

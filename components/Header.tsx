@@ -26,7 +26,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <header onKeyDown={(event) => { if (event.key === "Escape" && menu.current?.open) { menu.current.open = false; menu.current.querySelector("summary")?.focus(); } }} className="sticky top-0 z-40 border-b border-[#042A46]/10 bg-white/85 backdrop-blur-xl">
       <div className="mx-auto flex w-full min-w-0 max-w-[1760px] items-center justify-between gap-3 px-5 py-2 sm:px-8 2xl:px-12">
         <Link href={`/${locale}`} aria-label={locale === "ar" ? "عوايد العقارية - الرئيسية" : "Awaed Real Estate - Home"} className="flex shrink-0 items-center">
-          <Image src="/awaed-logo.webp" alt={locale === "ar" ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized priority className="h-[48px] sm:h-[60px] w-auto object-contain" />
+          <Image src="/awaed-logo-header.webp" alt={locale === "ar" ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized priority className="h-[48px] sm:h-[60px] w-auto object-contain" />
         </Link>
 
         <nav aria-label={dict.nav.label} className="hidden items-center gap-3 2xl:gap-6 whitespace-nowrap text-[15px] 2xl:text-[17px] font-medium text-[#294B63] min-[1440px]:flex">
