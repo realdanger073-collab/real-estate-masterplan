@@ -30,7 +30,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
 
   return (
     <footer className="border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">
-      <div className="mx-auto grid max-w-7xl gap-7 px-6 py-9 sm:py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-4 lg:px-12">
+      <div className="mx-auto grid max-w-[1600px] gap-7 px-6 py-9 sm:py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-4 lg:px-12">
         <div>
           <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized className="mb-3 h-[64px] w-auto rounded-sm bg-white p-1.5 object-contain" />
           <p className="text-lg font-bold">{companyName}</p>
@@ -63,7 +63,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
         )}
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4 text-sm text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-[1600px] flex-col gap-2 px-5 py-4 text-sm text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
           <p>© {new Date().getFullYear()} {dict.footer.rights}</p>
           <p>{dict.footer.demoNote}</p>
         </div>
