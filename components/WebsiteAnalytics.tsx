@@ -7,7 +7,7 @@ const ID = "GTM-M92HQPB5";
 const KEY = "awaed-analytics-consent";
 type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 
-export function trackAwaedEvent(event: "awaed_purchase_interest" | "awaed_whatsapp_click") {
+export function trackAwaedEvent(event: "awaed_generate_lead" | "awaed_whatsapp_click") {
   if (!/^\/(ar|en|doha|riwa1|riwa2)(\/(properties|masterplan|about|contact|privacy))?\/?$/.test(location.pathname) || location.search || location.hash) return;
   try { if (localStorage.getItem(KEY) !== "yes") return; } catch { return; }
   if (!["awaedreal.sa", "www.awaedreal.sa"].includes(location.hostname) || !document.getElementById("awaed-gtm")) return;
