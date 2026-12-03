@@ -1,15 +1,24 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { createCustomerRequest } from "@/app/actions/customer-requests";
 import { partnershipTypes, type DemandProject } from "@/lib/lead-options";
 import type { Locale } from "@/lib/i18n";
+
+import { trackAwaedEvent } from "@/components/WebsiteAnalytics";
 
 const input = "mt-1 block w-full rounded border border-ink/25 bg-white px-3 py-2 text-ink";
 
 export function CustomerRequestForm({ locale, project, plotId }: { locale: Locale; project?: DemandProject; plotId?: string }) {
   const [result, action, pending] = useActionState(createCustomerRequest, "idle");
   const ar = locale === "ar";
+  const tracked = useRef(false);
+  useEffect(() => {
+    if (project && result === "success" && !tracked.current) {
+      tracked.current = true;
+      trackAwaedEvent("awaed_purchase_interest");
+    }
+  }, [project, result]);
   const [submissionId, setSubmissionId] = useState("");
   useEffect(() => setSubmissionId((id) => id || crypto.randomUUID()), []);
   return (
