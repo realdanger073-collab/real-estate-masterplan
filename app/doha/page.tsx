@@ -31,7 +31,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
     <main dir="rtl" lang="ar" className="bg-white text-ink">
       <BrandIntro name="عوايد العقارية" tagline="شمال جدة" />
       <header className="relative isolate grid min-h-[66svh] content-end overflow-hidden bg-ink">
-        <Image src="/doha-hills/concept-overview.webp" alt="" fill priority unoptimized className="-z-20 object-cover" />
+        <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><Image src="/doha-hills/concept-overview.webp" alt="" fill priority unoptimized className="-z-20 object-cover" /></picture>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/65 to-transparent" />
         <div className="mx-auto w-full max-w-7xl space-y-5 px-6 py-12 text-white sm:py-20">
           <Image src="/awaed-logo.webp" alt="عوايد العقارية" width={55} height={70} unoptimized className="rounded bg-white p-1" />
