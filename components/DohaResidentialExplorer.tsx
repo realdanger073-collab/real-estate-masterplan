@@ -166,7 +166,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
         <h3 className="font-bold">{t("القطعة", "Plot")} {row.number} · {t("البلوك", "Block")} {row.block}</h3>
         <p>{t("المساحة المدونة", "Recorded area")} {fmt(row.area)} {t("م²", "m²")}</p>
         <p>{fmt(row.rate)} {t("ر.س/م²", "SAR/m²")} · {t("الفئة", "Tier")} {row.tier}</p>
-        <p className="font-bold">{t("السعر المبدئي", "Preliminary price")} {fmt(row.priceHalalas / 100)} {t("ر.س", "SAR")}</p>
+        <p className="font-semibold"><span className="block text-sm text-ink-soft">{t("السعر المبدئي", "Preliminary price")}</span><span className="block break-words text-2xl font-bold tabular-nums text-sea">{fmt(row.priceHalalas / 100)} {t("ر.س", "SAR")}</span></p>
         <div className="my-3 flex flex-wrap gap-2">
           <button type="button" className="rounded-lg bg-[#042A46] px-3 py-2 text-sm font-semibold text-white" onClick={() => setInquiry(row.number)}>{t("استفسر عن القطعة", "Enquire about this plot")}</button>
           {salesPhone && <a className="rounded-lg border border-[#042A46] px-3 py-2 text-sm font-semibold text-[#042A46]" rel="noreferrer" target="_blank" onClick={() => record(dohaDraftId(row.number), "whatsapp")} href={"https://wa.me/" + salesPhone + "?text=" + encodeURIComponent(sharePlots([row]))}>{t("واتساب", "WhatsApp")}</a>}
