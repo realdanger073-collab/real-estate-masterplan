@@ -122,3 +122,9 @@ body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
 .awaed-intro-image {
   animation: awaed-intro-fade 700ms ease-out;
 }
+
+/* Public typography refinement; preserve map geometry and admin layouts. */
+.awaed-public { font-size: 16px; line-height: 1.75; }
+.awaed-public header nav { line-height: 1.5; }
+.awaed-public footer { line-height: 1.75; }
+@media (min-width: 1024px) { .awaed-public main { font-size: 17px; } }
