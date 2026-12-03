@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DohaGalleryVideo } from "./DohaGalleryVideo";
 import type { Locale } from "@/lib/i18n";
 
 const sitePhotos = [
@@ -37,7 +38,7 @@ export function DohaMediaGallery({ locale }: { locale: Locale }) {
               </figure>
             ))}
           </div>
-          {id === "site-photos" && <video src="/doha-hills/site-clip.mp4" poster="/doha-hills/site-overview-medium.webp" controls playsInline preload="none" className="mt-5 w-full bg-ink" aria-label={ar ? "فيديو جوي للموقع" : "Aerial site video"} />}
+          {id === "site-photos" && <DohaGalleryVideo label={ar ? "فيديو جوي للموقع" : "Aerial site video"} />}
         </section>
       ))}
     </section>

@@ -30,9 +30,17 @@ test("a personalized opening invitation is shared as a one-page PDF", async ({ p
   await expect(page.getByLabel("نوع الدعوة")).toHaveValue("private");
   await page.getByLabel("اسم الضيف").fill("أحمد محمد");
   await expect(page.getByLabel("وقت اللقاء المقترح (اختياري)")).toHaveValue("");
-  await expect(page.getByLabel("رابط الموقع الجغرافي المعتمد (اختياري)")).toHaveValue("https://example.test/opening");
-  await page.getByLabel("وقت اللقاء المقترح (اختياري)").fill("16:30");
-  await page.getByLabel("رابط الموقع الجغرافي المعتمد (اختياري)").fill("https://example.test/doha");
+  await expect(page.getByLabel("رابط موقع الافتتاح (اختياري)")).toHaveValue("https://example.test/opening");
+  const meetingTime = page.getByLabel("وقت اللقاء المقترح (اختياري)");
+  for (const invalidTime of ["16:59", "21:00"]) {
+    await meetingTime.fill(invalidTime);
+    await expect(meetingTime).toHaveAttribute("aria-invalid", "true");
+    await page.getByRole("button", { name: "إصدار الدعوة PDF" }).click();
+    await expect(page.getByRole("button", { name: "تنزيل PDF" })).toBeDisabled();
+  }
+  await meetingTime.fill("20:59");
+  await expect(meetingTime).toHaveAttribute("aria-invalid", "false");
+  await page.getByLabel("رابط موقع الافتتاح (اختياري)").fill("https://example.test/doha");
   await expect(page.locator("#invitation-sheet")).toContainText("الأستاذ / أحمد محمد");
   await expect(page.locator("#invitation-sheet")).toContainText("حفل افتتاح مشروع الدوحة هيلز");
   await expect(page.locator("#invitation-sheet")).toContainText("15–17 ديسمبر 2026");

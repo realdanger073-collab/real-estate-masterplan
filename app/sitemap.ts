@@ -15,8 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ar/about", "/en/about",
     "/ar/projects", "/en/projects",
     "/ar/masterplan", "/en/masterplan",
-    "/ar/upcoming/riwa-1", "/en/upcoming/riwa-1",
-    "/ar/upcoming/riwa-2", "/en/upcoming/riwa-2",
+    "/ar/stations/al-bashayer", "/en/stations/al-bashayer",
+    "/ar/stations/dhahban", "/en/stations/dhahban",
   ];
   const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: `${baseUrl}${path}`,
@@ -25,7 +25,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === "/ar" || path === "/en" ? 1 : path.endsWith("/properties") || path.endsWith("/offers") ? 0.8 : 0.7,
   }));
 
-  staticEntries.push({ url: baseUrl + "/doha" }, { url: baseUrl + "/doha/opening" });
+  staticEntries.push({ url: baseUrl + "/doha" });
+  for (const [ar, en] of [["/riwa1", "/en/riwa1"], ["/riwa2", "/en/riwa2"], ["/doha/opening", "/doha/opening?lang=en"]]) {
+    const languages = { ar: baseUrl + ar, en: baseUrl + en, "x-default": baseUrl + ar };
+    staticEntries.push({ url: languages.ar, alternates: { languages } }, { url: languages.en, alternates: { languages } });
+  }
 
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return staticEntries;
   try {

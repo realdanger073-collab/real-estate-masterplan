@@ -85,7 +85,7 @@ test("admin imports approved boundaries and the road map, filters, details and s
   expect(sale.searchParams.get("text")).toMatch(/\/ar\/properties\/ccddd/);
   const property = await details.getByRole("link", { name: "رابط القطعة" }).getAttribute("href");
   await details.getByRole("button", { name: "إغلاق" }).click();
-  await page.getByRole("searchbox", { name: "رقم القطعة أو البلك" }).fill("A 101");
+  await page.getByRole("searchbox", { name: "رقم القطعة أو البلوك" }).fill("A 101");
   await expect(page.getByRole("button", { name: /قطعة 101/ })).toBeVisible();
   await page.getByRole("spinbutton", { name: "المساحة من (م²)" }).fill("600");
   await expect(page.getByText("لا توجد قطع تطابق عوامل التصفية.")).toBeVisible();

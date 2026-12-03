@@ -58,7 +58,7 @@ export function AdminPlanImport() {
     <details className="rounded-2xl border border-stone bg-white p-4">
       <summary className="cursor-pointer font-bold">استيراد مخطط GeoJSON</summary>
       <form action={action} className="mt-4 space-y-3" aria-busy={pending}>
-        <p className="text-sm text-ink-soft">يُربط الملف بسجلات القطع الحالية حسب المشروع والبلك والرقم. التحويل إلى WGS84 واعتماد المصدر المساحي مطلوبان قبل الحفظ.</p>
+        <p className="text-sm text-ink-soft">يُربط الملف بسجلات القطع الحالية حسب المشروع والبلوك والرقم. التحويل إلى WGS84 واعتماد المصدر المساحي مطلوبان قبل الحفظ.</p>
         <label className="block text-sm font-semibold">معرّف المشروع<input name="project" dir="ltr" maxLength={64} required className={field} value={project} onChange={e => setProject(e.target.value)} /></label>
         <label className="block text-sm font-semibold">تحميل ملف GeoJSON<input type="file" className={field} accept=".geojson,.json,application/geo+json,application/json" onChange={async e => {
           const file = e.target.files?.[0];

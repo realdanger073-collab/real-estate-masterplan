@@ -61,7 +61,8 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(residentialPlan.getByRole("status")).toHaveText("0 matching plots");
   await expect(page.getByText(/660 matching plots/)).toHaveCount(0);
   await page.getByLabel("Block", { exact: true }).selectOption("");
-  await page.getByLabel("Price tier").selectOption("");
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page.getByLabel("Price tier")).toHaveValue("");
   await page.getByLabel("Property search").fill("plot 25");
   await expect(residentialPlan.getByRole("status")).toHaveText("1 matching plots");
   await page.getByLabel("Property search").fill("plot 25 corner");
@@ -104,6 +105,9 @@ test("Doha is featured and its review geometry stays separate from published inv
   const initialView = await map.getAttribute("viewBox");
   await page.getByRole("button", {name:"Zoom in",exact:true}).click();
   await expect(map).not.toHaveAttribute("viewBox", initialView!);
+  const centeredZoom = await map.getAttribute("viewBox");
+  await map.press("ArrowRight");
+  await expect(map).not.toHaveAttribute("viewBox", centeredZoom!);
   await page.getByRole("button", {name:"Zoom out",exact:true}).click();
   await expect(map).toHaveAttribute("viewBox", initialView!);
   await map.evaluate(el => { const event = new Event("touchstart", {bubbles:true}); Object.defineProperty(event,"touches",{value:[{clientX:100,clientY:100},{clientX:150,clientY:100}]}); el.dispatchEvent(event); });

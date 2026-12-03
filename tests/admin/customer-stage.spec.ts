@@ -67,7 +67,7 @@ test("local CAD view filters and selects a parcel without uploading it", async (
   const cadFile = { name: "fixture-review.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(cad)) };
   await page.getByLabel("ملف نتائج التدقيق").setInputFiles(cadFile);
   {
-    await page.getByLabel("البلك", { exact: true }).last().fill("10");
+    await page.getByLabel("البلوك", { exact: true }).last().fill("10");
     await expect(page.getByRole("button", { name: "القطعة 46 بلك 11" })).toHaveCount(0);
     await page.getByRole("button", { name: "القطعة 45 بلك 10" }).focus();
     await page.keyboard.press("Enter");

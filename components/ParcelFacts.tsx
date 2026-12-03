@@ -6,7 +6,7 @@ export function ParcelFacts({ parcel, locale }: { parcel: Parcel; locale: "ar" |
   const fields: Array<[string, string | number | undefined | null]> = [
     [ar ? "المشروع" : "Project", projectName(parcel, locale)],
     [ar ? "رقم القطعة" : "Plot number", parcel.plot_number],
-    [ar ? "البلك" : "Block", parcel.block_number],
+    [ar ? "البلوك" : "Block", parcel.block_number],
     [ar ? "المساحة" : "Area", parcel.area_m2 > 0 ? `${parcel.area_m2.toLocaleString(locale)} ${ar ? "م²" : "m²"}` : null],
     [ar ? "سعر المتر" : "Price per m²", parcel.price !== null && parcel.area_m2 > 0 ? (parcel.price / parcel.area_m2).toLocaleString(locale, { style: "currency", currency: "SAR" }) : null],
     [ar ? "السعر الإجمالي" : "Total price", parcel.price?.toLocaleString(locale, { style: "currency", currency: "SAR" })],

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { demandProjects } from "@/lib/lead-options";
+import { stationProjects } from "@/lib/station-projects";
 import type { Locale } from "@/lib/i18n";
 
 export function RiwaProjects({ locale }: { locale: Locale }) {
@@ -18,16 +19,15 @@ export function RiwaProjects({ locale }: { locale: Locale }) {
         ))}
       </div>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <article className="border border-ink/15 p-6">
-          <h3 className="text-xl font-bold text-ink">{ar ? "محطة أرامكو – البشاير" : "Aramco Station – Al Bashayer"}</h3>
-          <p className="mt-2 text-ink-soft">{ar ? "تأجير المحلات التجارية" : "Retail units for lease"}</p>
-          <a href="#contact" className="mt-4 inline-block font-semibold text-ink underline">{ar ? "استفسر عن تأجير المحلات" : "Enquire about retail leasing"}</a>
-        </article>
-        <article className="border border-ink/15 p-6">
-          <h3 className="text-xl font-bold text-ink">{ar ? "محطة ذهبان" : "Dhahban Station"}</h3>
-          <p className="mt-2 text-ink-soft">{ar ? "المشروع معروض للبيع" : "Project offered for sale"}</p>
-          <a href="#contact" className="mt-4 inline-block font-semibold text-ink underline">{ar ? "استفسر عن شراء المشروع" : "Enquire about buying the project"}</a>
-        </article>
+        {Object.entries(stationProjects).map(([slug, labels]) => (
+          <article key={slug} className="border border-ink/15 p-6">
+            <h3 className="text-xl font-bold text-ink">{labels[locale].name}</h3>
+            <p className="mt-2 text-ink-soft">{labels[locale].offer}</p>
+            <Link href={`/${locale}/stations/${slug}`} className="mt-4 inline-block font-semibold text-ink underline">
+              {ar ? "تفاصيل المشروع" : "Project details"}
+            </Link>
+          </article>
+        ))}
       </div>
     </section>
   );

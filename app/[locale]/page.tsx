@@ -61,9 +61,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="mx-auto grid max-w-[1600px] gap-px bg-[#DCE5EB] sm:grid-cols-3" aria-label={ar ? "استكشف عوايد العقارية" : "Explore Awaed Real Estate"}>
         {[["masterplan", ar ? "المخطط التفاعلي" : "Interactive masterplan", ar ? "استكشف القطع وتفاصيلها" : "Explore plots and details"], ["properties", ar ? "الأراضي والعقارات" : "Properties & land", ar ? "تصفح العقارات المنشورة" : "Browse published properties"], ["#contact", ar ? "تواصل مع المبيعات" : "Contact sales", ar ? "أرسل استفسارك" : "Send an enquiry"]].map(([path,title,detail],i) => <Link key={path} href={`/${locale}${path.startsWith("#") ? path : "/"+path}`} className="group flex items-center justify-between gap-4 bg-white p-6 hover:bg-[#F5F2ED] sm:p-8"><div><span className="text-xs font-semibold text-[#8A6B16]">0{i+1}</span><h2 className="mt-2 text-xl font-semibold">{title}</h2><p className="mt-2 text-sm text-[#456074]">{detail}</p></div><span aria-hidden="true" className="text-2xl text-[#8A6B16]">{ar ? "←" : "→"}</span></Link>)}
       </section>
-      <RiwaProjects locale={locale} />
-      <DohaMediaGallery locale={locale} />
-      <p className="mx-auto max-w-7xl px-5 text-sm font-semibold"><Link href="/doha/opening" className="underline underline-offset-4">{ar ? `افتتاح الدوحة هيلز · ${dohaOpening.dateLabel}` : `Doha Hills opening · ${dohaOpening.englishDate}`}</Link></p>
+      <div className="[content-visibility:auto] [contain-intrinsic-block-size:auto_620px]">
+        <RiwaProjects locale={locale} />
+      </div>
+      <div className="[content-visibility:auto] [contain-intrinsic-block-size:auto_1550px]">
+        <DohaMediaGallery locale={locale} />
+      </div>
+      <p className="mx-auto max-w-7xl px-5 text-sm font-semibold"><Link href={ar ? "/doha/opening" : "/doha/opening?lang=en"} className="underline underline-offset-4">{ar ? `افتتاح الدوحة هيلز · ${dohaOpening.dateLabel}` : `Doha Hills opening · ${dohaOpening.englishDate}`}</Link></p>
 
       <section className="mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -78,9 +82,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <section className="mx-auto max-w-[1600px] px-5 py-12 sm:px-8 lg:px-12"><div className="flex flex-wrap items-center justify-between gap-5 rounded-none border border-[#E8EEF2] bg-[#F6F8FA] p-7 sm:p-10"><div><h2 className="text-2xl font-bold text-[#042A46]">{ar ? "استكشف مشاريع عوايد العقارية" : "Explore Awaed Real Estate projects"}</h2><p className="mt-2 text-[#456074]">{ar ? "المشاريع الحالية والقادمة والسابقة في مكان واحد." : "Current, upcoming and past projects in one place."}</p></div><Link href={`/${locale}/projects`} className="rounded-none bg-[#042A46] px-6 py-3 font-bold text-white">{ar ? "جميع المشاريع" : "All projects"}</Link></div></section>
-      <HomeHighlights locale={locale} />
-      <CompanyServices locale={locale} />
-      <ProjectLocation locale={locale} />
+      <div className="[content-visibility:auto] [contain-intrinsic-block-size:auto_440px]">
+        <HomeHighlights locale={locale} />
+      </div>
+      <div className="[content-visibility:auto] [contain-intrinsic-block-size:auto_480px]">
+        <CompanyServices locale={locale} />
+      </div>
+      <div className="[content-visibility:auto] [contain-intrinsic-block-size:auto_390px]">
+        <ProjectLocation locale={locale} />
+      </div>
 
       <section className="border-y border-[#F6F8FA] bg-[#F6F8FA]">
         <div className="mx-auto grid max-w-[1600px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-20">
