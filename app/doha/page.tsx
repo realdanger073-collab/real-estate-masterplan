@@ -63,12 +63,12 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
           <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-12 sm:py-16">
             <div className="relative grid grid-cols-2 gap-x-5 gap-y-8 pb-16 text-center sm:gap-x-24">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" fill="none" stroke="#d7b66d" strokeWidth=".35">
-                <path d="M25 15 Q25 60 50 100 M75 15 Q75 60 50 100 M25 55 Q25 80 50 100 M75 55 Q75 80 50 100" />
+                <path d="M25 15 Q25 60 50 100 M75 15 Q75 60 50 100 M25 55 Q25 80 50 100 M75 55 Q75 80 50 100 M25 80 Q40 90 50 100 M25 80 Q35 95 50 100" />
               </svg>
-              {["برج جدة (برج الوليد)", "طريق المدينة", "مطار الملك عبدالعزيز الدولي", "واجهة أبحر"].map((landmark) => (
-                <div key={landmark} className="relative z-10 flex flex-col items-center gap-2">
+              {[{name:"كورنيش أبحر",minutes:21},{name:"مجمع الملك عبدالله الطبي",minutes:24},{name:"برج جدة",minutes:25},{name:"مطار الملك عبدالعزيز الدولي",minutes:25},{name:"ملعب الإنماء",minutes:10}].map((landmark) => (
+                <div key={landmark.name} className="relative z-10 flex flex-col items-center gap-2">
                   <span className="h-3 w-3 rounded-full border border-[#e6c77e] bg-[#d7b66d] shadow-[0_0_18px_#d7b66d]" />
-                  <span className="rounded-lg bg-[#071c32]/90 px-3 py-2 text-sm font-semibold leading-6 sm:text-lg">{landmark}</span>
+                  <span className="rounded-lg bg-[#071c32]/90 px-3 py-2 text-sm font-semibold leading-6 sm:text-lg">{landmark.name}<span className="block text-[#e6c77e]">{landmark.minutes} دقيقة</span></span>
                 </div>
               ))}
             </div>
