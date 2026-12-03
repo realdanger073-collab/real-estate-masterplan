@@ -85,7 +85,7 @@ test("property search, filtering, sort, creation, editing and confirmed deletion
   await page.getByRole("region", { name: "تعديل العقار" }).getByRole("combobox", { name: "الحالة", exact: true }).selectOption("reserved");
   await page.getByRole("button", { name: "حفظ العقار" }).click();
   await saved(page);
-  const state = await (await request.get(fixture + "/__fixture/state")).json();
+  const state = await (await request.get(fixture + "/__fixture/state", { maxRetries: 2 })).json();
   expect(state.plots.find((plot: { plot_number: string }) => plot.plot_number === "202")).toMatchObject({ status: "reserved", is_published: true });
   await remove(page, "حذف القطعة");
   await expect(page.getByText("العقار المحدد غير متاح.")).toBeVisible();
@@ -115,7 +115,7 @@ test("masterplan version edits, upload and delete property images", async ({ pag
   await expect(page.getByRole("img", { name: /صورة القطعة 101/ })).toBeVisible();
   await remove(page, "حذف الصورة");
   await expect(page.getByText("لا توجد صور مرتبطة بهذه القطعة.")).toBeVisible();
-  const state = await (await request.get(fixture + "/__fixture/state")).json();
+  const state = await (await request.get(fixture + "/__fixture/state", { maxRetries: 2 })).json();
   expect(state.files).toEqual([]);
   expect(state.plots[0].geometry_version).toBe(2);
 });
@@ -160,7 +160,7 @@ test("services, offers, individual and bulk inquiry updates, CSV, company settin
   await page.getByLabel("البريد الإلكتروني").fill("company@example.test");
   await page.getByRole("button", { name: "حفظ بيانات الموقع" }).click();
   await saved(page);
-  const state = await (await request.get(fixture + "/__fixture/state")).json();
+  const state = await (await request.get(fixture + "/__fixture/state", { maxRetries: 2 })).json();
   expect(state.project_content[0].value.company_name_ar).toBe("عوايد للاختبار");
   await page.goto("/admin?section=audit");
   await page.getByText("عرض التغيير").click();
