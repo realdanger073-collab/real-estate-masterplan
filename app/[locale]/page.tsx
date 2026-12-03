@@ -6,7 +6,6 @@ import LuxuryHero from "@/components/LuxuryHero";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/InquiryForm";
-import { BrandIntro } from "@/components/BrandIntro";
 import { CompanyServices, ProjectLocation } from "@/components/CompanyServices";
 import { HomeHighlights } from "@/components/HomeHighlights";
 import { getDictionary } from "@/lib/dictionaries";
@@ -29,7 +28,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <main id="main-content" tabIndex={-1}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <BrandIntro name={dict.brand.name} tagline={dict.brand.tagline} locale={locale} />
       <LuxuryHero locale={locale} primary={t.ctaPrimary} secondary={t.ctaSecondary} />
 
       <section className="bg-[#F5F2ED] px-6 py-16 text-[#042A46] sm:px-12 lg:py-28">
