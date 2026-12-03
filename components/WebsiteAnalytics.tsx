@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const ID = "G-FWXGXGRSR0";
+const ID = "GTM-M92HQPB5";
 const KEY = "awaed-analytics-consent";
 type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 
@@ -11,7 +11,7 @@ export function WebsiteAnalytics() {
   const path = usePathname();
   const [allowed, setAllowed] = useState(false);
   const [choice, setChoice] = useState<string | null>(null);
-  const publicPage = /^\/(ar|en|doha|riwa1|riwa2)(\/|$)/.test(path ?? "") && !/(\/admin|\/invite|\/auth)(\/|$)/.test(path ?? "");
+  const publicPage = /^\/(ar|en|doha|riwa1|riwa2)(\/(properties|masterplan|about|contact|privacy))?\/?$/.test(path ?? "");
   useEffect(() => {
     setAllowed(location.hostname === "awaedreal.sa" || location.hostname === "www.awaedreal.sa");
     try { setChoice(localStorage.getItem(KEY) ?? "unset"); } catch { setChoice("unset"); }
@@ -19,18 +19,20 @@ export function WebsiteAnalytics() {
   useEffect(() => {
     if (!allowed || !publicPage || choice !== "yes") return;
     const w = window as AnalyticsWindow;
-    if (!w.gtag) {
-      w.dataLayer = w.dataLayer || [];
+    if (location.search || location.hash) return;
+    w.dataLayer = w.dataLayer || [];
+    if (!document.getElementById("awaed-gtm")) {
       w.gtag = function () { w.dataLayer!.push(arguments); };
-      w.gtag("js", new Date());
-      w.gtag("config", ID, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+      w.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+      w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      w.dataLayer.push({ event: "awaed_analytics_ready" });
       const script = document.createElement("script");
+      script.id = "awaed-gtm";
       script.async = true;
-      script.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
+      script.src = "https://www.googletagmanager.com/gtm.js?id=" + ID;
       document.head.appendChild(script);
     }
-    // Never include query parameters, fragments, or form values.
-    w.gtag("event", "page_view", { page_location: location.origin + path, page_referrer: "", page_title: document.title });
+    w.dataLayer.push({ event: "awaed_page_view", awaed_page_location: location.origin + path });
   }, [allowed, publicPage, choice, path]);
   function choose(value: string) {
     try { localStorage.setItem(KEY, value); } catch {}
@@ -43,6 +45,6 @@ export function WebsiteAnalytics() {
   if (!allowed || !publicPage || choice === null) return null;
   const en = path?.startsWith("/en");
   return <aside className="fixed bottom-4 left-4 z-50 max-w-xs rounded-lg border bg-white p-3 text-sm text-black shadow" dir={en ? "ltr" : "rtl"}>
-    {choice === "unset" ? <><p>{en ? "Allow optional website analytics?" : "هل تسمح بإحصاءات الزيارات الاختيارية؟"}</p><div className="mt-2 flex gap-3"><button type="button" onClick={() => choose("yes")}>{en ? "Accept" : "موافقة"}</button><button type="button" onClick={() => choose("no")}>{en ? "Decline" : "رفض"}</button></div></> : <button type="button" onClick={() => setChoice("unset")}>{en ? "Analytics preferences" : "تفضيلات الإحصاءات"}</button>}
+    {choice === "unset" ? <><p>{en ? "Allow optional website analytics?" : "هل تسمح بإحصاءات الزيارات الاختيارية؟"}</p><div className="mt-2 flex gap-3"><button type="button" onClick={() => choose("yes")}>{en ? "Accept" : "موافقة"}</button><button type="button" onClick={() => choose("no")}>{en ? "Decline" : "رفض"}</button></div></> : <button type="button" onClick={() => { if (choice === "yes") { try { localStorage.removeItem(KEY); } catch {} (window as AnalyticsWindow).gtag?.("consent", "update", { analytics_storage: "denied" }); location.reload(); } else setChoice("unset"); }}>{en ? "Analytics preferences" : "تفضيلات الإحصاءات"}</button>}
   </aside>;
 }
