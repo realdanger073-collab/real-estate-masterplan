@@ -7,6 +7,13 @@ const ID = "GTM-M92HQPB5";
 const KEY = "awaed-analytics-consent";
 type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 
+export function trackAwaedEvent(event: "awaed_purchase_interest" | "awaed_whatsapp_click") {
+  if (!/^\/(ar|en|doha|riwa1|riwa2)(\/(properties|masterplan|about|contact|privacy))?\/?$/.test(location.pathname) || location.search || location.hash) return;
+  try { if (localStorage.getItem(KEY) !== "yes") return; } catch { return; }
+  if (!["awaedreal.sa", "www.awaedreal.sa"].includes(location.hostname) || !document.getElementById("awaed-gtm")) return;
+  (window as AnalyticsWindow).dataLayer?.push({ event });
+}
+
 export function WebsiteAnalytics() {
   const path = usePathname();
   const [allowed, setAllowed] = useState(false);
@@ -34,6 +41,19 @@ export function WebsiteAnalytics() {
     }
     w.dataLayer.push({ event: "awaed_page_view", awaed_page_location: location.origin + path });
   }, [allowed, publicPage, choice, path]);
+  useEffect(() => {
+    if (!allowed || !publicPage || choice !== "yes") return;
+    function click(event: MouseEvent) {
+      const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!anchor) return;
+      try {
+        const url = new URL(anchor.getAttribute("href") || "", location.origin);
+        if (["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(url.hostname)) trackAwaedEvent("awaed_whatsapp_click");
+      } catch {}
+    }
+    document.addEventListener("click", click);
+    return () => document.removeEventListener("click", click);
+  }, [allowed, publicPage, choice]);
   function choose(value: string) {
     try { localStorage.setItem(KEY, value); } catch {}
     setChoice(value);
