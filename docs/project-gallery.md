@@ -1,0 +1,7 @@
+# Project media galleries
+
+Owner request: a central gallery and an individual gallery for each of the five projects, containing all approved public project photos. Order: Doha Hills, Riwa 1, Riwa 2, Al Bashayer Aramco station (shop leasing only), Dhahban station (sale only).
+
+Implement localized /ar/gallery and /en/gallery linked from main navigation and each project page. Reuse one accessible gallery component with project filters, responsive thumbnails, full-screen lightbox, keyboard navigation, Escape, focus restoration, swipe, and Arabic/English captions. Include videos with poster and click-to-play. Distinguish actual site photography from conceptual renderings. Lazy-load and paginate images; do not download entire albums on initial page load. Preserve original files; use responsive WebP variants. Exclude duplicates, private documents, valuation reports and unapproved images. Shared Riwa assets must be explicitly classified before assignment; never infer project ownership from generic filenames. Provide admin-managed project assignment, ordering, captions and visibility using existing content architecture where possible; no database migration without review. Test mobile, desktop, RTL/LTR, accessibility and performance. No production deployment.
+
+Local prepared Riwa assets: C:\Users\HP\Documents\Awaed-Review\riwa-media (78 WebP files, manifest.json, approximately 17 MB). Classification pending. Coordinate with ongoing Codex work before integrating.
