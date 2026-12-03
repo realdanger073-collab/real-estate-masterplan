@@ -22,6 +22,7 @@ import { contentSorts, getContent, getInquiries, getMetrics, getPlots, inquirySo
 import { button, ContentForm, Field, GeometryForm, input, MediaForm, PlotForm, secondary } from "./management-forms";
 import { OperationsOverview } from "./OperationsOverview";
 import { SettingsForm } from "./settings-form";
+import { DigitalServices } from "./DigitalServices";
 
 export const dynamic = "force-dynamic";
 
@@ -296,7 +297,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
       {(section === "plots" || section === "masterplan" || section === "media") && <PlotSection supabase={supabase} section={section} params={params} />}
       {section === "inquiries" && <Inquiries supabase={supabase} params={params} />}
       {section === "content" && <Content supabase={supabase} params={params} />}
-      {section === "settings" && <Settings supabase={supabase} />}
+      {section === "settings" && <div className="space-y-6"><DigitalServices /><Settings supabase={supabase} /></div>}
       {section === "audit" && <Audit supabase={supabase} />}
       </Suspense>
     </AdminWorkspace>
