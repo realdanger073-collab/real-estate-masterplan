@@ -101,10 +101,10 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(map).not.toHaveAttribute("viewBox", initialView!);
   await page.getByRole("button", {name:"Zoom out",exact:true}).click();
   await expect(map).toHaveAttribute("viewBox", initialView!);
-  await map.dispatchEvent("touchstart", {touches:[{clientX:100,clientY:100},{clientX:150,clientY:100}]});
-  await map.dispatchEvent("touchmove", {touches:[{clientX:50,clientY:100},{clientX:200,clientY:100}]});
+  await map.evaluate(el => { const event = new Event("touchstart", {bubbles:true}); Object.defineProperty(event,"touches",{value:[{clientX:100,clientY:100},{clientX:150,clientY:100}]}); el.dispatchEvent(event); });
+  await map.evaluate(el => { const event = new Event("touchmove", {bubbles:true}); Object.defineProperty(event,"touches",{value:[{clientX:50,clientY:100},{clientX:200,clientY:100}]}); el.dispatchEvent(event); });
   await expect(map).not.toHaveAttribute("viewBox", initialView!);
-  await map.dispatchEvent("touchend", {touches:[]});
+  await map.evaluate(el => { const event = new Event("touchend", {bubbles:true}); Object.defineProperty(event,"touches",{value:[]}); el.dispatchEvent(event); });
   await page.getByRole("button", {name:"Reset view",exact:true}).click();
   await expect(map).toHaveAttribute("viewBox", initialView!);
   await page.goto("/en/projects/doha-hills?plot=1");
