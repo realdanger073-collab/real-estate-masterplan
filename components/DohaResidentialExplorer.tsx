@@ -31,7 +31,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const [inquiry, setInquiry] = useState<number | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(Boolean(initialPlot));
   const details = useRef<HTMLDialogElement>(null);
-  const [mapReset,setMapReset]=useState(0); const [statusFilter,setStatusFilter]=useState("all"); const [geo,setGeo] = useState(false);
+  const [mapReset,setMapReset]=useState(0); const [statusFilter,setStatusFilter]=useState("all"); const [geo,setGeo] = useState(true);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);

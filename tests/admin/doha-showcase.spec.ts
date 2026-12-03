@@ -95,6 +95,8 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.goto("/doha?plot=1");
   await expect(page.getByRole("dialog").getByText("محجوزة", { exact: true })).toBeVisible();
   await page.goto("/en/projects/doha-hills");
+  await expect(page.getByRole("button", {name:"Geographic map",exact:true})).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("button", {name:"Schematic plan",exact:true}).click();
   const map = page.getByLabel("Reference residential plot boundaries");
   const initialView = await map.getAttribute("viewBox");
   await page.getByRole("button", {name:"Zoom in",exact:true}).click();
