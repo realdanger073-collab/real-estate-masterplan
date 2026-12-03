@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Alexandria } from "next/font/google";
 import "./globals.css";
 
-const plex = IBM_Plex_Sans_Arabic({
+const plex = Alexandria({
   subsets: ["arabic", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-plex",
