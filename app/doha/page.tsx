@@ -61,14 +61,14 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
           <Image src="/doha-hills/site-overview.webp" alt="" fill unoptimized className="-z-20 object-cover opacity-35" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#071c32]/95 via-[#071c32]/40 to-[#071c32]" />
           <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-12 sm:py-16">
-            <div className="relative grid grid-cols-2 gap-x-5 gap-y-8 pb-16 text-center sm:gap-x-24">
+            <div className="relative grid grid-cols-2 gap-x-4 gap-y-8 pb-16 text-center sm:grid-cols-5 sm:gap-x-3">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" fill="none" stroke="#d7b66d" strokeWidth=".35">
                 <path d="M25 15 Q25 60 50 100 M75 15 Q75 60 50 100 M25 55 Q25 80 50 100 M75 55 Q75 80 50 100 M25 80 Q40 90 50 100 M25 80 Q35 95 50 100" />
               </svg>
-              {[{name:"كورنيش أبحر",minutes:21},{name:"مجمع الملك عبدالله الطبي",minutes:24},{name:"برج جدة",minutes:25},{name:"مطار الملك عبدالعزيز الدولي",minutes:25},{name:"ملعب الإنماء",minutes:10}].map((landmark) => (
+              {[{name:"كورنيش أبحر",minutes:21},{name:"مجمع الملك عبدالله الطبي",minutes:24},{name:"برج جدة",minutes:25},{name:"مطار الملك عبدالعزيز الدولي",minutes:25},{name:"ملعب الإنماء",minutes:10}].map((landmark, index) => (
                 <div key={landmark.name} className="relative z-10 flex flex-col items-center gap-2">
-                  <span className="h-3 w-3 rounded-full border border-[#e6c77e] bg-[#d7b66d] shadow-[0_0_18px_#d7b66d]" />
-                  <span className="rounded-lg bg-[#071c32]/90 px-3 py-2 text-sm font-semibold leading-6 sm:text-lg">{landmark.name}<span className="block text-[#e6c77e]">{landmark.minutes} دقيقة</span></span>
+                  <div className="relative h-32 w-full overflow-hidden sm:h-40" style={{maskImage:"linear-gradient(black 65%, transparent)"}}>{index === 1 ? <div className="grid h-full place-items-center text-5xl text-[#d7b66d]" aria-hidden="true">+</div> : <Image src={"/doha-hills/landmarks/"+["obhur","","tower","airport","stadium"][index]+".webp"} alt={landmark.name} fill unoptimized className="object-cover" />}</div>
+                  <span className="px-1 py-1 text-sm font-semibold leading-6 sm:text-lg">{landmark.name}<span className="block text-[#e6c77e]">{landmark.minutes} دقيقة</span>{index === 2 && <span className="block text-xs text-white/70">تصور مستقبلي</span>}</span>
                 </div>
               ))}
             </div>
