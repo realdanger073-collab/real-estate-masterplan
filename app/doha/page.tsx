@@ -67,7 +67,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
               </svg>
               {[{name:"كورنيش أبحر",minutes:21},{name:"مجمع الملك عبدالله الطبي",minutes:24},{name:"برج جدة",minutes:25},{name:"مطار الملك عبدالعزيز الدولي",minutes:25},{name:"ملعب الإنماء",minutes:10}].map((landmark, index) => (
                 <div key={landmark.name} className="relative z-10 flex flex-col items-center gap-2">
-                  <div className="relative h-32 w-full overflow-hidden sm:h-40" style={{maskImage:"linear-gradient(black 65%, transparent)"}}>{index === 1 ? <div className="grid h-full place-items-center text-5xl text-[#d7b66d]" aria-hidden="true">+</div> : <Image src={"/doha-hills/landmarks/"+["obhur","","tower","airport","stadium"][index]+".webp"} alt={landmark.name} fill unoptimized className="object-cover" />}</div>
+                  <div className="relative h-32 w-full overflow-hidden sm:h-40" style={{maskImage:"linear-gradient(black 65%, transparent)"}}>{<Image src={"/doha-hills/landmarks/"+["obhur","hospital","tower","airport","stadium"][index]+".webp"} alt={landmark.name} fill unoptimized className="object-cover" />}</div>
                   <span className="px-1 py-1 text-sm font-semibold leading-6 sm:text-lg">{landmark.name}<span className="block text-[#e6c77e]">{landmark.minutes} دقيقة</span>{index === 2 && <span className="block text-xs text-white/70">تصور مستقبلي</span>}</span>
                 </div>
               ))}
