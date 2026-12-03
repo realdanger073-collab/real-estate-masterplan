@@ -24,7 +24,7 @@ export function LanguageSwitcher({
       hrefLang={target}
       lang={target}
       aria-label={ariaLabel}
-      className="rounded-full border border-ink/25 px-4 py-1.5 text-sm font-medium transition-colors hover:bg-ink hover:text-paper"
+      className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-4 text-base font-medium transition-colors hover:bg-ink hover:text-paper"
     >
       {label}
     </Link>
