@@ -54,7 +54,7 @@ export default function LuxuryHero({ locale, primary, secondary }: { locale: Loc
 
   return (
     <section aria-roledescription={ar ? "عرض شرائح" : "carousel"} aria-label={ar ? "عرض المشروع" : "Project showcase"} className="relative isolate min-h-[calc(100svh-88px)] overflow-hidden bg-[#042A46] text-white">
-      <picture><source media="(max-width: 767px)" srcSet={slide.image.replace(".webp", "-mobile.webp")} /><source media="(max-width: 1440px)" srcSet={slide.image.replace(".webp", "-medium.webp")} /><Image key={slide.image} src={slide.image} alt="" fill unoptimized priority={index === 0} sizes="100vw" className="awaed-slide-image -z-20 object-cover" /></picture>
+      <picture><source media="(max-width: 767px)" srcSet={slide.image.replace(".webp", "-mobile.webp")} /><source media="(max-width: 1440px)" srcSet={slide.image.replace(".webp", "-medium.webp")} /><Image key={slide.image} src={slide.image} alt="" fill unoptimized loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} sizes="100vw" className="awaed-slide-image -z-20 object-cover" /></picture>
       <div className="absolute inset-0 -z-[5] bg-gradient-to-t from-[#031F35]/90 via-[#042A46]/45 to-[#042A46]/15" />
       <div className="mx-auto flex min-h-[calc(100svh-88px)] max-w-[1440px] flex-col justify-end px-7 pb-12 pt-20 sm:px-12 lg:justify-center lg:px-20">
         <div className="max-w-3xl" aria-live={playing ? "off" : "polite"}>
