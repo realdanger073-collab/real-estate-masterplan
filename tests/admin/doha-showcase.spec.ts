@@ -42,7 +42,10 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.keyboard.press("Enter");
   const plotDetails = page.getByRole("dialog", { name: "Plot details" });
   await expect(plotDetails).toBeVisible();
-  await expect(plotDetails.getByText("Preliminary price 3,145,030 SAR")).toBeVisible();
+  const preliminaryPrice = plotDetails.getByRole("paragraph").filter({
+    has: page.getByText("Preliminary price", { exact: true }),
+  });
+  await expect(preliminaryPrice.getByText("3,145,030 SAR", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Enquire about this plot" }).click();
   await expect(page.locator("textarea[name='message']")).toHaveValue("I would like to enquire about plot 1 at Doha Hills.");
   await page.keyboard.press("Escape");
@@ -111,7 +114,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(map).toHaveAttribute("viewBox", initialView!);
   await page.goto("/en/projects/doha-hills?plot=1");
   await expect(page.getByText("Recorded area 899.01 m²")).toBeVisible();
-  await expect(page.getByText("Preliminary price 3,150,000 SAR")).toBeVisible();
+  await expect(preliminaryPrice.getByText("3,150,000 SAR", { exact: true })).toBeVisible();
   await page.getByText("Estimate calculator", { exact: true }).click();
   await expect(page.getByText(/Land price:.*3,150,000/)).toBeVisible();
   await plotDetails.getByRole("button", { name: "Close plot details" }).click();

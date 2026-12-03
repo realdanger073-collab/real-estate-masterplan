@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +11,6 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const menu = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
-  useEffect(() => { if (menu.current) menu.current.open = false; }, [pathname]);
   const links = [
     { href: `/${locale}`, label: dict.nav.home },
     { href: `/${locale}/properties`, label: dict.nav.properties },
@@ -40,9 +39,9 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
         <div className="flex items-center gap-3">
           <LanguageSwitcher locale={locale} label={dict.lang.switchTo} ariaLabel={dict.lang.switchLabel} />
-          <details ref={menu} className="group min-[1440px]:hidden">
+          <details key={pathname} ref={menu} className="group min-[1440px]:hidden">
             <summary aria-label={locale === "ar" ? "القائمة" : "Menu"} className="flex size-11 cursor-pointer list-none items-center justify-center border border-[#042A46]/20 [&::-webkit-details-marker]:hidden"><span aria-hidden="true" className="text-2xl group-open:hidden">☰</span><span aria-hidden="true" className="hidden text-2xl group-open:block">×</span></summary>
-            <nav aria-label={dict.nav.label} className="absolute inset-x-0 top-full max-h-[75svh] overflow-y-auto border-t border-[#042A46]/10 bg-white/90 backdrop-blur-xl px-6 py-5 shadow-xl">
+            <nav aria-label={dict.nav.label} className="absolute inset-x-0 top-full hidden max-h-[75svh] group-open:block overflow-y-auto border-t border-[#042A46]/10 bg-white/90 backdrop-blur-xl px-6 py-5 shadow-xl">
               {links.map(l => <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} onClick={() => { if (menu.current) menu.current.open = false; }} className="block border-b border-[#042A46]/10 py-3.5 text-lg text-[#042A46] hover:bg-white/60">{l.label}</Link>)}
             </nav>
           </details>

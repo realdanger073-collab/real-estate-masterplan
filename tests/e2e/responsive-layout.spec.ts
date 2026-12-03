@@ -7,9 +7,34 @@ test.describe("Responsive public layout", () => {
       test.setTimeout(120000);
       await page.setViewportSize({width,height});
       for (const route of ["/ar","/en","/ar/properties","/doha"]) {
-        const response = await page.goto(route, {waitUntil:"domcontentloaded"});
+        const response = await page.goto(route);
         expect(response?.ok(), route).toBeTruthy();
         await page.evaluate(() => document.fonts.ready);
+        if (route === "/ar" || route === "/en") {
+          await expect(page.locator(".awaed-public")).toHaveAttribute("dir", route === "/ar" ? "rtl" : "ltr");
+          const menu = page.locator("header details");
+          if (width < 1440) {
+            const toggle = menu.locator("summary");
+            const navigation = menu.getByRole("navigation");
+            await expect(navigation).toBeHidden();
+            await toggle.focus();
+            await toggle.press("Enter");
+            await expect(navigation).toBeVisible();
+            await toggle.press("Tab");
+            const firstLink = navigation.getByRole("link").first();
+            await expect(firstLink).toBeFocused();
+            await expect.poll(async () => {
+              if (await navigation.isVisible()) await page.keyboard.press("Escape");
+              return navigation.isVisible();
+            }).toBe(false);
+            await expect(navigation).toBeHidden();
+            await expect(toggle).toBeFocused();
+          } else {
+            await expect(menu).toBeHidden();
+            await expect(page.locator("header").getByRole("navigation")).toBeVisible();
+          }
+        }
+
         const dimensions = await page.evaluate(() => ({
           viewport: document.documentElement.clientWidth,
           document: document.documentElement.scrollWidth,
