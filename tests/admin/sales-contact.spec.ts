@@ -83,13 +83,15 @@ test("inquiry and purchase interest WhatsApp buttons persist in the original reg
   await page.goto("/riwa2");
   const notes = page.locator('#interest textarea[name="notes"]');
   await expect(notes).toHaveValue(/رواء 2/);
-  await notes.fill("أرغب في معرفة موعد الطرح.");
   await page.getByLabel("اسم العميل").fill("رغبة تجريبية");
+  await expect(notes).toHaveValue(/معكم رغبة تجريبية،/);
+  await notes.fill((await notes.inputValue()) + " أرغب في معرفة موعد الطرح.");
   await page.getByLabel("رقم الجوال").fill("0500000003");
   await page.locator("#interest form").getByRole("button",{name:"واتساب — تواصل مع المبيعات"}).click();
   await expect(page).toHaveURL(/https:\/\/wa\.me\/966566874411/);
   state=await (await request.get(fixture + "/__fixture/state")).json();
-  expect(state.customer_requests).toEqual([expect.objectContaining({name:"رغبة تجريبية",phone:"0500000003",project:"riwa-2",category:"interest",notes:"أرغب في معرفة موعد الطرح."})]);
+  expect(state.customer_requests).toEqual([expect.objectContaining({name:"رغبة تجريبية",phone:"0500000003",project:"riwa-2",category:"interest",notes:expect.stringContaining("أرغب في معرفة موعد الطرح.")})]);
   expect(new URL(page.url()).searchParams.get("text")).toContain("رواء 2");
+  expect(new URL(page.url()).searchParams.get("text")).toContain("معكم رغبة تجريبية،");
   expect(new URL(page.url()).searchParams.get("text")).toContain("أرغب في معرفة موعد الطرح.");
 });
