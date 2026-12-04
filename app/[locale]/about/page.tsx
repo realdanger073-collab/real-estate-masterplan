@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isLocale } from "@/lib/i18n";
+import { SalesWhatsApp } from "@/components/SalesWhatsApp";
+import { publicCompanyCopy } from "@/lib/public-company-copy";
 
 type Profile={company_name_ar?:string;company_name_en?:string;about_ar?:string;about_en?:string;phone?:string;email?:string;whatsapp?:string;address_ar?:string;address_en?:string;instagram?:string;x?:string;snapchat?:string;linkedin?:string};
 
@@ -18,7 +20,7 @@ export default async function AboutPage({params}:{params:Promise<{locale:string}
   try{const supabase=await createClient();const {data}=await supabase.from("project_content").select("value").eq("key","site_profile").maybeSingle();profile=(data?.value??{}) as Profile;}catch{profile={};}
  }
  const name=ar ? "عوايد العقارية" : "Awaed Real Estate";
- const about=(ar?profile.about_ar:profile.about_en)||"";
+ const about=publicCompanyCopy(ar?profile.about_ar:profile.about_en);
  const address=(ar?profile.address_ar:profile.address_en)||"";
  const socials=[["Instagram",profile.instagram],["X",profile.x],["Snapchat",profile.snapchat],["LinkedIn",profile.linkedin]].filter((item):item is [string,string]=>Boolean(item[1]));
  return <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F6F8FA]">
@@ -27,7 +29,7 @@ export default async function AboutPage({params}:{params:Promise<{locale:string}
    <article className="rounded-2xl border border-[#E8EEF2] bg-white p-6"><h2 className="text-xl font-bold text-[#174D70]">{ar?"بيانات التواصل":"Contact details"}</h2><div className="mt-5 space-y-4 text-sm text-[#456074]">
     {profile.phone&&<p>{ar?"الهاتف":"Phone"}: <a dir="ltr" href={`tel:${profile.phone}`} className="font-semibold text-[#174D70]">{profile.phone}</a></p>}
     {profile.email&&<p>{ar?"البريد الإلكتروني":"Email"}: <a href={`mailto:${profile.email}`} className="font-semibold text-[#174D70]">{profile.email}</a></p>}
-    {profile.whatsapp&&<p><a href={`https://wa.me/${profile.whatsapp.replace(/[^0-9]/g,"")}`} target="_blank" rel="noreferrer" className="font-semibold text-[#174D70] underline">{ar?"التواصل عبر WhatsApp":"Contact on WhatsApp"}</a></p>}
+    {profile.whatsapp&&<p><SalesWhatsApp locale={locale} phone={profile.whatsapp} /></p>}
     {address&&<p>{ar?"العنوان":"Address"}: {address}</p>}
     {!profile.phone&&!profile.email&&!profile.whatsapp&&!address&&<p>{ar?"ستظهر بيانات التواصل الرسمية هنا بعد إضافتها من لوحة الإدارة.":"Official contact details will appear here once added in the admin dashboard."}</p>}
    </div></article>

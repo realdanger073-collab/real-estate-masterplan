@@ -12,3 +12,7 @@ cloudflare-env.d.ts
 test-results/
 playwright-report/
 supabase/.temp/
+
+/.next-admin-test/
+/.next-public-test/
+/.next-cache-probe/

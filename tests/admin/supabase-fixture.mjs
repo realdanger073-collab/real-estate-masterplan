@@ -163,6 +163,7 @@ const server = createServer(async (request, response) => {
   if (table === failingTable) return json(500, { code: "fixture-unavailable", message: "Test outage" });
   const asAdmin = request.headers.authorization === "Bearer mock-admin";
   if (table === "customer_requests" && (method === "POST" ? request.headers.authorization !== "Bearer local-sales-service-key" : !asAdmin)) return json(403, {});
+  if (table === "inquiries" && method !== "POST" && !asAdmin) return json(403, {});
   const rows = table === "profiles" && isViewer ? [{ ...db.profiles[0], role: "viewer" }] :
     table === "project_content" && !asAdmin && method === "GET" ? db[table].filter((row) => row.key === "site_profile" || row.value.published === true) : db[table];
   const matching = filterRows(rows, searchParams);
@@ -174,6 +175,12 @@ const server = createServer(async (request, response) => {
     return json(200, results, matching.length);
   }
   if (method === "POST") {
+    if (table === "inquiries") {
+      const phone = String(body.phone ?? "").replace(/[().\-\s]/g, "");
+      if (String(body.name ?? "").trim().length < 2 || !/^\+?\d{8,15}$/.test(phone) || String(body.message ?? "").length < 5) return json(400, {code:"fixture-invalid-inquiry"});
+      rows.push({ id: randomUUID(), status: "new", created_at: new Date().toISOString(), ...body });
+      return json(201, []);
+    }
     if (table === "customer_requests") {
       if (rows.some((row) => row.id === body.id)) return json(409, { code: "23505", message: "customer_requests_pkey" });
       rows.push({ id: randomUUID(), status: "new", created_at: new Date().toISOString(), ...body });

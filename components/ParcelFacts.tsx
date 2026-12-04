@@ -24,5 +24,5 @@ export function ParcelFacts({ parcel, locale }: { parcel: Parcel; locale: "ar" |
 
 export function ParcelSales({ parcel, locale, whatsapp, origin, track = false }: { parcel: Parcel; locale: "ar" | "en"; whatsapp: string | null; origin: string; track?: boolean }) {
   const url = parcelSalesLink(whatsapp, parcel, locale, new URL(`/${locale}/properties/${parcel.id}`, origin).toString());
-  return url ? <SalesLink id={parcel.id} url={url} track={track} label={locale === "ar" ? "تواصل مع المبيعات" : "Contact sales"} /> : null;
+  return url ? <SalesLink locale={locale} id={parcel.id} url={url} track={track} label={locale === "ar" ? "تواصل مع المبيعات" : "Contact sales"} /> : null;
 }

@@ -5,6 +5,12 @@ const isPreview = process.env.NEXT_PUBLIC_SITE_URL === "https://awaed-real-estat
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  ...(process.env.AWAED_TEST_DIST_DIR ? { distDir: process.env.AWAED_TEST_DIST_DIR } : {}),
+  // Isolated E2E builds use memory cache instead of serializing large vendor modules to disk.
+  webpack(config, { dev }) {
+    if (dev && process.env.AWAED_TEST_DIST_DIR) config.cache = { type: "memory" };
+    return config;
+  },
   poweredByHeader: false,
   async redirects() {
     return [

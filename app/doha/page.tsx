@@ -46,7 +46,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       </header>
       <ProjectNavigation locale="ar" sections={[{ id: "project-plan", label: "المخطط التفاعلي" }, { id: "contact", label: "رغبة الشراء والتواصل" }]} />
       <section className="mx-auto grid max-w-[1600px] gap-8 px-6 py-14 sm:grid-cols-2">
-        <div><h2 className="text-3xl font-bold">عوايد العقارية</h2><p className="mt-4 leading-8">شركة تعمل في الاستثمار والتطوير العقاري والمقاولات العامة.</p></div>
+        <div><h2 className="text-3xl font-bold">عوايد العقارية</h2><p className="mt-4 leading-8">شركة تعمل في الاستثمار والتطوير العقاري.</p></div>
         <div><h2 className="text-3xl font-bold">عن الدوحة هيلز</h2><p className="mt-4 whitespace-pre-line leading-8">{project?.description_ar || dictionary.home.overviewText}</p></div>
       </section>
       <DohaMediaGallery locale="ar" />

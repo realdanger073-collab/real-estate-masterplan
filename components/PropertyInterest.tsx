@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { SalesWhatsApp } from "./SalesWhatsApp";
 
 export function record(id: string, event: "view" | "whatsapp") {
   void fetch("/api/property-interest", {
@@ -20,6 +21,9 @@ export function PropertyView({ id }: { id: string }) {
   return null;
 }
 
-export function SalesLink({ id, url, label, track }: { id: string; url: string; label: string; track: boolean }) {
-  return <a href={url} target="_blank" rel="noopener noreferrer" onClick={track ? () => record(id, "whatsapp") : undefined} className="inline-flex rounded-full bg-brass px-5 py-3 text-sm font-bold text-ink hover:bg-gold-soft">{label}</a>;
+export function SalesLink({ id, url, label, track, locale }: { id: string; url: string; label: string; track: boolean; locale: "ar" | "en" }) {
+  const contact = new URL(url);
+  return <SalesWhatsApp locale={locale} phone={contact.pathname.slice(1)} message={contact.searchParams.get("text") || undefined}
+    plotId={id} label={label} onSaved={track ? () => record(id, "whatsapp") : undefined}
+    className="inline-flex rounded-full bg-brass px-5 py-3 text-sm font-bold text-ink hover:bg-gold-soft" />;
 }

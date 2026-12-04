@@ -6,6 +6,7 @@ import { checkInquiryRateLimit } from "@/lib/rate-limit";
 
 export type InquiryActionState = {
   status: "idle" | "success" | "error";
+  whatsappReady?: boolean;
   fieldErrors?: Partial<Record<"name" | "email" | "phone" | "message", string>>;
 };
 
@@ -16,7 +17,8 @@ export async function submitInquiry(
   const name = String(formData.get("name") ?? "").replace(/\s+/g, " ").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const phone = String(formData.get("phone") ?? "").trim();
-  const message = String(formData.get("message") ?? "").replace(/\r\n?/g, "\n").trim();
+  const whatsapp = formData.get("channel") === "whatsapp";
+  const message = String(formData.get("message") ?? "").replace(/\r\n?/g, "\n").trim() || (whatsapp ? "استفسار عبر واتساب — تواصل مع المبيعات" : "");
   const website = String(formData.get("website") ?? "").trim();
   const plotId = String(formData.get("plot_id") ?? "").trim();
   const locale = formData.get("locale") === "en" ? "en" : "ar";
@@ -33,10 +35,10 @@ export async function submitInquiry(
   if (name.length < 2 || name.length > 120 || controlCharacters.test(name)) {
     fieldErrors.name = isArabic ? "الاسم يجب أن يكون بين حرفين و120 حرفًا ولا يحتوي على محارف غير مسموحة." : "Name must be 2–120 characters and contain no unsupported control characters.";
   }
-  if (!emailPattern.test(email) || email.length > 254) fieldErrors.email = isArabic ? "أدخل بريدًا إلكترونيًا صحيحًا." : "Enter a valid email address."; 
-  if (phone.length > 40 || (phone.length > 0 && !/^[0-9+().\-\s]+$/.test(phone))) fieldErrors.phone = isArabic ? "تحقق من رقم الجوال." : "Check the phone number."; 
+  if ((email && !emailPattern.test(email)) || email.length > 254) fieldErrors.email = isArabic ? "أدخل بريدًا إلكترونيًا صحيحًا." : "Enter a valid email address.";
+  if (phone.length > 40 || !/^\+?\d{8,15}$/.test(phone.replace(/[().\-\s]/g, ""))) fieldErrors.phone = isArabic ? "تحقق من رقم الجوال." : "Check the phone number.";
   if (message.length < 5 || message.length > 5000 || controlCharacters.test(message)) {
-    fieldErrors.message = isArabic ? "نص الاستفسار يجب أن يكون بين 5 و5000 حرف ولا يحتوي على محارف غير مسموحة." : "Message must be 5–5,000 characters and contain no unsupported control characters."; 
+    fieldErrors.message = isArabic ? "نص الاستفسار يجب أن يكون بين 5 و5000 حرف ولا يحتوي على محارف غير مسموحة." : "Message must be 5–5,000 characters and contain no unsupported control characters.";
   }
   if (Object.keys(fieldErrors).length > 0) return { status: "error", fieldErrors };
   // A minimum completion time is a weak bot signal, not a rate limiter.
@@ -67,7 +69,7 @@ export async function submitInquiry(
     }
     const { error } = await supabase.from("inquiries").insert({
       name,
-      email,
+      email: email || null,
       phone: phone || null,
       message,
       plot_id: verifiedPlotId,
@@ -79,7 +81,8 @@ export async function submitInquiry(
       return { status: "error" };
     }
     revalidatePath("/admin");
-    return { status: "success" };
+    revalidatePath("/admin/clients");
+    return { status: "success", whatsappReady: whatsapp };
   } catch {
     // Keep unexpected failures private and avoid logging visitor-submitted data.
     console.error("Inquiry submission failed", { code: "unexpected" });

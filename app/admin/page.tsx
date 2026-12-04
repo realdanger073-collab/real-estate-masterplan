@@ -209,7 +209,7 @@ async function Inquiries({ supabase, params }: { supabase: AdminClient; params: 
         <Table label="الاستفسارات والعملاء" headers={["تحديد", "العميل والتواصل", "التاريخ", "الحالة", "الرسالة والإجراء"]}>
           {rows.map((row) => <tr key={row.id}>
             <td className={cell}><input type="checkbox" form="bulk-inquiry-status" name="inquiry_ids" value={row.id} aria-label={`تحديد استفسار ${row.name}`} /></td>
-            <td className={cell}><strong>{row.name}</strong><div className="mt-2 grid gap-1"><a dir="ltr" className="break-all underline" href={"mailto:" + row.email + "?subject=" + encodeURIComponent("استفسار مخطط عوايد العقارية")}>{row.email}</a><CopyValueButton label="البريد" value={row.email} />{row.phone && <><a dir="ltr" className="underline" href={"tel:" + row.phone}>{row.phone}</a><CopyValueButton label="رقم الجوال" value={row.phone} /></>}</div></td>
+            <td className={cell}><strong>{row.name}</strong><div className="mt-2 grid gap-1">{row.email && <><a dir="ltr" className="break-all underline" href={"mailto:" + row.email + "?subject=" + encodeURIComponent("استفسار مخطط عوايد العقارية")}>{row.email}</a><CopyValueButton label="البريد" value={row.email} /></>}{row.phone && <><a dir="ltr" className="underline" href={"tel:" + row.phone}>{row.phone}</a><CopyValueButton label="رقم الجوال" value={row.phone} /></>}</div></td>
             <td className={cell}><time dateTime={row.created_at}>{date.format(new Date(row.created_at))}</time></td>
             <td className={cell}><span className={statusClass + " " + inquiryBadge[row.status]}>{inquiryStatuses[row.status]}</span></td>
             <td className={cell}>

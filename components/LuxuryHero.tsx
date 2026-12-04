@@ -10,7 +10,7 @@ export default function LuxuryHero({ locale, primary, secondary }: { locale: Loc
   const slides = [
     {
       image: "/doha-hills/concept-overview.webp",
-      title: ar ? "الدوحة هيلز من عوايد العقارية" : "Doha Hills by Awaed Real Estate",
+      title: ar ? "الدوحة هيلز" : "Doha Hills",
       label: ar ? "تصوّر مستقبلي توضيحي · جدة" : "ILLUSTRATIVE CONCEPT · JEDDAH",
       detail: ar ? "اكتشف مخطط الأراضي والمرافق في شمال جدة." : "Discover the land masterplan and planned amenities in North Jeddah.",
     },
@@ -69,7 +69,7 @@ export default function LuxuryHero({ locale, primary, secondary }: { locale: Loc
         <button type="button" className="mt-5 self-start underline underline-offset-4" aria-expanded={showVideo} onClick={() => { setShowVideo(!showVideo); setPlaying(false); }}>
           {showVideo ? (ar ? "إخفاء اللقطات الجوية" : "Hide aerial video") : (ar ? "شاهد اللقطات الجوية للموقع" : "Watch aerial site video")}
         </button>
-        {showVideo && <video src="/doha-hills/site-clip.mp4" poster="/doha-hills/site-overview-medium.webp" controls playsInline preload="none" aria-label={ar ? "لقطات جوية للموقع" : "Aerial site video"} className="mt-4 w-full max-w-4xl bg-black" />}
+        {showVideo && <video src="/doha-hills/site-clip.mp4" poster="/doha-hills/site-overview-medium.webp" controls playsInline preload="none" aria-label={ar ? "لقطات جوية للموقع" : "Aerial site video"} className="mt-4 aspect-video w-full max-w-[520px] rounded-lg bg-black object-contain" />}
         <div className="mt-8 flex flex-wrap items-center gap-3" role="group" aria-label={ar ? "التحكم بالعرض" : "Slideshow controls"}>
           <button type="button" onClick={() => setPlaying((current) => !current)} className="min-h-11 border border-white/50 px-4 text-sm">
             {playing ? (ar ? "إيقاف العرض" : "Pause slideshow") : (ar ? "تشغيل العرض" : "Play slideshow")}

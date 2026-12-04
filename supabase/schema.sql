@@ -60,7 +60,7 @@ create table if not exists public.inquiries (
   id uuid primary key default gen_random_uuid(),
   plot_id uuid references public.plots(id) on delete set null,
   name text not null check (char_length(name) between 2 and 120),
-  email text not null check (char_length(email) <= 254),
+  email text check (char_length(email) <= 254),
   phone text check (phone is null or char_length(phone) <= 40),
   message text not null check (char_length(message) between 5 and 5000),
   status text not null default 'new' check (status in ('new', 'contacted', 'closed')),
@@ -162,7 +162,10 @@ create policy "Visitors can submit inquiries"
 on public.inquiries for insert to anon, authenticated
 with check (
   char_length(name) between 2 and 120
-  and char_length(email) between 3 and 254
+  and (email is null or char_length(email) between 3 and 254)
+  and phone is not null
+  and char_length(phone) <= 40
+  and regexp_replace(phone, '[().[:space:]-]', '', 'g') ~ '^[+]?[0-9]{8,15}$'
   and char_length(message) between 5 and 5000
   and status = 'new'
   and (

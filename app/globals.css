@@ -144,3 +144,25 @@ body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
   .awaed-public header > div { gap: 8px; padding-inline: 12px; }
   .awaed-public header nav { overflow-wrap: anywhere; }
 }
+
+/* Homepage: restrained, progressively enhanced scroll transitions. */
+body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; overflow-y:visible; }
+.awaed-home-intro::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse at 12% 10%,rgba(42,99,130,.38),transparent 58%),radial-gradient(ellipse at 95% 95%,rgba(247,206,28,.11),transparent 45%);
+}
+.awaed-home-warm { background:linear-gradient(180deg,#fff 0%,#f5f2ed 26%,#f5f2ed 72%,#fff 100%); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .awaed-home-flow .awaed-reveal {
+      animation:awaed-section-arrive linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 70%;
+    }
+    .awaed-home-flow .awaed-reveal:focus-within { animation:none; opacity:1; transform:none; }
+  }
+}
+@keyframes awaed-section-arrive {
+  from { opacity:.78; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}

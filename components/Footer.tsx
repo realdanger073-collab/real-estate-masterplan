@@ -2,6 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/lib/dictionaries";
 import { createClient } from "@/lib/supabase/server";
+import { salesContacts } from "@/lib/sales-contacts";
+import { publicCompanyCopy } from "@/lib/public-company-copy";
+import { SalesWhatsApp } from "./SalesWhatsApp";
 
 type SiteProfile = {
   company_name_ar?: string; company_name_en?: string; about_ar?: string; about_en?: string;
@@ -22,7 +25,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   }
   const ar = locale === "ar";
   const companyName = (ar ? profile.company_name_ar : profile.company_name_en) || dict.brand.name;
-  const about = (ar ? profile.about_ar : profile.about_en) || "";
+  const about = publicCompanyCopy(ar ? profile.about_ar : profile.about_en);
   const address = (ar ? profile.address_ar : profile.address_en) || "";
   const socials = [
     ["Instagram", profile.instagram], ["X", profile.x], ["Snapchat", profile.snapchat], ["LinkedIn", profile.linkedin],
@@ -44,9 +47,14 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
             </Link>
           </h2>
           <div className="mt-3 flex flex-col gap-2 text-base text-white/75" dir="ltr">
-            {profile.phone && <a href={`tel:${profile.phone}`} className="w-fit hover:text-[#F7CE1C]">{profile.phone}</a>}
+            {salesContacts.map(phone => <details key={phone} className="w-fit">
+              <summary className="cursor-pointer hover:text-[#F7CE1C]">{phone}</summary>
+              <div dir={ar ? "rtl" : "ltr"} className="mt-2 flex flex-wrap gap-2">
+                <a href={`tel:${phone}`} className="rounded border border-white/30 px-3 py-2 text-sm">{ar ? "اتصال" : "Call"}</a>
+                <SalesWhatsApp locale={locale} phone={phone} label={ar ? "واتساب" : "WhatsApp"} className="rounded bg-[#16734A] px-3 py-2 text-sm text-white" />
+              </div>
+            </details>)}
             {profile.email && <a href={`mailto:${profile.email}`} className="w-fit hover:text-[#F7CE1C]">{profile.email}</a>}
-            {profile.whatsapp && <a href={`https://wa.me/${profile.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer" className="w-fit hover:text-[#F7CE1C]">WhatsApp</a>}
           </div>
         </div>
         <nav aria-label={ar ? "روابط الموقع" : "Site links"}>

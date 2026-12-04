@@ -27,7 +27,7 @@ export function DohaGalleryVideo({ label }: { label: string }) {
     <video ref={video} src="/doha-hills/site-clip.mp4"
       poster={nearViewport ? "/doha-hills/site-overview-medium.webp" : undefined}
       width={1280} height={960} controls playsInline preload="none"
-      className="mt-5 h-auto w-full bg-ink" aria-label={label}
+      className="mx-auto mt-5 aspect-video w-full max-w-[520px] rounded-xl bg-ink object-contain shadow-sm" aria-label={label}
       onFocus={() => setNearViewport(true)} />
   );
 }

@@ -1,4 +1,6 @@
 "use client";
+
+import { SalesWhatsApp } from "./SalesWhatsApp";
 import pricing from "@/docs/data/doha-hills-preliminary-pricing.json";
 import reference from "@/data/doha-municipal-reference.json";
 import { parcelStatuses, type Parcel } from "@/lib/parcel-plan";
@@ -141,7 +143,7 @@ export function PreviewRoadMap({ locale, parcels, inventory = [], whatsapp = nul
           <div className="flex flex-wrap gap-2">{selected.map(p=><button key={p.id} type="button" onClick={()=>setSelected(prev=>prev.filter(item=>item.id!==p.id))} className="rounded-lg border px-3 py-2" aria-label={(ar?"إزالة القطعة ":"Remove plot ")+p.plot}>{p.plot} ×</button>)}</div>
           <p className="rounded-xl bg-amber-50 p-3 text-sm">{ar?"أسعار أولية وحدود تقريبية. الرسوم تقديرية وفق إعدادات الإدارة، ولا تمثل التزامًا نهائيًا.":"Preliminary prices and approximate boundaries. Fees are estimates based on admin settings, not a final obligation."}</p>
           </>}
-          {contact && <a href={contact} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-green-700 p-3 text-center font-bold text-white">{ar?"التواصل عبر واتساب":"Contact via WhatsApp"}</a>}
+          {contact && <SalesWhatsApp locale={locale} phone={phone} message={(ar?"استفسار عن قطع الدوحة هيلز: ":"Doha Hills plot inquiry: ")+selected.map(p=>p.plot).join(", ")} label={ar?"التواصل عبر واتساب":"Contact via WhatsApp"} className="block w-full rounded-xl bg-green-700 p-3 text-center font-bold text-white" />}
           <button type="button" className="w-full rounded-xl bg-[#042A46] p-3 font-bold text-white" onClick={()=>setDetailsOpen(false)}>{ar?"متابعة تحديد القطع":"Continue selecting"}</button>
           <button type="button" className="w-full rounded-xl border p-3" onClick={()=>{setSelected([]);setDetailsOpen(false);}}>{ar?"مسح التحديد":"Clear selection"}</button>
         </div>

@@ -24,6 +24,7 @@ export default defineConfig({
         NEXT_PUBLIC_SUPABASE_ANON_KEY: "local-admin-test-key",
         SUPABASE_SALES_ADMIN_KEY: "local-sales-service-key",
         NEXT_PUBLIC_SITE_URL: baseURL,
+        AWAED_TEST_DIST_DIR: ".next-admin-test",
         UPSTASH_REDIS_REST_URL: "",
         UPSTASH_REDIS_REST_TOKEN: "",
         AWAED_RATE_LIMIT_BACKEND: "",

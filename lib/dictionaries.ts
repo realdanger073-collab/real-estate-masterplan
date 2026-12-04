@@ -7,7 +7,7 @@ import type { Locale } from "./i18n";
 const en = {
   meta: {
     title: "Awaed Real Estate | Projects and Services",
-    description: "Explore Awaed Real Estate projects and services, from property development and investment to general contracting.",
+    description: "Explore Awaed Real Estate projects and services, with a focus on property development and investment.",
   },
   brand: { name: "Awaed Real Estate", tagline: "Real Estate Development" },
   nav: { home: "Home", properties: "Properties", project: "Projects", about: "About us", masterplan: "Masterplan", services: "Services", offers: "Offers", contact: "Contact", label: "Main navigation" },
@@ -18,7 +18,7 @@ const en = {
   },
   status: { available: "Available", reserved: "Reserved", sold: "Sold" },
   home: {
-    heroTitle: "Discover Doha Hills by Awaed Real Estate",
+    heroTitle: "Doha Hills",
     heroText:
       "Explore the Doha Hills land plan, review project features and contact the Awaed Real Estate sales team.",
     ctaPrimary: "Open the masterplan",
@@ -46,7 +46,7 @@ const en = {
       title: "Send an inquiry",
       name: "Full name",
       email: "Email",
-      phone: "Phone (optional)",
+      phone: "Phone number (required)",
       message: "Your message",
       submit: "Send inquiry",
       privacy: "Your details are used only to respond to this inquiry.",
@@ -106,7 +106,7 @@ export type Dictionary = typeof en;
 const ar: Dictionary = {
   meta: {
     title: "عوايد العقارية | المشاريع والخدمات",
-    description: "تعرّف على مشاريع عوايد العقارية وخدماتها في الاستثمار والتطوير العقاري والمقاولات العامة.",
+    description: "تعرّف على مشاريع عوايد العقارية وخدماتها في الاستثمار والتطوير العقاري.",
   },
   brand: { name: "عوايد العقارية", tagline: "للتطوير العقاري" },
   nav: { home: "الرئيسية", properties: "العقارات", project: "المشاريع", about: "من نحن", masterplan: "المخطط العام", services: "الخدمات", offers: "العروض", contact: "التواصل", label: "التنقل الرئيسي" },
@@ -117,7 +117,7 @@ const ar: Dictionary = {
   },
   status: { available: "متاحة", reserved: "محجوزة", sold: "مباعة" },
   home: {
-    heroTitle: "اكتشف مشروع الدوحة هيلز من عوايد العقارية",
+    heroTitle: "الدوحة هيلز",
     heroText:
       "تعرّف على مشروع الدوحة هيلز، واستعرض مخطط الأراضي والمرافق، وتواصل مع فريق عوايد العقارية للاستفسار عن القطع.",
     ctaPrimary: "افتح المخطط العام",
@@ -144,7 +144,7 @@ const ar: Dictionary = {
       title: "أرسل استفسارك",
       name: "الاسم الكامل",
       email: "البريد الإلكتروني",
-      phone: "رقم الجوال (اختياري)",
+      phone: "رقم الجوال (إلزامي)",
       message: "نص الاستفسار",
       submit: "إرسال الاستفسار",
       privacy: "تُستخدم بياناتك للرد على هذا الاستفسار فقط.",

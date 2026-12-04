@@ -8,9 +8,9 @@ import { salesService } from "@/lib/supabase/sales-service";
 import { demandProjects, partnershipTypes } from "@/lib/lead-options";
 
 export async function createCustomerRequest(
-  _previous: "idle" | "success" | "error",
+  _previous: "idle" | "success" | "success_whatsapp" | "error",
   form: FormData,
-): Promise<"success" | "error"> {
+): Promise<"success" | "success_whatsapp" | "error"> {
   const id = String(form.get("submission_id") ?? "");
   if (!uuidPattern.test(id)) return "error";
   const category = form.get("category");
@@ -52,8 +52,9 @@ export async function createCustomerRequest(
     const { error } = await salesService().from("customer_requests").insert(row);
     if (error && !(error.code === "23505" && error.message.includes("customer_requests_pkey"))) return "error";
     revalidatePath("/admin");
+    revalidatePath("/admin/clients");
     revalidatePath(category === "interest" ? "/admin/purchase-interest" : "/admin/partnerships");
-    return "success";
+    return form.get("channel") === "whatsapp" ? "success_whatsapp" : "success";
   } catch {
     return "error";
   }

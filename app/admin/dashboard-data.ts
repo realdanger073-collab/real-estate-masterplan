@@ -18,7 +18,7 @@ export type PlotRow = {
   geometry: Record<string, unknown> | null; geometry_version: number; updated_at: string;
 };
 export type InquiryRow = {
-  id: string; name: string; email: string; phone: string | null; message: string;
+  id: string; name: string; email: string | null; phone: string | null; message: string;
   status: keyof typeof inquiryStatuses; created_at: string;
 };
 export type ServiceRow = { id: string; title: string; description: string; sort_order: number; is_published: boolean };

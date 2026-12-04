@@ -28,8 +28,8 @@ test("reduced motion keeps Doha media still until the visitor starts it", async 
   await expect(video).toHaveCount(0);
 });
 
-test("the Arabic homepage distinguishes site photos from future concepts", async ({ page }) => {
-  await page.goto("/ar");
+test("the Arabic project page distinguishes site photos from future concepts", async ({ page }) => {
+  await page.goto("/doha");
   const photos = page.getByRole("region", { name: "لقطات جوية للموقع" });
   const concepts = page.getByRole("region", { name: "تصوّرات مستقبلية توضيحية" });
   await expect(page.locator("section[aria-labelledby=concept-images] ~ section[aria-labelledby=site-photos]")).toHaveCount(1);

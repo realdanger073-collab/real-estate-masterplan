@@ -1,5 +1,7 @@
 "use client";
 
+import { SalesWhatsApp } from "./SalesWhatsApp";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { dohaDraftId } from "@/lib/doha-draft-id";
@@ -187,7 +189,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
         <p className="font-semibold"><span className="block text-sm text-ink-soft">{t("السعر المبدئي", "Preliminary price")}</span><span className="block break-words text-2xl font-bold tabular-nums text-sea">{fmt(row.priceHalalas / 100)} {t("ر.س", "SAR")}</span></p>
         <div className="my-3 flex flex-wrap gap-2">
           <button type="button" className="rounded-lg bg-[#042A46] px-3 py-2 text-sm font-semibold text-white" onClick={() => setInquiry(row.number)}>{t("استفسر عن القطعة", "Enquire about this plot")}</button>
-          {salesPhone && <a className="rounded-lg border border-[#042A46] px-3 py-2 text-sm font-semibold text-[#042A46]" rel="noreferrer" target="_blank" onClick={() => record(dohaDraftId(row.number), "whatsapp")} href={"https://wa.me/" + salesPhone + "?text=" + encodeURIComponent(sharePlots([row]))}>{t("واتساب", "WhatsApp")}</a>}
+          {salesPhone && <SalesWhatsApp locale={locale} phone={salesPhone} message={sharePlots([row])} plotId={listing(row)?.id} label={t("واتساب", "WhatsApp")} className="rounded-lg border border-[#042A46] px-3 py-2 text-sm font-semibold text-[#042A46]" onSaved={() => record(dohaDraftId(row.number), "whatsapp")} />}
         </div>
         {inquiryPlot?.number === row.number && <details open className="mb-3 rounded-lg border bg-white p-3">
           <summary className="font-semibold">{t("نموذج الاستفسار", "Enquiry form")} · {row.number}</summary>
@@ -213,7 +215,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       </article>)}</div>
       {selection.length > 1 && <p>{t("مجموع المساحات والأسعار المبدئية", "Combined area and preliminary price")} · {fmt(total.area / 100)} {t("م²", "m²")} · {fmt(total.price / 100)} {t("ر.س", "SAR")}</p>}
       <Link className="inline-block underline" href={"/" + locale + "/properties?project=doha-hills"}>{t("البحث في العقارات المنشورة", "Search published listings")}</Link>
-      {whatsapp && /^\+?[1-9][0-9]{7,14}$/.test(whatsapp) && <a className="block underline" rel="noreferrer" target="_blank" onClick={() => { for (const id of selected) record(dohaDraftId(id), "whatsapp"); }} href={"https://wa.me/" + whatsapp.replace("+", "") + "?text=" + encodeURIComponent(sharePlots(selection))}>{t("استفسار عبر واتساب", "Ask via WhatsApp")}</a>}
+      {salesPhone && <SalesWhatsApp locale={locale} phone={salesPhone} message={sharePlots(selection)} label={t("استفسار عبر واتساب", "Ask via WhatsApp")} className="block underline" onSaved={() => { for (const id of selected) record(dohaDraftId(id), "whatsapp"); }} />}
       </div>
     </dialog>
     <details className="rounded-xl border border-stone px-4 py-3">

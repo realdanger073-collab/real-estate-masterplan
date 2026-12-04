@@ -5,6 +5,9 @@ import {
   submitInquiry,
 } from "@/app/actions/inquiries";
 
+import { primarySalesPhone, salesWhatsAppUrl } from "@/lib/sales-contacts";
+import { trackAwaedEvent } from "@/components/WebsiteAnalytics";
+
 const initialInquiryState = { status: "idle" as const };
 
 type InquiryLabels = {
@@ -29,7 +32,15 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
   const [messageLength, setMessageLength] = useState(initialMessage.length);
   const [startedAt, setStartedAt] = useState(0);
 
+  const whatsappUrl = salesWhatsAppUrl(primarySalesPhone, initialMessage || (locale === "ar" ? "استفسار للتواصل مع مبيعات عوايد العقارية" : "Inquiry for Awaed Real Estate sales"));
+
   useEffect(() => { setStartedAt(Date.now()); }, []);
+  useEffect(() => {
+    if (state.whatsappReady) {
+      trackAwaedEvent("awaed_whatsapp_click");
+      window.location.assign(whatsappUrl);
+    }
+  }, [state, whatsappUrl]);
 
   useEffect(() => {
     if (state.status === "success") {
@@ -85,11 +96,10 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
         {state.fieldErrors?.name && <span id="inquiry-name-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.name}</span>}
       </label>
       <label className="text-sm font-medium">
-        {labels.email}
+        {labels.email} {locale === "ar" ? "(اختياري)" : "(optional)"}
         <input
           name="email"
           type="email"
-          required
           maxLength={254}
           aria-invalid={Boolean(state.fieldErrors?.email)}
           aria-describedby={state.fieldErrors?.email ? "inquiry-email-error" : undefined}
@@ -106,6 +116,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
         <input
           name="phone"
           type="tel"
+          required
           maxLength={40}
           aria-invalid={Boolean(state.fieldErrors?.phone)}
           aria-describedby={state.fieldErrors?.phone ? "inquiry-phone-error" : undefined}
@@ -153,10 +164,15 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
       <button
         type="submit"
         disabled={pending}
-        className="rounded-xl bg-sea px-5 py-3 font-semibold text-white hover:bg-sea-deep disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
+        className="rounded-xl bg-sea px-5 py-3 font-semibold text-white hover:bg-sea-deep disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? labels.sending : labels.submit}
       </button>
+      <button type="submit" name="channel" value="whatsapp" formNoValidate disabled={pending}
+        className="rounded-xl bg-[#16734A] px-5 py-3 font-semibold text-white disabled:opacity-60">
+        {locale === "ar" ? "واتساب — تواصل مع المبيعات" : "WhatsApp — contact sales"}
+      </button>
+      {state.whatsappReady && <a href={whatsappUrl} className="sm:col-span-2 text-sm font-semibold underline">{locale === "ar" ? "تم الحفظ — افتح واتساب" : "Saved — open WhatsApp"}</a>}
     </form>
   );
 }
