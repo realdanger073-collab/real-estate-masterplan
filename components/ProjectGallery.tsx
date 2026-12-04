@@ -1,0 +1,28 @@
+"use client";
+import {useState,useRef,useEffect} from "react";
+import albums from "@/data/gallery-draft.json";
+const projectVideos: Record<string,{file:string;ar:string;en:string}[]> = {"doha": [{"file": "doha-site", "ar": "\u062c\u0648\u0644\u0629 \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639", "en": "Site tour"}, {"file": "doha-concept", "ar": "\u062a\u0635\u0648\u0631 \u0645\u0633\u062a\u0642\u0628\u0644\u064a", "en": "Future concept"}], "albashayer": [{"file": "albashayer-building", "ar": "\u062a\u0635\u0648\u0631 \u0645\u0639\u0645\u0627\u0631\u064a", "en": "Architectural concept"}], "dhahban": [{"file": "dhahban", "ar": "\u062a\u0635\u0648\u0631 \u0645\u0639\u0645\u0627\u0631\u064a", "en": "Architectural concept"}], "riwa-1": [{"file": "riwa-site", "ar": "\u062c\u0648\u0644\u0629 \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639", "en": "Site tour"}, {"file": "riwa-concept", "ar": "\u062a\u0635\u0648\u0631 \u0645\u0633\u062a\u0642\u0628\u0644\u064a", "en": "Future concept"}], "riwa-2": [{"file": "riwa-concept", "ar": "\u062a\u0635\u0648\u0631 \u0645\u0633\u062a\u0642\u0628\u0644\u064a", "en": "Future concept"}, {"file": "riwa-site", "ar": "\u062c\u0648\u0644\u0629 \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639", "en": "Site tour"}]};
+export function ProjectGallery({locale,project}:{locale:"ar"|"en";project?:string}) {
+ const Heading=project?"h2":"h1";
+ const ar=locale==="ar";
+ const [selected,setSelected]=useState(project??"doha");
+ const [limit,setLimit]=useState(12);
+ const [active,setActive]=useState<number|null>(null);
+ const dialog=useRef<HTMLDialogElement>(null);
+ const visibleAlbums=project?albums.filter(a=>a.id===project):albums;
+ const album=visibleAlbums.find(a=>a.id===selected);
+ const images=album?.images??[];
+ useEffect(()=>{if(active!==null&&!dialog.current?.open)dialog.current?.showModal();},[active]);
+ const close=()=>{dialog.current?.close();setActive(null);};
+ const move=(delta:number)=>setActive(i=>i===null?null:(i+delta+images.length)%images.length);
+ return <section className="mx-auto max-w-[1600px] px-5 py-16 sm:px-12" dir={ar?"rtl":"ltr"}>
+ <Heading className="text-4xl font-light text-[#042A46]">{ar?"معرض مشاريع عوايد العقارية":"Awaed Real Estate Gallery"}</Heading>
+ <div className="my-8 flex flex-wrap gap-3">{visibleAlbums.map(a=><button key={a.id} type="button" aria-pressed={selected===a.id} onClick={()=>{setSelected(a.id);setLimit(12);}} className={"border px-5 py-3 "+(selected===a.id?"bg-[#042A46] text-white":"text-[#042A46]")}>{ar?a.ar:a.en}</button>)}</div>
+ <p className="mb-6 text-sm">{ar?"صور ومشاهد من المشروع، تشمل تصاميم مستقبلية توضيحية.":"Project imagery includes illustrative future concepts."}</p>
+ <div className="mb-8 grid gap-4 md:grid-cols-2">{(projectVideos[selected]??[]).map(v=><figure key={v.file}><video controls playsInline preload="none" poster={`/gallery/videos/${v.file}.webp`} className="aspect-video w-full bg-black" aria-label={ar?v.ar:v.en} src={`/gallery/videos/${v.file}.mp4`}/><figcaption className="mt-2 text-sm">{ar?v.ar:v.en}</figcaption></figure>)}</div>
+ <div data-testid="gallery-images" className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">{images.slice(0,limit).map((src,i)=><button type="button" key={src} onClick={()=>setActive(i)} className="aspect-[4/3] overflow-hidden bg-[#F5F2ED] focus-visible:outline-2"><img src={src.replace(/([^/]+)\.[^.]+$/, "thumbs/$1.webp")} loading={i<4?"eager":"lazy"} decoding="async" alt={(ar?album?.ar:album?.en)+" "+(i+1)} className="h-full w-full object-cover"/></button>)}</div>
+ {limit<images.length&&<button type="button" onClick={()=>setLimit(n=>n+12)} className="mt-8 border px-6 py-3">{ar?"عرض المزيد":"Show more"}</button>}
+ <dialog ref={dialog} onClose={()=>setActive(null)} onKeyDown={e=>{if(e.key==="ArrowRight")move(ar?-1:1);if(e.key==="ArrowLeft")move(ar?1:-1);}} className="m-auto max-h-[95dvh] w-[95vw] max-w-6xl bg-[#042A46] p-4 text-white backdrop:bg-black/80" aria-label={ar?"عرض الصورة":"Image viewer"}>
+ {active!==null&&<><button type="button" onClick={close} className="mb-3 px-4 py-2">{ar?"إغلاق":"Close"}</button><img src={images[active]} alt={(ar?album?.ar:album?.en)+" "+(active+1)} className="mx-auto max-h-[75dvh] max-w-full object-contain"/><div className="mt-3 flex items-center justify-between"><button type="button" onClick={()=>move(-1)} className="p-3">{ar?"السابق":"Previous"}</button><span>{active+1} / {images.length}</span><button type="button" onClick={()=>move(1)} className="p-3">{ar?"التالي":"Next"}</button></div></>}
+ </dialog></section>;
+}

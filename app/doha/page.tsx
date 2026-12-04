@@ -1,3 +1,4 @@
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -53,6 +54,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
         <div><h2 className="text-3xl font-bold">عن الدوحة هيلز</h2><p className="mt-4 whitespace-pre-line leading-8">{project?.description_ar || dictionary.home.overviewText}</p></div>
       </section>
       <DohaMediaGallery locale="ar" />
+      <ProjectGallery locale="ar" project="doha" />
       <section className="mx-auto max-w-[1600px] px-6 py-10">
         <h2 className="text-3xl font-bold">مرافق تظهر في المخطط</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-3">

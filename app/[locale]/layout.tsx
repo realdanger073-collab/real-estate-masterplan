@@ -61,7 +61,7 @@ export default async function LocaleLayout({
 
   return (
     <div lang={locale} dir={dirOf(locale)} className="awaed-public min-h-screen">
-      <a href="#main-content" className="sr-only z-50 rounded-lg bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      <a href="#main-content" className="sr-only !fixed !m-0 left-4 top-4 z-50 rounded-lg bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         {locale === "ar" ? "تجاوز إلى المحتوى" : "Skip to content"}
       </a>
       <InstallableSite />

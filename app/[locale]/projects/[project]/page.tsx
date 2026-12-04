@@ -1,4 +1,5 @@
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import { DohaProjectIntro } from "@/components/DohaProjectIntro";
 import { cache } from "react";
@@ -60,6 +61,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
       </div>
     </header>}
     {key === DOHA_PROJECT && <DohaMediaGallery locale={locale} />}
+    {(["doha-hills","riwa-1","riwa-2","dhahban","albashayer"].includes(key)) && <ProjectGallery locale={locale} project={key===DOHA_PROJECT?"doha":key} />}
     <section id="project-plan" className="mx-auto max-w-[1800px] scroll-mt-24 space-y-4 px-3 py-5 sm:px-6">
       <h2 className="text-3xl font-bold">{ar ? "المخطط التفاعلي" : "Interactive masterplan"}</h2>
       {Preview ? <Preview locale={locale} initialPlot={initialPlot} /> : <PublicPlan locale={locale} project={key} />}

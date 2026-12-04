@@ -1,3 +1,4 @@
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { notFound } from "next/navigation";
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { ProjectNavigation } from "@/components/ProjectNavigation";
@@ -49,6 +50,7 @@ export default async function RiwaPage({ params }: Props) {
         <h2 className="text-3xl font-bold">{ar ? `عن مشروع ${name}` : `About ${name}`}</h2>
         <p className="mt-4 max-w-prose leading-8">{ar ? "تُعرض تفاصيل المخطط والقطع بعد اعتمادها. سجّل رغبتك ليتمكن فريق عوايد العقارية من التواصل معك عند توفر التفاصيل." : "The site plan and plot details will be published once approved. Register your interest so the Awaed team can contact you when details are available."}</p>
       </section>
+      <ProjectGallery locale={locale} project={project} />
       <section id="interest" className="scroll-mt-24 bg-[#F5F2ED] px-6 py-12">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-3xl font-bold">{ar ? "تسجيل رغبة شراء" : "Purchase interest registration"}</h2>
