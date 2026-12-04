@@ -8,6 +8,7 @@ import { clientStages, matchesCustomer, type Customer } from "@/lib/customer-rec
 import { riyadhDate } from "../OperationsOverview";
 import { signOut } from "../actions";
 import { saveCustomer } from "../customer-record-actions";
+import { CustomerRegister } from "./CustomerRegister";
 
 type Staff = { user_id: string; name: string; active: boolean };
 
@@ -61,6 +62,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
   return (
     <AdminWorkspace section="clients" email={user.email} signOut={signOut}>
       <div className="space-y-4">
+        <CustomerRegister supabase={supabase} />
         {result === "saved" && <p role="status">تم حفظ العميل.</p>}
         {result === "stale" && <p role="alert">تعذر الحفظ. حدّث الصفحة وأعد المحاولة.</p>}
         {error || staffError ? <p role="alert">تعذر تحميل العملاء أو حسابات الموظفين.</p> : <>
