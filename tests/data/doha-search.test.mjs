@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseDohaSearch } from "../../lib/doha-search.ts";
-import { dohaDraftId, dohaReferenceNumber } from "../../lib/doha-draft-id.ts";
+import { parseDohaSearch } from "../../lib/doha-search/index.ts";
+import { dohaDraftId, dohaReferenceNumber } from "../../lib/doha-draft-id/index.ts";
 
 test("understands bilingual search and does not invent availability criteria", () => {
   assert.deepEqual(parseDohaSearch("أبغى أرض بحدود مليونين"), { unsupported: false, budget: 2000000 });

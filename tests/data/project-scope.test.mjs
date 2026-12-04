@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { requireProjectId, scopedPlotKey, assertProjectScope } from "../../lib/project-scope.ts";
+import { requireProjectId, scopedPlotKey, assertProjectScope } from "../../lib/project-scope/index.ts";
 
 const a = "11111111-1111-4111-8111-111111111111";
 const b = "22222222-2222-4222-8222-222222222222";
