@@ -7,6 +7,7 @@ import { checkInquiryRateLimit } from "@/lib/rate-limit";
 export type InquiryActionState = {
   status: "idle" | "success" | "error";
   whatsappReady?: boolean;
+  savedMessage?: string;
   fieldErrors?: Partial<Record<"name" | "email" | "phone" | "message", string>>;
 };
 
@@ -82,7 +83,7 @@ export async function submitInquiry(
     }
     revalidatePath("/admin");
     revalidatePath("/admin/clients");
-    return { status: "success", whatsappReady: whatsapp };
+    return { status: "success", whatsappReady: whatsapp, ...(whatsapp ? { savedMessage: message } : {}) };
   } catch {
     // Keep unexpected failures private and avoid logging visitor-submitted data.
     console.error("Inquiry submission failed", { code: "unexpected" });
