@@ -19,6 +19,10 @@ function ProjectForm({ project }: { project?: ProjectEntry }) {
     <Field label="الوصف بالعربية"><textarea name="description_ar" className={input} maxLength={3000} defaultValue={project?.description_ar} /></Field>
     <Field label="الوصف بالإنجليزية"><textarea name="description_en" className={input} maxLength={3000} defaultValue={project?.description_en} dir="ltr" /></Field>
     <label className="flex items-center gap-2"><input type="checkbox" name="published" defaultChecked={project?.published} /> نشر المشروع وعرض قطعه المعتمدة المنشورة</label>
+    <label className="flex items-center gap-2"><input type="checkbox" name="masterplan_visible" defaultChecked={project?.masterplan_visible ?? true} /> العرض في المخطط العام</label>
+    <Field label="خط الطول المعتمد (WGS84)"><input name="map_lng" type="number" min="-180" max="180" step="any" className={input} defaultValue={project?.map_position?.[0]} dir="ltr" /></Field>
+    <Field label="خط العرض المعتمد (WGS84)"><input name="map_lat" type="number" min="-85" max="85" step="any" className={input} defaultValue={project?.map_position?.[1]} dir="ltr" /></Field>
+    <Field label="مرجع التحقق العام للإحداثيات"><input name="map_source" className={input} maxLength={200} defaultValue={project?.map_source} /></Field>
     <AdminSubmitButton label="حفظ المشروع" className={button} />
   </AdminMutationForm>;
 }

@@ -1,12 +1,20 @@
 import "server-only";
 import { createPublicClient } from "@/lib/supabase/server";
-import { isProjectKey, object } from "@/lib/parcel-plan";
+import { isProjectKey, object, type Position } from "@/lib/parcel-plan";
 
 export const catalogPrefix = "project:";
 export type ProjectEntry = {
   key: string; name_ar: string; name_en: string; description_ar: string; description_en: string;
   location_ar: string; location_en: string; image_url: string; published: boolean; stage: "upcoming" | "past"; display_order: number; updated_at?: string;
+  masterplan_visible: boolean; map_position: Position | null; map_source: string;
 };
+
+export function readMapPosition(input: unknown): Position | null {
+  if (!Array.isArray(input) || input.length !== 2) return null;
+  const [lng, lat] = input;
+  return typeof lng === "number" && typeof lat === "number" && Number.isFinite(lng) && Number.isFinite(lat)
+    && Math.abs(lng) <= 180 && Math.abs(lat) <= 85 && (lng !== 0 || lat !== 0) ? [lng, lat] : null;
+}
 
 export function readProject(key: string, raw: unknown, updatedAt?: string): ProjectEntry | null {
   const value = object(raw);
@@ -20,6 +28,9 @@ export function readProject(key: string, raw: unknown, updatedAt?: string): Proj
     description_ar: str("description_ar"), description_en: str("description_en"),
     location_ar: str("location_ar"), location_en: str("location_en"), image_url: str("image_url"),
     published: value.published === true, stage: value.stage === "past" ? "past" : "upcoming",
+    masterplan_visible: value.masterplan_visible !== false,
+    map_position: str("map_source").trim() ? readMapPosition(value.map_position) : null,
+    map_source: str("map_source"),
     display_order: typeof value.display_order === "number" && Number.isSafeInteger(value.display_order) ? value.display_order : 100, updated_at: updatedAt,
   };
 }

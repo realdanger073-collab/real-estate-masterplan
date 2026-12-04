@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ar/offers", "/en/offers",
     "/ar/about", "/en/about",
     "/ar/projects", "/en/projects",
+    "/ar/gallery", "/en/gallery",
     "/ar/masterplan", "/en/masterplan",
     "/ar/stations/al-bashayer", "/en/stations/al-bashayer",
     "/ar/stations/dhahban", "/en/stations/dhahban",
@@ -25,7 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === "/ar" || path === "/en" ? 1 : path.endsWith("/properties") || path.endsWith("/offers") ? 0.8 : 0.7,
   }));
 
-  staticEntries.push({ url: baseUrl + "/doha" });
+  const dohaLanguages = { ar: baseUrl + "/doha", en: baseUrl + "/en/projects/doha-hills", "x-default": baseUrl + "/doha" };
+  staticEntries.push({ url: dohaLanguages.ar, alternates: { languages: dohaLanguages } }, { url: dohaLanguages.en, alternates: { languages: dohaLanguages } });
   for (const [ar, en] of [["/riwa1", "/en/riwa1"], ["/riwa2", "/en/riwa2"]]) {
     const languages = { ar: baseUrl + ar, en: baseUrl + en, "x-default": baseUrl + ar };
     staticEntries.push({ url: languages.ar, alternates: { languages } }, { url: languages.en, alternates: { languages } });
@@ -47,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.75,
       })),
     );
-    const projectEntries: MetadataRoute.Sitemap = projects.flatMap((project) => {
+    const projectEntries: MetadataRoute.Sitemap = projects.filter(project => project.key !== "doha-hills").flatMap((project) => {
       const path = "/projects/" + project.key;
       const ar = baseUrl + "/ar" + path;
       const en = baseUrl + "/en" + path;

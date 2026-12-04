@@ -55,13 +55,11 @@ test("admin imports approved boundaries and the road map, filters, details and s
     json: { version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf", sources: {}, layers: [{ id: "background", type: "background" }] },
   }));
   await page.route("https://tiles.openfreemap.org/fonts/**", route => route.fulfill({ body: "" }));
-  await page.goto("/ar/masterplan");
-  await page.getByText("موقع المشروع على الخريطة", { exact: true }).click();
+  await page.goto("/ar/masterplan?project=doha-hills");
   await expect(page.getByRole("button", { name: /قطعة 101/ })).toBeVisible();
   await expect(page.getByText("DRAFT-XX")).toHaveCount(0);
   await expect(page.getByText("D-99")).toHaveCount(0);
-  await page.getByRole("button", { name: "عرض خريطة المشروع" }).click();
-  const map = page.getByRole("region", { name: "خريطة طرق المشروع" });
+  const map = page.getByRole("region", { name: "خريطة مشاريع عوايد" });
   const canvas = map.locator("canvas.maplibregl-canvas");
   await expect(canvas).toBeVisible();
   await expect(map.getByRole("button", { name: "تكبير" })).toBeVisible();
@@ -69,9 +67,9 @@ test("admin imports approved boundaries and the road map, filters, details and s
   expect(box).not.toBeNull();
   await expect(async () => {
     await canvas.click({ position: { x: box!.width / 2, y: box!.height / 2 } });
-    await expect(page.getByRole("dialog")).toBeVisible({ timeout: 500 });
+    await expect(page.getByRole("dialog", { name: "تفاصيل القطعة 101" })).toBeVisible({ timeout: 500 });
   }).toPass();
-  const details = page.getByRole("dialog");
+  const details = page.getByRole("dialog", { name: "تفاصيل القطعة 101" });
   await expect(details).toBeVisible();
   await expect(details.getByText("سكني")).toBeVisible();
   await expect(details.getByText("السعر الإجمالي")).toBeVisible();

@@ -19,12 +19,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return {};
   const { projects } = await projectsForRequest();
   const project = projects.find((entry) => entry.key === key);
-  if (!project) return {};
+  if (!project && key !== DOHA_PROJECT) return {};
+  const title = project?.[`name_${locale}`] ?? (locale === "ar" ? "الدوحة هيلز" : "Doha Hills");
   const suffix = "/projects/" + key;
   const path = "/" + locale + suffix;
-  return { title: project["name_" + locale as "name_ar" | "name_en"],
+  return { title,
     alternates: { canonical: path, languages: { ar: "/ar" + suffix, en: "/en" + suffix, "x-default": "/ar" + suffix } },
-    openGraph: { title: locale === "ar" ? project.name_ar : project.name_en, url: path, images: project.image_url ? [project.image_url] : [] } };
+    openGraph: { title, url: path, images: project?.image_url ? [project.image_url] : [] } };
 }
 
 export default async function ProjectPage({ params, searchParams }: { params: Promise<{ locale: string; project: string }>; searchParams: Promise<{ plot?: string }> }) {
@@ -32,23 +33,23 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   if (!isLocale(locale)) notFound();
   const { projects } = await projectsForRequest();
   const project = projects.find((item) => item.key === key);
-  if (!project) notFound();
+  if (!project && key !== DOHA_PROJECT) notFound();
   const ar = locale === "ar";
-  const name = project[`name_${locale}`];
-  const image = project.image_url || (key === DOHA_PROJECT ? "/doha-hills-plan-cover.webp" : "");
+  const name = project?.[`name_${locale}`] ?? (ar ? "الدوحة هيلز" : "Doha Hills");
+  const image = project?.image_url || (key === DOHA_PROJECT ? "/doha-hills-plan-cover.webp" : "");
   const preview = key === DOHA_PROJECT && isAwaedPreview();
   const { plot } = await searchParams;
   const initialPlot = typeof plot === "string" && /^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? plot : undefined;
   const Preview = preview ? (await import("@/components/DohaPreviewPlan")).DohaPreviewPlan : null;
   return <main id="main-content" tabIndex={-1} className="bg-[#F6F8FA]">
-    {key === DOHA_PROJECT ? <DohaProjectIntro locale={locale} name={name} location={project[`location_${locale}`]} description={project[`description_${locale}`]} /> :
+    {key === DOHA_PROJECT ? <DohaProjectIntro locale={locale} name={name} location={project?.[`location_${locale}`] || (ar ? "شمال جدة" : "North Jeddah")} description={project?.[`description_${locale}`] ?? ""} /> :
     <header className="bg-[#042A46] text-white">
       <div className="mx-auto grid max-w-7xl gap-5 px-5 py-10 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-14">
         <div>
           <Link href={"/" + locale + "/projects"} className="text-sm font-semibold text-[#F7CE1C] underline">{ar ? "مشاريع عوايد العقارية" : "Awaed Real Estate projects"}</Link>
           <h1 className="mt-3 text-4xl font-bold sm:text-6xl">{name}</h1>
-          {project[`location_${locale}`] && <p className="mt-4 text-lg">{project[`location_${locale}`]}</p>}
-          {project[`description_${locale}`] && <p className="mt-4 whitespace-pre-line leading-8 text-white/90">{project[`description_${locale}`]}</p>}
+          {project?.[`location_${locale}`] && <p className="mt-4 text-lg">{project[`location_${locale}`]}</p>}
+          {project?.[`description_${locale}`] && <p className="mt-4 whitespace-pre-line leading-8 text-white/90">{project[`description_${locale}`]}</p>}
           <nav aria-label={ar ? "أدوات المشروع" : "Project tools"} className="mt-7 flex flex-wrap items-center gap-3">
             <a href="#project-plan" className="rounded-full bg-[#F7CE1C] px-5 py-3 font-bold text-[#042A46]">{ar ? "استكشف المخطط" : "Explore the plan"}</a>
             <Link href={"/" + locale + "/properties?project=" + key} className="rounded-full border border-white/40 px-5 py-3 font-semibold">{ar ? "ابحث في عقارات المشروع" : "Find project listings"}</Link>
@@ -56,7 +57,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
           </nav>
         </div>
         {image && <figure className="overflow-hidden rounded-2xl border border-white/20 bg-white/5">
-          <img src={image} alt={project.image_url ? name : ar ? "مقتطف من مخطط الدوحة هيلز الأصلي" : "Excerpt from the original Doha Hills plan"} className="h-56 w-full object-cover sm:h-72" referrerPolicy="no-referrer" />
+          <img src={image} alt={name} className="h-56 w-full object-cover sm:h-72" referrerPolicy="no-referrer" />
         </figure>}
       </div>
     </header>}

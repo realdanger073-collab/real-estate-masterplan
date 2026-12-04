@@ -1,25 +1,34 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { GeoJSONSource, Map as MapInstance } from "maplibre-gl";
+import type { GeoJSONSource, Map as MapInstance, StyleSpecification } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import { parcelStatuses, type Parcel, type Position } from "@/lib/parcel-plan";
 
 const style = "https://tiles.openfreemap.org/styles/liberty";
+const fallbackStyle: StyleSpecification = {
+  version: 8, sources: {},
+  layers: [{ id: "awaed-background", type: "background", paint: { "background-color": "#EDF2F5" } }],
+};
 const parcelSource = "awaed-parcels";
 const fillLayer = "awaed-parcel-fill";
 type ImageOverlay = { url: string; coordinates: [Position, Position, Position, Position] };
 export type PreviewImagery = { plan: ImageOverlay; satellite: ImageOverlay & { date: string } };
 type ReferencePoint = { id: number; lng: number; lat: number };
+export type ProjectMarker = { key: string; name: string; position: Position; href: string };
 const noReference: ReferencePoint[] = [];
+const noProjects: ProjectMarker[] = [];
 
-export function Roadmap({ locale, parcels, projectParcels, onSelect, reference = noReference, imagery }: {
+export function Roadmap({ locale, parcels, projectParcels, onSelect, reference = noReference, imagery, projects = noProjects, selectedProject, overview = false }: {
   locale: "ar" | "en";
   parcels: Parcel[];
   projectParcels: Parcel[];
-  onSelect: (parcel: Parcel) => void;
+  onSelect?: (parcel: Parcel) => void;
   reference?: ReferencePoint[];
   imagery?: PreviewImagery;
+  projects?: ProjectMarker[];
+  selectedProject?: string;
+  overview?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<MapInstance | null>(null);
@@ -32,11 +41,20 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
   useEffect(() => {
     let disposed = false;
     let instance: MapInstance | undefined;
-    import("maplibre-gl").then(({ Map, NavigationControl, AttributionControl }) => {
+    const controller = new AbortController();
+    const baseStyle = fetch(style, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(7000)]) })
+      .then(response => {
+        if (!response.ok) throw new Error("Base map style unavailable");
+        return response.json() as Promise<StyleSpecification>;
+      }).catch(() => fallbackStyle);
+    Promise.all([import("maplibre-gl"), baseStyle]).then(([{ Map, NavigationControl, AttributionControl }, style]) => {
       if (disposed || !host.current) return;
+      if (style === fallbackStyle) setError(true);
       instance = new Map({
         container: host.current,
         style,
+        center: [39.2, 21.65],
+        zoom: 9,
         cooperativeGestures: true,
         dragRotate: false,
         attributionControl: false,
@@ -73,10 +91,10 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
           id: "awaed-parcel-outline", source: parcelSource, type: "line",
           paint: { "line-color": "#042A46", "line-width": 1.5 },
         });
-        current.addLayer({
+        if (style.glyphs) current.addLayer({
           id: "awaed-parcel-label", source: parcelSource, type: "symbol", minzoom: 16,
           layout: { "symbol-placement": "point", "text-field": ["get", "number"], "text-font": ["Noto Sans Regular"], "text-size": 12 },
-          paint: { "text-color": "#042A46", "text-halo-color": "#FFFFFF", "text-halo-width": 1.5 },
+          paint: { "text-color": "#000000", "text-halo-color": "#FFFFFF", "text-halo-width": 1.5 },
         });
         current.addSource("awaed-reference", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
         current.addLayer({
@@ -88,9 +106,39 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
     }).catch(() => { if (!disposed) setError(true); });
     return () => {
       disposed = true;
+      controller.abort();
       instance?.remove();
     };
   }, [ar, attempt, imagery]);
+
+  useEffect(() => {
+    if (!map || !overview) return;
+    let disposed = false;
+    let markers: import("maplibre-gl").Marker[] = [];
+    import("maplibre-gl").then(({ Marker }) => {
+      if (disposed) return;
+      markers = projects.map(project => {
+        const link = document.createElement("a");
+        link.href = project.href;
+        link.textContent = project.name;
+        link.className = "rounded-full border border-[#042A46] bg-[#F7CE1C] px-3 py-2 text-sm font-bold text-[#042A46] shadow";
+        if (project.key === selectedProject) link.setAttribute("aria-current", "true");
+        return new Marker({ element: link }).setLngLat(project.position).addTo(map);
+      });
+      if (selectedProject && projectParcels.length) return;
+      const selected = projects.find(project => project.key === selectedProject);
+      if (selected) map.flyTo({ center: selected.position, zoom: Math.max(map.getZoom(), 15) });
+      else if (projects.length) {
+        const lng = projects.map(project => project.position[0]);
+        const lat = projects.map(project => project.position[1]);
+        map.fitBounds([[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]], { padding: 65, maxZoom: 14 });
+      } else map.flyTo({ center: [39.2, 21.65], zoom: 9 });
+    });
+    return () => {
+      disposed = true;
+      markers.forEach(marker => marker.remove());
+    };
+  }, [map, overview, projects, selectedProject, projectParcels]);
 
   useEffect(() => {
     if (!map) return;
@@ -107,14 +155,14 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
       for (const polygon of polygons) polygon[0].forEach(extend);
     }
     reference.forEach(({ lng, lat }) => extend([lng, lat]));
-    if (Number.isFinite(west)) map.fitBounds([[west, south], [east, north]], { padding: 42, duration: 0, maxZoom: 19 });
+    if (Number.isFinite(west)) map.fitBounds([[west, south], [east, north]], { padding: 42, duration: overview ? undefined : 0, maxZoom: 19 });
     map.getSource<GeoJSONSource>("awaed-reference")?.setData({
       type: "FeatureCollection",
       features: reference.map(({ id, lng, lat }) => ({
         type: "Feature", id, properties: {}, geometry: { type: "Point", coordinates: [lng, lat] },
       })),
     });
-  }, [map, projectParcels, reference]);
+  }, [map, projectParcels, reference, overview]);
 
   useEffect(() => {
     if (!map) return;
@@ -125,12 +173,12 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
         type: "Feature",
         id: parcel.id,
         geometry: parcel.geometry,
-        properties: { parcelId: parcel.id, number: parcel.plot_number, color: parcelStatuses[parcel.status].color },
+        properties: { parcelId: parcel.id, number: parcel.plot_number, color: parcelStatuses[parcel.status]?.color ?? parcelStatuses.not_offered.color },
       }] : []),
     });
     const click = map.on("click", fillLayer, event => {
       const parcel = byId.get(event.features?.[0]?.properties.parcelId);
-      if (parcel) onSelect(parcel);
+      if (parcel) onSelect?.(parcel);
     });
     const enter = map.on("mouseenter", fillLayer, () => { map.getCanvas().style.cursor = "pointer"; });
     const leave = map.on("mouseleave", fillLayer, () => { map.getCanvas().style.cursor = ""; });
@@ -162,7 +210,7 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
         {showPlan && <p className="basis-full text-ink-soft">{ar ? "موضع صورة المخطط تقريبي." : "The plan image is approximately aligned."}</p>}
       </div>}
       <div className="relative" dir="ltr">
-        <div ref={host} role="region" aria-label={ar ? "خريطة طرق المشروع" : "Project road map"} className="h-[26rem] md:h-[34rem]" />
+        <div ref={host} role="region" aria-label={overview ? (ar ? "خريطة مشاريع عوايد" : "Awaed projects map") : (ar ? "خريطة طرق المشروع" : "Project road map")} className="h-[26rem] md:h-[34rem]" />
         {(!map || error) && <div dir={ar ? "rtl" : "ltr"} className="absolute start-3 top-3 max-w-[75%] rounded-lg bg-white px-3 py-2 text-sm text-ink shadow">
           <p role={error ? "alert" : "status"}>{error
             ? (ar ? "تعذّر تحميل بعض عناصر الخريطة." : "Some map resources could not load.")

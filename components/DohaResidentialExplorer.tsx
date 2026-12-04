@@ -12,6 +12,7 @@ import { ParcelFacts } from "./ParcelFacts";
 import PropertyFavorite from "./PropertyFavorite";
 import PropertyCostCalculator from "./PropertyCostCalculator";
 import dynamic from "next/dynamic";
+import { usePlanViewport } from "./usePlanViewport";
 import { DohaRoadLayout } from "./DohaRoadLayout";
 import { CustomerRequestForm } from "./CustomerRequestForm";
 import { InquiryForm } from "./InquiryForm";
@@ -34,11 +35,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const [detailsOpen, setDetailsOpen] = useState(Boolean(initialPlot));
   const details = useRef<HTMLDialogElement>(null);
   const [mapReset,setMapReset]=useState(0); const [statusFilter,setStatusFilter]=useState("all"); const [geo,setGeo] = useState(true);
-  const [zoom, setZoom] = useState(1);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
-  const ignoreClick = useRef(false);
-  const pinch = useRef<{ distance: number; zoom: number } | null>(null);
+  const { zoom, adjustZoom, reset, svgProps, ignoreClick } = usePlanViewport(1600, 1558);
   const [mode, setMode] = useState<"tier" | "sale" | "engineering" | "facilities">("sale");
   const container = useRef<HTMLElement>(null);
   const query = parseDohaSearch(search);
@@ -72,8 +69,6 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   }, [detailsOpen]);
   const fmt = (value: number) => value.toLocaleString(locale, { maximumFractionDigits: 2 });
   const sharePlots = (rows: DohaPlot[]) => rows.map(row => inquiryMessage(row.number) + "\n" + t("\u0627\u0644\u0645\u0633\u0627\u062d\u0629", "Area") + ": " + fmt(row.area) + " m²\n" + origin + "/" + locale + "/projects/doha-hills?plot=" + row.number + "#project-plan").join("\n\n");
-  const width = 1600 / zoom;
-  const height = 1558 / zoom;
   function select(id: number) {
     setSelected((current) => [id, ...current.filter((value) => value !== id)].slice(0, 3));
     setInquiry(null);
@@ -84,18 +79,6 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
     if (inquiry === id) setInquiry(null);
     if (selected.length === 1) setDetailsOpen(false);
   }
-  function limitOffset(x: number, y: number, scale: number) {
-    const horizontal = (1600 - 1600 / scale) / 2;
-    const vertical = (1558 - 1558 / scale) / 2;
-    return { x: Math.min(horizontal, Math.max(-horizontal, x)), y: Math.min(vertical, Math.max(-vertical, y)) };
-  }
-  function adjustZoom(factor: number) {
-    const next = Math.min(8, Math.max(1, zoom * factor));
-    setZoom(next);
-    setOffset((old) => limitOffset(old.x, old.y, next));
-  }
-  function reset() { setZoom(1); setOffset({ x: 0, y: 0 }); }
-
   function clearFilters() {
     setSearch("");
     setTier("");
@@ -119,37 +102,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
     <div>
     <div className="flex gap-2 bg-white/95 rounded-lg shadow"><button type="button" aria-pressed={geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(true)}>{t("الخريطة الجغرافية","Geographic map")}</button><button type="button" aria-pressed={!geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(false)}>{t("المخطط المرسوم","Schematic plan")}</button></div>
     {demo&&<p className="bg-amber-100 px-3 py-2 text-sm font-bold text-amber-950">{t("معاينة تجريبية — حالات البيع افتراضية وغير حقيقية","Demo preview — simulated sale statuses")}</p>}<p role="status" className="px-2 text-xs text-slate-700">{shown.length} {t("قطعة مطابقة", "matching plots")}</p>{geo ? <div className="relative"><DohaGeoPlan key={mapReset} ar={ar} onSelect={select} items={plots.map(plot=>({plot,enabled:visible.has(plot.number),picked:selected.includes(plot.number),color:mode!=="tier"?parcelStatuses[statusFor(plot)].color:tierColors[plot.tier-1]}))}/><div className="flex flex-wrap justify-center gap-2 px-2 py-2"><a href="/doha-hills/concept-overview.webp" target="_blank" rel="noreferrer" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow">{t("الصور","Images")}</a><button type="button" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow" onClick={()=>{setMode("facilities");setStatusFilter("all")}}>{t("المرافق","Facilities")}</button><button type="button" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow" onClick={()=>{setMode("sale");clearFilters();setMapReset(n=>n+1)}}>{t("المخطط","Plan")}</button></div><div className="flex flex-wrap justify-center gap-2 px-2 pb-2">{["all","available","reserved","sold","not_offered"].map((key)=><button key={key} type="button" aria-pressed={statusFilter===key} className={`rounded-xl px-3 py-3 text-xs font-bold shadow ${statusFilter===key?"ring-2 ring-[#042A46] ring-offset-2":""}`} style={{backgroundColor:({all:"#042A46",available:parcelStatuses.available.color,reserved:parcelStatuses.reserved.color,sold:parcelStatuses.sold.color,not_offered:parcelStatuses.not_offered.color} as Record<string,string>)[key],color:key==="reserved"?"#042A46":"#FFFFFF"}} onClick={()=>{setMode("sale");setStatusFilter(key)}}>{key==="all"?t("الكل","All"):parcelStatuses[key as keyof typeof parcelStatuses][locale]}</button>)}</div></div> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-none"}`}
-      viewBox={[(1600 - width) / 2 + offset.x, (1558 - height) / 2 + offset.y, width, height].join(" ")}
-      style={{ touchAction: "none" }}
-      tabIndex={0}
-      onKeyDown={(event) => {
-        if (event.target !== event.currentTarget) return;
-        const directions: Record<string, [number, number]> = {
-          ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1],
-        };
-        const direction = directions[event.key];
-        if (!direction || zoom <= 1) return;
-        event.preventDefault();
-        setOffset((old) => limitOffset(old.x + direction[0] * width / 12, old.y + direction[1] * height / 12, zoom));
-      }}
-      onTouchStart={(event) => { if (event.touches.length === 2) { const [a,b] = Array.from(event.touches); pinch.current = { distance: Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY), zoom }; drag.current = null; ignoreClick.current = true; } }}
-      onTouchMove={(event) => { if (event.touches.length !== 2 || !pinch.current) return; const [a,b] = Array.from(event.touches); const next = Math.min(8, Math.max(1, pinch.current.zoom * Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY) / Math.max(1,pinch.current.distance))); setZoom(next); setOffset(old => limitOffset(old.x,old.y,next)); }}
-      onTouchEnd={() => { pinch.current = null; }} onTouchCancel={() => { pinch.current = null; }}
-      onPointerDown={(event) => { if (event.isPrimary && event.button === 0) { ignoreClick.current = false; drag.current = { x: event.clientX, y: event.clientY, moved: false }; } }}
-      onPointerMove={(event) => {
-        const point = drag.current;
-        if (!point || pinch.current || !event.isPrimary || zoom <= 1) return;
-        const dx = event.clientX - point.x, dy = event.clientY - point.y;
-        if (!point.moved && Math.hypot(dx, dy) < 5) return;
-        if (!point.moved) event.currentTarget.setPointerCapture(event.pointerId);
-        point.x = event.clientX; point.y = event.clientY; point.moved = true;
-        const rect = event.currentTarget.getBoundingClientRect();
-        const scale = Math.max(width / rect.width, height / rect.height);
-        setOffset((old) => limitOffset(old.x - dx * scale, old.y - dy * scale, zoom));
-      }}
-      onPointerUp={() => { ignoreClick.current = ignoreClick.current || (drag.current?.moved ?? false); drag.current = null; }}
-      onPointerCancel={() => { drag.current = null; }}
-      onPointerLeave={() => { if (!drag.current?.moved) drag.current = null; }}>
+      {...svgProps}>
       {referenceMode ? <image href="/doha-residential-reference.webp" width="1600" height="1558" /> : <DohaRoadLayout ar={ar} />}
       {plots.map((row) => {
         const enabled = visible.has(row.number);
@@ -163,7 +116,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
           <polygon points={row.ring.map((position) => position.join(",")).join(" ")} fill={fill}
             fillOpacity={picked ? .95 : enabled ? (referenceMode ? .13 : .92) : .16} stroke={picked ? "#042A46" : "#475569"} strokeOpacity={enabled ? .85 : .24}
             strokeWidth={picked ? 2.5 : 1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-          {enabled && (!referenceMode || zoom < 2) && <text x={row.label[0]} y={row.label[1]} fontSize="28" fontWeight="700" style={{ fontVariantNumeric: "tabular-nums" }} textAnchor="middle" dominantBaseline="central" paintOrder="stroke" stroke="#173B30" strokeWidth="3" strokeLinejoin="round" fill="#FFFFFF" pointerEvents="none">{row.number}</text>}
+          {enabled && (!referenceMode || zoom < 2) && <text x={row.label[0]} y={row.label[1]} fontSize="28" fontWeight="700" style={{ fontVariantNumeric: "tabular-nums" }} textAnchor="middle" dominantBaseline="central" paintOrder="stroke" stroke="#FFFDF7" strokeWidth="3" strokeLinejoin="round" fill="#000000" pointerEvents="none">{row.number}</text>}
         </g>;
       })}
     </svg>}

@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-test("four approved navigation sections and footer contact choices", async ({page}) => {
+test("five approved navigation sections and footer contact choices", async ({page}) => {
   await page.goto("/ar/services");
   const nav=page.locator("header nav:visible");
   if (!(await nav.count())) await page.locator("header details summary").click();
-  expect(await page.locator("header nav:visible a").allTextContents()).toEqual(["الرئيسية","المشاريع","المخطط العام","الخدمات"]);
+  expect(await page.locator("header nav:visible a").allTextContents()).toEqual(["الرئيسية","المشاريع","المخطط العام","الخدمات","المعرض"]);
   if (await page.locator("header details[open]").count()) await page.keyboard.press("Escape");
   const footer=page.getByRole("contentinfo");
   for (const phone of ["0566874411","0557511167","0558279992"]) {

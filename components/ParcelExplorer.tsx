@@ -4,18 +4,20 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DOHA_PROJECT, parcelStatuses, projectName, type Parcel } from "@/lib/parcel-plan";
 import { ParcelFacts, ParcelSales } from "./ParcelFacts";
-import { Roadmap, type PreviewImagery } from "./Roadmap";
+import { Roadmap, type PreviewImagery, type ProjectMarker } from "./Roadmap";
 
 const input = "w-full rounded-lg border border-stone bg-white px-3 py-2 text-sm text-ink";
 
-export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable, projectOnly, locationReference, previewImagery }: {
+export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable, projectOnly, locationReference, previewImagery, overviewProjects }: {
   previewImagery?: PreviewImagery;
   parcels: Parcel[]; locale: "ar" | "en"; whatsapp: string | null; origin: string;
   unavailable: boolean; projectOnly?: string; locationReference?: { id: number; lng: number; lat: number }[];
+  overviewProjects?: ProjectMarker[];
 }) {
   const ar = locale === "ar";
   const projects = new Map(parcels.map(parcel => [parcel.project_key, projectName(parcel, locale)]));
-  const [project, setProject] = useState(projectOnly ?? (projects.has(DOHA_PROJECT) ? DOHA_PROJECT : projects.keys().next().value ?? DOHA_PROJECT));
+  const [selected, setProject] = useState(projects.has(DOHA_PROJECT) ? DOHA_PROJECT : projects.keys().next().value ?? DOHA_PROJECT);
+  const project = projectOnly ?? selected;
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   const [minArea, setMinArea] = useState("");
@@ -41,8 +43,8 @@ export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable,
   const reference = project === DOHA_PROJECT && !projectShapes.length ? locationReference : undefined;
   useEffect(() => { if (active && !dialog.current?.open) dialog.current?.showModal(); }, [active]);
 
-  if (unavailable && !reference) return <p role="alert" className="rounded-2xl border border-stone bg-white p-6 text-ink-soft">{ar ? "تعذر تحميل المخطط الآن. حاول مرة أخرى لاحقًا." : "The plan could not load. Try again later."}</p>;
-  if (parcels.length === 0 && !reference) return <p className="rounded-2xl border border-stone bg-white p-6 text-ink-soft">{ar ? "ستظهر القطع وحدودها بعد اعتمادها ونشرها." : "Parcels and boundaries will appear after approval and publication."}</p>;
+  if (unavailable && !reference && !overviewProjects) return <p role="alert" className="rounded-2xl border border-stone bg-white p-6 text-ink-soft">{ar ? "تعذر تحميل المخطط الآن. حاول مرة أخرى لاحقًا." : "The plan could not load. Try again later."}</p>;
+  if (parcels.length === 0 && !reference && !overviewProjects) return <p className="rounded-2xl border border-stone bg-white p-6 text-ink-soft">{ar ? "ستظهر القطع وحدودها بعد اعتمادها ونشرها." : "Parcels and boundaries will appear after approval and publication."}</p>;
 
   return (
     <section aria-label={ar ? "استكشاف القطع" : "Parcel explorer"} className="overflow-hidden rounded-3xl border border-stone bg-white">
@@ -62,7 +64,9 @@ export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable,
         </ul>
       </>}
       {reference && <p className="bg-amber-50 px-4 py-3 text-sm">{ar ? "النقاط تحدد موقع المشروع تقريبًا. تظهر حدود القطع عند اعتمادها ونشرها." : "The points show the approximate project location. Parcel boundaries appear after approval and publication."}</p>}
-      {projectShapes.length > 0 || reference ? (
+      {overviewProjects ? (
+        <Roadmap locale={locale} parcels={knownShapes} projectParcels={projectShapes} onSelect={setActive} overview projects={overviewProjects} selectedProject={projectOnly} />
+      ) : projectShapes.length > 0 || reference ? (
         mapRequested ? <Roadmap imagery={previewImagery} reference={reference} locale={locale} parcels={knownShapes} projectParcels={projectShapes} onSelect={setActive} /> :
           <div className="bg-[#F6F8FA] p-5"><button type="button" onClick={() => setMapRequested(true)} className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">{previewImagery ? (ar ? "عرض خريطة المشروع" : "Show project map") : (ar ? "عرض خريطة الطرق" : "Show road map")}</button></div>
       ) : <p className="bg-[#F6F8FA] p-5 text-sm text-ink-soft">{ar ? "خريطة الطرق غير متاحة لهذه النتائج حاليًا." : "The road map is currently unavailable for these results."}</p>}

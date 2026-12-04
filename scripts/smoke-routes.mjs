@@ -1,6 +1,8 @@
 const base = (process.env.SMOKE_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 
 const expectNoIndex = process.env.SMOKE_EXPECT_NOINDEX === "1" || new URL(base).hostname === "awaed-real-estate-preview.realdanger073.workers.dev";
+const requirePublishedProject = process.env.SMOKE_REQUIRE_PROJECT_REDIRECT === "1"
+  || new URL(base).hostname === "awaed-real-estate-preview.realdanger073.workers.dev";
 
 const routes = [
   { path: "/", accepts: (status) => status >= 300 && status < 400, label: "locale redirect" },
@@ -8,6 +10,8 @@ const routes = [
   { path: "/en", expected: 200, label: "English home" },
   { path: "/ar/masterplan", expected: 200, label: "Arabic masterplan" },
   { path: "/en/masterplan", expected: 200, label: "English masterplan" },
+{ path: "/ar/gallery", expected: 200, label: "Arabic gallery" },
+{ path: "/en/gallery", expected: 200, label: "English gallery" },
   { path: "/ar/project", accepts: status => status === 200 || status === 307, projectTarget: "/ar/projects/doha-hills", label: "Arabic legacy project" },
   { path: "/ar/projects", expected: 200, label: "Arabic projects" },
   { path: "/en/project", accepts: status => status === 200 || status === 307, projectTarget: "/en/projects/doha-hills", label: "English legacy project" },
@@ -60,7 +64,7 @@ for (const route of routes) {
     if (route.path === "/admin/guest-invitations") {
       const redirectsToLogin = response.status === 307
         ? new URL(response.headers.get("location") ?? "/", base).pathname === "/admin/login"
-        : (await response.text()).includes("NEXT_REDIRECT;replace;/admin/login;307;");
+: /NEXT_REDIRECT;replace;\/admin\/login(?:\?error=configuration)?;307;/.test(await response.text());
       if (!redirectsToLogin) throw new Error("Guests must be directed to the admin login.");
     }
 
@@ -76,7 +80,7 @@ for (const route of routes) {
       if (!target || target.origin !== new URL(base).origin || target.pathname !== route.projectTarget) throw new Error("Unexpected project redirect");
       const destination = await fetchRoute(target);
       if (destination.status !== 200) throw new Error(`Project destination returned HTTP ${destination.status}`);
-    } else if (route.projectTarget && expectNoIndex) {
+    } else if (route.projectTarget && requirePublishedProject) {
       throw new Error("Published preview project must redirect to its detail page");
     }
 
