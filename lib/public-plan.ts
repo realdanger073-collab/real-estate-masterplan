@@ -1,4 +1,5 @@
 import "server-only";
+import { normalizeSalesPhone, primarySalesPhone } from "@/lib/sales-contacts";
 import { createPublicClient } from "@/lib/supabase/server";
 import { DOHA_PROJECT, readApprovedShape, type Parcel } from "@/lib/parcel-plan";
 
@@ -49,9 +50,10 @@ export async function getSalesWhatsapp() {
   try {
     const supabase = createPublicClient();
     const { data } = await supabase.from("project_content").select("value").eq("key", "site_profile").maybeSingle();
-    return typeof data?.value?.whatsapp === "string" ? data.value.whatsapp : null;
+    const configured = typeof data?.value?.whatsapp === "string" ? data.value.whatsapp : "";
+    return normalizeSalesPhone(configured) || normalizeSalesPhone(primarySalesPhone);
   } catch {
-    return null;
+    return normalizeSalesPhone(primarySalesPhone);
   }
 }
 
