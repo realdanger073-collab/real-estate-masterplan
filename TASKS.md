@@ -1,5 +1,12 @@
 # Current execution queue — Awaed
 
+## التحديث البصري العام
+
+- فرع العمل `design/awaed-visual-refresh`، مع دمج آخر تحديثات المعاينة لرسائل العملاء والفوتر.
+- أُنجز نموذج رِواء 1 وجرى تعميم واجهة الصور ونظام التنقل والعناوين والأزرار على الصفحات العامة. قرار التصميم في `docs/public-design-system.md`.
+- عُزلت ثلاثة مرفقات هندسية للبشاير من ملفات المعرض العام. حُفظت نسخ العرض في أرشيف المراجعة المحلي خارج مسار النشر.
+- تُستكمل نتائج المقارنة والاختبار في تقرير المراجعة البصرية. مسار النشر المصرح به هو عامل Cloudflare Preview المعزول.
+
 Work branch: feature/visual-refinement. Local worktree: C:\Users\HP\Documents\ChatGPT\Awaed-visual-refinement. Do not switch a dirty worktree; use a separate worktree if necessary.
 
 ## Batch 1 — responsive design and local tools

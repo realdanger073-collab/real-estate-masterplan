@@ -89,7 +89,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
           <h2 className="text-3xl font-bold">سجّل اهتمامك بالدوحة هيلز</h2>
           <CustomerRequestForm locale="ar" project={DOHA_PROJECT} />
           <h3 className="mt-8 text-xl font-bold">استفسار عن المشروع</h3>
-          <div className="mt-3 rounded bg-white p-5 text-ink"><InquiryForm labels={dictionary.home.inquiryForm} locale="ar" /></div>
+          <div className="mt-3 rounded bg-white p-5 text-ink"><InquiryForm labels={dictionary.home.inquiryForm} locale="ar" initialMessage="السلام عليكم، أرغب في الاستفسار عن مشروع الدوحة هيلز ومعرفة تفاصيل الأراضي المتاحة والأسعار. شكرًا لكم." /></div>
         </div>
       </section>
       </main>

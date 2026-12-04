@@ -2,7 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "maintenance/admin-config-hardening": false
+      "maintenance/admin-config-hardening": false,
+      "design/awaed-visual-refresh": false,
+      "integration/awaed-unified-preview": false
     }
   }
 }

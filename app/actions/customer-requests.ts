@@ -15,7 +15,7 @@ export async function createCustomerRequest(
   if (!uuidPattern.test(id)) return "error";
   const category = form.get("category");
   const name = String(form.get("name") ?? "").trim();
-  const phone = String(form.get("phone") ?? "").replace(/[\s()-]/g, "");
+  const phone = String(form.get("phone") ?? "").replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) - (digit.charCodeAt(0) >= 0x06f0 ? 0x06f0 : 0x0660))).replace(/[\s()-]/g, "");
   const email = String(form.get("email") ?? "").trim();
   const notes = String(form.get("notes") ?? "").trim();
   if (form.get("website") || name.length < 2 || name.length > 120 || !/^\+?\d{8,15}$/.test(phone) ||

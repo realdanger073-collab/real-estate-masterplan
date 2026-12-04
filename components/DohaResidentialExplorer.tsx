@@ -158,7 +158,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
             <PropertyFavorite id={record.id} ar={ar} />
             {!demo && record.status === "available" && <details>
               <summary className="cursor-pointer font-semibold">{t("رغبة شراء لهذه القطعة", "Purchase interest for this plot")}</summary>
-              <CustomerRequestForm locale={locale} project="doha-hills" plotId={record.id} />
+              <CustomerRequestForm locale={locale} project="doha-hills" plotId={record.id} plotNumber={row.number} />
             </details>}
             <Link className="block underline" href={"/" + locale + "/properties/" + record.id}>{t("التفاصيل والقطع المشابهة", "Details and similar listings")}</Link>
             <Link className="block underline" href={"/" + locale + "/properties/" + record.id + "/sheet"}>{t("بطاقة PDF ورمز QR", "PDF fact sheet and QR")}</Link>

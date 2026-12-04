@@ -29,6 +29,7 @@ for (const locale of ["ar", "en"]) {
       await expect(control).toBeEnabled();
     }
 
+    await expect(message).toHaveValue(locale === "ar" ? /عوايد العقارية/ : /Awaed Real Estate/);
     await expect(name).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(email).toBeFocused();

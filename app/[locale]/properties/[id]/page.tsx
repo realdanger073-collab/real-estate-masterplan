@@ -1,3 +1,6 @@
+import { InquiryForm } from "@/components/InquiryForm";
+import { getDictionary } from "@/lib/dictionaries";
+import { projectName } from "@/lib/parcel-plan";
 import { PropertyView } from "@/components/PropertyInterest";
 import Link from "next/link";
 import PropertyCostCalculator from "@/components/PropertyCostCalculator";
@@ -68,7 +71,11 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
           <PropertyFavorite id={property.id} ar={ar} />
           {property.price != null && Number.isFinite(property.price) && property.price > 0 && <PropertyCostCalculator price={property.price} ar={ar} />}
           <a href={shareUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex justify-center rounded-full border border-[#174D70]/25 px-5 py-3 text-sm font-semibold text-[#174D70]">{ar ? "مشاركة عبر واتساب" : "Share via WhatsApp"}</a>
-          <Link href={`/${locale}#contact`} className="mt-3 flex justify-center rounded-full bg-[#174D70] px-5 py-3 text-sm font-semibold text-white hover:bg-[#174D70]">{ar ? "استفسر عن العقار" : "Inquire about this property"}</Link>
+          <details className="mt-3">
+            <summary className="cursor-pointer rounded-full bg-[#174D70] px-5 py-3 text-center text-sm font-semibold text-white">{ar ? "استفسر عن العقار" : "Inquire about this property"}</summary>
+            <InquiryForm locale={locale} labels={getDictionary(locale).home.inquiryForm} plotId={parcel.id}
+              initialMessage={ar ? `السلام عليكم، أرغب في الاستفسار عن القطعة رقم ${parcel.plot_number}، بلوك ${parcel.block_number}، في مشروع ${projectName(parcel, locale)}. أرجو تزويدي بالتفاصيل.` : `Hello, I would like to enquire about plot ${parcel.plot_number}, block ${parcel.block_number}, in ${projectName(parcel, locale)}. Please send me further details.`} />
+          </details>
         </aside>
       </section>
       {parcel.project_key === "doha-hills" && <section className="mx-auto max-w-7xl space-y-8 px-5 pb-12 sm:px-8 lg:px-12">

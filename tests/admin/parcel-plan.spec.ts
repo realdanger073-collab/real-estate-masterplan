@@ -82,7 +82,12 @@ test("admin imports approved boundaries and the road map, filters, details and s
   await expect(lead.locator('input[name="name"]')).toHaveAttribute("required", "");
   await expect(lead.locator('input[name="phone"]')).toHaveAttribute("required", "");
   await expect(lead.locator('a[href*="wa.me"]')).toHaveCount(0);
-  const context = await lead.locator('input[name="message"]').inputValue();
+  const message = lead.locator('textarea[name="message"]');
+  await expect(message).toBeVisible();
+  await expect(message).toBeEditable();
+  await lead.locator('input[name="name"]').fill("محمد أحمد");
+  const context = await message.inputValue();
+  expect(context).toContain("معكم محمد أحمد،");
   expect(context).toContain("رقم 101، بلك A");
   expect(context).toMatch(/\/ar\/properties\/ccddd/);
   await lead.getByRole("button", { name: "إغلاق النموذج" }).click();
