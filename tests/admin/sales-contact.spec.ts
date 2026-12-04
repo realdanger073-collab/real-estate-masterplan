@@ -95,3 +95,57 @@ test("inquiry and purchase interest WhatsApp buttons persist in the original reg
   expect(new URL(page.url()).searchParams.get("text")).toContain("معكم رغبة تجريبية،");
   expect(new URL(page.url()).searchParams.get("text")).toContain("أرغب في معرفة موعد الطرح.");
 });
+
+
+test("home inquiry keeps phone and message on failure, and validates before opening WhatsApp", async ({page,request}) => {
+  await request.post(fixture + "/__fixture/reset");
+  await page.goto("/ar");
+  const form = page.locator("#contact form");
+  const name = form.locator('input[name="name"]');
+  const phone = form.locator('input[name="phone"]');
+  const message = form.locator('textarea[name="message"]');
+  const whatsapp = form.getByRole("button", {name:"واتساب — تواصل مع المبيعات"});
+  await name.fill("عميل اختبار");
+  await expect(message).toHaveValue(/معكم عميل اختبار،/);
+  await whatsapp.click();
+  await expect(phone).toBeFocused();
+  await expect(form).toContainText("فضلاً أدخل رقم الجوال");
+  await expect(name).toHaveValue("عميل اختبار");
+  await phone.fill("٠٥٠٠٠٠٠٠٠٥");
+  await message.fill((await message.inputValue()) + " تفاصيل إضافية");
+  await page.waitForTimeout(1300);
+  await request.post(fixture + "/__fixture/fail?table=inquiries");
+  try {
+    await whatsapp.click();
+    await expect(form.getByRole("alert")).toBeVisible();
+    await expect(phone).toHaveValue("٠٥٠٠٠٠٠٠٠٥");
+    await expect(message).toHaveValue(/تفاصيل إضافية/);
+    await expect(name).toHaveValue("عميل اختبار");
+  } finally {
+    await request.post(fixture + "/__fixture/fail");
+  }
+  await page.route("https://wa.me/**", route => route.fulfill({body:"Mock destination",contentType:"text/plain"}));
+  await whatsapp.click();
+  await expect(page).toHaveURL(/https:\/\/wa\.me\/966566874411/);
+  const db = await (await request.get(fixture + "/__fixture/state")).json();
+  expect(db.inquiries).toEqual(expect.arrayContaining([expect.objectContaining({name:"عميل اختبار",phone:"0500000005",message:expect.stringContaining("معكم عميل اختبار،")})]));
+});
+
+test("plot 53 message updates immediately when name is entered and edited", async ({page,request}) => {
+  await request.post(fixture + "/__fixture/reset");
+  await request.post(fixture + "/__fixture/doha-published");
+  await page.goto("/doha?plot=53");
+  await page.locator("dialog[open]").getByRole("button",{name:"واتساب",exact:true}).click();
+  const dialog = page.getByRole("dialog",{name:"تواصل مباشر مع المبيعات"});
+  const name = dialog.locator('input[name="name"]');
+  const message = dialog.locator('textarea[name="message"]');
+  await expect(message).toHaveValue(/53/);
+  await name.fill("محمد أحمد");
+  await expect(message).toHaveValue(/معكم محمد أحمد،/);
+  await message.fill((await message.inputValue()) + " — تفاصيل إضافية");
+  await name.fill("محمد علي");
+  await expect(message).toHaveValue(/معكم محمد علي،/);
+  await expect(message).toHaveValue(/تفاصيل إضافية/);
+  await expect(message).not.toHaveValue(/معكم محمد أحمد،/);
+  await expect(dialog.locator('a[href*="wa.me"]')).toHaveCount(0);
+});
