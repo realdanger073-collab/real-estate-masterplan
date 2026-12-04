@@ -46,12 +46,19 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
               {ar ? "تواصل معنا" : "Contact us"}
             </Link>
           </h2>
-          <div className="mt-3 flex flex-col gap-2 text-base text-white/75" dir="ltr">
-            {salesContacts.map(phone => <details key={phone} className="w-fit">
-              <summary className="cursor-pointer hover:text-[#F7CE1C]">{phone}</summary>
-              <div dir={ar ? "rtl" : "ltr"} className="mt-2 flex flex-wrap gap-2">
-                <a href={`tel:${phone}`} className="rounded border border-white/30 px-3 py-2 text-sm">{ar ? "اتصال" : "Call"}</a>
-                <SalesWhatsApp locale={locale} phone={phone} label={ar ? "واتساب" : "WhatsApp"} className="rounded bg-[#16734A] px-3 py-2 text-sm text-white" />
+          <div className="mt-3 flex flex-col gap-2 text-base text-white/90">
+            <p className="text-xs leading-6 text-white/75">{ar ? "اضغط على الرقم واختر طريقة التواصل" : "Select a number and choose how to contact us"}</p>
+            {salesContacts.map(phone => <details key={phone} name="awaed-footer-contact" className="group rounded-lg border border-white/25 bg-white/5">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-2 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F7CE1C] [&::-webkit-details-marker]:hidden">
+                <span className="flex min-w-0 items-center gap-2">
+                  <svg aria-hidden="true" className="size-4 shrink-0 text-[#F7CE1C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.8 3.4a2 2 0 0 1-.6 2.1L8 10.5a16 16 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2.1-.6l3.4.8a2 2 0 0 1 1.7 2Z"/></svg>
+                  <bdi dir="ltr" className="text-sm font-semibold tabular-nums sm:text-base">{phone}</bdi>
+                </span>
+                <svg aria-hidden="true" className="size-4 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div className="grid grid-cols-2 gap-2 border-t border-white/15 p-2">
+                <a href={`tel:${phone}`} className="flex min-h-11 items-center justify-center rounded-md border border-white/40 px-2 py-2 text-center text-sm font-semibold hover:bg-white/10">{ar ? "اتصال" : "Call"}</a>
+                <SalesWhatsApp locale={locale} phone={phone} label={ar ? "واتساب" : "WhatsApp"} className="min-h-11 rounded-md bg-[#16734A] px-2 py-2 text-center text-sm font-bold text-white hover:bg-[#12613E]" />
               </div>
             </details>)}
             {profile.email && <a href={`mailto:${profile.email}`} className="w-fit max-w-full break-all hover:text-[#F7CE1C]">{profile.email}</a>}
