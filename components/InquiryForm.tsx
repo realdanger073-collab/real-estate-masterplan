@@ -29,10 +29,11 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
   );
   const formRef = useRef<HTMLFormElement>(null);
   const feedbackRef = useRef<HTMLParagraphElement>(null);
-  const [messageLength, setMessageLength] = useState(initialMessage.length);
+  const preparedMessage = initialMessage.trim() || (locale === "ar" ? "السلام عليكم، أرغب في الاستفسار عن مشاريع عوايد العقارية ومعرفة التفاصيل المتاحة. شكرًا لكم." : "Hello, I would like to enquire about Awaed Real Estate projects and learn more about the available options. Thank you.");
+  const [messageLength, setMessageLength] = useState(preparedMessage.length);
   const [startedAt, setStartedAt] = useState(0);
 
-  const whatsappUrl = salesWhatsAppUrl(primarySalesPhone, initialMessage || (locale === "ar" ? "استفسار للتواصل مع مبيعات عوايد العقارية" : "Inquiry for Awaed Real Estate sales"));
+  const whatsappUrl = salesWhatsAppUrl(primarySalesPhone, state.savedMessage ?? preparedMessage);
 
   useEffect(() => { setStartedAt(Date.now()); }, []);
   useEffect(() => {
@@ -45,7 +46,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
   useEffect(() => {
     if (state.status === "success") {
       formRef.current?.reset();
-      setMessageLength(initialMessage.length);
+      setMessageLength(preparedMessage.length);
       setStartedAt(Date.now());
     }
     if (state.fieldErrors && Object.keys(state.fieldErrors).length > 0) {
@@ -53,7 +54,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
     } else if (state.status === "success" || state.status === "error") {
       feedbackRef.current?.focus();
     }
-  }, [state, initialMessage]);
+  }, [state, preparedMessage]);
 
   return (
     <form
@@ -131,7 +132,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
         {labels.message}
         <textarea
           name="message"
-          defaultValue={initialMessage}
+          defaultValue={preparedMessage}
           required
           minLength={5}
           maxLength={5000}
@@ -142,6 +143,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
           spellCheck={true}
           className={`mt-1 w-full rounded-lg border px-3 py-2.5 outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20 ${state.fieldErrors?.message ? "border-red-600" : "border-ink/20"}`}
         />
+        <span className="mt-1 block text-xs text-ink-soft">{locale === "ar" ? "جهّزنا لك الرسالة، ويمكنك تعديلها قبل الإرسال." : "Your message is ready to send. You can edit it before submitting."}</span>
         {state.fieldErrors?.message && <span id="inquiry-message-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.message}</span>}
       </label>
       <p id="inquiry-message-count" className="text-xs text-ink-soft sm:col-span-2" aria-live="polite">{messageLength.toLocaleString(locale)} / 5,000</p>
