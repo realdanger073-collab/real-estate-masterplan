@@ -41,7 +41,7 @@ export function SalesWhatsApp({locale, phone = primarySalesPhone, message, plotI
       if (!state.whatsappReady) setDraft(context);
       setVisible(true);
     }}>{label || (ar ? "تواصل مع المبيعات مباشرة عبر واتساب" : "Contact sales directly on WhatsApp")}</button>
-    <dialog ref={dialog} onClose={event => { event.stopPropagation(); setVisible(false); }} onCancel={event => { event.stopPropagation(); if (pending) event.preventDefault(); }} aria-labelledby={titleId} dir={ar ? "rtl" : "ltr"} className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[#DCE5EB] bg-white p-5 text-[#042A46] shadow-xl backdrop:bg-black/50">
+    <dialog ref={dialog} onClose={event => { event.stopPropagation(); setVisible(false); }} onCancel={event => { event.stopPropagation(); if (pending) event.preventDefault(); }} aria-labelledby={titleId} dir={ar ? "rtl" : "ltr"} className="m-auto max-h-[85dvh] overflow-y-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[#DCE5EB] bg-white p-5 text-[#042A46] shadow-xl backdrop:bg-black/50">
       {visible && <><div className="flex items-center justify-between gap-3"><h2 id={titleId} className="text-xl font-bold">{ar ? "تواصل مباشر مع المبيعات" : "Contact sales directly"}</h2>
         <button type="button" aria-label={ar ? "إغلاق النموذج" : "Close form"} disabled={pending} onClick={() => dialog.current?.close()} className="rounded border px-3 py-1">×</button></div>
       <p className="mt-3 text-sm">{ar ? "سجّل اسمك ورقم جوالك أولًا. بعد حفظ بياناتك سنفتح محادثة واتساب مع المبيعات." : "Enter your name and mobile number. After saving your details, we will open WhatsApp."}</p>
