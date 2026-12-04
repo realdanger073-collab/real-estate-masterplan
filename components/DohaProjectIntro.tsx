@@ -23,11 +23,15 @@ export function DohaProjectIntro({ locale, name, location, description }: {
   return (
     <header className="bg-[#042A46] text-white">
       <section aria-label={ar ? "التصوّرات المستقبلية للدوحة هيلز" : "Doha Hills future concepts"} className="relative isolate mx-auto grid min-h-[34rem] max-w-[1800px] content-end overflow-hidden sm:min-h-[40rem]">
-        <Image src={`/doha-hills/${slide.file}.webp`} alt="" fill unoptimized priority={index === 0} className="-z-20 object-cover" />
+        <picture>
+          <source media="(max-width: 767px)" srcSet={`/doha-hills/${slide.file}-mobile.webp`} />
+          <source media="(max-width: 1440px)" srcSet={`/doha-hills/${slide.file}-medium.webp`} />
+          <Image key={slide.file} src={`/doha-hills/${slide.file}.webp`} alt="" fill unoptimized loading="eager" fetchPriority={index === 0 ? "high" : "auto"} className="awaed-slide-image -z-20 object-cover" />
+        </picture>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#031F35] via-[#031F35]/65 to-[#031F35]/10" />
         <div className="mx-auto w-full max-w-7xl px-5 pb-8 pt-28 sm:px-8 sm:pb-12">
           <Link href={`/${locale}/projects`} className="text-sm font-semibold text-[#F7CE1C] underline underline-offset-4">{ar ? "مشاريع عوايد العقارية" : "Awaed Real Estate projects"}</Link>
-          <h1 className="mt-3 text-4xl font-bold sm:text-6xl">{name}</h1>
+          <h1 className="awaed-display mt-3">{name}</h1>
           {location && <p className="mt-2 text-sm text-white/90 sm:text-base">{location}</p>}
           <div className="mt-6 max-w-xl" aria-live="polite">
             <p className="text-sm font-semibold text-[#F7CE1C]">{ar ? "تصوّر مستقبلي توضيحي" : "Illustrative future concept"}</p>

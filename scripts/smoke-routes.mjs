@@ -21,8 +21,8 @@ const routes = [
   { path: "/ar/about", expected: 200, label: "Arabic about" },
   { path: "/en/about", expected: 200, label: "English about" },
   { path: "/doha", expected: 200, label: "standalone Doha Hills page" },
-  { path: "/doha/opening", expected: 200, label: "Doha Hills opening announcement" },
-  { path: "/doha/opening?lang=en", expected: 200, label: "English Doha Hills opening announcement" },
+  { path: "/doha/opening", expected: 307, redirectTarget: "/doha", label: "legacy Doha link redirects to project" },
+  { path: "/doha/opening?lang=en", expected: 307, redirectTarget: "/en/projects/doha-hills", label: "English legacy Doha link redirects to project" },
   { path: "/ar/stations/al-bashayer", expected: 200, label: "Al Bashayer retail leasing" },
   { path: "/en/stations/dhahban", expected: 200, label: "Dhahban station sale" },
   { path: "/ar/upcoming/riwa-1", expected: 200, label: "Arabic Riwa 1 interest page" },
@@ -62,6 +62,12 @@ for (const route of routes) {
         ? new URL(response.headers.get("location") ?? "/", base).pathname === "/admin/login"
         : (await response.text()).includes("NEXT_REDIRECT;replace;/admin/login;307;");
       if (!redirectsToLogin) throw new Error("Guests must be directed to the admin login.");
+    }
+
+    if (route.redirectTarget) {
+      const location = response.headers.get("location");
+      const target = location && new URL(location, base);
+      if (!target || target.origin !== new URL(base).origin || target.pathname !== route.redirectTarget) throw new Error("Unexpected redirect");
     }
 
     if (route.projectTarget && response.status === 307) {

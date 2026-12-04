@@ -24,7 +24,7 @@ export default async function MasterplanPage({ params }: { params: Promise<{ loc
         <div className="mx-auto max-w-[1440px]">
           <p className="text-xs font-bold tracking-[.18em] text-[#F7CE1C]">{dict.brand.name}</p>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-            <div><h1 className="text-4xl font-light sm:text-6xl">{dict.masterplan.title}</h1><p className="mt-2 max-w-2xl text-sm leading-7 text-white/90">{intro}</p></div>
+            <div><h1 className="awaed-display">{dict.masterplan.title}</h1><p className="mt-2 max-w-2xl text-sm leading-7 text-white/90">{intro}</p></div>
           </div>
         </div>
       </section>

@@ -8,7 +8,7 @@ export function DohaRoadLayout({ ar }: { ar: boolean }) {
       <path d="M1311 36 L1483 832" stroke="#91B78B" strokeWidth="17" />
       <path d={roads} fill="none" stroke="#B49B62" strokeWidth="47" strokeLinecap="round" strokeLinejoin="round" />
       <path d={roads} fill="none" stroke="#FFFFFF" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={roads} fill="none" stroke="#C9B98E" strokeWidth="2.5" strokeDasharray="10 11" />
+      <path d={roads} fill="none" stroke="#C9B98E" strokeWidth="2.5" strokeDasharray="10 11" strokeLinecap="round" />
       <circle cx="395" cy="1474" r="15" fill="#91B78B" />
       <path d="M541 568 L580 467 L750 430 L743 330 L904 293 L946 511 L556 579 Z" fill="#83B39B" />
       <path d="M587 456 L625 353 L734 329 L751 426 Z" fill="#C98CA6" />

@@ -12,26 +12,18 @@ test("Riwa project routes use the correct language and purchase form", async ({ 
   }
 });
 
-test("opening countdown follows Saudi opening hours and final closing", async ({ page }) => {
-  await page.clock.install({ time: new Date("2026-12-15T13:59:58Z") });
-  await page.goto("/doha/opening");
-  await expect(page.getByText(/15–17 ديسمبر 2026/)).toBeVisible();
-  await page.getByRole("link", { name: "English" }).click();
-  await expect(page.getByRole("main")).toHaveAttribute("dir", "ltr");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Doha Hills Opening");
-  await expect(page.getByText(/December 15–17, 2026/)).toBeVisible();
-  await page.getByRole("link", { name: "العربية" }).click();
-  await page.clock.setFixedTime(new Date("2026-12-15T14:00:00Z"));
-  await page.clock.runFor(1000);
-  await expect(page.getByText(/الافتتاح مفتوح الآن/)).toBeVisible();
-  await page.clock.setFixedTime(new Date("2026-12-15T18:00:00Z"));
-  await page.clock.runFor(1000);
-  await expect(page.getByText(/مغلق الآن/)).toBeVisible();
-  await page.clock.setFixedTime(new Date("2026-12-17T18:00:00Z"));
-  await page.clock.runFor(1000);
-  await expect(page.getByText(/اختتمت فعاليات الافتتاح/)).toBeVisible();
+test("retired opening links lead to the project in the requested language", async ({ page }) => {
+  for (const [locale, oldPath, target] of [
+    ["ar", "/doha/opening", "/doha"],
+    ["en", "/doha/opening?lang=en", "/en/projects/doha-hills"],
+  ]) {
+    await page.goto(`/${locale}`);
+    await expect(page.locator('main a[href*="/doha/opening"]')).toHaveCount(0);
+    const response = await page.request.get(oldPath, { maxRedirects: 0 });
+    expect(response.status()).toBe(307);
+    expect(response.headers().location).toBe(target);
+  }
 });
-
 
 test("station pages present separate commercial enquiries and alternate languages", async ({ page }) => {
   for (const [slug, name, message] of [

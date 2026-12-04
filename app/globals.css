@@ -114,15 +114,6 @@ body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
 
 @media(min-width:1024px){ .awaed-public [aria-roledescription] > div.absolute { background:linear-gradient(90deg,rgba(3,31,53,.85),rgba(3,31,53,.25) 70%,transparent); } .awaed-public[dir=rtl] [aria-roledescription] > div.absolute { background:linear-gradient(270deg,rgba(3,31,53,.85),rgba(3,31,53,.25) 70%,transparent); } }
 
-@keyframes awaed-intro-fade {
-  from { opacity: 0.45; }
-  to { opacity: 1; }
-}
-
-.awaed-intro-image {
-  animation: awaed-intro-fade 700ms ease-out;
-}
-
 /* Public typography refinement; preserve map geometry and admin layouts. */
 .awaed-public { font-size: 16px; line-height: 1.75; }
 .awaed-public header nav { line-height: 1.5; }
@@ -147,11 +138,6 @@ body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
 
 /* Homepage: restrained, progressively enhanced scroll transitions. */
 body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; overflow-y:visible; }
-.awaed-home-intro::before {
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:radial-gradient(ellipse at 12% 10%,rgba(42,99,130,.38),transparent 58%),radial-gradient(ellipse at 95% 95%,rgba(247,206,28,.11),transparent 45%);
-}
-.awaed-home-warm { background:linear-gradient(180deg,#fff 0%,#f5f2ed 26%,#f5f2ed 72%,#fff 100%); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion:no-preference) {
     .awaed-home-flow .awaed-reveal {
@@ -163,6 +149,125 @@ body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; over
   }
 }
 @keyframes awaed-section-arrive {
-  from { opacity:.78; transform:translateY(12px); }
+  from { opacity:.86; transform:translateY(10px); }
   to { opacity:1; transform:translateY(0); }
+}
+
+/* Public layout and shared controls */
+.awaed-shell {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 5rem);
+}
+.awaed-site-header {
+  background: rgb(255 255 255 / 94%);
+  border-bottom: 1px solid rgb(4 42 70 / 10%);
+  backdrop-filter: blur(14px);
+}
+.awaed-display {
+  font-size: clamp(2.4rem, 6.3vw, 6.5rem);
+  font-weight: 600;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+[dir="ltr"] .awaed-display { letter-spacing: -.045em; }
+.awaed-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: .55rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.awaed-button:focus-visible, .awaed-text-link:focus-visible {
+  outline: 2px solid #a47d00;
+  outline-offset: 4px;
+}
+.awaed-button-gold { background: #f7ce1c; color: #042a46; }
+.awaed-button-gold:hover { background: white; }
+.awaed-button-navy { background: #042a46; color: white; }
+.awaed-button-navy:hover { background: #174d70; }
+.awaed-button-glass { background: rgb(3 31 53 / 46%); border-color: rgb(255 255 255 / 64%); color: white; }
+.awaed-button-glass:hover { background: #042a46; border-color: white; }
+.awaed-hero-content {
+  position: relative;
+  min-height: clamp(35rem, calc(92svh - 5rem), 54rem);
+  padding-block: clamp(5rem, 14vh, 10rem) clamp(1.75rem, 5vh, 4rem);
+}
+.awaed-home-hero .awaed-hero-scrim {
+  background: linear-gradient(to top, #031f35 0%, rgb(3 31 53 / 86%) 18%, rgb(3 31 53 / 52%) 54%, rgb(3 31 53 / 6%) 90%);
+}
+.awaed-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .65rem;
+  color: #f7ce1c;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.awaed-hero-kicker::before { width: 2rem; height: 2px; background: currentColor; content: ""; }
+.awaed-hero-caption {
+  max-width: 32rem;
+  margin-top: clamp(1.5rem, 4vh, 2.75rem);
+  padding-inline-start: .9rem;
+  border-inline-start: 2px solid #f7ce1c;
+}
+.awaed-intro-band {
+  background: #042a46;
+  color: white;
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+}
+.awaed-intro-band > div { display: grid; }
+.awaed-intro-band h2 {
+  font-size: clamp(1.75rem, 3.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.awaed-intro-band p { max-width: 42rem; color: rgb(255 255 255 / 84%); }
+.awaed-text-link { color: #f7ce1c; font-weight: 600; text-decoration: underline; text-underline-offset: .3em; }
+.awaed-text-link:hover { color: white; }
+.awaed-home-warm { background: #f5f2ed; }
+.awaed-project-feature h2 { font-weight: 600; text-wrap: balance; }
+.awaed-quick-link { border-block-start: 2px solid transparent; }
+.awaed-quick-link:hover, .awaed-quick-link:focus-visible { border-block-start-color: #a47d00; }
+.awaed-service-card { border-block-start: 3px solid #f7ce1c; }
+.awaed-service-enquiry { border-block-start: 1px solid #dce5eb; }
+.awaed-media-gallery section + section { padding-top: 2rem; border-top: 1px solid #dce5eb; }
+.awaed-media-gallery figure { box-shadow: 0 6px 20px rgb(4 42 70 / 7%); }
+.awaed-doha-page :is(section, footer)[id] { scroll-margin-top: 5rem; }
+.awaed-doha-page video { border-radius: .75rem; overflow: hidden; }
+.awaed-public-plot-map {
+  border: 1px solid #dce5eb;
+  border-radius: .85rem;
+  overflow: hidden;
+  background: #f6f8fa;
+}
+.awaed-public-plot-map svg { shape-rendering: geometricPrecision; }
+.awaed-public-plot-map :is(path, polygon, polyline) { stroke-linejoin: round; stroke-linecap: round; }
+.awaed-public-plot-map text { font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) {
+  .awaed-intro-band > div { grid-template-columns: 1fr 1fr; align-items: center; }
+}
+@media (min-width: 1024px) {
+  .awaed-home-hero .awaed-hero-scrim {
+    background: linear-gradient(to top, rgb(3 31 53 / 82%), transparent 63%), linear-gradient(to right, rgb(3 31 53 / 86%), rgb(3 31 53 / 14%) 75%);
+  }
+  [dir="rtl"] .awaed-home-hero .awaed-hero-scrim {
+    background: linear-gradient(to top, rgb(3 31 53 / 82%), transparent 63%), linear-gradient(to left, rgb(3 31 53 / 86%), rgb(3 31 53 / 14%) 75%);
+  }
+}
+@media (max-width: 639px) {
+  .awaed-gallery-grid { grid-template-columns: 1fr 1fr; }
+  .awaed-gallery-grid figure:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .awaed-public main :is(a, button, img), .awaed-doha-page img { transition: none; animation: none; }
 }

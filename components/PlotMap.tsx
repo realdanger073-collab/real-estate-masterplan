@@ -104,15 +104,15 @@ export function PlotMap({ ariaLabel, controlsLabels }: PlotMapProps) {
   }
 
   return (
-    <div className="relative">
+    <div className="awaed-public-plot-map relative">
       <div className="absolute right-3 top-3 z-10 flex flex-col overflow-hidden rounded-xl border border-white/70 bg-white/95 shadow-lg backdrop-blur" dir="ltr" role="group" aria-label={controlsLabels.group}>
-        <button type="button" aria-label={controlsLabels.zoomIn} title={controlsLabels.zoomIn} onClick={() => zoom(0.8)} className="grid size-10 place-items-center text-xl font-semibold text-slate-700 hover:bg-slate-100">+</button>
+        <button type="button" aria-label={controlsLabels.zoomIn} title={controlsLabels.zoomIn} onClick={() => zoom(0.8)} className="grid size-11 place-items-center text-xl font-semibold text-slate-700 hover:bg-slate-100">+</button>
         <div className="h-px bg-slate-200" />
-        <button type="button" aria-label={controlsLabels.zoomOut} title={controlsLabels.zoomOut} onClick={() => zoom(1.25)} className="grid size-10 place-items-center text-xl font-semibold text-slate-700 hover:bg-slate-100">−</button>
+        <button type="button" aria-label={controlsLabels.zoomOut} title={controlsLabels.zoomOut} onClick={() => zoom(1.25)} className="grid size-11 place-items-center text-xl font-semibold text-slate-700 hover:bg-slate-100">−</button>
         <div className="h-px bg-slate-200" />
         <output className="px-2 py-1 text-center text-[10px] font-semibold tabular-nums text-slate-500" aria-live="polite" aria-label={`${controlsLabels.zoomLevel}: ${zoomPercent}%`}>{zoomPercent}%</output>
         <div className="h-px bg-slate-200" />
-        <button type="button" aria-label={controlsLabels.reset} title={controlsLabels.reset} onClick={() => setView(initialView)} className="grid size-10 place-items-center text-xs font-semibold text-slate-700 hover:bg-slate-100">↺</button>
+        <button type="button" aria-label={controlsLabels.reset} title={controlsLabels.reset} onClick={() => setView(initialView)} className="grid size-11 place-items-center text-xs font-semibold text-slate-700 hover:bg-slate-100">↺</button>
       </div>
       <svg
         viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}

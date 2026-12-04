@@ -1,8 +1,9 @@
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { ProjectNavigation } from "@/components/ProjectNavigation";
-import { BrandIntro } from "@/components/BrandIntro";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import { DohaPreviewPlan } from "@/components/DohaPreviewPlan";
 import { PublicPlan } from "@/components/PublicPlan";
@@ -29,18 +30,20 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
   const dictionary = getDictionary("ar");
 
   return (
-    <main dir="rtl" lang="ar" className="bg-white text-ink">
-      <BrandIntro name="عوايد العقارية" tagline="شمال جدة" />
+    <div className="awaed-public" dir="rtl" lang="ar">
+      <a href="#main-content" className="sr-only z-50 bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:start-4 focus:top-4">تجاوز إلى المحتوى</a>
+      <Header locale="ar" dict={dictionary} />
+      <main id="main-content" tabIndex={-1} className="awaed-doha-page bg-white text-ink">
       <header className="relative isolate grid min-h-[clamp(440px,66svh,850px)] content-end overflow-hidden bg-ink">
         <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt="" fill loading="eager" fetchPriority="high" unoptimized className="-z-20 object-cover" /></picture>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/65 to-transparent" />
         <div className="mx-auto w-full max-w-[1600px] space-y-5 px-6 py-12 text-white sm:py-20">
           <Image src="/awaed-logo.webp" alt="عوايد العقارية" width={55} height={70} unoptimized className="rounded bg-white p-1" />
-          <h1 className="text-[clamp(2.5rem,4.5vw,5rem)] font-bold">الدوحة هيلز</h1>
+          <h1 className="awaed-display">الدوحة هيلز</h1>
           <p className="text-brass">تصوّر مستقبلي توضيحي · شمال جدة</p>
           <div className="flex flex-wrap gap-3">
-            <a href="#project-plan" className="rounded bg-brass px-5 py-3 font-bold text-ink">استكشف المخطط</a>
-            <a href="#contact" className="rounded border border-white/70 px-5 py-3">سجّل اهتمامك</a>
+            <a href="#project-plan" className="awaed-button awaed-button-gold">استكشف المخطط</a>
+            <a href="#contact" className="awaed-button awaed-button-glass">سجّل اهتمامك</a>
           </div>
         </div>
       </header>
@@ -94,7 +97,8 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
           <div className="mt-3 rounded bg-white p-5 text-ink"><InquiryForm labels={dictionary.home.inquiryForm} locale="ar" /></div>
         </div>
       </section>
-      <footer className="px-6 py-6 text-center font-semibold">عوايد العقارية · Awaed Real Estate</footer>
-    </main>
+      </main>
+      <Footer locale="ar" dict={dictionary} />
+    </div>
   );
 }

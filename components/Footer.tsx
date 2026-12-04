@@ -32,8 +32,8 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   ].filter((item): item is [string, string] => Boolean(item[1]));
 
   return (
-    <footer className="border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">
-      <div className="mx-auto grid max-w-[1600px] gap-7 px-6 py-9 sm:py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-4 lg:px-12">
+    <footer className="awaed-site-footer text-white">
+      <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr] lg:px-12 lg:py-16">
         <div>
           <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized className="mb-3 h-[64px] w-auto rounded-sm bg-white p-1.5 object-contain" />
           <p className="text-lg font-bold">{companyName}</p>
@@ -42,7 +42,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
         </div>
         <div>
           <h2>
-            <Link href={`/${locale}#contact`} className="inline-flex min-h-11 items-center rounded-lg bg-[#F7CE1C] px-4 text-sm font-bold text-[#042A46] hover:bg-white">
+            <Link href={`/${locale}#contact`} className="awaed-button awaed-button-gold">
               {ar ? "تواصل معنا" : "Contact us"}
             </Link>
           </h2>

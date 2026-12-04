@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   staticEntries.push({ url: baseUrl + "/doha" });
-  for (const [ar, en] of [["/riwa1", "/en/riwa1"], ["/riwa2", "/en/riwa2"], ["/doha/opening", "/doha/opening?lang=en"]]) {
+  for (const [ar, en] of [["/riwa1", "/en/riwa1"], ["/riwa2", "/en/riwa2"]]) {
     const languages = { ar: baseUrl + ar, en: baseUrl + en, "x-default": baseUrl + ar };
     staticEntries.push({ url: languages.ar, alternates: { languages } }, { url: languages.en, alternates: { languages } });
   }

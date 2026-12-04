@@ -13,7 +13,7 @@ test.describe("Responsive public layout", () => {
         if (route === "/ar" || route === "/en") {
           await expect(page.locator(".awaed-public")).toHaveAttribute("dir", route === "/ar" ? "rtl" : "ltr");
           const menu = page.locator("header details");
-          if (width < 1440) {
+          if (width < 1024) {
             const toggle = menu.locator("summary");
             const navigation = menu.getByRole("navigation");
             await expect(navigation).toBeHidden();
