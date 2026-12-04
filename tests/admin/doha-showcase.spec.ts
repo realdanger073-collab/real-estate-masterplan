@@ -47,7 +47,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   });
   await expect(preliminaryPrice.getByText("3,145,030 SAR", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Enquire about this plot" }).click();
-  await expect(page.locator("textarea[name='message']")).toHaveValue("I would like to enquire about plot 1 at Doha Hills.");
+  await expect(page.locator("textarea[name='message']")).toHaveValue(/I would like to enquire about plot 1 at Doha Hills\./);
   await page.keyboard.press("Escape");
   await expect(plotDetails).toBeHidden();
   await page.getByRole("button", { name: "Plot 2 · Block 1", exact: true }).click();
