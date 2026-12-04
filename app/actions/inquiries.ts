@@ -17,7 +17,7 @@ export async function submitInquiry(
 ): Promise<InquiryActionState> {
   const name = String(formData.get("name") ?? "").replace(/\s+/g, " ").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  const phone = String(formData.get("phone") ?? "").trim();
+  const phone = String(formData.get("phone") ?? "").trim().replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) - (digit.charCodeAt(0) >= 0x06f0 ? 0x06f0 : 0x0660)));
   const whatsapp = formData.get("channel") === "whatsapp";
   const message = String(formData.get("message") ?? "").replace(/\r\n?/g, "\n").trim() || (whatsapp ? "استفسار عبر واتساب — تواصل مع المبيعات" : "");
   const website = String(formData.get("website") ?? "").trim();
@@ -37,7 +37,7 @@ export async function submitInquiry(
     fieldErrors.name = isArabic ? "الاسم يجب أن يكون بين حرفين و120 حرفًا ولا يحتوي على محارف غير مسموحة." : "Name must be 2–120 characters and contain no unsupported control characters.";
   }
   if ((email && !emailPattern.test(email)) || email.length > 254) fieldErrors.email = isArabic ? "أدخل بريدًا إلكترونيًا صحيحًا." : "Enter a valid email address.";
-  if (phone.length > 40 || !/^\+?\d{8,15}$/.test(phone.replace(/[().\-\s]/g, ""))) fieldErrors.phone = isArabic ? "تحقق من رقم الجوال." : "Check the phone number.";
+  if (phone.length > 40 || !/^\+?\d{8,15}$/.test(phone.replace(/[().\-\s]/g, ""))) fieldErrors.phone = isArabic ? (phone ? "فضلاً أدخل رقم جوال صحيح." : "فضلاً أدخل رقم الجوال.") : (phone ? "Enter a valid mobile number." : "Please enter your mobile number.");
   if (message.length < 5 || message.length > 5000 || controlCharacters.test(message)) {
     fieldErrors.message = isArabic ? "نص الاستفسار يجب أن يكون بين 5 و5000 حرف ولا يحتوي على محارف غير مسموحة." : "Message must be 5–5,000 characters and contain no unsupported control characters.";
   }
