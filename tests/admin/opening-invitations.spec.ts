@@ -1,16 +1,24 @@
 import { expect, test } from "@playwright/test";
 
-test("a personalized opening invitation is shared as a one-page PDF", async ({ page, request }) => {
+test("cancelled public opening redirects while admin can share a personalized one-page invitation PDF", async ({ page, request }) => {
   await request.post("http://127.0.0.1:13912/__fixture/reset");
   const savedProfile = await request.post("http://127.0.0.1:13912/rest/v1/project_content", {
     headers: { authorization: "Bearer mock-admin" },
     data: { key: "site_profile", value: { opening_time: "17:45", opening_location_url: "https://example.test/opening" } },
   });
   expect(savedProfile.ok()).toBeTruthy();
-  await page.goto("/doha/opening");
-  await expect(page.getByRole("link", { name: "موقع الافتتاح" })).toHaveAttribute("href", "https://example.test/opening");
-  await expect(page.getByRole("link", { name: /سناب شات/ })).toHaveAttribute("href", "https://www.snapchat.com/add/fahd-amer01");
-  await expect(page.getByText(/15–17 ديسمبر 2026/)).toBeVisible();
+  // The opening campaign was cancelled; legacy URLs must lead to the project,
+  // even when old event settings remain stored for the admin invitation editor.
+  for (const [legacy, destination] of [
+    ["/doha/opening", "/doha"],
+    ["/doha/opening?lang=en", "/en/projects/doha-hills"],
+  ]) {
+    await page.goto(legacy);
+    await expect(page).toHaveURL(new URL(destination, "http://127.0.0.1:13100").href);
+    await expect(page.getByRole("link", { name: "موقع الافتتاح" })).toHaveCount(0);
+    await expect(page.locator('a[href="https://example.test/opening"]')).toHaveCount(0);
+    await expect(page.getByText(/15–17 ديسمبر 2026/)).toHaveCount(0);
+  }
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "canShare", { value: () => true });
     Object.defineProperty(navigator, "share", { value: async ({ files }: ShareData) => {
