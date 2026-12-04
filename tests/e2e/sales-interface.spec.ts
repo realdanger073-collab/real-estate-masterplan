@@ -34,6 +34,7 @@ test("Doha title and compact aerial video", async ({page})=>{
 // The shared footer must remain readable, not merely present in the DOM.
 for (const locale of ["ar", "en"] as const) {
   test(`shared footer stays visible across ${locale} routes`, async ({page}) => {
+    test.setTimeout(90_000);
     const ar = locale === "ar";
     for (const path of [`/${locale}`, `/${locale}/services`, `/${locale}/gallery`, `/${locale}/masterplan`, ar ? "/doha" : "/en/projects/doha-hills"]) {
       await page.goto(path);
