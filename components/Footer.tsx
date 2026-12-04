@@ -32,8 +32,8 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   ].filter((item): item is [string, string] => Boolean(item[1]));
 
   return (
-    <footer className="awaed-site-footer text-white">
-      <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr] lg:px-12 lg:py-16">
+    <footer className="awaed-site-footer border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">
+      <div className="mx-auto grid max-w-[1600px] gap-7 px-6 py-9 sm:px-8 sm:py-12 md:grid-cols-2 lg:grid-cols-4 lg:px-12 [&>*]:min-w-0">
         <div>
           <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized className="mb-3 h-[64px] w-auto rounded-sm bg-white p-1.5 object-contain" />
           <p className="text-lg font-bold">{companyName}</p>
@@ -42,7 +42,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
         </div>
         <div>
           <h2>
-            <Link href={`/${locale}#contact`} className="awaed-button awaed-button-gold">
+            <Link href={`/${locale}#contact`} className="inline-flex min-h-11 items-center rounded-lg bg-[#F7CE1C] px-4 text-sm font-bold text-[#042A46] hover:bg-white">
               {ar ? "تواصل معنا" : "Contact us"}
             </Link>
           </h2>
@@ -54,12 +54,12 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
                 <SalesWhatsApp locale={locale} phone={phone} label={ar ? "واتساب" : "WhatsApp"} className="rounded bg-[#16734A] px-3 py-2 text-sm text-white" />
               </div>
             </details>)}
-            {profile.email && <a href={`mailto:${profile.email}`} className="w-fit hover:text-[#F7CE1C]">{profile.email}</a>}
+            {profile.email && <a href={`mailto:${profile.email}`} className="w-fit max-w-full break-all hover:text-[#F7CE1C]">{profile.email}</a>}
           </div>
         </div>
         <nav aria-label={ar ? "روابط الموقع" : "Site links"}>
           <h2 className="font-semibold text-[#F7CE1C]">{ar ? "استكشف عوايد العقارية" : "Explore Awaed Real Estate"}</h2>
-          <div className="mt-4 grid gap-3 text-base text-white/80">{[["projects",dict.nav.project],["masterplan",dict.nav.masterplan],["properties",dict.nav.properties],["about",dict.nav.about],["services",dict.nav.services],["gallery",ar ? "المعرض" : "Gallery"],["offers",dict.nav.offers]].map(([path,label]) => <Link key={path} href={`/${locale}/${path}`} className="hover:text-[#F7CE1C]">{label}</Link>)}</div>
+          <div className="mt-4 grid gap-3 text-base text-white/80">{[["",dict.nav.home],["projects",dict.nav.project],["masterplan",dict.nav.masterplan],["properties",dict.nav.properties],["about",dict.nav.about],["services",dict.nav.services],["gallery",ar ? "المعرض" : "Gallery"],["offers",dict.nav.offers]].map(([path,label]) => <Link key={path} href={path ? `/${locale}/${path}` : `/${locale}`} className="hover:text-[#F7CE1C]">{label}</Link>)}</div>
         </nav>
         {socials.length > 0 && (
           <div>
