@@ -68,7 +68,7 @@ export default async function MasterplanPage({ params, searchParams }: {
           </div>
         </div>
       </section>
-      <section className="mx-auto max-w-[1440px] space-y-5 px-4 py-7 sm:px-8 lg:px-12 lg:py-10">
+      <section className="awaed-shell awaed-map-workspace space-y-5 py-8">
         <nav aria-label={ar ? "تصفية المشاريع" : "Filter projects"} className="flex flex-wrap gap-2">
           {Object.entries(filters).map(([value, label]) => <Link key={value} href={value === "all" ? path : `${path}?kind=${value}`}
             aria-current={kind === value ? "true" : undefined} className="rounded-full border px-4 py-2 text-sm font-semibold aria-[current=true]:bg-ink aria-[current=true]:text-white">{label}</Link>)}

@@ -11,7 +11,7 @@ export default async function LegacyProjectPage({ params }: { params: Promise<{ 
   if (!isLocale(locale)) notFound();
   const { projects } = await getPublishedProjects();
   if (projects.some((project) => project.key === DOHA_PROJECT)) redirect(`/${locale}/projects/${DOHA_PROJECT}`);
-  return <main id="main-content" tabIndex={-1} className="mx-auto min-h-[65vh] max-w-7xl px-5 py-10">
+  return <main id="main-content" tabIndex={-1} className="awaed-shell awaed-section min-h-[65vh]">
     <h1 className="mb-5 text-3xl font-bold">{locale === "ar" ? "مشاريع عوايد العقارية" : "Awaed Real Estate projects"}</h1>
     <Link className="underline" href={`/${locale}/projects`}>{locale === "ar" ? "استعرض المشاريع المنشورة" : "Browse published projects"}</Link>
   </main>;

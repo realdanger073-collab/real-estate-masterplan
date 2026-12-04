@@ -85,14 +85,14 @@ export default async function PropertiesPage({ params, searchParams }: { params:
       </section>
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
         {project === "doha-hills" && isAwaedPreview() && <Link className="mb-5 inline-block font-semibold underline" href={`/${locale}/projects/doha-hills${/^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? "?plot=" + plot : ""}#project-plan`}>{ar ? "المخطط السكني المرجعي والأسعار المبدئية" : "Reference residential plan and preliminary pricing"}</Link>}
-        <form method="get" className="mb-5 grid gap-3 rounded-none border bg-white p-5">
+        <form method="get" className="awaed-info-panel mb-5 grid gap-3">
           {isProjectKey(project) && <input type="hidden" name="project" value={project} />}
           <label className="grid gap-2 font-semibold">{ar ? "البحث باللغة الطبيعية (تجريبي)" : "Natural language search (beta)"}<input name="q" maxLength={200} defaultValue={natural} list="natural-search-examples" placeholder={ar ? "ميزانيتي 2.5 مليون مساحة 720 متاح" : "budget 2.5 million area 720 available"} className="rounded-none border p-3" /></label>
           <datalist id="natural-search-examples">{(ar ? ["ميزانيتي 2.5 مليون", "مساحة بين 600 و800", "ارخص ارض متاحة", "قطعة رقم 25"] : ["budget 2.5 million", "area between 600 and 800", "cheapest available", "plot 25"]).map(example => <option key={example} value={example} />)}</datalist>
           <p className="text-sm">{ar ? "يدعم الميزانية ونطاق المساحة والحالة ورقم القطعة والبلوك والترتيب. راجع الفلاتر المستخرجة؛ المواصفات الأخرى لا تُطبق." : "Search by budget, area, status, plot number or block. Review the filters applied to your search."}</p>
           <button className="rounded-none bg-[#042A46] p-3 font-bold text-white">{ar ? "بحث" : "Search"}</button>
         </form>
-        <form method="get" className="mb-8 grid gap-4 rounded-none border border-[#DCE5EB] bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
+        <form method="get" className="awaed-info-panel mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {isProjectKey(project) && <input type="hidden" name="project" value={project} />}
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم القطعة" : "Plot number"}<input name="plot" maxLength={40} defaultValue={plot} className="rounded-none border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم البلوك" : "Block number"}<input name="block" maxLength={40} defaultValue={block} className="rounded-none border p-3" /></label>

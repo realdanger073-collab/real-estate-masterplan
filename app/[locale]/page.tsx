@@ -1,6 +1,7 @@
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { RiwaProjects } from "@/components/RiwaProjects";
-import Image from "next/image";
+import { HeroPhoto } from "@/components/PublicHero";
+import { futureConcept, projectImages } from "@/lib/project-imagery";
 
 import LuxuryHero from "@/components/LuxuryHero";
 import Link from "next/link";
@@ -42,28 +43,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="awaed-project-feature awaed-home-warm px-6 py-16 text-ink sm:px-12 lg:py-24">
-        <div className="awaed-reveal mx-auto grid max-w-[1600px] items-center gap-10 lg:grid-cols-2 lg:gap-20">
-          <figure className="relative aspect-[4/3] overflow-hidden rounded-xl bg-ink shadow-lg">
-            <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt={ar ? "تصوّر جوي لأحياء الدوحة هيلز ومرافقها" : "Aerial concept of Doha Hills neighbourhoods and amenities"} fill unoptimized className="object-cover" /></picture>
-            <figcaption className="absolute bottom-0 start-0 bg-white px-6 py-4 text-xs font-semibold tracking-widest">{ar ? "تصوّر مستقبلي · شمال جدة" : "FUTURE CONCEPT · NORTH JEDDAH"}</figcaption>
-          </figure>
-          <div>
-            <p className="text-xs font-semibold tracking-[.2em] text-[#8A6B16]">{ar ? "مشروعنا المميز" : "FEATURED PROJECT"}</p>
-            <h2 className="mt-5 text-[clamp(2rem,3.5vw,4.25rem)] font-light leading-tight">{ar ? "الدوحة هيلز" : "Doha Hills"}</h2>
-            <p className="mt-6 max-w-xl leading-8 text-[#456074]">{ar ? "في شمال جدة، تبدأ حكاية مستقبلك. اكتشف أراضي الدوحة هيلز، حيث تلتقي الفرصة برؤيتك لحياة أجمل." : "Your future begins in North Jeddah. Discover land at Doha Hills, where opportunity meets your vision for a better life."}</p>
-            <Link href={ar ? "/doha" : "/en/projects/doha-hills"} className="awaed-button awaed-button-navy mt-8">{t.ctaProject}<span aria-hidden="true">{ar ? "←" : "→"}</span></Link>
+      <section className="awaed-home-feature">
+        <HeroPhoto image={projectImages["doha-hills"]} />
+        <div className="awaed-shell awaed-reveal">
+          <div className="awaed-photo-story__copy">
+            <p className="awaed-media-note">{futureConcept[locale]}</p>
+            <h2>{ar ? "الدوحة هيلز" : "Doha Hills"}</h2>
+            <p>{ar ? "استكشف مخطط الأراضي والمرافق في شمال جدة." : "Explore the land masterplan and planned amenities in North Jeddah."}</p>
+            <Link href={ar ? "/doha" : "/en/projects/doha-hills"} className="awaed-button awaed-button-gold mt-5">{t.ctaProject}<span aria-hidden="true">{ar ? "←" : "→"}</span></Link>
           </div>
         </div>
       </section>
-
+      <RiwaProjects locale={locale} />
       <section className="mx-auto grid max-w-[1600px] gap-px bg-[#DCE5EB] sm:grid-cols-3" aria-label={ar ? "استكشف عوايد العقارية" : "Explore Awaed Real Estate"}>
         {[["masterplan", ar ? "المخطط التفاعلي" : "Interactive masterplan", ar ? "استكشف القطع وتفاصيلها" : "Explore plots and details"], ["services", ar ? "خدماتنا العقارية" : "Real estate services", ar ? "اكتشف فرص الاستثمار والتطوير" : "Discover investment and development opportunities"], ["#contact", ar ? "تواصل مع المبيعات" : "Contact sales", ar ? "أرسل استفسارك" : "Send an enquiry"]].map(([path,title,detail]) => <Link key={path} href={`/${locale}${path.startsWith("#") ? path : "/"+path}`} className="awaed-reveal awaed-quick-link group flex items-center justify-between gap-4 bg-white p-6 sm:p-8"><div><h2 className="mt-2 text-xl font-semibold">{title}</h2><p className="mt-2 text-sm text-[#456074]">{detail}</p></div><span aria-hidden="true" className="text-2xl text-[#8A6B16]">{ar ? "←" : "→"}</span></Link>)}
       </section>
-      <div className="awaed-home-warm awaed-reveal">
-        <RiwaProjects locale={locale} />
-      </div>
-
       <section className="awaed-reveal mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar ? "مرافق المخطط" : "MASTERPLAN AMENITIES"}</p><h2 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">{ar ? "تخطيط يجمع الأراضي والخدمات" : "Land and amenities in one plan"}</h2><p className="mt-3 max-w-2xl leading-8 text-[#456074]">{ar ? "يظهر في المخطط مسجد وحضانة ومركز تجاري، إلى جانب قطع الأراضي والطرق الداخلية." : "The source plan identifies a mosque, nursery and commercial center alongside land parcels and internal roads."}</p></div>
@@ -92,7 +86,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section id="partnerships" className="awaed-reveal mx-auto max-w-5xl px-5 py-14 text-ink sm:px-8">
+      <section id="partnerships" className="awaed-reveal awaed-shell awaed-section awaed-contact-panel text-ink">
         <h2 className="text-3xl font-bold">{ar ? "أرضك… فرصتنا" : "Develop or market your land with us"}</h2>
         <p className="mt-3">{ar ? "إذا كنت تملك أرضًا خامًا وترغب في تطويرها أو تسويقها، تواصل مع عوايد العقارية لدراسة الشراكة." : "If you own undeveloped land, contact Awaed Real Estate to discuss development or marketing."}</p>
         <CustomerRequestForm locale={locale} />
@@ -101,7 +95,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="contact" className="mx-auto max-w-[1600px] scroll-mt-28 px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="awaed-reveal grid gap-10 rounded-2xl bg-[#042A46] p-6 text-white sm:p-10 lg:grid-cols-[.8fr_1.2fr] lg:p-14">
           <div><p className="text-xs font-bold tracking-[.18em] text-[#F7CE1C]">{ar ? "تواصل معنا" : "GET IN TOUCH"}</p><h2 className="mt-4 text-3xl font-light">{t.contactTitle}</h2><p className="mt-4 leading-8 text-white/65">{t.contactText}</p></div>
-          <div className="rounded-none bg-white p-5 text-[#174D70] sm:p-8"><h3 className="text-lg font-bold">{t.inquiryForm.title}</h3><InquiryForm labels={t.inquiryForm} locale={locale} /></div>
+          <div className="awaed-info-panel border-none"><h3 className="text-lg font-bold">{t.inquiryForm.title}</h3><InquiryForm labels={t.inquiryForm} locale={locale} /></div>
         </div>
       </section>
     </main>

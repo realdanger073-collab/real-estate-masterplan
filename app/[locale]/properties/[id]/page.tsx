@@ -38,7 +38,7 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F6F8FA]">
       {track && <PropertyView id={id} />}
-      <section className="bg-[#042A46] px-5 py-10 text-white sm:px-8 lg:px-12">
+      <section className="awaed-editorial-banner px-5 text-white sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <Link href={`/${locale}/properties`} className="text-sm text-white/70 hover:text-white">← {ar ? "العودة إلى العقارات" : "Back to properties"}</Link>
           <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
@@ -51,15 +51,15 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
         {(gallery.length > 0 || property.description) && <div>
           {gallery.length ? <div className="grid gap-4 sm:grid-cols-2">
             {gallery.map((url,index)=><div key={url} className={index===0?"overflow-hidden rounded-2xl bg-[#E8EEF2] sm:col-span-2": "overflow-hidden rounded-2xl bg-[#E8EEF2]"}>
-              <img src={url} alt={ar ? `صورة ${index+1} للعقار ${title}` : `Property photo ${index+1} for ${title}`} loading={index===0?"eager":"lazy"} className={index===0?"max-h-[560px] w-full object-cover":"aspect-[4/3] w-full object-cover"} />
+              <img src={url} alt={ar ? `صورة ${index+1} للعقار ${title}` : `Property photo ${index+1} for ${title}`} loading={index===0?"eager":"lazy"} fetchPriority={index===0?"high":undefined} className={index===0?"aspect-[16/10] max-h-[560px] w-full object-cover":"aspect-[4/3] w-full object-cover"} />
             </div>)}
           </div> : null}
-          {property.description && <div className="mt-8 rounded-2xl border border-[#E8EEF2] bg-white p-6">
+          {property.description && <div className="awaed-info-panel mt-8">
             <h2 className="text-xl font-bold text-[#174D70]">{ar ? "وصف العقار" : "Property description"}</h2>
             <p className="mt-4 whitespace-pre-line text-sm leading-8 text-[#456074]">{property.description}</p>
           </div>}
         </div>}
-        <aside className="h-fit rounded-2xl border border-[#E8EEF2] bg-white p-6">
+        <aside className="awaed-info-panel">
           <h2 className="text-xl font-bold text-[#174D70]">{ar ? "مواصفات العقار" : "Specifications"}</h2>
           <div className="mt-5"><ParcelFacts parcel={parcel} locale={locale} /></div>
           <div className="mt-4"><ParcelSales parcel={parcel} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} track={track} /></div>

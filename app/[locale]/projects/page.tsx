@@ -27,7 +27,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
 
   return <main id="main-content" tabIndex={-1} className="min-h-[75vh] bg-[#F5F2ED]">
     <header className="awaed-editorial-banner text-white">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="awaed-shell">
         <h1 className="awaed-display">{ar ? "مشاريع عوايد العقارية" : "Awaed Real Estate projects"}</h1>
       </div>
     </header>

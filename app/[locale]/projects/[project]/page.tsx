@@ -1,6 +1,7 @@
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
+import { PublicHero } from "@/components/PublicHero";
 import { DohaProjectIntro } from "@/components/DohaProjectIntro";
 import { cache } from "react";
 import type { Metadata } from "next";
@@ -43,24 +44,19 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const Preview = preview ? (await import("@/components/DohaPreviewPlan")).DohaPreviewPlan : null;
   return <main id="main-content" tabIndex={-1} className="bg-[#F6F8FA]">
     {key === DOHA_PROJECT ? <DohaProjectIntro locale={locale} name={name} location={project?.[`location_${locale}`] || (ar ? "شمال جدة" : "North Jeddah")} description={project?.[`description_${locale}`] ?? ""} /> :
-    <header className="bg-[#042A46] text-white">
-      <div className="mx-auto grid max-w-7xl gap-5 px-5 py-10 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-14">
-        <div>
-          <Link href={"/" + locale + "/projects"} className="text-sm font-semibold text-[#F7CE1C] underline">{ar ? "مشاريع عوايد العقارية" : "Awaed Real Estate projects"}</Link>
-          <h1 className="mt-3 text-4xl font-bold sm:text-6xl">{name}</h1>
-          {project?.[`location_${locale}`] && <p className="mt-4 text-lg">{project[`location_${locale}`]}</p>}
-          {project?.[`description_${locale}`] && <p className="mt-4 whitespace-pre-line leading-8 text-white/90">{project[`description_${locale}`]}</p>}
-          <nav aria-label={ar ? "أدوات المشروع" : "Project tools"} className="mt-7 flex flex-wrap items-center gap-3">
-            <a href="#project-plan" className="rounded-full bg-[#F7CE1C] px-5 py-3 font-bold text-[#042A46]">{ar ? "استكشف المخطط" : "Explore the plan"}</a>
-            <Link href={"/" + locale + "/properties?project=" + key} className="rounded-full border border-white/40 px-5 py-3 font-semibold">{ar ? "ابحث في عقارات المشروع" : "Find project listings"}</Link>
-            <Link href={"/" + locale + "/favorites"} className="p-2 underline">{ar ? "المفضلة والمقارنة" : "Favorites and comparison"}</Link>
-          </nav>
-        </div>
-        {image && <figure className="overflow-hidden rounded-2xl border border-white/20 bg-white/5">
-          <img src={image} alt={name} className="h-56 w-full object-cover sm:h-72" referrerPolicy="no-referrer" />
-        </figure>}
+    <>
+      <PublicHero image={image ? { src: image } : undefined} title={name} lead={project?.[`location_${locale}`]}>
+        <a href="#project-plan" className="awaed-button awaed-button-gold">{ar ? "استكشف المخطط" : "Explore the plan"}</a>
+        <Link href={`/${locale}/properties?project=${key}`} className="awaed-button awaed-button-glass">{ar ? "ابحث في عقارات المشروع" : "Find project listings"}</Link>
+      </PublicHero>
+      <div className="awaed-shell awaed-section">
+        {project?.[`description_${locale}`] && <p className="mb-5 max-w-prose whitespace-pre-line leading-8">{project[`description_${locale}`]}</p>}
+        <nav aria-label={ar ? "أدوات المشروع" : "Project tools"} className="flex flex-wrap gap-4">
+          <Link href={`/${locale}/projects`} className="awaed-button awaed-button-outline">{ar ? "مشاريع عوايد العقارية" : "Awaed Real Estate projects"}</Link>
+          <Link href={`/${locale}/favorites`} className="awaed-button awaed-button-outline">{ar ? "المفضلة والمقارنة" : "Favorites and comparison"}</Link>
+        </nav>
       </div>
-    </header>}
+    </>}
     {key === DOHA_PROJECT && <DohaMediaGallery locale={locale} />}
     {(["doha-hills","riwa-1","riwa-2","dhahban","albashayer"].includes(key)) && <ProjectGallery locale={locale} project={key===DOHA_PROJECT?"doha":key} />}
     <section id="project-plan" className="mx-auto max-w-[1800px] scroll-mt-24 space-y-4 px-3 py-5 sm:px-6">

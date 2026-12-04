@@ -79,18 +79,6 @@ body {
   }
 }
 
-/* Refined first-visit brand reveal */
-.home-hero-enter {
-  animation: home-hero-reveal 850ms cubic-bezier(.2,.7,.25,1) 900ms both;
-}
-@keyframes home-hero-reveal {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-hero-enter { animation: none; }
-}
-
 /* Keep public RTL/LTR layouts inside the mobile layout viewport. */
 body > div[lang] { width: 100%; min-width: 0; max-width: 100%; }
 body > div[lang] > main { width: 100%; min-width: 0; max-width: 100%; overflow-x: hidden; }
@@ -98,21 +86,17 @@ body > div[lang] main section { min-width: 0; max-width: 100%; }
 body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
 
 /* Shared editorial treatment for the public site, not admin or print. */
-.awaed-public .awaed-editorial-banner { position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(3rem,8vw,7rem); background-image:linear-gradient(105deg,rgba(3,31,53,.96),rgba(4,42,70,.78)),url('/doha-hills/concept-street.webp'); background-size:cover; background-position:center; }
-.awaed-public .awaed-editorial-banner h1 { letter-spacing:-.025em; line-height:1.2; }
+.awaed-public .awaed-editorial-banner { padding-block: clamp(2rem, 4.8vw, 4.6rem); background: var(--awaed-navy); border-block-end: 2px solid var(--awaed-gold); }
+.awaed-public .awaed-editorial-banner h1 { font-size: clamp(1.85rem, 5vw, 4.25rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.25; }
 .awaed-public[dir="rtl"] .awaed-editorial-banner h1 { letter-spacing:normal; }
 .awaed-public main a, .awaed-public main button { transition:background-color .18s,color .18s,border-color .18s; }
-.awaed-public main article { box-shadow:0 8px 30px rgba(4,42,70,.045); }
 .awaed-public main section[id] { scroll-margin-top:6rem; }
-@media(max-width:640px){ .awaed-public .awaed-editorial-banner { padding-block:3rem; } }
 .awaed-public header nav a[aria-current="page"] { color:#042A46; border-color:#F7CE1C; font-weight:700; }
 .awaed-public header nav a { text-underline-offset:5px; }
 .awaed-public main figure { overflow:hidden; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) { .awaed-public main figure img { transition:transform .65s cubic-bezier(.2,.7,.25,1); } .awaed-public main figure:hover img { transform:scale(1.035); } }
 @media (prefers-reduced-motion:no-preference) { .awaed-slide-image { animation:awaed-slide-reveal .7s ease-out both; } }
 @keyframes awaed-slide-reveal { from { opacity:.65; } to { opacity:1; } }
-
-@media(min-width:1024px){ .awaed-public [aria-roledescription] > div.absolute { background:linear-gradient(90deg,rgba(3,31,53,.85),rgba(3,31,53,.25) 70%,transparent); } .awaed-public[dir=rtl] [aria-roledescription] > div.absolute { background:linear-gradient(270deg,rgba(3,31,53,.85),rgba(3,31,53,.25) 70%,transparent); } }
 
 /* Public typography refinement; preserve map geometry and admin layouts. */
 .awaed-public { font-size: 16px; line-height: 1.75; }
@@ -136,16 +120,16 @@ body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
   .awaed-public header nav { overflow-wrap: anywhere; }
 }
 
-/* Homepage: restrained, progressively enhanced scroll transitions. */
+/* Content stays visible when scroll-driven animations are unavailable. */
 body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; overflow-y:visible; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion:no-preference) {
-    .awaed-home-flow .awaed-reveal {
+    .awaed-public .awaed-reveal {
       animation:awaed-section-arrive linear both;
       animation-timeline:view();
       animation-range:entry 0% entry 70%;
     }
-    .awaed-home-flow .awaed-reveal:focus-within { animation:none; opacity:1; transform:none; }
+    .awaed-public .awaed-reveal:focus-within { animation:none; opacity:1; transform:none; }
   }
 }
 @keyframes awaed-section-arrive {
@@ -195,30 +179,6 @@ body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; over
 .awaed-button-navy:hover { background: #174d70; }
 .awaed-button-glass { background: rgb(3 31 53 / 46%); border-color: rgb(255 255 255 / 64%); color: white; }
 .awaed-button-glass:hover { background: #042a46; border-color: white; }
-.awaed-hero-content {
-  position: relative;
-  min-height: clamp(35rem, calc(92svh - 5rem), 54rem);
-  padding-block: clamp(5rem, 14vh, 10rem) clamp(1.75rem, 5vh, 4rem);
-}
-.awaed-home-hero .awaed-hero-scrim {
-  background: linear-gradient(to top, #031f35 0%, rgb(3 31 53 / 86%) 18%, rgb(3 31 53 / 52%) 54%, rgb(3 31 53 / 6%) 90%);
-}
-.awaed-hero-kicker {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin-bottom: .65rem;
-  color: #f7ce1c;
-  font-size: .875rem;
-  font-weight: 600;
-}
-.awaed-hero-kicker::before { width: 2rem; height: 2px; background: currentColor; content: ""; }
-.awaed-hero-caption {
-  max-width: 32rem;
-  margin-top: clamp(1.5rem, 4vh, 2.75rem);
-  padding-inline-start: .9rem;
-  border-inline-start: 2px solid #f7ce1c;
-}
 .awaed-intro-band {
   background: #042a46;
   color: white;
@@ -256,18 +216,195 @@ body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; over
 @media (min-width: 768px) {
   .awaed-intro-band > div { grid-template-columns: 1fr 1fr; align-items: center; }
 }
-@media (min-width: 1024px) {
-  .awaed-home-hero .awaed-hero-scrim {
-    background: linear-gradient(to top, rgb(3 31 53 / 82%), transparent 63%), linear-gradient(to right, rgb(3 31 53 / 86%), rgb(3 31 53 / 14%) 75%);
-  }
-  [dir="rtl"] .awaed-home-hero .awaed-hero-scrim {
-    background: linear-gradient(to top, rgb(3 31 53 / 82%), transparent 63%), linear-gradient(to left, rgb(3 31 53 / 86%), rgb(3 31 53 / 14%) 75%);
-  }
-}
 @media (max-width: 639px) {
   .awaed-gallery-grid { grid-template-columns: 1fr 1fr; }
   .awaed-gallery-grid figure:first-child { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .awaed-public main :is(a, button, img), .awaed-doha-page img { transition: none; animation: none; }
+}
+
+/* Public design tokens and photo-led project layouts. */
+.awaed-public {
+  --awaed-gutter: clamp(1.25rem, 5vw, 5rem);
+  --awaed-section-space: clamp(3rem, 6.4vw, 7rem);
+  --awaed-ease: cubic-bezier(.2, .65, .3, 1);
+  --awaed-motion: 220ms;
+  --awaed-radius: .5rem;
+}
+.awaed-shell { padding-inline: var(--awaed-gutter); }
+.awaed-section { padding-block: var(--awaed-section-space); }
+.awaed-section-title { font-size: clamp(1.8rem, 4vw, 3.3rem); font-weight: 600; line-height: 1.28; text-wrap: balance; }
+.awaed-editorial-intro { text-align: center; }
+.awaed-editorial-intro p { margin-inline: auto; color: var(--color-ink-soft); }
+.awaed-contact-panel { max-width: 66rem; }
+.awaed-contact-panel h2 { margin-block-end: 1.25rem; }
+.awaed-photo-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  min-height: clamp(34rem, 84svh, 64rem);
+  overflow: clip;
+  background: var(--awaed-navy-deep);
+  color: var(--awaed-white);
+}
+.awaed-photo-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(3 31 53 / 8%), rgb(3 31 53 / 12%) 55%, rgb(3 31 53 / 77%)),
+              radial-gradient(ellipse at center, rgb(3 25 43 / 69%) 10%, rgb(3 25 43 / 14%) 90%);
+}
+.awaed-hero-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--photo-focus);
+}
+.awaed-photo-hero__content {
+  grid-row: 2;
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+  padding-block: 2.25rem;
+  text-align: center;
+  text-shadow: 0 2px 16px rgb(0 17 34 / 45%);
+}
+.awaed-photo-hero__content h1 { font-size: clamp(3rem, 7vw, 7rem); }
+.awaed-photo-hero__lead {
+  max-width: 40rem;
+  margin: .85rem auto 0;
+  font-size: clamp(.95rem, 1.8vw, 1.28rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+.awaed-photo-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+  margin-block-start: clamp(1.25rem, 4vh, 2rem);
+  text-shadow: none;
+}
+.awaed-photo-hero__footer {
+  grid-row: 3;
+  align-self: end;
+  display: grid;
+  justify-items: center;
+  gap: .7rem;
+  padding: .5rem var(--awaed-gutter) clamp(1.15rem, 3.75vh, 2.5rem);
+  text-align: center;
+}
+.awaed-media-note {
+  width: fit-content;
+  padding: .25rem .65rem;
+  border: 1px solid rgb(255 255 255 / 38%);
+  border-radius: .25rem;
+  background: rgb(3 31 53 / 80%);
+  color: white;
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+@media (max-width: 767px) {
+  .awaed-photo-hero { min-height: clamp(31rem, 79svh, 47rem); }
+  .awaed-hero-photo { object-position: var(--photo-mobile-focus); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  @supports (animation-timeline: scroll()) {
+    .awaed-photo-hero > .awaed-hero-photo {
+      animation: awaed-photo-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 85svh;
+    }
+  }
+}
+@keyframes awaed-photo-drift {
+  from { transform: scale(1.035); }
+  to { transform: translateY(2%) scale(1.065); }
+}
+
+.awaed-button-outline {
+  border-color: var(--awaed-navy);
+  background: white;
+  color: var(--awaed-navy);
+}
+.awaed-button-outline:hover { background: var(--awaed-surface); }
+.awaed-hero-story { max-width: 42rem; line-height: 1.65; }
+.awaed-section-nav a:hover { color: var(--color-sea); }
+.awaed-portfolio-grid { display: grid; gap: clamp(.75rem, 2vw, 1.5rem); }
+.awaed-photo-story, .awaed-home-feature {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: clamp(22rem, 41vw, 42rem);
+  overflow: clip;
+  background: var(--awaed-navy);
+  color: white;
+}
+.awaed-photo-story::before, .awaed-home-feature::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(3 31 53 / 96%), rgb(3 31 53 / 72%) 31%, rgb(3 31 53 / 6%) 80%);
+}
+.awaed-photo-story { border-radius: var(--awaed-radius); }
+.awaed-photo-story__copy { padding: clamp(1.25rem, 3vw, 3rem); }
+.awaed-home-feature .awaed-photo-story__copy { padding-inline: 0; }
+.awaed-photo-story__copy :is(h2, h3) { margin-block: .7rem .2rem; font-size: clamp(1.9rem, 4vw, 3.6rem); font-weight: 600; line-height: 1.28; text-wrap: balance; }
+.awaed-photo-story__link { display: inline-flex; gap: .75rem; align-items: center; min-height: 44px; margin-block-start: .4rem; color: var(--awaed-gold); font-weight: 600; }
+.awaed-photo-story:hover .awaed-photo-story__link, .awaed-photo-story:focus-visible .awaed-photo-story__link { text-decoration: underline; text-underline-offset: .35em; }
+.awaed-portfolio-feature .awaed-photo-story, .awaed-home-feature { min-height: clamp(26rem, 54vw, 48rem); }
+.awaed-info-panel {
+  height: fit-content;
+  border: 1px solid var(--awaed-border);
+  border-radius: var(--awaed-radius);
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+  background: white;
+  color: var(--awaed-navy);
+}
+.awaed-map-workspace aside a[aria-current="true"] { box-shadow: inset 0 -2px var(--awaed-gold); }
+.awaed-gallery-filter {
+  min-height: 44px;
+  padding: .45rem .95rem;
+  border: 1px solid var(--awaed-border);
+  border-radius: var(--awaed-radius);
+  color: var(--awaed-navy);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.awaed-gallery-filter:hover { border-color: var(--awaed-navy); }
+.awaed-gallery-filter[aria-pressed="true"] { border-color: var(--awaed-navy); background: var(--awaed-navy); color: white; }
+.awaed-gallery-thumb { border-radius: var(--awaed-radius); }
+.awaed-gallery-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overflow: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--awaed-navy-deep);
+  color: white;
+}
+.awaed-gallery-dialog::backdrop { background: var(--awaed-navy-deep); }
+.awaed-site-header { background: rgb(255 255 255 / 98%); backdrop-filter: none; }
+.awaed-public :is(button:not(:disabled), summary, .awaed-button) { cursor: pointer; }
+.awaed-public main :is(a, button) { transition: background-color var(--awaed-motion) var(--awaed-ease), color var(--awaed-motion) var(--awaed-ease), border-color var(--awaed-motion) var(--awaed-ease); }
+.awaed-public :is(.awaed-photo-hero, .awaed-site-footer) :focus-visible { outline: 2px solid white; outline-offset: 4px; }
+@media (min-width: 768px) {
+  .awaed-portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .awaed-portfolio-feature { grid-column: 1 / -1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.awaed-photo-story .awaed-hero-photo, .awaed-gallery-thumb img) { transition: transform 580ms var(--awaed-ease); }
+  :is(.awaed-photo-story, .awaed-gallery-thumb):is(:hover, :focus-visible) img { transform: scale(1.035); }
 }

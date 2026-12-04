@@ -6,6 +6,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProjectNavigation } from "@/components/ProjectNavigation";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
+import { PublicHero } from "@/components/PublicHero";
+import { futureConcept, projectImages } from "@/lib/project-imagery";
 import { DohaPreviewPlan } from "@/components/DohaPreviewPlan";
 import { PublicPlan } from "@/components/PublicPlan";
 import { ProjectLocation } from "@/components/CompanyServices";
@@ -35,21 +37,12 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       <a href="#main-content" className="sr-only z-50 bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:start-4 focus:top-4">تجاوز إلى المحتوى</a>
       <Header locale="ar" dict={dictionary} />
       <main id="main-content" tabIndex={-1} className="awaed-doha-page bg-white text-ink">
-      <header className="relative isolate grid min-h-[clamp(440px,66svh,850px)] content-end overflow-hidden bg-ink">
-        <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt="" fill loading="eager" fetchPriority="high" unoptimized className="-z-20 object-cover" /></picture>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/65 to-transparent" />
-        <div className="mx-auto w-full max-w-[1600px] space-y-5 px-6 py-12 text-white sm:py-20">
-          <Image src="/awaed-logo.webp" alt="عوايد العقارية" width={55} height={70} unoptimized className="rounded bg-white p-1" />
-          <h1 className="awaed-display">الدوحة هيلز</h1>
-          <p className="text-brass">تصوّر مستقبلي توضيحي · شمال جدة</p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#project-plan" className="awaed-button awaed-button-gold">استكشف المخطط</a>
-            <a href="#contact" className="awaed-button awaed-button-glass">سجّل اهتمامك</a>
-          </div>
-        </div>
-      </header>
+      <PublicHero image={projectImages["doha-hills"]} title="الدوحة هيلز" lead="استكشف مخطط الأراضي والمرافق في شمال جدة." caption={futureConcept.ar}>
+        <a href="#project-plan" className="awaed-button awaed-button-gold">استكشف المخطط</a>
+        <a href="#contact" className="awaed-button awaed-button-glass">سجّل اهتمامك</a>
+      </PublicHero>
       <ProjectNavigation locale="ar" sections={[{ id: "project-plan", label: "المخطط التفاعلي" }, { id: "contact", label: "رغبة الشراء والتواصل" }]} />
-      <section className="mx-auto grid max-w-[1600px] gap-8 px-6 py-14 sm:grid-cols-2">
+      <section className="awaed-shell awaed-section grid gap-8 sm:grid-cols-2">
         <div><h2 className="text-3xl font-bold">عوايد العقارية</h2><p className="mt-4 leading-8">شركة تعمل في الاستثمار والتطوير العقاري.</p></div>
         <div><h2 className="text-3xl font-bold">عن الدوحة هيلز</h2><p className="mt-4 whitespace-pre-line leading-8">{project?.description_ar || dictionary.home.overviewText}</p></div>
       </section>

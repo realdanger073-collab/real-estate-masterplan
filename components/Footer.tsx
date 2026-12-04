@@ -33,7 +33,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
 
   return (
     <footer className="awaed-site-footer border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">
-      <div className="mx-auto grid max-w-[1600px] gap-7 px-6 py-9 sm:px-8 sm:py-12 md:grid-cols-2 lg:grid-cols-4 lg:px-12 [&>*]:min-w-0">
+      <div className={`awaed-shell awaed-footer-grid grid gap-8 py-12 md:grid-cols-2 [&>*]:min-w-0 ${socials.length > 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         <div>
           <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized className="mb-3 h-[64px] w-auto rounded-sm bg-white p-1.5 object-contain" />
           <p className="text-lg font-bold">{companyName}</p>
@@ -48,10 +48,10 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
           </h2>
           <div className="mt-3 flex flex-col gap-2 text-base text-white/75" dir="ltr">
             {salesContacts.map(phone => <details key={phone} className="w-fit">
-              <summary className="cursor-pointer hover:text-[#F7CE1C]">{phone}</summary>
+              <summary className="min-h-11 cursor-pointer content-center border-b border-white/20 pe-6 font-medium tabular-nums hover:text-brass">{phone}</summary>
               <div dir={ar ? "rtl" : "ltr"} className="mt-2 flex flex-wrap gap-2">
-                <a href={`tel:${phone}`} className="rounded border border-white/30 px-3 py-2 text-sm">{ar ? "اتصال" : "Call"}</a>
-                <SalesWhatsApp locale={locale} phone={phone} label={ar ? "واتساب" : "WhatsApp"} className="rounded bg-[#16734A] px-3 py-2 text-sm text-white" />
+                <a href={`tel:${phone}`} className="inline-flex min-h-11 items-center rounded border border-white/30 px-3 text-sm">{ar ? "اتصال" : "Call"}</a>
+                <SalesWhatsApp locale={locale} phone={phone} label={ar ? "واتساب" : "WhatsApp"} className="min-h-11 rounded border border-brass bg-brass px-3 text-sm font-bold text-ink" />
               </div>
             </details>)}
             {profile.email && <a href={`mailto:${profile.email}`} className="w-fit max-w-full break-all hover:text-[#F7CE1C]">{profile.email}</a>}
