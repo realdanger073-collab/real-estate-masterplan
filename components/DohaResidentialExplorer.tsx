@@ -1,6 +1,7 @@
 "use client";
 
 import { SalesWhatsApp } from "./SalesWhatsApp";
+import { normalizeSalesPhone, primarySalesPhone } from "@/lib/sales-contacts";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -57,7 +58,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const visible = new Set(shown.map((row) => row.number));
   const selection = selected.flatMap((id) => plots.find((row) => row.number === id) ?? []);
   const total = residentialTotals(selection);
-  const salesPhone = whatsapp && /^\+?[1-9][0-9]{7,14}$/.test(whatsapp) ? whatsapp.replace("+", "") : null;
+  const salesPhone = normalizeSalesPhone(whatsapp ?? "") || primarySalesPhone;
   const referenceMode = mode === "engineering" || mode === "facilities";
   const inquiryPlot = selection.find((row) => row.number === inquiry);
   const inquiryMessage = (number: number) => t("أرغب في الاستفسار عن قطعة رقم ", "I would like to enquire about plot ") + number + t(" في مشروع الدوحة هيلز.", " at Doha Hills.");
