@@ -25,7 +25,6 @@
   "env": {
     "preview": {
       "name": "awaed-real-estate-preview",
-      "keep_secrets": true,
       "main": "preview-worker.mjs",
       "workers_dev": true,
       "vars": {
