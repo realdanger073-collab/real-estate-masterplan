@@ -34,6 +34,10 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
   const lead = useLeadMessage(locale, preparedMessage);
   const messageLength = lead.draft.length;
   const [startedAt, setStartedAt] = useState(0);
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [phoneMissing, setPhoneMissing] = useState(false);
+  const phoneError = phoneMissing ? (locale === "ar" ? "فضلاً أدخل رقم الجوال، حتى نتمكن من التواصل معك." : "Please enter your mobile number so we can contact you.") : state.fieldErrors?.phone;
 
   const whatsappUrl = salesWhatsAppUrl(primarySalesPhone, state.savedMessage ?? lead.initial);
 
@@ -49,6 +53,9 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
     if (state.status === "success") {
       formRef.current?.reset();
       lead.reset();
+      setPhone("");
+      setEmail("");
+      setPhoneMissing(false);
       setStartedAt(Date.now());
     }
     if (state.fieldErrors && Object.keys(state.fieldErrors).length > 0) {
@@ -87,6 +94,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
         <input
           name="name"
           value={lead.name}
+          readOnly={!lead.ready}
           onChange={event => lead.updateName(event.target.value)}
           required
           aria-describedby={state.fieldErrors?.name ? "inquiry-name-error inquiry-privacy" : "inquiry-privacy"}
@@ -104,6 +112,9 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
         {labels.email} {locale === "ar" ? "(اختياري)" : "(optional)"}
         <input
           name="email"
+          value={email}
+          readOnly={!lead.ready}
+          onChange={event => setEmail(event.target.value)}
           type="email"
           maxLength={254}
           aria-invalid={Boolean(state.fieldErrors?.email)}
@@ -120,30 +131,36 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
         {labels.phone}
         <input
           name="phone"
+          value={phone}
+          readOnly={!lead.ready}
+          onInvalid={() => setPhoneMissing(!phone.trim())}
+          onChange={event => { setPhone(event.target.value); setPhoneMissing(false); }}
+          placeholder="05XXXXXXXX"
           type="tel"
           required
           maxLength={40}
-          aria-invalid={Boolean(state.fieldErrors?.phone)}
-          aria-describedby={state.fieldErrors?.phone ? "inquiry-phone-error" : undefined}
+          aria-invalid={Boolean(phoneError)}
+          aria-describedby={phoneError ? "inquiry-phone-error" : undefined}
           autoComplete="tel"
           inputMode="tel"
           dir="ltr"
-          className={`mt-1 w-full rounded-lg border px-3 py-2.5 outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20 ${state.fieldErrors?.phone ? "border-red-600" : "border-ink/20"}`}
+          className={`mt-1 w-full rounded-lg border px-3 py-2.5 outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20 ${phoneError ? "border-red-600" : "border-ink/20"}`}
         />
-        {state.fieldErrors?.phone && <span id="inquiry-phone-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.phone}</span>}
+        {phoneError && <span id="inquiry-phone-error" className="mt-1 block text-xs text-red-700">{phoneError}</span>}
       </label>
       <label className="text-sm font-medium sm:col-span-2">
         {labels.message}
         <textarea
           name="message"
           value={lead.draft}
+          readOnly={!lead.ready}
           required
           minLength={5}
           maxLength={5000}
           aria-invalid={Boolean(state.fieldErrors?.message)}
           aria-describedby={state.fieldErrors?.message ? "inquiry-message-count inquiry-message-error" : "inquiry-message-count"}
           onChange={(event) => lead.setDraft(event.target.value)}
-          rows={4}
+          rows={6}
           spellCheck={true}
           className={`mt-1 w-full rounded-lg border px-3 py-2.5 outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20 ${state.fieldErrors?.message ? "border-red-600" : "border-ink/20"}`}
         />
@@ -164,17 +181,17 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
               : "bg-red-50 text-red-800"
           }`}
         >
-          {state.status === "success" ? labels.success : labels.error}
+          {state.status === "success" ? labels.success : Object.keys(state.fieldErrors ?? {}).length ? (locale === "ar" ? "فضلاً راجع الحقول الموضحة أعلاه." : "Please review the highlighted fields above.") : labels.error}
         </p>
       )}
       <button
         type="submit"
-        disabled={pending}
+        disabled={pending || !lead.ready}
         className="rounded-xl bg-sea px-5 py-3 font-semibold text-white hover:bg-sea-deep disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? labels.sending : labels.submit}
       </button>
-      <button type="submit" name="channel" value="whatsapp" formNoValidate disabled={pending}
+      <button type="submit" name="channel" value="whatsapp" disabled={pending || !lead.ready}
         className="rounded-xl bg-[#16734A] px-5 py-3 font-semibold text-white disabled:opacity-60">
         {locale === "ar" ? "واتساب — تواصل مع المبيعات" : "WhatsApp — contact sales"}
       </button>
