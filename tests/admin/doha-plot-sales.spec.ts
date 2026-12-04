@@ -23,3 +23,23 @@ test("Doha plot 25 retains gated sales WhatsApp without a configured internation
     await expect(lead).not.toBeVisible();
   }
 });
+
+test("published property pages retain the sales lead gate in both languages", async ({ page, request }) => {
+  const fixture = "http://127.0.0.1:13912";
+  const id = "da722001-0510-4000-8000-000000000025";
+  expect((await request.post(fixture + "/__fixture/reset")).ok()).toBeTruthy();
+  expect((await request.post(fixture + "/__fixture/doha-published")).ok()).toBeTruthy();
+  for (const locale of ["ar", "en"] as const) {
+    const ar = locale === "ar";
+    await page.goto(`/${locale}/properties/${id}`);
+    await page.locator("main").getByRole("button", { name: ar ? "تواصل مع المبيعات" : "Contact sales", exact: true }).click();
+    const lead = page.getByRole("dialog", { name: ar ? "تواصل مباشر مع المبيعات" : "Contact sales directly", exact: true });
+    await expect(lead).toBeVisible();
+    await expect(lead.locator('input[name="plot_id"]')).toHaveValue(id);
+    await expect(lead.locator('input[name="name"]')).toHaveAttribute("required", "");
+    await expect(lead.locator('input[name="phone"]')).toHaveAttribute("required", "");
+    await expect(lead.locator('a[href*="wa.me"]')).toHaveCount(0);
+    await lead.getByRole("button", { name: ar ? "إغلاق النموذج" : "Close form" }).click();
+    await expect(lead).not.toBeVisible();
+  }
+});
