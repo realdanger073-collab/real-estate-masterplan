@@ -25,6 +25,8 @@ test("service WhatsApp requires a saved name and phone and blocks navigation on 
   await expect(message).toHaveValue(/استفسار عن خدمة:/);
   await message.fill((await message.inputValue()) + " — أرغب في معرفة التفاصيل");
   await lead.getByLabel("الاسم").fill("عميل خدمة تجريبي");
+  await expect(message).toHaveValue(/معكم عميل خدمة تجريبي،/);
+  await expect(message).toHaveValue(/أرغب في معرفة التفاصيل/);
   await lead.getByLabel("رقم الجوال").fill("0500000000");
   await page.waitForTimeout(1300);
   await request.post(fixture + "/__fixture/fail?table=inquiries");
@@ -46,6 +48,7 @@ test("service WhatsApp requires a saved name and phone and blocks navigation on 
   expect(row.email).toBeNull();
   expect(row.message).toContain("استفسار عن خدمة:");
   expect(row.message).toContain("أرغب في معرفة التفاصيل");
+  expect(row.message).toContain("معكم عميل خدمة تجريبي،");
   expect((await request.get(fixture + "/rest/v1/inquiries")).status()).toBe(403);
   const unauthorized=await request.get("/admin/clients/export",{maxRedirects:0});
   expect(unauthorized.status()).toBeGreaterThanOrEqual(300);
