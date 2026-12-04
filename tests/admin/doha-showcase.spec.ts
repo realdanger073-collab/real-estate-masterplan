@@ -12,10 +12,10 @@ test("Doha is featured and its review geometry stays separate from published inv
     name_ar: name, name_en: name, stage, display_order: order, published: true,
   } } });
   await page.goto("/en/projects");
-  await expect(page.getByRole("link", { name: /Featured project.*Doha Hills/ })).toBeVisible();
+  await expect(page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Doha Hills", exact: true }) }).getByRole("link", { name: "Project details" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Upcoming projects" }).getByRole("link", { name: /Future lot/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "Past projects" }).getByRole("link", { name: /Past estate/ })).toBeVisible();
-  await page.getByRole("link", { name: /Featured project.*Doha Hills/ }).click();
+  await page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Doha Hills", exact: true }) }).getByRole("link", { name: "Project details" }).click();
   const residentialPlan = page.getByRole("region", { name: "Residential plan" });
   await residentialPlan.getByRole("button", { name: "Schematic plan" }).click();
   await expect(page.getByText(/This preview is not a survey/)).toBeVisible();

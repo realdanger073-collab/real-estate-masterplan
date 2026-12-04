@@ -102,6 +102,6 @@ test("admin imports approved boundaries and the road map, filters, details and s
   await page.goto(property ?? "/");
   await expect(page.getByRole("button", { name: "تواصل مع المبيعات" })).toBeVisible();
   await page.goto("/en/masterplan");
-  await page.getByText("Project location map", { exact: true }).click();
+  await page.getByRole("complementary", { name: "Projects" }).getByRole("link", { name: /Doha Hills/ }).click();
   await expect(page.getByRole("button", { name: /Plot 101/ })).toBeVisible();
 });

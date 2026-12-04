@@ -117,7 +117,7 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
     let markers: import("maplibre-gl").Marker[] = [];
     import("maplibre-gl").then(({ Marker }) => {
       if (disposed) return;
-      markers = projects.map(project => {
+      markers = projects.filter(project => !(project.key === selectedProject && projectParcels.length)).map(project => {
         const link = document.createElement("a");
         link.href = project.href;
         link.textContent = project.name;
@@ -155,7 +155,7 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
       for (const polygon of polygons) polygon[0].forEach(extend);
     }
     reference.forEach(({ lng, lat }) => extend([lng, lat]));
-    if (Number.isFinite(west)) map.fitBounds([[west, south], [east, north]], { padding: 42, duration: overview ? undefined : 0, maxZoom: 19 });
+    if (Number.isFinite(west)) map.fitBounds([[west, south], [east, north]], { padding: 42, duration: 0, maxZoom: 19 });
     map.getSource<GeoJSONSource>("awaed-reference")?.setData({
       type: "FeatureCollection",
       features: reference.map(({ id, lng, lat }) => ({
@@ -171,7 +171,6 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
       type: "FeatureCollection",
       features: parcels.flatMap(parcel => parcel.geometry ? [{
         type: "Feature",
-        id: parcel.id,
         geometry: parcel.geometry,
         properties: { parcelId: parcel.id, number: parcel.plot_number, color: parcelStatuses[parcel.status]?.color ?? parcelStatuses.not_offered.color },
       }] : []),
