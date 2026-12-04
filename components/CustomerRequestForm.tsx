@@ -6,6 +6,7 @@ import { demandProjects, partnershipTypes, type DemandProject } from "@/lib/lead
 import type { Locale } from "@/lib/i18n";
 
 import { trackAwaedEvent } from "@/components/WebsiteAnalytics";
+import { useLeadMessage } from "@/lib/use-lead-message";
 import { primarySalesPhone, salesWhatsAppUrl } from "@/lib/sales-contacts";
 
 const input = "mt-1 block w-full rounded border border-ink/25 bg-white px-3 py-2 text-ink";
@@ -17,9 +18,10 @@ export function CustomerRequestForm({ locale, project, plotId, plotNumber }: { l
   const preparedMessage = project
     ? (ar ? "السلام عليكم، أرغب في تسجيل رغبة شراء في مشروع " + target + "، وأود معرفة تفاصيل الطرح والتوفر والأسعار. شكرًا لكم." : "Hello, I would like to register purchase interest in " + target + " and learn about availability and pricing. Thank you.")
     : (ar ? "السلام عليكم، أرغب في الاستفسار عن إمكانية الشراكة مع عوايد العقارية لتطوير أو تسويق أرض. أرجو التواصل معي لمعرفة التفاصيل." : "Hello, I would like to discuss a land development or marketing partnership with Awaed Real Estate. Please contact me with further details.");
+  const lead = useLeadMessage(locale, preparedMessage, 1000);
   const [savedMessage, setSavedMessage] = useState("");
-  const [result, action, pending] = useActionState(async (previous: Awaited<ReturnType<typeof createCustomerRequest>>, form: FormData) => {
-    const notes = String(form.get("notes") ?? "").trim() || preparedMessage;
+  const [result, action, pending] = useActionState(async (previous: Parameters<typeof createCustomerRequest>[0], form: FormData) => {
+    const notes = String(form.get("notes") ?? "").trim() || lead.initial;
     form.set("notes", notes);
     const type = String(form.get("type") ?? "") as keyof typeof partnershipTypes;
     const context = project ? (ar ? "رغبة شراء — " : "Purchase interest — ") + target
@@ -55,7 +57,7 @@ export function CustomerRequestForm({ locale, project, plotId, plotNumber }: { l
       <input type="hidden" name="category" value={project ? "interest" : "partnership"} />
       {project && <input type="hidden" name="project" value={project} />}
       <div className="sr-only" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-      <label>{ar ? (project ? "اسم العميل" : "اسم المالك") : (project ? "Your name" : "Owner name")}<input name="name" required minLength={2} maxLength={120} autoComplete="name" className={input} /></label>
+      <label>{ar ? (project ? "اسم العميل" : "اسم المالك") : (project ? "Your name" : "Owner name")}<input name="name" value={lead.name} onChange={event => lead.updateName(event.target.value)} required minLength={2} maxLength={120} autoComplete="name" className={input} /></label>
       <label>{ar ? "رقم الجوال" : "Mobile number"}<input name="phone" required type="tel" autoComplete="tel" maxLength={30} dir="ltr" className={input} /></label>
       <label>{ar ? "البريد الإلكتروني (اختياري)" : "Email (optional)"}<input name="email" type="email" maxLength={254} autoComplete="email" dir="ltr" className={input} /></label>
       {!project && <>
@@ -63,7 +65,7 @@ export function CustomerRequestForm({ locale, project, plotId, plotNumber }: { l
         <label>{ar ? "مساحة الأرض (م²)" : "Land area (m²)"}<input name="area" required type="number" step="any" min={0.01} max={1e9} className={input} /></label>
         <label>{ar ? "نوع الشراكة" : "Partnership type"}<select name="type" className={input}>{Object.entries(partnershipTypes).map(([key, label]) => <option key={key} value={key}>{label[locale]}</option>)}</select></label>
       </>}
-      <label className="sm:col-span-2">{ar ? "رسالة الطلب (يمكنك تعديلها)" : "Request message (editable)"}<textarea name="notes" defaultValue={preparedMessage} maxLength={1000} rows={4} className={input} disabled={pending || saved} /></label>
+      <label className="sm:col-span-2">{ar ? "رسالة الطلب (يمكنك تعديلها)" : "Request message (editable)"}<textarea name="notes" value={lead.draft} onChange={event => lead.setDraft(event.target.value)} maxLength={1000} rows={4} className={input} disabled={pending || saved} /></label>
       <p className="text-sm sm:col-span-2">{ar ? "نستخدم بياناتك للتواصل بخصوص هذا الطلب." : "We use your details to follow up on this request."}</p>
       <button disabled={pending || !submissionId || saved} className="rounded bg-brass px-5 py-2 font-semibold text-ink disabled:opacity-50">
         {pending ? (ar ? "جارٍ الإرسال…" : "Sending…") : project ? (ar ? "تسجيل رغبة الشراء" : "Register purchase interest") : (ar ? "إرسال طلب الشراكة" : "Submit partnership request")}
