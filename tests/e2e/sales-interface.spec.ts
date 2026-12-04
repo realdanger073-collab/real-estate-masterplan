@@ -30,3 +30,27 @@ test("Doha title and compact aerial video", async ({page})=>{
   await expect(video).toHaveAttribute("controls","");
   expect((await video.boundingBox())!.width).toBeLessThanOrEqual(520);
 });
+
+// The shared footer must remain readable, not merely present in the DOM.
+for (const locale of ["ar", "en"] as const) {
+  test(`shared footer stays visible across ${locale} routes`, async ({page}) => {
+    const ar = locale === "ar";
+    for (const path of [`/${locale}`, `/${locale}/services`, `/${locale}/gallery`, `/${locale}/masterplan`, ar ? "/doha" : "/en/projects/doha-hills"]) {
+      await page.goto(path);
+      const footer = page.getByRole("contentinfo");
+      await expect(footer).toHaveCount(1);
+      await footer.scrollIntoViewIfNeeded();
+      await expect(footer).toHaveCSS("background-color", "rgb(3, 31, 53)");
+      await expect(footer).toHaveCSS("color", "rgb(255, 255, 255)");
+      await expect(footer.getByRole("link", {name: ar ? "تواصل معنا" : "Contact us", exact:true})).toHaveAttribute("href", `/${locale}#contact`);
+      for (const phone of ["0566874411", "0557511167", "0558279992"]) {
+        await expect(footer.locator("summary").filter({hasText:phone})).toBeVisible();
+      }
+      const links = footer.getByRole("navigation", {name:ar ? "روابط الموقع" : "Site links"});
+      for (const suffix of ["", "/projects", "/masterplan", "/properties", "/about", "/services", "/gallery", "/offers"]) {
+        await expect(links.locator(`a[href="/${locale}${suffix}"]`)).toBeVisible();
+      }
+      expect(await footer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy();
+    }
+  });
+}
