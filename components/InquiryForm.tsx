@@ -5,6 +5,7 @@ import {
   submitInquiry,
 } from "@/app/actions/inquiries";
 
+import { useLeadMessage } from "@/lib/use-lead-message";
 import { primarySalesPhone, salesWhatsAppUrl } from "@/lib/sales-contacts";
 import { trackAwaedEvent } from "@/components/WebsiteAnalytics";
 
@@ -30,10 +31,11 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
   const formRef = useRef<HTMLFormElement>(null);
   const feedbackRef = useRef<HTMLParagraphElement>(null);
   const preparedMessage = initialMessage.trim() || (locale === "ar" ? "السلام عليكم، أرغب في الاستفسار عن مشاريع عوايد العقارية ومعرفة التفاصيل المتاحة. شكرًا لكم." : "Hello, I would like to enquire about Awaed Real Estate projects and learn more about the available options. Thank you.");
-  const [messageLength, setMessageLength] = useState(preparedMessage.length);
+  const lead = useLeadMessage(locale, preparedMessage);
+  const messageLength = lead.draft.length;
   const [startedAt, setStartedAt] = useState(0);
 
-  const whatsappUrl = salesWhatsAppUrl(primarySalesPhone, state.savedMessage ?? preparedMessage);
+  const whatsappUrl = salesWhatsAppUrl(primarySalesPhone, state.savedMessage ?? lead.initial);
 
   useEffect(() => { setStartedAt(Date.now()); }, []);
   useEffect(() => {
@@ -46,7 +48,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
   useEffect(() => {
     if (state.status === "success") {
       formRef.current?.reset();
-      setMessageLength(preparedMessage.length);
+      lead.reset();
       setStartedAt(Date.now());
     }
     if (state.fieldErrors && Object.keys(state.fieldErrors).length > 0) {
@@ -84,6 +86,8 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
         {labels.name}
         <input
           name="name"
+          value={lead.name}
+          onChange={event => lead.updateName(event.target.value)}
           required
           aria-describedby={state.fieldErrors?.name ? "inquiry-name-error inquiry-privacy" : "inquiry-privacy"}
           aria-invalid={Boolean(state.fieldErrors?.name)}
@@ -132,13 +136,13 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
         {labels.message}
         <textarea
           name="message"
-          defaultValue={preparedMessage}
+          value={lead.draft}
           required
           minLength={5}
           maxLength={5000}
           aria-invalid={Boolean(state.fieldErrors?.message)}
           aria-describedby={state.fieldErrors?.message ? "inquiry-message-count inquiry-message-error" : "inquiry-message-count"}
-          onChange={(event) => setMessageLength(event.target.value.length)}
+          onChange={(event) => lead.setDraft(event.target.value)}
           rows={4}
           spellCheck={true}
           className={`mt-1 w-full rounded-lg border px-3 py-2.5 outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20 ${state.fieldErrors?.message ? "border-red-600" : "border-ink/20"}`}
