@@ -55,3 +55,35 @@ for (const locale of ["ar", "en"] as const) {
     }
   });
 }
+
+
+for (const locale of ["ar", "en"] as const) {
+  test(`each footer number reveals its own contact choices in ${locale}`, async ({page}) => {
+    const ar = locale === "ar";
+    await page.goto(`/${locale}`);
+    const footer = page.getByRole("contentinfo");
+    const numbers = ["0566874411", "0557511167", "0558279992"];
+    const details = footer.locator('details[name="awaed-footer-contact"]');
+    await expect(details).toHaveCount(3);
+    await expect(details.filter({has:page.locator("summary:visible")})).toHaveCount(3);
+    for (const phone of numbers) {
+      const item = details.filter({hasText:phone});
+      const summary = item.locator("summary");
+      await expect(summary).toBeVisible();
+      await summary.click();
+      await expect(item.getByRole("link",{name:ar?"اتصال":"Call",exact:true})).toHaveAttribute("href","tel:"+phone);
+      const whatsapp = item.getByRole("button",{name:ar?"واتساب":"WhatsApp",exact:true});
+      await expect(whatsapp).toBeVisible();
+      await whatsapp.click();
+      const dialog = page.getByRole("dialog",{name:ar?"تواصل مباشر مع المبيعات":"Contact sales directly"});
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator('input[name="name"]')).toHaveAttribute("required","");
+      await expect(dialog.locator('input[name="phone"]')).toHaveAttribute("required","");
+      await expect(dialog.locator('a[href*="wa.me"]')).toHaveCount(0);
+      await dialog.getByRole("button",{name:ar?"إغلاق النموذج":"Close form"}).click();
+      await expect(dialog).toBeHidden();
+    }
+    await expect(details.locator("summary")).toHaveCount(3);
+    expect(await footer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy();
+  });
+}
