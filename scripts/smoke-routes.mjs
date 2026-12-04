@@ -36,11 +36,14 @@ const routes = [
   { path: "/api/health", expected: 200, label: "health endpoint" },
 ];
 
+const requestTimeoutMs = 30000;
+const fetchRoute = (url) => fetch(url, { redirect: "manual", signal: AbortSignal.timeout(requestTimeoutMs) });
+
 let failed = false;
 
 for (const route of routes) {
   try {
-    const response = await fetch(new URL(route.path, base), { redirect: "manual" });
+    const response = await fetchRoute(new URL(route.path, base));
     const acceptable = route.accepts
       ? route.accepts(response.status)
       : response.status === route.expected;
@@ -62,7 +65,7 @@ for (const route of routes) {
       const location = response.headers.get("location");
       const target = location && new URL(location, base);
       if (!target || target.origin !== new URL(base).origin || target.pathname !== route.projectTarget) throw new Error("Unexpected project redirect");
-      const destination = await fetch(target, { redirect: "manual" });
+      const destination = await fetchRoute(target);
       if (destination.status !== 200) throw new Error(`Project destination returned HTTP ${destination.status}`);
     } else if (route.projectTarget && expectNoIndex) {
       throw new Error("Published preview project must redirect to its detail page");
