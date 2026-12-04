@@ -1,28 +1,9 @@
-# منصة عوايد العقارية
+# Awaed — Codex execution rules
 
-## نطاق العمل
-
-- المستودع `realdanger073-collab/real-estate-masterplan`، وفرع الصيانة `maintenance/admin-config-hardening`. تحقق من `origin` والفرع وحالة الملفات قبل العمل.
-- المنصة تخص عوايد ومشروع الدوحة هيلز شمال جدة. أبقِ القطع الـ24 موسومة بيانات تجريبية. انشر بيانات العقار والأسعار والموقع والتوفر بعد اعتماد فريق المشروع. الحجوزات والدفع خارج النطاق.
-- التقنية المعتمدة Next.js 15 وReact 19 وTypeScript وTailwind 4 وSupabase وUpstash Redis وCloudflare Workers عبر OpenNext وPlaywright. استخدم Node.js 24 وnpm 10.8.2 وملف القفل المودع.
-- اجمع الأعمال المرتبطة، ونفّذ الفحوص، ووثّق المخرجات والعوائق بإيجاز بالعربية. اطلب تدخل المستخدم عند عائق يتطلب منه إجراءً.
-
-## الهوية
-
-- الاسم المعتمد بالعربية «عوايد» وبالإنجليزية «Awaed». العربية هي الافتراضية مع دعم الإنجليزية وتجربة الجوال.
-- استخدم `public/awaed-logo.webp` المستخرج من ملف الشعار المعتمد، والكحلي `#042A46` والذهبي `#F7CE1C` والأبيض `#FFFFFF`. وحد الأسلوب العقاري في الموقع ولوحة الإدارة والأيقونات. راجع [دليل الهوية](docs/brand-identity.md).
-
-## الاختبار والمعاينة
-
-- ابدأ بـ `npm ci` ثم `npm run typecheck` و`npm run build` و`npm run test:e2e` و`npm run smoke:routes`. استخدم إعدادات محلية أو خدمات معزولة لاختبارات الدخول والاستفسارات والكتابة.
-- واجهة المعاينة هي `https://awaed-real-estate-preview.realdanger073.workers.dev`. استخدم دائمًا `--env preview` مع Wrangler، وتحقق من نجاح الفحوص وربط مشروع Supabase المعزول `kjajmbhuntdouhockaao` وDurable Object المعاينة قبل النشر. يبقى Upstash مخصصًا للإنتاج.
-- يحظر الدمج إلى `main` والنشر أو تغيير إعدادات عامل الإنتاج `awaed-real-estate` وتعديل قاعدة البيانات الحية. احفظ الأسرار في البيئة المخصصة، وتجنب كشفها وحذف ملفات المستخدم. راجع [دليل المعاينة](docs/cloudflare-deployment-readiness.md).
-
-## النطاق الرسمي وترشيد التنفيذ
-
-- الدومين المذكور في تعليمات هذه المرحلة `https://awaedreal.com`. سجّل GitHub `https://awaedreal.sa` نطاقًا أساسيًا مستقبليًا لدى صحارى نت وCloudflare. ثبّت اختيار النطاق الأساسي مع المالك قبل الإطلاق. لا تغيّر DNS أو صفحة قيد الإنشاء أو التحويلات أو تنشر أي بيئة دون موافقة صريحة.
-- استخدم Git diff والبحث المحدد، وأعد استخدام المكونات الحالية. لا تكرر تحليل DWG أو الفحوص السابقة للأجزاء غير المتأثرة. نفّذ اختبارات التغييرات أثناء العمل والفحوص الشاملة عند اكتمال المرحلة، دون تجاوز فحوص الأمان وسلامة البيانات.
-- يسمح بتجربة حدود CAD محليًا فقط باعتبارها تقديرية غير معتمدة، مع عزلها عن البيانات المنشورة وعدم تفعيل فوترة الخرائط. لا تربط الأسعار أو حالات البيع دون مطابقة موثقة.
-- عند وجود عائق انتقل إلى المهام المستقلة، ووثّق التقدم والاختبارات الفعلية بإيجاز. لا تعد تنفيذ الوظائف المكتملة ولا تضف تبعيات بلا ضرورة.
-- رتّب العمل بحسب الأثر، واجمع التغييرات المترابطة. استخدم التقنيات المعتمدة وقدّم الاستقرار والأمان على التغييرات الشكلية. اتخذ القرارات البرمجية الروتينية باستقلالية، وغيّر طريقة التشخيص عند التعثر.
-- اعتمد على نتائج الاختبارات الموثقة، وتجنب إعادة البناء والفحوص الناجحة دون سبب تقني. عند الاقتراب من حدود السياق احفظ التقدم والمتبقي في توثيق قصير. اختصر التقارير دون تكرار الخطط أو لصق الكود الكامل.
+- Execute only the current assignment in TASKS.md or the owner's explicit task. Read targeted files only; no repository-wide rediscovery. Investigate locally when necessary for correctness.
+- Verify origin, branch and git status; preserve existing tracked and untracked work. Never use destructive reset/clean/restore. Do not overwrite unrelated changes.
+- Preserve approved branding (عوايد / Awaed), Arabic RTL and English LTR, logo, navy #042A46, gold #F7CE1C, map geometry and approved inventory/prices. Never invent data or expose unpublished data.
+- Use existing Next.js/React/TypeScript/Tailwind stack, Node 24, npm 10.8.2 and lockfile. Prefer local tools and targeted tests; run required full checks at release gates. No unnecessary dependencies.
+- Cloudflare only. No production deployment, main merge, DNS change, database mutation, secret disclosure or preview deployment without explicit approval. Isolated preview project kjajmbhuntdouhockaao only; keep RLS and security controls.
+- Official domain awaedreal.sa. Preserve coming-soon production until approved launch. No payment or booking scope expansion.
+- Report actual changed files, test results, blockers and remaining work in concise Arabic. Mark completed only after verification. Update TASKS.md; do not repeat completed work.

@@ -4,10 +4,20 @@ test("purchase and partnership requests stay private and retain project context"
   const fixture = "http://127.0.0.1:13912";
   await request.post(fixture + "/__fixture/reset");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/ar/upcoming/riwa-2");
+  await page.goto("/riwa2");
   await page.getByLabel("اسم العميل").fill("عميل الاختبار");
   await page.getByLabel("رقم الجوال").fill("0500000000");
-  await page.getByRole("button", { name: "تسجيل رغبة الشراء" }).click();
+  const submitInterest = page.getByRole("button", { name: "تسجيل رغبة الشراء" });
+  await request.post(fixture + "/__fixture/fail?table=customer_requests");
+  try {
+    await submitInterest.click();
+    await expect(page.locator("#interest form").getByRole("alert")).toContainText("تعذر تسجيل الطلب");
+  } finally {
+    await request.post(fixture + "/__fixture/fail");
+  }
+  await page.getByLabel("اسم العميل").fill("عميل الاختبار");
+  await page.getByLabel("رقم الجوال").fill("0500000000");
+  await submitInterest.click();
   await expect(page.getByText("تم تسجيل طلبك.")).toBeVisible();
 
   await page.goto("/ar#partnerships");

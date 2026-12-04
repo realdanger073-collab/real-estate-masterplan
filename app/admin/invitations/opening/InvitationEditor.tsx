@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 
-import { dohaOpening } from "@/lib/opening-settings";
+import { dohaOpening, isOpeningTime } from "@/lib/opening-settings";
 import qrcode from "qrcode-generator";
 export function InvitationEditor({ initialTime, initialLocation }: { initialTime: string; initialLocation: string }) {
   const [greeting, setGreeting] = useState(
@@ -21,6 +21,8 @@ export function InvitationEditor({ initialTime, initialLocation }: { initialTime
     setFile(null);
     setStatus("");
   };
+  const validMeetingTime = time === "" || isOpeningTime(time);
+  const timeError = "اختر وقتًا من 5 مساءً إلى ما قبل 9 مساءً بتوقيت السعودية.";
   let qr = "";
   try {
     const url = new URL(location);
@@ -33,6 +35,10 @@ export function InvitationEditor({ initialTime, initialLocation }: { initialTime
   } catch {}
   async function generate() {
     if (!sheet.current || (kind === "private" && !guest.trim())) return;
+    if (!validMeetingTime) {
+      setStatus(timeError);
+      return;
+    }
     if (location.trim() && !qr) {
       setStatus("أدخل رابط موقع صالحًا يبدأ بـ HTTPS.");
       return;
@@ -79,7 +85,7 @@ export function InvitationEditor({ initialTime, initialLocation }: { initialTime
         ),
       );
     } catch {
-      setStatus("تعذر تجهيز الدعوة. حاول مجدداً.");
+      setStatus("تعذر تجهيز الدعوة. حاول مرة أخرى.");
     } finally {
       setBusy(false);
     }
@@ -95,7 +101,10 @@ export function InvitationEditor({ initialTime, initialLocation }: { initialTime
   }
   const digits = phone.replace(/\D/g, "");
   const number = /^05\d{8}$/.test(digits) ? "966" + digits.slice(1) : digits;
-  const message = greeting.trim();
+  const message = [
+    greeting.trim(), dohaOpening.dateLabel, dohaOpening.hoursLabel,
+    isOpeningTime(time) ? `وقت اللقاء المقترح: ${time} بتوقيت السعودية` : "",
+  ].filter(Boolean).join("\n");
   async function share(channel: "email" | "whatsapp") {
     if (!file) return;
     try {
@@ -121,11 +130,11 @@ export function InvitationEditor({ initialTime, initialLocation }: { initialTime
             "_blank",
             "noopener,noreferrer",
           );
-        setStatus("أرفق الملف الذي تم تنزيله يدوياً.");
+        setStatus("أرفق ملف الدعوة الذي نزّلته من جهازك.");
       }
     } catch (e) {
       if (!(e instanceof Error && e.name === "AbortError"))
-        setStatus("تعذرت المشاركة. نزّل الملف وأرفقه يدوياً.");
+        setStatus("تعذرت مشاركة الدعوة. نزّل الملف ثم أرفقه في تطبيق المراسلة.");
     }
   }
   return (
@@ -193,9 +202,13 @@ export function InvitationEditor({ initialTime, initialLocation }: { initialTime
               />
             </label>
             <label className="block">
-              وقت الافتتاح (اختياري)
+              وقت اللقاء المقترح (اختياري)
               <input
                 type="time"
+                min={dohaOpening.opensAt}
+                max="20:59"
+                aria-invalid={!validMeetingTime}
+                aria-describedby="opening-meeting-hours"
                 className="block w-full rounded border p-2"
                 value={time}
                 onChange={(e) => {
@@ -204,8 +217,9 @@ export function InvitationEditor({ initialTime, initialLocation }: { initialTime
                 }}
               />
             </label>
+            <p id="opening-meeting-hours" className={validMeetingTime ? "text-sm" : "text-sm font-semibold text-red-800"}>{timeError}</p>
             <label className="block">
-              رابط الموقع الجغرافي المعتمد (اختياري)
+              رابط موقع الافتتاح (اختياري)
               <input
                 type="url"
                 dir="ltr"
@@ -232,7 +246,7 @@ export function InvitationEditor({ initialTime, initialLocation }: { initialTime
               />
             </label>
             <button className="rounded bg-[#042A46] p-3 text-white">
-              {busy ? "جاري التجهيز..." : "إصدار الدعوة PDF"}
+              {busy ? "جارٍ تجهيز الدعوة…" : "إصدار الدعوة PDF"}
             </button>
           </fieldset>
           <div className="flex flex-wrap gap-2">
@@ -285,7 +299,7 @@ export function InvitationEditor({ initialTime, initialLocation }: { initialTime
               الأستاذ / {guest || "اسم الضيف"}
             </p>
           )}
-          <p>{message}</p>
+          <p>{greeting.trim()}</p>
           <h2 className="my-4 text-3xl font-bold">الدوحة هيلز</h2>
           <img
             src="/doha-hills/concept-overview.webp"
@@ -294,7 +308,8 @@ export function InvitationEditor({ initialTime, initialLocation }: { initialTime
           />
           <p className="text-xs">تصور مستقبلي للمشروع</p>
           <p className="my-4 text-[#F7CE1C]">{dohaOpening.dateLabel}</p>
-          {time && <p><bdi>{time}</bdi> بتوقيت جدة</p>}
+          <p>{dohaOpening.hoursLabel}</p>
+          {isOpeningTime(time) && <p>وقت اللقاء المقترح <bdi>{time}</bdi></p>}
           <p>شمال جدة</p>
           <p>حضوركم يشرفنا ويزيد افتتاحنا تميزًا.</p>
           <p>عوايد العقارية · Awaed Real Estate</p>

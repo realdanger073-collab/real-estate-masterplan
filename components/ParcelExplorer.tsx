@@ -41,7 +41,7 @@ export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable,
   const reference = project === DOHA_PROJECT && !projectShapes.length ? locationReference : undefined;
   useEffect(() => { if (active && !dialog.current?.open) dialog.current?.showModal(); }, [active]);
 
-  if (unavailable && !reference) return <p role="alert" className="rounded-2xl border border-stone bg-white p-6 text-ink-soft">{ar ? "تعذر تحميل المخطط الآن. حاول مجددًا لاحقًا." : "The plan could not load. Try again later."}</p>;
+  if (unavailable && !reference) return <p role="alert" className="rounded-2xl border border-stone bg-white p-6 text-ink-soft">{ar ? "تعذر تحميل المخطط الآن. حاول مرة أخرى لاحقًا." : "The plan could not load. Try again later."}</p>;
   if (parcels.length === 0 && !reference) return <p className="rounded-2xl border border-stone bg-white p-6 text-ink-soft">{ar ? "ستظهر القطع وحدودها بعد اعتمادها ونشرها." : "Parcels and boundaries will appear after approval and publication."}</p>;
 
   return (
@@ -50,7 +50,7 @@ export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable,
       {parcels.length > 0 && <>
         <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
           {!projectOnly && projects.size > 1 && <label className="text-sm font-semibold">{ar ? "المشروع" : "Project"}<select className={input} value={project} onChange={e => setProject(e.target.value)}>{Array.from(projects, ([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>}
-          <label className="text-sm font-semibold">{ar ? "رقم القطعة أو البلك" : "Plot or block number"}<input type="search" className={input} value={query} onChange={e => setQuery(e.target.value)} /></label>
+          <label className="text-sm font-semibold">{ar ? "رقم القطعة أو البلوك" : "Plot or block number"}<input type="search" className={input} value={query} onChange={e => setQuery(e.target.value)} /></label>
           <label className="text-sm font-semibold">{ar ? "الحالة" : "Status"}<select className={input} value={status} onChange={e => setStatus(e.target.value)}><option value="">{ar ? "كل الحالات" : "All statuses"}</option>{Object.entries(parcelStatuses).map(([value, labels]) => <option key={value} value={value}>{labels[locale]}</option>)}</select></label>
           <label className="text-sm font-semibold">{ar ? "المساحة من (م²)" : "Minimum area (m²)"}<input type="number" min="0" className={input} value={minArea} onChange={e => setMinArea(e.target.value)} /></label>
           <label className="text-sm font-semibold">{ar ? "المساحة إلى (م²)" : "Maximum area (m²)"}<input type="number" min="0" className={input} value={maxArea} onChange={e => setMaxArea(e.target.value)} /></label>

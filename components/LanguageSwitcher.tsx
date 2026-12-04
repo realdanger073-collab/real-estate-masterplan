@@ -16,7 +16,8 @@ export function LanguageSwitcher({
   const pathname = usePathname() || `/${locale}`;
   const target: Locale = locale === "ar" ? "en" : "ar";
   const rest = pathname.replace(/^\/(ar|en)/, "");
-  const href = `/${target}${rest}`;
+  const projectPath = rest.replace(/^\/upcoming\/riwa-([12])$/, "/riwa$1");
+  const href = target === "ar" && /^\/riwa[12]$/.test(projectPath) ? projectPath : `/${target}${projectPath}`;
 
   return (
     <Link
@@ -24,7 +25,7 @@ export function LanguageSwitcher({
       hrefLang={target}
       lang={target}
       aria-label={ariaLabel}
-      className="rounded-full border border-ink/25 px-4 py-1.5 text-sm font-medium transition-colors hover:bg-ink hover:text-paper"
+      className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-4 text-base font-medium transition-colors hover:bg-ink hover:text-paper"
     >
       {label}
     </Link>

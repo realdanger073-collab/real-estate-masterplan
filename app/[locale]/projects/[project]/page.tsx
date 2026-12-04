@@ -1,3 +1,4 @@
+import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import { DohaProjectIntro } from "@/components/DohaProjectIntro";
 import { cache } from "react";
@@ -67,5 +68,11 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
         <Link href={`/${locale}/favorites`} className="underline underline-offset-4">{ar ? "المفضلة والمقارنة" : "Favorites and comparison"}</Link>
       </nav>}
     </section>
+    {key === DOHA_PROJECT && (
+      <section id="contact" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-12">
+        <h2 className="text-3xl font-bold">{ar ? "تسجيل رغبة شراء في الدوحة هيلز" : "Register purchase interest in Doha Hills"}</h2>
+        <CustomerRequestForm locale={locale} project={DOHA_PROJECT} />
+      </section>
+    )}
   </main>;
 }

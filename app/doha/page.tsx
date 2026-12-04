@@ -1,6 +1,7 @@
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { ProjectNavigation } from "@/components/ProjectNavigation";
 import { BrandIntro } from "@/components/BrandIntro";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import { DohaPreviewPlan } from "@/components/DohaPreviewPlan";
@@ -30,12 +31,12 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
   return (
     <main dir="rtl" lang="ar" className="bg-white text-ink">
       <BrandIntro name="عوايد العقارية" tagline="شمال جدة" />
-      <header className="relative isolate grid min-h-[66svh] content-end overflow-hidden bg-ink">
+      <header className="relative isolate grid min-h-[clamp(440px,66svh,850px)] content-end overflow-hidden bg-ink">
         <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt="" fill loading="eager" fetchPriority="high" unoptimized className="-z-20 object-cover" /></picture>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/65 to-transparent" />
-        <div className="mx-auto w-full max-w-7xl space-y-5 px-6 py-12 text-white sm:py-20">
+        <div className="mx-auto w-full max-w-[1600px] space-y-5 px-6 py-12 text-white sm:py-20">
           <Image src="/awaed-logo.webp" alt="عوايد العقارية" width={55} height={70} unoptimized className="rounded bg-white p-1" />
-          <h1 className="text-5xl font-bold sm:text-7xl">الدوحة هيلز</h1>
+          <h1 className="text-[clamp(2.5rem,4.5vw,5rem)] font-bold">الدوحة هيلز</h1>
           <p className="text-brass">تصوّر مستقبلي توضيحي · شمال جدة</p>
           <div className="flex flex-wrap gap-3">
             <a href="#project-plan" className="rounded bg-brass px-5 py-3 font-bold text-ink">استكشف المخطط</a>
@@ -43,19 +44,20 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
           </div>
         </div>
       </header>
-      <section className="mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:grid-cols-2">
+      <ProjectNavigation locale="ar" sections={[{ id: "project-plan", label: "المخطط التفاعلي" }, { id: "contact", label: "رغبة الشراء والتواصل" }]} />
+      <section className="mx-auto grid max-w-[1600px] gap-8 px-6 py-14 sm:grid-cols-2">
         <div><h2 className="text-3xl font-bold">عوايد العقارية</h2><p className="mt-4 leading-8">شركة تعمل في الاستثمار والتطوير العقاري والمقاولات العامة.</p></div>
         <div><h2 className="text-3xl font-bold">عن الدوحة هيلز</h2><p className="mt-4 whitespace-pre-line leading-8">{project?.description_ar || dictionary.home.overviewText}</p></div>
       </section>
       <DohaMediaGallery locale="ar" />
-      <section className="mx-auto max-w-7xl px-6 py-10">
+      <section className="mx-auto max-w-[1600px] px-6 py-10">
         <h2 className="text-3xl font-bold">مرافق تظهر في المخطط</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-3">
           {["مسجد", "حضانة", "مركز تجاري"].map((name) => <li key={name} className="border border-stone p-5 font-semibold">{name}</li>)}
         </ul>
       </section>
       <ProjectLocation locale="ar" />
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <section className="mx-auto max-w-[1600px] px-4 py-10 sm:px-6">
         <h2 className="mb-5 text-3xl font-bold">معالم شمال جدة</h2>
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#071c32] text-white">
           <Image src="/doha-hills/site-overview.webp" alt="" fill unoptimized className="-z-20 object-cover opacity-35" />
@@ -80,7 +82,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
           </div>
         </div>
       </section>
-      <section id="project-plan" className="mx-auto max-w-[1800px] space-y-5 px-4 py-10 sm:px-6">
+      <section id="project-plan" className="mx-auto max-w-[1920px] space-y-5 px-4 py-10 sm:px-6">
         <h2 className="text-3xl font-bold">المخطط التفاعلي</h2>
         {isAwaedPreview() ? <DohaPreviewPlan locale="ar" initialPlot={initialPlot} /> : <PublicPlan locale="ar" project={DOHA_PROJECT} />}
       </section>

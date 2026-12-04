@@ -42,7 +42,10 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.keyboard.press("Enter");
   const plotDetails = page.getByRole("dialog", { name: "Plot details" });
   await expect(plotDetails).toBeVisible();
-  await expect(plotDetails.getByText("Preliminary price 3,145,030 SAR")).toBeVisible();
+  const preliminaryPrice = plotDetails.getByRole("paragraph").filter({
+    has: page.getByText("Preliminary price", { exact: true }),
+  });
+  await expect(preliminaryPrice.getByText("3,145,030 SAR", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Enquire about this plot" }).click();
   await expect(page.locator("textarea[name='message']")).toHaveValue("I would like to enquire about plot 1 at Doha Hills.");
   await page.keyboard.press("Escape");
@@ -58,7 +61,8 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(residentialPlan.getByRole("status")).toHaveText("0 matching plots");
   await expect(page.getByText(/660 matching plots/)).toHaveCount(0);
   await page.getByLabel("Block", { exact: true }).selectOption("");
-  await page.getByLabel("Price tier").selectOption("");
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page.getByLabel("Price tier")).toHaveValue("");
   await page.getByLabel("Property search").fill("plot 25");
   await expect(residentialPlan.getByRole("status")).toHaveText("1 matching plots");
   await page.getByLabel("Property search").fill("plot 25 corner");
@@ -101,6 +105,9 @@ test("Doha is featured and its review geometry stays separate from published inv
   const initialView = await map.getAttribute("viewBox");
   await page.getByRole("button", {name:"Zoom in",exact:true}).click();
   await expect(map).not.toHaveAttribute("viewBox", initialView!);
+  const centeredZoom = await map.getAttribute("viewBox");
+  await map.press("ArrowRight");
+  await expect(map).not.toHaveAttribute("viewBox", centeredZoom!);
   await page.getByRole("button", {name:"Zoom out",exact:true}).click();
   await expect(map).toHaveAttribute("viewBox", initialView!);
   await map.evaluate(el => { const event = new Event("touchstart", {bubbles:true}); Object.defineProperty(event,"touches",{value:[{clientX:100,clientY:100},{clientX:150,clientY:100}]}); el.dispatchEvent(event); });
@@ -111,7 +118,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(map).toHaveAttribute("viewBox", initialView!);
   await page.goto("/en/projects/doha-hills?plot=1");
   await expect(page.getByText("Recorded area 899.01 m²")).toBeVisible();
-  await expect(page.getByText("Preliminary price 3,150,000 SAR")).toBeVisible();
+  await expect(preliminaryPrice.getByText("3,150,000 SAR", { exact: true })).toBeVisible();
   await page.getByText("Estimate calculator", { exact: true }).click();
   await expect(page.getByText(/Land price:.*3,150,000/)).toBeVisible();
   await plotDetails.getByRole("button", { name: "Close plot details" }).click();

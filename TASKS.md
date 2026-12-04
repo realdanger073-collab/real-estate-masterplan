@@ -1,0 +1,72 @@
+# Current execution queue — Awaed
+
+Work branch: feature/visual-refinement. Local worktree: C:\Users\HP\Documents\ChatGPT\Awaed-visual-refinement. Do not switch a dirty worktree; use a separate worktree if necessary.
+
+## Batch 1 — responsive design and local tools
+
+- [x] Check git status, origin and branch; preserve local changes.
+- [x] Review docs/ui-ux-skill-setup.md; verify upstream package/version before installing UI/UX Pro Max for Codex. Inspect generated files. Verify discovery. Check Python availability.
+- [x] Verify Node 24/npm 10.8.2, existing dependencies and Playwright; install missing tools only. Run Lighthouse locally. Report CPU/RAM/GPU and Ollama suitability; no model download until selected.
+- [x] Run npm run typecheck.
+- [x] Run npx playwright test tests/e2e/responsive-layout.spec.ts --project=chromium-desktop. Matrix: 320,390,768,1024,1366,1920,2560,3440,3840 widths; routes /ar,/en,/ar/properties,/doha. Inspect screenshots, not just overflow assertions.
+- [x] Fix only verified layout defects in components/Header.tsx, Footer.tsx, LuxuryHero.tsx, LanguageSwitcher.tsx, ParcelFacts.tsx, DohaResidentialExplorer.tsx, app/globals.css, app/layout.tsx, app/[locale]/page.tsx, app/doha/page.tsx or directly implicated files. Preserve map geometry and approved imagery. Verify navigation at laptop widths, RTL/LTR, keyboard, logo proportions, readable prices and no horizontal overflow.
+- [x] Run targeted regression tests, then npm run test:e2e and npm run test:e2e:admin using isolated/local configuration; run npm run build:cloudflare without deployment.
+- [x] Save screenshots and concise test report outside tracked source unless requested. Report actual pass/fail, changed files and blockers. Commit reviewed changes to the feature branch only.
+
+Acceptance: all nine viewport checks pass, screenshots reviewed, no clipping or distorted branding, no security/data regressions. Do not claim visual approval from automated checks alone. Stop before merge/deploy and return results for review.
+
+## Batch 1 verification
+
+- العمل في مساحة منفصلة من الفرع المطلوب. بقيت التعديلات السابقة في مساحة الصيانة.
+- ثُبّت UI/UX Pro Max CLI 2.15.0 محليًا بعد مطابقة وسم المصدر مع npm. روجعت الملفات المولدة في .agents وشُغّل البحث عبر Python 3.13.17. أكد Codex اكتشاف المهارة وتمكينها على مستوى المستودع بعد فتح جلسة App Server جديدة وإعادة مسح المهارات.
+- Node 24.23.0 وnpm 10.8.2 وPlaywright 1.65.1. نتيجة Lighthouse للتطوير المحلي على /ar هي 68 للأداء و97 لإمكانية الوصول و100 لأفضل الممارسات و92 للسيو. الجهاز Intel Core 5 120U مع Intel Graphics وذاكرة 8 GB تقريبًا. يناسب تجربة نموذج Ollama صغير مضغوط على المعالج. لم يُنزّل نموذج.
+- نجحت المقاسات التسعة في chromium-desktop وراجعت 36 لقطة. نجح فحص التنقل بلوحة المفاتيح واتجاها RTL وLTR. روجع سعر العقار التجريبي من خدمة الاختبار عند عرضَي 320 و1366.
+- نجحت حزمة الاختبارات العامة بـ31 اختبارًا، وتخطّت 9 حالات من المصفوفة مخصصة لمشروع سطح المكتب. نجح فحص المسارات بعد ربط الخدمة المحلية المعزولة.
+- نجح 38 من 40 اختبار إدارة في التشغيل الكامل. نجحت الحالتان المتبقيتان عند إعادة تشغيل اختبار الدوحة بعد ضبط محدد السعر على بنية العرض الحالية.
+- نجح بناء Next.js وبناء OpenNext لبيئة preview محليًا. ظهرت تحذيرات توافق Windows وإعداد keep_secrets واعتماد Supabase في Edge وحزمة JavaScript المولّدة.
+- اللقطات والسجلات في C:\Users\HP\Documents\ChatGPT\Awaed-visual-results خارج ملفات المصدر.
+
+## Lighthouse follow-up
+
+- أكّد App Server اكتشاف `ui-ux-pro-max` وتمكينها بنطاق المستودع بعد إعادة فتح مساحة العمل في جلسة محلية جديدة وإعادة المسح. أكّد `uipro --version` الإصدار 2.15.0.
+- سُجّلت نتيجة 68 على خادم التطوير. بلغ حجب الخيط الرئيسي 1,560 ms، وبلغ حجم ملف JavaScript الرئيسي للتطوير نحو 1.76 MB. أُجريت المقارنة التالية على `next start` محليًا باستخدام Lighthouse 13.7.0 بمحاكاة الجوال، ثلاث جولات لكل لغة قبل التعديل وثلاث بعدها.
+- استُخدمت نسخة أصغر من شعار عوايد نفسه في رأس الصفحات العامة، وصورة الغلاف المتوسطة الموجودة مسبقًا للفيديو. بقيت أبعاد العرض وملف الفيديو والتحكم بالتشغيل كما هي.
+
+| المسار | وسيط الأداء قبل ← بعد | وسيط LCP قبل ← بعد | وسيط البيانات المنقولة قبل ← بعد |
+| --- | --- | --- | --- |
+| /ar | 95 ← 95 | 2.94 ← 2.93 ثانية | 1,184 ← 947 KiB |
+| /en | 95 ← 96 | 2.94 ← 2.86 ثانية | 1,085 ← 849 KiB |
+
+- نجح TypeScript وبناء Cloudflare المحلي بإعداد preview. نجح 27 اختبارًا من المجموعة المتأثرة على نسخة الإنتاج المحلية، مع 9 حالات مصفوفة مخصصة لسطح المكتب. شملت الفحوص تشغيل الفيديو وإغلاقه والتنقل والاستفسارات والمقاسات التسعة.
+- تراوحت نتائج الجولات الست بعد التعديل من 93 إلى 96. بقي وسيط CLS عند صفر للمسارين. تُحفظ تقارير JSON والسجلات خارج المستودع في مجلد Awaed-visual-results.
+
+## المرحلة الثانية
+
+- [x] قراءة مواصفات تجربة المشاريع وموعد الافتتاح من فرع المواصفات، ومراجعة المرجعين بصريًا مع استخدام UI/UX Pro Max 2.15.0.
+- [x] تقديم عوايد العقارية في الصفحة الرئيسية وعناوين البحث، وترتيب عروض المشاريع. البشاير لتأجير المحلات وذهبان لبيع المشروع.
+- [x] إضافة مساري /riwa1 و/riwa2 بالعربية ونظيريهما بالإنجليزية، مع تعريف مستقل ونموذج رغبة شراء لكل مشروع. بقيت الروابط القديمة عاملة.
+- [x] إضافة تنقل الأقسام المشترك إلى صفحات المشاريع، والحفاظ على هندسة مخطط الدوحة وألوانه ووظائفه الحالية.
+- [x] توحيد موعد الافتتاح في إعلان الموقع والعداد والدعوة وPDF ونص المشاركة. العمل يوميًا من 5 إلى 9 مساءً بتوقيت السعودية خلال 15–17 ديسمبر 2026.
+- [ ] استكمال مواد رواء بعد تسلّم الصور والفيديوهات والبروشورات المعتمدة وملفات CAD، والتحقق من CRS ومعرّفات القطع قبل إتاحة الأرقام أو المخططات أو المخزون. الأعداد وأرقام المخططات الواردة في المواصفات أولية.
+- [ ] استكمال التحرير الشامل للواجهات القديمة ولوحة الإدارة ونصوص عروض الأسعار وملفات PDF، والتحسينات الجديدة لأدوات المخطط بعد مراجعة هندسية وبصرية. لم تُراجع النسخ المنشورة من الدعوات السابقة.
+
+### نتائج التحقق
+
+- نجح TypeScript وبناء Next.js وOpenNext بإعداد preview محليًا. نجح 35 اختبارًا عامًا، وتخطّت نسخة الجوال 9 حالات مصفوفة مخصصة لسطح المكتب. روجعت لقطات الهوية والتنقل وصفحات المشاريع.
+- نجحت ثماني حالات إدارية مستهدفة على الحاسوب والجوال. تمت إعادة فحص PDF للدعوة بعد تحديث الصياغة، ونجح اختبار فشل تسجيل الرغبة ثم إعادة المحاولة على /riwa2 في الحالتين باستخدام بيانات محلية معزولة.
+- Lighthouse المحلي (الأداء/إمكانية الوصول): /ar بلغ 89/97 في البناء النهائي، و92/97 في جولتين قبل تحرير عناوين البحث. /en بلغ 97/97، /doha بلغ 93/96، و/riwa1 و/riwa2 بلغا 100/100 في قياس الجولة الأساسية. يبقى تثبيت 90+ على العربية مفتوحًا. التقارير واللقطات في Awaed-visual-results خارج المستودع.
+
+## متابعة المرحلة الثانية
+
+- [x] إنشاء صفحتي البشاير وذهبان بالعربية والإنجليزية، وربطهما بالصفحة الرئيسية وخريطة الموقع ونماذج الاستفسار بسياق مختلف لكل محطة.
+- [x] ترجمة إعلان الافتتاح والعداد وعناوين البحث وروابط اللغة، وتقييد موعد اللقاء إلى 17:00–20:59 بتوقيت السعودية في معاينة الدعوة وPDF ونص المشاركة.
+- [x] تحسين أدوات المخطط المرسوم بالتحريك عبر لوحة المفاتيح ومسح التصفية وتوضيح حالة عدم وجود نتائج. نُقلت أدوات تصفية الخريطة الجغرافية إلى أسفلها لترك مساحة الرسم خالية.
+- [x] توحيد مصطلحات القطع والبلوكات ومراجعة رسائل الدعوة ونصوص عرض السعر ولوحة إعدادات الشركة. لم تُضف أي وسائط أو معارض جديدة، ويظل المعرض من اختصاص feature/project-gallery.
+- [ ] استكمال المراجعة التحريرية الشاملة لبقية شاشات الإدارة والنصوص المحفوظة في قواعد البيانات. نصوص عروض السعر والدعوات الداخلية الحالية عربية، ولم تُضف واجهة إدارة إنجليزية جديدة.
+- [x] التحقق النهائي. نجح TypeScript وNext.js وOpenNext محليًا بإعداد preview. نجح 37 اختبارًا عامًا وتخطّت نسخة الجوال 9 حالات مخصصة لسطح المكتب. نجحت إعادة فحص المسارات الجديدة بست حالات، ونجح 16 اختبار إدارة مستهدف وإعادة فحص الدعوة في حالتين بعد التعديل الأخير.
+- [x] اختبار 34 مسارًا مع خدمة Supabase محلية معزولة وببيانات مشروع منشور تجريبية. تحقّق من تحويل الزائر إلى تسجيل الدخول وسياسة robots وخريطة الموقع وروابط اللغات وعدم تغيير حواجز الصلاحيات في عرض السعر والدعوة. لا تعد هذه الفحوص تدقيقًا أمنيًا شاملًا.
+- [x] فحص العرض في تسعة مقاسات للمصفوفة العامة وللمحطتين والإعلان بكلتا اللغتين. روجعت اللقطات المتجاوبة، وحُفظت خارج المستودع.
+- [x] Lighthouse 13.7.0 محليًا على نسخة الإنتاج. بعد تأجيل رسم بعض الأقسام البعيدة وتحميل غلاف فيديو المعرض عند الاقتراب منه، حققت الرئيسية العربية 91–93 للأداء في ثلاث جولات و97 لإمكانية الوصول. الرئيسية الإنجليزية 95/97، والدوحة 93/96، ورواء 1 ورواء 2 والمحطتان 100/100، والإعلان 99/100 باللغتين. الأرقام نتائج مختبرية محلية، والسجلات في Awaed-visual-results.
+
+## Deferred
+All other project work awaits a separate assignment. No broad audit, analytics publication, database changes, or production launch in this batch.

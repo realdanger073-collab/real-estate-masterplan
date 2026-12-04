@@ -6,11 +6,11 @@ import type { Locale } from "./i18n";
  */
 const en = {
   meta: {
-    title: "Awaed Real Estate | Doha Hills",
-    description: "Discover Doha Hills by Awaed Real Estate, explore the land masterplan and enquire about available plots.",
+    title: "Awaed Real Estate | Projects and Services",
+    description: "Explore Awaed Real Estate projects and services, from property development and investment to general contracting.",
   },
   brand: { name: "Awaed Real Estate", tagline: "Real Estate Development" },
-  nav: { home: "Home", properties: "Properties", project: "Project", about: "About us", masterplan: "Masterplan", services: "Services", offers: "Offers", contact: "Contact", label: "Main navigation" },
+  nav: { home: "Home", properties: "Properties", project: "Projects", about: "About us", masterplan: "Masterplan", services: "Services", offers: "Offers", contact: "Contact", label: "Main navigation" },
   lang: { switchTo: "العربية", switchLabel: "Switch to Arabic" },
   demo: {
     badge: "Demo data",
@@ -105,11 +105,11 @@ export type Dictionary = typeof en;
 
 const ar: Dictionary = {
   meta: {
-    title: "عوايد العقارية | الدوحة هيلز",
-    description: "اكتشف مشروع الدوحة هيلز من شركة عوايد العقارية، واستعرض مخطط الأراضي وتواصل للاستفسار عن القطع.",
+    title: "عوايد العقارية | المشاريع والخدمات",
+    description: "تعرّف على مشاريع عوايد العقارية وخدماتها في الاستثمار والتطوير العقاري والمقاولات العامة.",
   },
   brand: { name: "عوايد العقارية", tagline: "للتطوير العقاري" },
-  nav: { home: "الرئيسية", properties: "العقارات", project: "المشروع", about: "من نحن", masterplan: "المخطط العام", services: "الخدمات", offers: "العروض", contact: "التواصل", label: "التنقل الرئيسي" },
+  nav: { home: "الرئيسية", properties: "العقارات", project: "المشاريع", about: "من نحن", masterplan: "المخطط العام", services: "الخدمات", offers: "العروض", contact: "التواصل", label: "التنقل الرئيسي" },
   lang: { switchTo: "English", switchLabel: "التبديل إلى الإنجليزية" },
   demo: {
     badge: "بيانات تجريبية",

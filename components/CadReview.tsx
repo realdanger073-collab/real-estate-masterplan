@@ -45,7 +45,7 @@ export function CadReview({ locale = "ar", datasets, listings = [] }: { locale?:
 
   return <details open={datasets ? true : undefined} className={datasets ? "overflow-hidden rounded-2xl border border-[#DCE4E9] bg-white p-2 sm:p-4" : "rounded-xl border border-stone bg-white p-4"}>
     <summary className="cursor-pointer font-semibold">{datasets ? t("عرض المخطط الهندسي", "Engineering drawing") : "المخطط التجريبي المحلي"}</summary>
-    <p className="my-3 rounded-lg bg-amber-50 p-3 text-amber-950">{datasets ? t("مخطط تجريبي غير معتمد مساحيًا، بإحداثيات الرسم الأصلية. تفاصيل البيع تظهر فقط عند مطابقة سجل منشور بالمشروع والبلك والقطعة.", "Survey-unverified preview in original drawing coordinates. Sale details require a matching published project, block and plot record.") : "مخطط تجريبي غير معتمد مساحيًا. يُعرض بإحداثيات الرسم الأصلية دون أسعار أو حالات بيع. يبقى الملف داخل المتصفح."}</p>
+    <p className="my-3 rounded-lg bg-amber-50 p-3 text-amber-950">{datasets ? t("مخطط تجريبي غير معتمد مساحيًا، بإحداثيات الرسم الأصلية. تفاصيل البيع تظهر فقط عند مطابقة سجل منشور بالمشروع والبلوك والقطعة.", "Survey-unverified preview in original drawing coordinates. Sale details require a matching published project, block and plot record.") : "مخطط تجريبي غير معتمد مساحيًا. يُعرض بإحداثيات الرسم الأصلية دون أسعار أو حالات بيع. يبقى الملف داخل المتصفح."}</p>
     {datasets ? (datasets.length > 1 ? <label className="block">{t("ملف الرسم", "Drawing")} <select aria-label={t("ملف الرسم", "Drawing")} className="rounded border px-2 py-1" onChange={(event) => { reset(); setParcels(datasets[Number(event.target.value)]?.parcels ?? []); }}>
       {datasets.map(({ code }, index) => <option key={code} value={index}>CAD {code}</option>)}
     </select></label> : null) : (
@@ -67,7 +67,7 @@ export function CadReview({ locale = "ar", datasets, listings = [] }: { locale?:
     {!!parcels.length && <div className="mt-3 bg-white" ref={container}>
       <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[#042A46] p-3 text-white [&_button]:rounded-lg [&_button]:bg-[#F7CE1C] [&_button]:px-3 [&_button]:py-2 [&_button]:text-[#042A46] [&_input]:bg-white [&_input]:text-[#042A46]">
         <label>{t("رقم القطعة", "Plot number")} <input className="w-24 rounded border px-2" value={plot} onChange={(event) => { setPlot(event.target.value); setSelected(null); }} /></label>
-        <label>{t("البلك", "Block")} <input className="w-24 rounded border px-2" value={block} onChange={(event) => { setBlock(event.target.value); setSelected(null); }} /></label>
+        <label>{t("البلوك", "Block")} <input className="w-24 rounded border px-2" value={block} onChange={(event) => { setBlock(event.target.value); setSelected(null); }} /></label>
         <button type="button" onClick={() => setZoom(Math.min(zoom * 1.5, 30))}>{t("تكبير", "Zoom in")}</button>
         <button type="button" onClick={() => setZoom(Math.max(zoom / 1.5, 1))}>{t("تصغير", "Zoom out")}</button>
         <button type="button" onClick={() => { setZoom(1); setOffset({ x: 0, y: 0 }); }}>{t("إعادة ضبط", "Reset view")}</button>
@@ -105,7 +105,7 @@ export function CadReview({ locale = "ar", datasets, listings = [] }: { locale?:
         </g>)}
       </svg>
       {selected && <aside className="mt-4 rounded-xl border border-[#DCE4E9] bg-white p-4 shadow-lg" aria-live="polite">
-        <p className="font-bold">{t("القطعة", "Plot")} {selected.plot} · {t("البلك", "Block")} {selected.block}{selected.area && " · " + t("المساحة المدونة", "Area as recorded") + " " + selected.area}</p>
+        <p className="font-bold">{t("القطعة", "Plot")} {selected.plot} · {t("البلوك", "Block")} {selected.block}{selected.area && " · " + t("المساحة المدونة", "Area as recorded") + " " + selected.area}</p>
         {listing ? <div className="mt-4 space-y-3">
           {listing.cover_image_url && <img className="max-h-64 rounded-lg object-contain" src={listing.cover_image_url} alt={listing.title ?? listing.plot_number} loading="lazy" />}
           <ParcelFacts parcel={listing} locale={locale} />
