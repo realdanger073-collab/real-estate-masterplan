@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 const candidates = "h1, h2, h3, h4, p, figure, picture, img, article, dl > div, .awaed-photo-story, .awaed-quick-link, .awaed-gallery-thumb, [data-scroll-reveal]";
-const protectedContent = "nav, form, dialog, [role='dialog'], .fixed, .sticky, #project-plan, .awaed-map-workspace, .awaed-photo-hero, .property-sheet";
+const protectedContent = "header, nav, form, dialog, [role='dialog'], .fixed, .sticky, #project-plan, .awaed-map-workspace, .awaed-photo-hero, .property-sheet";
 const excluded = `${protectedContent}, [aria-hidden='true'], [hidden], .sr-only`;
 
 function canReveal(element: HTMLElement) {

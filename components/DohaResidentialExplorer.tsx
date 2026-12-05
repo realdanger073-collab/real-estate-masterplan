@@ -14,6 +14,7 @@ import PropertyFavorite from "./PropertyFavorite";
 import PropertyCostCalculator from "./PropertyCostCalculator";
 import dynamic from "next/dynamic";
 import { usePlanViewport } from "./usePlanViewport";
+import { usePlanFullscreen } from "./usePlanFullscreen";
 import { DohaRoadLayout, DohaFacilityLayout } from "./DohaRoadLayout";
 import { gisPlots, toPlanPixel } from "@/lib/doha-gis";
 import { CustomerRequestForm } from "./CustomerRequestForm";
@@ -40,6 +41,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const { zoom, adjustZoom, reset, svgProps, ignoreClick } = usePlanViewport(1600, 1558);
   const [mode, setMode] = useState<"tier" | "sale" | "engineering" | "facilities">("sale");
   const container = useRef<HTMLElement>(null);
+  const { fullscreen, toggleFullscreen, fullscreenClass } = usePlanFullscreen(container);
   const query = parseDohaSearch(search);
   const published = new Map(inventory.map((row) => [row.block_number + ":" + row.plot_number, row]));
   const [demo,setDemo]=useState(false); useEffect(()=>{setDemo(window.location.hostname==="awaed-real-estate-preview.realdanger073.workers.dev"&&new URLSearchParams(window.location.search).get("demo")==="1");},[]);
@@ -88,21 +90,20 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
     setStatusFilter("all");
   }
 
-  return <section aria-label={t("المخطط السكني", "Residential plan")} ref={container} className={geo?"relative space-y-2 bg-white":"space-y-4 rounded-2xl border border-stone bg-white p-4"}>
+  return <section aria-label={t("المخطط السكني", "Residential plan")} ref={container} className={`awaed-map-workspace ${geo ? "space-y-2 bg-white" : "space-y-4 rounded-2xl border border-stone bg-white p-4"} ${fullscreenClass}`}>
     <p className={`${geo?"hidden":""} rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950`}>{t("حدود GIS مسقطة على المخطط المرسوم. بانتظار الاعتماد المساحي. الألوان للفئات السعرية الأولية. الشوارع باقية على الرسم السابق.", "GIS plot boundaries projected into the schematic frame. This preview is not a survey. Pending survey approval. Colors indicate preliminary pricing tiers. Roads retain their previous schematic alignment.")}</p>
-    {!geo && mode === "sale" && <div className="flex flex-wrap gap-3 text-sm">{Object.entries(parcelStatuses).map(([key,value])=><span key={key} className="flex items-center gap-1"><i className="size-3 rounded" style={{ backgroundColor:key==="reserved"?"#C45C17":value.color }} />{key==="not_offered" ? t("غير مطروحة أو غير معتمدة", "Not offered or unverified") : value[locale]}</span>)}</div>}
+    {!geo && mode === "sale" && <div className="flex flex-wrap gap-3 text-sm">{Object.entries(parcelStatuses).map(([key,value])=><span key={key} className="flex items-center gap-1"><i className="size-3 rounded" style={{ backgroundColor:value.color }} />{key==="not_offered" ? t("غير مطروحة أو غير معتمدة", "Not offered or unverified") : value[locale]}</span>)}</div>}
     {mode === "facilities" && <p className="text-sm">{t("حدود المرافق واستخداماتها من ملفات GIS المرسلة. عروض الطرق والاعتماد المساحي لم يُتحقق منهما.", "Facility boundaries and uses follow the supplied GIS files. Road widths and survey approval remain unverified.")}</p>}
     {mode === "tier" && <div className="flex flex-wrap gap-3 text-sm">{tierColors.map((color, i) => <div className="flex items-center gap-1" key={color}><span className="size-4 rounded border border-slate-600" style={{ background: color }} />{t("الفئة", "Tier")} {i+1}</div>)}</div>}
     <div className={`${geo?"hidden":"flex"} flex-wrap items-center gap-2 [&_button]:rounded-lg [&_button]:bg-[#042A46] [&_button]:px-3 [&_button]:py-2 [&_button]:text-white [&_button:disabled]:opacity-50`}>
       <button type="button" disabled={zoom >= 8} onClick={() => adjustZoom(1.5)}>{t("تكبير", "Zoom in")}</button>
       <button type="button" disabled={zoom <= 1} onClick={() => adjustZoom(1 / 1.5)}>{t("تصغير", "Zoom out")}</button>
       <button type="button" onClick={reset}>{t("إعادة ضبط", "Reset view")}</button>
-      <button type="button" onClick={() => { if(document.fullscreenElement) void document.exitFullscreen(); else void container.current?.requestFullscreen?.().catch(() => {}); }}>{t("ملء الشاشة", "Full screen")}</button>
       <a href="/doha-residential-reference.webp" className="px-2 underline" target="_blank" rel="noreferrer">{t("الصورة المرجعية", "Reference image")}</a>
       
     </div>
     <div>
-    <div className="flex gap-2 bg-white/95 rounded-lg shadow"><button type="button" aria-pressed={geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(true)}>{t("الخريطة الجغرافية","Geographic map")}</button><button type="button" aria-pressed={!geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(false)}>{t("المخطط المرسوم","Schematic plan")}</button></div>
+    <div className="flex gap-2 bg-white/95 rounded-lg shadow"><button type="button" aria-pressed={geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(true)}>{t("الخريطة الجغرافية","Geographic map")}</button><button type="button" aria-pressed={!geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(false)}>{t("المخطط المرسوم","Schematic plan")}</button><button type="button" aria-pressed={fullscreen} className="rounded-lg border px-3 py-2" onClick={() => void toggleFullscreen()}>{fullscreen ? t("إنهاء ملء الشاشة", "Exit full screen") : t("ملء الشاشة", "Full screen")}</button></div>
     {demo&&<p className="bg-amber-100 px-3 py-2 text-sm font-bold text-amber-950">{t("معاينة تجريبية — حالات البيع افتراضية وغير حقيقية","Demo preview — simulated sale statuses")}</p>}<p role="status" className="px-2 text-xs text-slate-700">{shown.length} {t("قطعة مطابقة", "matching plots")}</p>{geo ? <div className="relative"><DohaGeoPlan key={mapReset} ar={ar} onSelect={select} items={plots.map(plot=>({plot,enabled:visible.has(plot.number),picked:selected.includes(plot.number),color:mode!=="tier"?parcelStatuses[statusFor(plot)].color:tierColors[plot.tier-1]}))}/><div className="flex flex-wrap justify-center gap-2 px-2 py-2"><a href="/doha-hills/concept-overview.webp" target="_blank" rel="noreferrer" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow">{t("الصور","Images")}</a><button type="button" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow" onClick={()=>{setMode("facilities");setStatusFilter("all")}}>{t("المرافق","Facilities")}</button><button type="button" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow" onClick={()=>{setMode("sale");clearFilters();setMapReset(n=>n+1)}}>{t("المخطط","Plan")}</button></div><div className="flex flex-wrap justify-center gap-2 px-2 pb-2">{["all","available","reserved","sold","not_offered"].map((key)=><button key={key} type="button" aria-pressed={statusFilter===key} className={`rounded-xl px-3 py-3 text-xs font-bold shadow ${statusFilter===key?"ring-2 ring-[#042A46] ring-offset-2":""}`} style={{backgroundColor:({all:"#042A46",available:parcelStatuses.available.color,reserved:parcelStatuses.reserved.color,sold:parcelStatuses.sold.color,not_offered:parcelStatuses.not_offered.color} as Record<string,string>)[key],color:key==="reserved"?"#042A46":"#FFFFFF"}} onClick={()=>{setMode("sale");setStatusFilter(key)}}>{key==="all"?t("الكل","All"):parcelStatuses[key as keyof typeof parcelStatuses][locale]}</button>)}</div></div> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-none"}`}
       {...svgProps}>
       {referenceMode ? <><image href="/doha-residential-reference.webp" width="1600" height="1558" /><DohaFacilityLayout ar={ar} /></> : <DohaRoadLayout ar={ar} />}

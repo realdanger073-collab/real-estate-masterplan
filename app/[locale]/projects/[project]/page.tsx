@@ -16,6 +16,7 @@ import { DOHA_PROJECT } from "@/lib/parcel-plan";
 import { isAwaedPreview } from "@/lib/preview-site";
 import { PublicPlan } from "@/components/PublicPlan";
 import { isLocale } from "@/lib/i18n";
+import { isStationProject, stationProjects } from "@/lib/station-projects";
 
 const projectsForRequest = cache(getPublishedProjects);
 
@@ -42,6 +43,10 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const ar = locale === "ar";
   const name = project?.[`name_${locale}`] ?? (ar ? "الدوحة هيلز" : "Doha Hills");
   const image = getFutureProjectImage(key);
+  const station = isStationProject(key) ? stationProjects[key][locale] : undefined;
+  const contactLabel = key === "al-bashayer" ? (ar ? "استفسر عن التأجير" : "Enquire about leasing")
+    : key === "dhahban" ? (ar ? "استفسر عن شراء المشروع" : "Enquire about buying the project")
+    : (ar ? "رغبة الشراء" : "Purchase interest");
   const preview = key === DOHA_PROJECT && isAwaedPreview();
   const { plot } = await searchParams;
   const initialPlot = typeof plot === "string" && /^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? plot : undefined;
@@ -51,7 +56,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
     <>
       <PublicHero images={getProjectHeroImages(key)} title={name} lead={project?.[`location_${locale}`]}>
         <a href="#project-plan" className="awaed-button awaed-button-gold">{ar ? "استكشف المخطط" : "Explore the plan"}</a>
-        <a href="#contact" className="awaed-button awaed-button-glass">{ar ? "رغبة الشراء" : "Purchase interest"}</a>
+        <a href="#contact" className="awaed-button awaed-button-glass">{contactLabel}</a>
       </PublicHero>
       <div className="awaed-shell awaed-section">
         {!image && project?.image_url && <figure className="mb-6 max-w-3xl"><img src={project.image_url} alt={name} loading="lazy" className="aspect-video w-full rounded-xl object-cover" /><figcaption className="mt-2 text-sm text-ink-soft">{ar ? "صورة تعريفية للمشروع" : "Project reference image"}</figcaption></figure>}
@@ -67,8 +72,8 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
     </section>
     {key === DOHA_PROJECT && <ProjectGallery locale={locale} project="doha" projectName={name} />}
       <section id="contact" className="mx-auto max-w-5xl scroll-mt-24 px-5 py-12">
-        <h2 className="text-3xl font-bold">{ar ? "تسجيل رغبة شراء في "+name : "Register purchase interest in "+name}</h2>
-        {Object.hasOwn(demandProjects,key) ? <CustomerRequestForm locale={locale} project={key as DemandProject} /> : <InquiryForm labels={getDictionary(locale).home.inquiryForm} locale={locale} initialMessage={(ar ? "أرغب في الاستفسار عن مشروع " : "I would like to enquire about ")+name} />}
+        <h2 className="text-3xl font-bold">{station ? contactLabel : (ar ? "تسجيل رغبة شراء في "+name : "Register purchase interest in "+name)}</h2>
+        {Object.hasOwn(demandProjects,key) ? <CustomerRequestForm locale={locale} project={key as DemandProject} /> : <InquiryForm labels={getDictionary(locale).home.inquiryForm} locale={locale} initialMessage={station?.inquiry ?? ((ar ? "أرغب في الاستفسار عن مشروع " : "I would like to enquire about ")+name)} />}
       </section>
   </main>;
 }
