@@ -73,12 +73,15 @@ export function CustomerRequestForm({ locale, project, plotId, plotNumber }: { l
       </>}
       <label className="sm:col-span-2">{ar ? "رسالة الطلب (يمكنك تعديلها)" : "Request message (editable)"}<textarea name="notes" value={lead.draft} readOnly={!lead.ready} onChange={event => lead.setDraft(event.target.value)} maxLength={1000} rows={6} className={input} disabled={pending || saved} /></label>
       <p className="text-sm sm:col-span-2">{ar ? "نستخدم بياناتك للتواصل بخصوص هذا الطلب." : "We use your details to follow up on this request."}</p>
-      <button disabled={pending || !lead.ready || !submissionId || saved} className="rounded bg-brass px-5 py-2 font-semibold text-ink disabled:opacity-50">
-        {pending ? (ar ? "جارٍ الإرسال…" : "Sending…") : project ? (ar ? "تسجيل رغبة الشراء" : "Register purchase interest") : (ar ? "إرسال طلب الشراكة" : "Submit partnership request")}
+      <button type="submit" aria-live="polite" aria-busy={pending} disabled={pending || !lead.ready || !submissionId || saved} className={`flex min-h-14 items-center justify-center gap-2 rounded-lg px-5 py-3 font-bold transition-colors ${saved ? "bg-[#16734A] text-white" : result === "error" && !pending ? "bg-red-700 text-white" : "bg-[#F7CE1C] text-[#042A46] hover:bg-[#E6BE16]"} disabled:cursor-default`}>
+        {pending ? <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-current border-e-transparent motion-reduce:animate-none" /> : saved ? <span aria-hidden="true">✓</span> : null}
+        {pending ? (ar ? "جارٍ التسجيل…" : "Submitting…") : saved ? (ar ? "تم تسجيل طلبك بنجاح" : "Request registered successfully") : result === "error" ? (ar ? "تعذر التسجيل — أعد المحاولة" : "Registration failed — retry") : project ? (ar ? "تسجيل رغبة الشراء" : "Register purchase interest") : (ar ? "إرسال طلب الشراكة" : "Submit partnership request")}
       </button>
-      <button type="submit" name="channel" value="whatsapp" disabled={pending || !lead.ready || !submissionId || saved} className="rounded bg-[#16734A] px-5 py-2 font-semibold text-white disabled:opacity-50">{ar ? "واتساب — تواصل مع المبيعات" : "WhatsApp — contact sales"}</button>
-      {result !== "idle" && <p role={saved ? "status" : "alert"} className="sm:col-span-2">{saved ? (ar ? "تم تسجيل طلبك." : "Your request was received.") : (ar ? "تعذر تسجيل الطلب. تحقق من الحقول وحاول مجددًا." : "We could not submit your request. Check the fields and try again.")}</p>}
-      {saved && savedMessage && <a href={whatsappUrl} className="sm:col-span-2 font-semibold underline">{ar ? "متابعة إلى واتساب" : "Continue to WhatsApp"}</a>}
+      {saved && savedMessage ? <a href={whatsappUrl} className="flex min-h-14 items-center justify-center gap-2 rounded-lg bg-[#16734A] px-5 py-3 font-bold text-white hover:bg-[#125B3B]"><WhatsAppMark />{ar ? "متابعة إلى واتساب" : "Continue to WhatsApp"}</a> :
+      <button type="submit" name="channel" value="whatsapp" disabled={pending || !lead.ready || !submissionId || saved} className="flex min-h-14 items-center justify-center gap-2 rounded-lg bg-[#16734A] px-5 py-3 font-bold text-white hover:bg-[#125B3B] disabled:opacity-60"><WhatsAppMark />{ar ? "واتساب — تواصل مع المبيعات" : "WhatsApp — contact sales"}</button>}
+      <span role={result === "error" ? "alert" : "status"} className="sr-only">{saved ? (ar ? "تم تسجيل طلبك." : "Your request was received.") : result === "error" ? (ar ? "تعذر تسجيل الطلب. تحقق من الحقول وحاول مجددًا." : "We could not submit your request. Check the fields and try again.") : ""}</span>
     </form>
   );
 }
+
+function WhatsAppMark(){return <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.5-4.7A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.2 7.6c-.5.3-.9 1.1-.7 2.1.6 2.9 3.6 5.7 6.3 6.2.9.1 1.8-.3 2.2-.9l.2-1.2-2.6-1.3-1 1.1c-1.7-.7-2.8-1.8-3.5-3.5l1-1-1.1-2.5Z"/></svg>}
