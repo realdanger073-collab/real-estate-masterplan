@@ -29,7 +29,13 @@ export const projectImages = {
   },
 } satisfies Record<string, HeroImage>;
 
+// Only curated architectural concepts belong in public project covers.
+export function getFutureProjectImage(key: string): HeroImage | undefined {
+  const normalized = key === "albashayer" ? "al-bashayer" : key;
+  return Object.hasOwn(projectImages, normalized) ? projectImages[normalized as keyof typeof projectImages] : undefined;
+}
+
 export const futureConcept = {
-  ar: "تصوّر معماري توضيحي",
-  en: "Illustrative architectural concept",
+  ar: "تصوّر مستقبلي توضيحي",
+  en: "Illustrative future concept",
 };
