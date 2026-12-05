@@ -1,0 +1,101 @@
+import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+
+const local = "http://127.0.0.1:13200";
+const fakeOfficial = "https://awaedreal.sa";
+const fakePreview = "https://preview.example.test";
+
+// Every browser request is intercepted. Official-domain URLs only resolve
+// through the local fixture, and GTM is a stub, never the real container.
+async function isolated(context: BrowserContext) {
+  let gtm = 0;
+  await context.route("**/*", async route => {
+    const url = new URL(route.request().url());
+    if (url.origin === "https://www.googletagmanager.com" && url.pathname === "/gtm.js") {
+      gtm++;
+      return route.fulfill({ status: 200, contentType: "application/javascript", body: "/* synthetic GTM stub */" });
+    }
+    if ([fakeOfficial, fakePreview].includes(url.origin)) {
+      const headers = {...route.request().headers()};
+      delete headers.host;
+      const response = await route.fetch({url:local+url.pathname+url.search,headers,maxRedirects:0,timeout:30000});
+      return route.fulfill({response});
+    }
+    return route.abort();
+  });
+  return () => gtm;
+}
+async function events(page:Page, name:string) {
+  return page.evaluate((name) => {
+    const layer=(window as Window & {dataLayer?:unknown[]}).dataLayer??[];
+    return layer.filter((entry):entry is Record<string,unknown>=>!!entry&&typeof entry==="object"&&"event" in entry&&(entry as Record<string,unknown>).event===name);
+  },name);
+}
+
+test("consent, sanitized UTM, duplicate prevention and contact events",async({context,page})=>{
+  const count=await isolated(context);
+  await page.goto(fakeOfficial+"/en/about?utm_source=tiktok&utm_medium=paid_social&utm_campaign=awaed_marketing&ref=Ab12Cd34Ef56Gh78&email=synthetic%40example.test#contact");
+  await expect(page.getByRole("button",{name:"Accept",exact:true})).toBeVisible();
+  expect(count()).toBe(0);
+  await page.getByRole("button",{name:"Accept",exact:true}).click();
+  await expect.poll(count).toBe(1);
+  await expect.poll(()=>events(page,"awaed_page_view")).toHaveLength(1);
+  const [view]=await events(page,"awaed_page_view");
+  expect(view.awaed_page_location).toBe(fakeOfficial+"/en/about?utm_source=tiktok&utm_medium=paid_social&utm_campaign=awaed_marketing");
+  expect(JSON.stringify(view)).not.toContain("synthetic");
+  expect(JSON.stringify(view)).not.toContain("Ab12Cd34Ef56Gh78");
+
+  await page.evaluate(()=>{
+    const url=new URL(location.href);
+    url.searchParams.delete("ref");
+    history.replaceState(history.state,"",url.pathname+url.search+url.hash);
+    for (const [href,id] of [["tel:0500000000","test-phone"],["https://wa.me/966500000000?text=synthetic","test-whatsapp"]]) {
+      const a=document.createElement("a");a.href=href;a.id=id;
+      a.addEventListener("click",e=>e.preventDefault());document.body.appendChild(a);a.click();
+    }
+  });
+  await expect.poll(()=>events(page,"awaed_phone_click")).toHaveLength(1);
+  await expect.poll(()=>events(page,"awaed_whatsapp_click")).toHaveLength(1);
+  expect(await events(page,"awaed_page_view")).toHaveLength(1);
+  const contacts=[...await events(page,"awaed_phone_click"),...await events(page,"awaed_whatsapp_click")];
+  expect(JSON.stringify(contacts)).not.toContain("0500000000");
+  expect(JSON.stringify(contacts)).not.toContain("966500000000");
+  await page.getByRole("button",{name:"Analytics preferences",exact:true}).click();
+  await expect.poll(()=>page.evaluate(()=>localStorage.getItem("awaed-analytics-consent"))).toBe("no");
+  await expect(page.locator("#awaed-gtm")).toHaveCount(0);
+  expect(count()).toBe(1);
+});
+
+test("decline and nonofficial or private paths never initialize GTM",async({context,page})=>{
+  const count=await isolated(context);
+  await page.goto(fakeOfficial+"/en/about");
+  await page.getByRole("button",{name:"Decline",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Analytics preferences",exact:true})).toBeVisible();
+  expect(count()).toBe(0);
+  await page.evaluate(()=>localStorage.setItem("awaed-analytics-consent","yes"));
+  await page.goto(fakeOfficial+"/admin/login");
+  await expect(page.locator("#awaed-gtm")).toHaveCount(0);
+  await page.goto(fakePreview+"/en/about");
+  await expect(page.locator("#awaed-gtm")).toHaveCount(0);
+  expect(count()).toBe(0);
+});
+
+test("non-indexable local build and sitemap exclude private URLs",async({request})=>{
+  for(const path of ["/ar","/en/about","/en/projects","/admin/login"]){
+    const response=await request.get(local+path);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["x-robots-tag"]).toContain("noindex");
+  }
+  const robots=await request.get(local+"/robots.txt");
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toMatch(/^disallow:\s*\/\s*$/im);
+  expect(await robots.text()).not.toMatch(/^sitemap:/im);
+  const sitemap=await request.get(local+"/sitemap.xml");
+  expect(sitemap.status()).toBe(200);
+  const xml=await sitemap.text();
+  expect(xml).toContain(local+"/ar");
+  expect(xml).toContain(local+"/en");
+  expect(xml).not.toMatch(/<loc>[^<]*\/(?:admin|api|invite|r\/)/i);
+  const locs=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  expect(locs.length).toBeGreaterThan(10);
+  expect(new Set(locs).size).toBe(locs.length);
+});
