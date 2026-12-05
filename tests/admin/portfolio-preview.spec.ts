@@ -10,7 +10,7 @@ for (const locale of ["ar", "en"] as const) {
     const projects = page.getByRole("complementary", { name: ar ? "المشاريع" : "Projects", exact: true });
     await expect(projects.getByRole("link")).toHaveCount(1);
     await projects.getByRole("link").click();
-    const shop = ar ? "محل 1" : "Shop 1";
+    const shop = ar ? "مغسلة سيارات" : "Car wash";
     await page.getByRole("button", { name: shop, exact: true }).last().click();
     await expect(page.getByRole("dialog").getByRole("heading", { name: shop })).toBeVisible();
     await page.keyboard.press("Escape");
@@ -20,8 +20,8 @@ for (const locale of ["ar", "en"] as const) {
 
     for (const number of [1, 2]) {
       await page.goto(`/${locale}/riwa${number}`);
-      const outline = ar ? `حدود رِواء ${number}` : `Riwa ${number} outline`;
-      const other = ar ? `حدود رِواء ${3 - number}` : `Riwa ${3 - number} outline`;
+      const outline = ar ? `نطاق رِواء ${number}` : `Riwa ${number} outline`;
+      const other = ar ? `نطاق رِواء ${3 - number}` : `Riwa ${3 - number} outline`;
       await expect(page.getByRole("button", { name: outline, exact: true }).last()).toBeVisible();
       await expect(page.getByRole("button", { name: other, exact: true })).toHaveCount(0);
     }

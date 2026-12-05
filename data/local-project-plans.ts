@@ -82,7 +82,7 @@ export const localProjectPlans: Record<string, LocalPlan> = {
       { points: "322,333 353,330 363,353 345,371 324,370", label: ["مسجد الممر الأوسط", "Central corridor mosque"], anchor: [342,350], kind: "facility", symbol: "mosque" },
       { points: "449,465 471,462 477,493 453,503", label: ["مسجد جنوبي", "South mosque"], anchor: [462,481], kind: "facility", symbol: "mosque" },
       { points: "432,151 474,154 480,182 432,178", label: ["المدرسة الشمالية", "North school"], anchor: [453,169], kind: "facility", symbol: "school" },
-      { points: "383,449 431,435 430,470 417,507 378,523", label: ["المدرسة الجنوبية", "South school"], anchor: [401,478], kind: "facility", symbol: "school" },
+      { points: "383,449 431,435 430,470 417,507 378,523", label: ["المدرسة الجنوبية", "South school"], anchor: [395,478], kind: "facility", symbol: "school" },
     ],
   },
   "al-bashayer": {
@@ -132,7 +132,7 @@ export const localProjectPlans: Record<string, LocalPlan> = {
     ],
     regions: [
       { points: "313,64 802,337 750,417 692,504 602,519 468,537 322,531 222,502 162,459 128,415 112,364 110,315 189,207",
-        label: ["نطاق محطة ذهبان", "Dhahban Station outline"], anchor: [410,415], kind: "boundary", areaM2: 20420.14,
+        label: ["نطاق محطة ذهبان", "Dhahban Station outline"], anchor: [242,438], kind: "boundary", areaM2: 20420.14,
         source: ["القرار المساحي المرفق بعرض محطة ذهبان", "Survey record included in the Dhahban presentation"],
         description: ["مرجع موقع عام لمشروع يُباع بالكامل.", "Site reference for the sale of the entire project."] },
       { points: "331,217 421,261 392,329 362,381 329,400 252,353 249,325 277,271 310,225", label: ["مظلة الوقود", "Fuel canopy"], anchor: [334,309], kind: "component" },
