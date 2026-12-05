@@ -24,6 +24,16 @@ async function isolated(context: BrowserContext) {
   });
   return () => gtm;
 }
+// Wait for the actual reload rather than observing the old document's state.
+// All requests stay intercepted, including requests made while the page unloads.
+async function clickAndWaitForReload(page:Page, name:string) {
+  await Promise.all([
+    page.waitForEvent("framenavigated",{predicate:frame=>frame===page.mainFrame()}),
+    page.getByRole("button",{name,exact:true}).click(),
+  ]);
+  await page.waitForLoadState("load");
+  await page.waitForLoadState("networkidle");
+}
 async function events(page:Page, name:string) {
   return page.evaluate((name) => {
     const layer=(window as Window & {dataLayer?:unknown[]}).dataLayer??[];
@@ -59,7 +69,7 @@ test("consent, sanitized UTM, duplicate prevention and contact events",async({co
   const contacts=[...await events(page,"awaed_phone_click"),...await events(page,"awaed_whatsapp_click")];
   expect(JSON.stringify(contacts)).not.toContain("0500000000");
   expect(JSON.stringify(contacts)).not.toContain("966500000000");
-  await page.getByRole("button",{name:"Analytics preferences",exact:true}).click();
+  await clickAndWaitForReload(page,"Analytics preferences");
   await expect.poll(()=>page.evaluate(()=>localStorage.getItem("awaed-analytics-consent"))).toBe("no");
   await expect(page.locator("#awaed-gtm")).toHaveCount(0);
   expect(count()).toBe(1);
@@ -68,13 +78,13 @@ test("consent, sanitized UTM, duplicate prevention and contact events",async({co
 test("decline and nonofficial or private paths never initialize GTM",async({context,page})=>{
   const count=await isolated(context);
   await page.goto(fakeOfficial+"/en/about");
-  await page.getByRole("button",{name:"Decline",exact:true}).click();
+  await clickAndWaitForReload(page,"Decline");
   await expect(page.getByRole("button",{name:"Analytics preferences",exact:true})).toBeVisible();
   expect(count()).toBe(0);
   await page.evaluate(()=>localStorage.setItem("awaed-analytics-consent","yes"));
-  await page.goto(fakeOfficial+"/admin/login");
+  await page.goto(fakeOfficial+"/admin/login",{waitUntil:"networkidle"});
   await expect(page.locator("#awaed-gtm")).toHaveCount(0);
-  await page.goto(fakePreview+"/en/about");
+  await page.goto(fakePreview+"/en/about",{waitUntil:"networkidle"});
   await expect(page.locator("#awaed-gtm")).toHaveCount(0);
   expect(count()).toBe(0);
 });
