@@ -11,14 +11,15 @@ test("purchase and partnership requests stay private and retain project context"
   await request.post(fixture + "/__fixture/fail?table=customer_requests");
   try {
     await submitInterest.click();
-    await expect(page.locator("#interest form").getByRole("alert")).toContainText("تعذر تسجيل الطلب");
+    await expect(page.locator("#interest form").getByRole("button",{name:"تعذر التسجيل — أعد المحاولة"})).toBeVisible();
   } finally {
     await request.post(fixture + "/__fixture/fail");
   }
   await page.getByLabel("اسم العميل").fill("عميل الاختبار");
   await page.getByLabel("رقم الجوال").fill("0500000000");
-  await submitInterest.click();
-  await expect(page.getByText("تم تسجيل طلبك.")).toBeVisible();
+  await page.locator("#interest form").getByRole("button",{name:"تعذر التسجيل — أعد المحاولة"}).click();
+  await expect(page.locator("#interest form").getByRole("button",{name:"تم تسجيل طلبك بنجاح"})).toBeDisabled();
+  await expect(page.locator("#interest form").getByRole("link",{name:"متابعة إلى واتساب"})).toBeVisible();
 
   await page.goto("/ar#partnerships");
   const partnership = page.locator("#partnerships");
@@ -27,7 +28,7 @@ test("purchase and partnership requests stay private and retain project context"
   await partnership.getByLabel("موقع الأرض").fill("موقع تجريبي");
   await partnership.getByLabel("مساحة الأرض").fill("5500");
   await partnership.getByRole("button", { name: "إرسال طلب الشراكة" }).click();
-  await expect(partnership.getByText("تم تسجيل طلبك.")).toBeVisible();
+  await expect(partnership.getByRole("button",{name:"تم تسجيل طلبك بنجاح"})).toBeDisabled();
   expect((await request.get(fixture + "/rest/v1/customer_requests")).status()).toBe(403);
 
   await page.goto("/admin/purchase-interest");
