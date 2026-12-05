@@ -41,12 +41,16 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
         <a href="#project-plan" className="awaed-button awaed-button-gold">استكشف المخطط</a>
         <a href="#contact" className="awaed-button awaed-button-glass">سجّل اهتمامك</a>
       </PublicHero>
-      <ProjectNavigation locale="ar" sections={[{ id: "project-plan", label: "المخطط التفاعلي" }, { id: "contact", label: "رغبة الشراء والتواصل" }]} />
+      <ProjectNavigation locale="ar" showProjects={false} sections={[{ id: "contact", label: "رغبة الشراء والتواصل" }]} />
       <section className="awaed-shell awaed-section grid gap-8 sm:grid-cols-2">
         <div><h2 className="text-3xl font-bold">عوايد العقارية</h2><p className="mt-4 leading-8">شركة تعمل في الاستثمار والتطوير العقاري.</p></div>
         <div><h2 className="text-3xl font-bold">عن الدوحة هيلز</h2><p className="mt-4 whitespace-pre-line leading-8">{project?.description_ar || dictionary.home.overviewText}</p></div>
       </section>
       <DohaMediaGallery locale="ar" />
+      <section id="project-plan" className="mx-auto max-w-[1920px] space-y-5 px-4 py-10 sm:px-6">
+        <h2 className="text-3xl font-bold">المخطط التفاعلي</h2>
+        {isAwaedPreview() ? <DohaPreviewPlan locale="ar" initialPlot={initialPlot} /> : <PublicPlan locale="ar" project={DOHA_PROJECT} />}
+      </section>
       <ProjectGallery locale="ar" project="doha" />
       <section className="mx-auto max-w-[1600px] px-6 py-10">
         <h2 className="text-3xl font-bold">مرافق تظهر في المخطط</h2>
@@ -74,15 +78,12 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
             </div>
             <div className="relative mx-auto max-w-3xl overflow-hidden rounded-xl border border-[#d7b66d]/60 shadow-2xl">
               <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt="تصور مستقبلي للدوحة هيلز" width={1200} height={675} unoptimized className="h-auto w-full" /></picture>
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071c32] to-transparent px-4 pb-4 pt-12 text-center"><p className="text-xl font-bold sm:text-3xl">الدوحة هيلز</p><p className="text-xs text-[#e6c77e]">تصور مستقبلي للمشروع</p></div>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071c32] to-transparent px-4 pb-4 pt-12 text-center"><p className="text-xl font-bold sm:text-3xl">الدوحة هيلز</p></div>
             </div>
-            <p className="mt-5 text-center text-xs text-white/70">عرض توضيحي للمعالم المحيطة، وليس خريطة جغرافية بمقياس رسم.</p>
+            <p className="mt-5 text-center text-xs text-white/70">المسافات تقريبية.</p>
           </div>
         </div>
-      </section>
-      <section id="project-plan" className="mx-auto max-w-[1920px] space-y-5 px-4 py-10 sm:px-6">
-        <h2 className="text-3xl font-bold">المخطط التفاعلي</h2>
-        {isAwaedPreview() ? <DohaPreviewPlan locale="ar" initialPlot={initialPlot} /> : <PublicPlan locale="ar" project={DOHA_PROJECT} />}
+        <p className="mt-3 text-xs text-ink-soft">التصوّر المعماري للمشروع توضيحي.</p>
       </section>
       <section id="contact" className="bg-ink px-6 py-12 text-white">
         <div className="mx-auto max-w-2xl">
