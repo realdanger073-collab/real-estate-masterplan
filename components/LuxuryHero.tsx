@@ -1,7 +1,7 @@
 "use client";
 
 import { PublicHero } from "./PublicHero";
-import { dohaImage } from "@/lib/project-imagery";
+import { dohaImage, futureConcept } from "@/lib/project-imagery";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -55,9 +55,9 @@ export default function LuxuryHero({ locale, primary, secondary }: { locale: Loc
       <PublicHero image={dohaImage(slide.image)} priority={index === 0}
         title={ar ? "عوايد العقارية" : "Awaed Real Estate"}
         lead={ar ? "الاستثمار والتطوير العقاري" : "Real estate investment and development"}
+        caption={futureConcept[locale]}
         controls={<>
         <div className="awaed-hero-story" aria-live={playing ? "off" : "polite"}>
-          <p className="text-xs font-semibold text-brass">{slide.label}</p>
           <h2 className="mt-1 text-lg font-semibold sm:text-xl">{slide.title}</h2>
           <p className="mt-1 text-sm text-white/85">{slide.detail}</p>
         </div>
