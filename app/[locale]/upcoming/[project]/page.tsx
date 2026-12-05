@@ -6,7 +6,7 @@ import { isLocale } from "@/lib/i18n";
 import { demandProjects } from "@/lib/lead-options";
 import { PublicPlan } from "@/components/PublicPlan";
 import { PublicHero } from "@/components/PublicHero";
-import { futureConcept, projectImages } from "@/lib/project-imagery";
+import { getProjectHeroImages } from "@/lib/project-imagery";
 
 type Props = { params: Promise<{ locale: string; project: string }> };
 
@@ -38,7 +38,7 @@ export default async function RiwaPage({ params }: Props) {
   const name = demandProjects[project][locale];
   return (
     <main id="main-content" tabIndex={-1} className="text-ink">
-      <PublicHero image={projectImages[project]} title={name} caption={futureConcept[locale]}
+      <PublicHero images={getProjectHeroImages(project)} title={name}
         lead={ar ? "تعرّف على المشروع وسجّل رغبتك بالشراء لدى عوايد العقارية." : "Explore the project and register your purchase interest with Awaed Real Estate."}>
         <a href="#interest" className="awaed-button awaed-button-gold">{ar ? "سجّل رغبتك بالشراء" : "Register purchase interest"}</a>
       </PublicHero>
