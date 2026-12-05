@@ -36,7 +36,7 @@ test("Arabic and English project content reveals once while maps and forms stay 
   await heading.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "start" }));
   await expect.poll(async () => (await events(page)).length).toBeGreaterThan(0);
   const revealed = await events(page);
-  expect(revealed.every(event => event.duration === 850 && event.shift === "0 24px")).toBe(true);
+  expect(revealed.every(event => event.duration === 700 && event.shift === "0 24px")).toBe(true);
   await page.locator("#interest").evaluate(el => el.scrollIntoView({ behavior: "instant", block: "start" }));
   await expect(page.locator("#interest input[name=name]")).toBeVisible();
   await expect.poll(async () => (await events(page)).length).toBeGreaterThan(revealed.length);
