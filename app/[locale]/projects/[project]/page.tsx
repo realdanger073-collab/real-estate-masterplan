@@ -28,9 +28,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!project && key !== DOHA_PROJECT) return {};
   const title = project?.[`name_${locale}`] ?? (locale === "ar" ? "الدوحة هيلز" : "Doha Hills");
   const suffix = "/projects/" + key;
-  const path = "/" + locale + suffix;
+  // Keep one canonical destination per language for portfolio aliases.
+  const pair = key === DOHA_PROJECT ? { ar: "/doha", en: "/en/projects/doha-hills" }
+    : key === "riwa-1" || key === "riwa-2" ? { ar: "/riwa"+key.slice(-1), en: "/en/riwa"+key.slice(-1) }
+    : isStationProject(key) ? { ar: "/ar/stations/"+key, en: "/en/stations/"+key }
+    : { ar: "/ar"+suffix, en: "/en"+suffix };
+  const path = pair[locale];
   return { title,
-    alternates: { canonical: path, languages: { ar: "/ar" + suffix, en: "/en" + suffix, "x-default": "/ar" + suffix } },
+    alternates: { canonical: path, languages: { ...pair, "x-default": pair.ar } },
     openGraph: { title, url: path, images: getFutureProjectImage(key) ? [getFutureProjectImage(key)!.src] : [] } };
 }
 
