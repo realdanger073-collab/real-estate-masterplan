@@ -1,6 +1,7 @@
 "use server";
 
 import { checkInquiryRateLimit } from "@/lib/rate-limit";
+import { attributeSavedLead } from "@/lib/marketing-server";
 import { revalidatePath } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/server";
 import { uuidPattern } from "@/lib/customer-records";
@@ -51,6 +52,7 @@ export async function createCustomerRequest(
     }
     const { error } = await salesService().from("customer_requests").insert(row);
     if (error && !(error.code === "23505" && error.message.includes("customer_requests_pkey"))) return "error";
+    if(!error) await attributeSavedLead(category,id,phone,category==="interest" && "project" in row ? row.project : undefined);
     revalidatePath("/admin");
     revalidatePath("/admin/clients");
     revalidatePath(category === "interest" ? "/admin/purchase-interest" : "/admin/partnerships");
