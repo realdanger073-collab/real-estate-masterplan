@@ -1,7 +1,7 @@
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { RiwaProjects } from "@/components/RiwaProjects";
 import { HeroPhoto } from "@/components/PublicHero";
-import { futureConcept, projectImages } from "@/lib/project-imagery";
+import { projectImages } from "@/lib/project-imagery";
 
 import LuxuryHero from "@/components/LuxuryHero";
 import Link from "next/link";
@@ -47,7 +47,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <HeroPhoto image={projectImages["doha-hills"]} />
         <div className="awaed-shell awaed-reveal">
           <div className="awaed-photo-story__copy">
-            <p className="awaed-media-note">{futureConcept[locale]}</p>
             <h2>{ar ? "الدوحة هيلز" : "Doha Hills"}</h2>
             <p>{ar ? "استكشف مخطط الأراضي والمرافق في شمال جدة." : "Explore the land masterplan and planned amenities in North Jeddah."}</p>
             <Link href={ar ? "/doha" : "/en/projects/doha-hills"} className="awaed-button awaed-button-gold mt-5">{t.ctaProject}<span aria-hidden="true">{ar ? "←" : "→"}</span></Link>
@@ -82,7 +81,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="awaed-home-warm border-y border-[#F6F8FA]">
         <div className="awaed-reveal mx-auto grid max-w-[1600px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-20">
           <div><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar ? "عن المخطط" : "ABOUT THE MASTERPLAN"}</p><h2 className="mt-3 text-3xl font-light">{t.overviewTitle}</h2><p className="mt-5 max-w-xl leading-8 text-[#456074]">{t.overviewText}</p><Link href={ar ? "/doha" : "/en/projects/doha-hills"} className="mt-7 inline-flex rounded-none border border-[#174D70]/30 px-6 py-3 text-sm font-bold text-[#174D70] hover:bg-white">{t.ctaProject}</Link></div>
-          <div className="rounded-none bg-white p-7 shadow-sm sm:p-9"><h3 className="text-xl font-bold">{ar ? "بيانات الموقع" : "Site information"}</h3><dl className="mt-5 divide-y divide-[#E8EEF2] border-y border-[#E8EEF2]">{(ar ? [["المدينة","شمال جدة"],["الموقع","شمال مدينة جدة وفق الإعلان المرفق"],["المرافق الظاهرة","مسجد · حضانة · مركز تجاري"],["الاستفسار عن القطع","تواصل مع فريق المبيعات"]] : [["City","North Jeddah"],["Location","North Jeddah, as stated in the supplied flyer"],["Shown amenities","Mosque · Nursery · Commercial center"],["Plot enquiries","Contact the sales team"]]).map(([label,value]) => <div key={label} className="flex items-center justify-between gap-4 py-4 text-sm"><dt className="text-[#456074]">{label}</dt><dd className="text-end font-semibold text-[#174D70]">{value}</dd></div>)}</dl><p className="mt-4 text-xs leading-6 text-[#456074]">{ar ? "الموقع والمرافق وفق الإعلان والمخطط المرفقين. تفاصيل القطع والأسعار والتوفر تُعتمد من فريق المشروع." : "Location and facilities are based on the supplied flyer and plan. Plot details, prices and availability remain subject to project-team confirmation."}</p></div>
+          <div className="rounded-none bg-white p-7 shadow-sm sm:p-9"><h3 className="text-xl font-bold">{ar ? "بيانات الموقع" : "Site information"}</h3><dl className="mt-5 divide-y divide-[#E8EEF2] border-y border-[#E8EEF2]">{(ar ? [["المدينة","شمال جدة"],["الموقع","حي قباء – شمال جدة"],["المرافق الظاهرة","مسجد · حضانة · مركز تجاري"],["الاستفسار عن القطع","تواصل مع فريق المبيعات"]] : [["City","North Jeddah"],["Location","Quba District — North Jeddah"],["Shown amenities","Mosque · Nursery · Commercial center"],["Plot enquiries","Contact the sales team"]]).map(([label,value]) => <div key={label} className="flex items-center justify-between gap-4 py-4 text-sm"><dt className="text-[#456074]">{label}</dt><dd className="text-end font-semibold text-[#174D70]">{value}</dd></div>)}</dl><p className="mt-4 text-xs leading-6 text-[#456074]">{ar ? "الموقع والمرافق وفق الإعلان والمخطط المرفقين. تفاصيل القطع والأسعار والتوفر تُعتمد من فريق المشروع." : "Location and facilities are based on the supplied flyer and plan. Plot details, prices and availability remain subject to project-team confirmation."}</p></div>
         </div>
       </section>
 
