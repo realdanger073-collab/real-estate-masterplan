@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { InstallableSite } from "@/components/InstallableSite";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { getDictionary } from "@/lib/dictionaries";
 import { dirOf, isLocale, locales } from "@/lib/i18n";
 import { getSiteUrl } from "@/lib/site-url";
@@ -66,6 +67,7 @@ export default async function LocaleLayout({
       </a>
       <InstallableSite />
       <Header locale={locale} dict={dict} />
+      <ScrollReveal />
       {children}
       <Footer dict={dict} locale={locale} />
     </div>

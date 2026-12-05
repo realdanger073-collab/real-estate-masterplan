@@ -3,6 +3,7 @@ import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { Footer } from "@/components/Footer";
 import { ProjectNavigation } from "@/components/ProjectNavigation";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
@@ -36,6 +37,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
     <div className="awaed-public" dir="rtl" lang="ar">
       <a href="#main-content" className="sr-only z-50 bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:start-4 focus:top-4">تجاوز إلى المحتوى</a>
       <Header locale="ar" dict={dictionary} />
+      <ScrollReveal />
       <main id="main-content" tabIndex={-1} className="awaed-doha-page bg-white text-ink">
       <PublicHero images={getProjectHeroImages("doha-hills")} title="الدوحة هيلز" lead="استكشف مخطط الأراضي والمرافق في شمال جدة.">
         <a href="#project-plan" className="awaed-button awaed-button-gold">استكشف المخطط</a>
@@ -70,7 +72,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
                 <path d="M25 15 Q25 60 50 100 M75 15 Q75 60 50 100 M25 55 Q25 80 50 100 M75 55 Q75 80 50 100 M25 80 Q40 90 50 100 M25 80 Q35 95 50 100" />
               </svg>
               {[{name:"كورنيش أبحر",minutes:21},{name:"مجمع الملك عبدالله الطبي",minutes:24},{name:"برج جدة",minutes:25},{name:"مطار الملك عبدالعزيز الدولي",minutes:25},{name:"ملعب الإنماء",minutes:10}].map((landmark, index) => (
-                <div key={landmark.name} className="relative z-10 flex flex-col items-center gap-2">
+                <div key={landmark.name} data-scroll-reveal className="relative z-10 flex flex-col items-center gap-2">
                   <div className="relative h-32 w-full overflow-hidden sm:h-40" style={{maskImage:"linear-gradient(black 65%, transparent)"}}>{<Image src={"/doha-hills/landmarks/"+["obhur","hospital","tower","airport","stadium"][index]+".webp"} alt={landmark.name} fill unoptimized className="object-cover" />}</div>
                   <span className="px-1 py-1 text-sm font-semibold leading-6 sm:text-lg">{landmark.name}<span className="block text-[#e6c77e]">{landmark.minutes} دقيقة</span></span>
                 </div>

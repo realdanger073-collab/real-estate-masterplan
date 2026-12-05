@@ -120,22 +120,7 @@ body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
   .awaed-public header nav { overflow-wrap: anywhere; }
 }
 
-/* Content stays visible when scroll-driven animations are unavailable. */
 body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; overflow-y:visible; }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion:no-preference) {
-    .awaed-public .awaed-reveal {
-      animation:awaed-section-arrive linear both;
-      animation-timeline:view();
-      animation-range:entry 0% entry 70%;
-    }
-    .awaed-public .awaed-reveal:focus-within { animation:none; opacity:1; transform:none; }
-  }
-}
-@keyframes awaed-section-arrive {
-  from { opacity:.86; transform:translateY(10px); }
-  to { opacity:1; transform:translateY(0); }
-}
 
 /* Public layout and shared controls */
 .awaed-shell {
