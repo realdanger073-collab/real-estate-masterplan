@@ -39,3 +39,16 @@ export const futureConcept = {
   ar: "تصوّر مستقبلي توضيحي",
   en: "Illustrative future concept",
 };
+
+export function getProjectHeroImages(key: string): HeroImage[] {
+  const first = getFutureProjectImage(key);
+  if (!first) return [];
+  const more: Record<string, string[]> = {
+    "riwa-1": ["/gallery/riwa/002.webp", "/gallery/riwa/072.webp"],
+    "riwa-2": ["/gallery/riwa/004.webp", "/gallery/riwa/068.webp"],
+    "al-bashayer": ["/gallery/videos/albashayer-station.webp"],
+    "dhahban": ["/gallery/dhahban/002.webp", "/gallery/dhahban/003.webp"],
+  };
+  if (key === "doha-hills") return [first, dohaImage("concept-street"), dohaImage("concept-park")];
+  return [first, ...(more[key === "albashayer" ? "al-bashayer" : key] ?? []).map(src => ({src}))];
+}
