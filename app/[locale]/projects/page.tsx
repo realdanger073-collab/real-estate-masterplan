@@ -4,6 +4,7 @@ import { isLocale } from "@/lib/i18n";
 import { getPublishedProjects, type ProjectEntry } from "@/lib/projects";
 import { RiwaProjects } from "@/components/RiwaProjects";
 import { portfolio } from "@/lib/portfolio";
+import { getFutureProjectImage, futureConcept } from "@/lib/project-imagery";
 
 export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -15,10 +16,11 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   const past = other.filter((entry) => entry.stage === "past");
   function card(project: ProjectEntry) {
     const name = (ar ? project.name_ar : project.name_en);
-    const image = project.image_url;
+    const image = getFutureProjectImage(project.key)?.src;
     return <Link key={project.key} href={`/${locale}/projects/${project.key}`} className="group relative isolate flex min-h-52 flex-col justify-end overflow-hidden rounded-xl bg-[#042A46] p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#042A46]">
       {image && <img src={image} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105" />}
       <span className="absolute inset-0 -z-10 bg-gradient-to-t from-[#042A46] via-[#042A46]/70 to-[#042A46]/15" />
+      {image && <span className="mb-2 text-xs">{futureConcept[locale]}</span>}
       <span className="text-xl font-bold">{name}</span>
       {(ar ? project.location_ar : project.location_en) && <span className="mt-2 text-white/85">{(ar ? project.location_ar : project.location_en)}</span>}
       <span className="mt-4 font-semibold text-[#F7CE1C]">{ar ? "استكشف المشروع" : "Explore project"} <span aria-hidden="true">↗</span></span>
