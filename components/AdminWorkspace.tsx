@@ -10,6 +10,7 @@ const icons: Record<AdminSection, string> = {
   interest: "◉",
   purchaseInterest: "◇",
   clients: "◎",
+  marketing: "↗",
   resale: "↻",
   partnerships: "↔",
   openingInvitations: "✦",
@@ -27,6 +28,7 @@ const sectionPaths: Partial<Record<AdminSection, string>> = {
   purchaseInterest: "/admin/purchase-interest",
   partnerships: "/admin/partnerships",
   clients: "/admin/clients",
+  marketing: "/admin/marketing",
   resale: "/admin/resale",
 };
 
