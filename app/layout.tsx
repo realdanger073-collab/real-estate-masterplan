@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
+import { isIndexingEnabled } from "@/lib/website-analytics";
 import { Alexandria } from "next/font/google";
 import "./globals.css";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
@@ -15,7 +17,7 @@ const plex = Alexandria({
 export const metadata: Metadata = {
   title: { default: "عوايد العقارية | Awaed Real Estate", template: "%s | عوايد العقارية" },
   description: "منصة عوايد العقارية",
-  ...(process.env.NEXT_PUBLIC_SITE_URL?.trim() === "https://awaed-real-estate-preview.realdanger073.workers.dev" ? { robots: { index: false, follow: false } } : {}),
+  robots: { index: isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED), follow: isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED) },
   icons: { apple: "/awaed-icon-192.png", icon: { url: "/awaed-logo.webp", type: "image/webp" } },
 };
 
@@ -29,7 +31,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" className={plex.variable}>
-      <body className="min-h-screen antialiased">{children}<WebsiteAnalytics /><CampaignAnalytics enabled={marketingEnabled()} /></body>
+      <body className="min-h-screen antialiased">{children}<Suspense fallback={null}><WebsiteAnalytics enabled={process.env.AWAED_GA4_ENABLED === "1"} /></Suspense><CampaignAnalytics enabled={marketingEnabled()} /></body>
     </html>
   );
 }
