@@ -16,7 +16,8 @@ test("admin can create and unpublish a project without exposing the catalog draf
   await page.getByRole("button", { name: "حفظ المشروع", exact: true }).click();
   await expect(page.getByText("مشروع اختبار معزول · منشور")).toBeVisible();
   await page.goto("/en/projects/fixture-project");
-  await expect(page.getByRole("heading", { name: "Isolated test project" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Isolated test project", exact: true })).toBeVisible();
+  await expect(page.locator("#contact").getByRole("heading", { name: "Register purchase interest in Isolated test project", exact: true })).toBeVisible();
   await page.goto("/admin?section=projects");
   await page.getByText("مشروع اختبار معزول · منشور").click();
   await page.getByRole("checkbox", { name: /نشر المشروع/ }).uncheck();
