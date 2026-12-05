@@ -1,5 +1,5 @@
 import "server-only";
-import { createHmac, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { salesService } from "@/lib/supabase/sales-service";
 import { campaignCodePattern, campaignUuidPattern, isCampaignTarget, normalizedCampaignPhone } from "@/lib/marketing-model";
@@ -38,8 +38,8 @@ export async function lookupCampaign(code: string) {
   if(error || !data || !isCampaignTarget(data.target)) return null;
   return {code: String(data.code),target:data.target};
 }
-export function freshAttribution(code:string,previous:Attribution|null): Attribution {
-  return { code, visitor: previous?.visitor ?? randomUUID(), expires:Math.floor(Date.now()/1000)+MARKETING_TTL };
+export function freshAttribution(code:string,previous:Attribution|null,visitId:string): Attribution {
+  return { code, visitor: previous?.visitor ?? visitId, expires:Math.floor(Date.now()/1000)+MARKETING_TTL };
 }
 export async function writeCampaignEvent(a:Attribution, kind:"visit"|"whatsapp"|"call"|"inquiry"|"interest"|"partnership", eventId:string, phone?:string, leadId?:string, project?:string) {
   if (!marketingEnabled() || !campaignUuidPattern.test(eventId) || !await lookupCampaign(a.code)) return false;
