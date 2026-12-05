@@ -31,6 +31,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
   );
   const formRef = useRef<HTMLFormElement>(null);
   const feedbackRef = useRef<HTMLParagraphElement>(null);
+  const trackedState = useRef<typeof state | null>(null);
   const preparedMessage = initialMessage.trim() || (locale === "ar" ? "السلام عليكم، أرغب في الاستفسار عن مشاريع عوايد العقارية ومعرفة التفاصيل المتاحة. شكرًا لكم." : "Hello, I would like to enquire about Awaed Real Estate projects and learn more about the available options. Thank you.");
   const lead = useLeadMessage(locale, preparedMessage);
   const messageLength = lead.draft.length;
@@ -44,6 +45,9 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
 
   useEffect(() => { setStartedAt(Date.now()); }, []);
   useEffect(() => {
+    if (trackedState.current === state) return;
+    trackedState.current = state;
+    if (state.status === "success" && state.persisted) trackAwaedEvent("awaed_generate_lead");
     if (state.whatsappReady) {
       trackCampaignContact("whatsapp");
       trackAwaedEvent("awaed_whatsapp_click");
