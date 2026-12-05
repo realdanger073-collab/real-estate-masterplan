@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { ProjectNavigation } from "@/components/ProjectNavigation";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import { PublicHero } from "@/components/PublicHero";
-import { futureConcept, projectImages } from "@/lib/project-imagery";
+import { getProjectHeroImages } from "@/lib/project-imagery";
 import { DohaPreviewPlan } from "@/components/DohaPreviewPlan";
 import { PublicPlan } from "@/components/PublicPlan";
 import { ProjectLocation } from "@/components/CompanyServices";
@@ -37,7 +37,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       <a href="#main-content" className="sr-only z-50 bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:start-4 focus:top-4">تجاوز إلى المحتوى</a>
       <Header locale="ar" dict={dictionary} />
       <main id="main-content" tabIndex={-1} className="awaed-doha-page bg-white text-ink">
-      <PublicHero image={projectImages["doha-hills"]} title="الدوحة هيلز" lead="استكشف مخطط الأراضي والمرافق في شمال جدة." caption={futureConcept.ar}>
+      <PublicHero images={getProjectHeroImages("doha-hills")} title="الدوحة هيلز" lead="استكشف مخطط الأراضي والمرافق في شمال جدة.">
         <a href="#project-plan" className="awaed-button awaed-button-gold">استكشف المخطط</a>
         <a href="#contact" className="awaed-button awaed-button-glass">سجّل اهتمامك</a>
       </PublicHero>
@@ -72,7 +72,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
               {[{name:"كورنيش أبحر",minutes:21},{name:"مجمع الملك عبدالله الطبي",minutes:24},{name:"برج جدة",minutes:25},{name:"مطار الملك عبدالعزيز الدولي",minutes:25},{name:"ملعب الإنماء",minutes:10}].map((landmark, index) => (
                 <div key={landmark.name} className="relative z-10 flex flex-col items-center gap-2">
                   <div className="relative h-32 w-full overflow-hidden sm:h-40" style={{maskImage:"linear-gradient(black 65%, transparent)"}}>{<Image src={"/doha-hills/landmarks/"+["obhur","hospital","tower","airport","stadium"][index]+".webp"} alt={landmark.name} fill unoptimized className="object-cover" />}</div>
-                  <span className="px-1 py-1 text-sm font-semibold leading-6 sm:text-lg">{landmark.name}<span className="block text-[#e6c77e]">{landmark.minutes} دقيقة</span>{index === 2 && <span className="block text-xs text-white/70">تصور مستقبلي</span>}</span>
+                  <span className="px-1 py-1 text-sm font-semibold leading-6 sm:text-lg">{landmark.name}<span className="block text-[#e6c77e]">{landmark.minutes} دقيقة</span></span>
                 </div>
               ))}
             </div>
@@ -82,7 +82,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
             </div>
           </div>
         </div>
-        <p className="mt-3 text-xs text-ink-soft">التصوّر المعماري للمشروع توضيحي، والمسافات تقريبية، والعرض ليس خريطة بمقياس رسم.</p>
+        <p className="mt-3 text-xs text-ink-soft">المسافات تقريبية.</p>
       </section>
       <section id="contact" className="bg-ink px-6 py-12 text-white">
         <div className="mx-auto max-w-2xl">
