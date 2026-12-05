@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-const isPreview = process.env.NEXT_PUBLIC_SITE_URL === "https://awaed-real-estate-preview.realdanger073.workers.dev";
+import { isIndexingEnabled } from "./lib/website-analytics";
+const isIndexable = isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED);
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -27,9 +28,11 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-          ...(isPreview ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+          ...(!isIndexable ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
         ],
       },
+      { source: "/r/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "private, no-store" }] },
+      { source: "/invite", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       {
         source: "/admin/:path*",
         headers: [
