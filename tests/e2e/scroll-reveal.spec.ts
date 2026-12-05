@@ -36,7 +36,7 @@ test("Arabic and English project content reveals once while maps and forms stay 
   await heading.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "start" }));
   await expect.poll(async () => (await events(page)).length).toBeGreaterThan(0);
   const revealed = await events(page);
-  expect(revealed.every(event => event.duration === 600 && event.shift === "0 24px")).toBe(true);
+  expect(revealed.every(event => event.duration === 850 && event.shift === "0 24px")).toBe(true);
   await page.locator("#interest").evaluate(el => el.scrollIntoView({ behavior: "instant", block: "start" }));
   await expect(page.locator("#interest input[name=name]")).toBeVisible();
   await expect.poll(async () => (await events(page)).length).toBeGreaterThan(revealed.length);
@@ -54,7 +54,7 @@ test("nearby homepage cards stagger within the same viewport", async ({ page }, 
   await page.goto("/en");
   await page.waitForLoadState("load");
   await page.locator(".awaed-quick-link").first().evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
-  await expect.poll(async () => (await events(page)).some(event => event.delay === 55)).toBe(true);
+  await expect.poll(async () => (await events(page)).some(event => event.delay === 75)).toBe(true);
 });
 
 test("reduced motion keeps offscreen content visible without reveal animations", async ({ page }) => {

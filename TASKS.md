@@ -94,3 +94,6 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 ## Owner clarification — 2026-12-05
 - Restore original future architecture images, videos, covers and media placement; exclude only the four Doha promotional signage mockups from the gallery.
 - Use one purchase-interest section link on project pages and title embedded galleries by project name; keep the global gallery title and original media filters.
+
+## Scroll reveal timing adjustment - 2026-12-05
+- Slow reveal duration to 850ms and sibling stagger to 75ms at owner request; preserve all other behavior.
