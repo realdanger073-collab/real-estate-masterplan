@@ -7,7 +7,8 @@ for (const locale of ["ar", "en"] as const) {
     expect(response?.ok()).toBeTruthy();
     const hero = page.locator("main > header").first();
     await expect(hero.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(hero.getByText(ar ? "تصوّر مستقبلي توضيحي" : "Illustrative future concept")).toBeVisible();
+    await expect(hero.getByText(ar ? "تصوّر مستقبلي توضيحي" : "Illustrative future concept")).toHaveCount(0);
+    await expect(page.getByTestId("hero-concept-disclosure")).toHaveText(ar ? "تصوّر مستقبلي توضيحي" : "Illustrative future concept");
     const photo = hero.locator("img");
     await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
     await expect(photo).toHaveAttribute("fetchpriority", "high");
@@ -50,3 +51,26 @@ test("project marketing imagery uses the same curated future concepts in the cat
   await expect(page.locator("main .awaed-editorial-banner img")).toHaveAttribute("src","/doha-hills/concept-overview-mobile.webp");
   await expect(page.locator("main .awaed-editorial-banner figcaption")).toContainText("تصوّر مستقبلي");
 });
+
+for (const locale of ["ar","en"] as const) {
+  test(`Doha plan follows image section and clean imagery in ${locale}`, async ({page}) => {
+    const ar=locale==="ar";
+    await page.goto(ar?"/doha":"/en/projects/doha-hills");
+    await expect(page.locator("main .awaed-photo-hero .awaed-media-note")).toHaveCount(0);
+    const media=page.locator(".awaed-media-gallery");
+    const plan=page.locator("#project-plan");
+    await expect(media).toBeVisible();
+    await expect(plan).toHaveCount(1);
+    expect(await media.evaluate(el=>el.nextElementSibling?.id)).toBe("project-plan");
+    if(ar){
+      const nav=page.getByRole("navigation",{name:"أقسام المشروع"});
+      await expect(nav.getByRole("link",{name:"مشاريع عوايد",exact:true})).toHaveCount(0);
+      await expect(nav.locator('a[href="#project-plan"]')).toHaveCount(0);
+      await expect(nav.locator('a[href="#contact"]')).toBeVisible();
+      await expect(page.getByRole("heading",{name:"حي قباء – شمال جدة",exact:true})).toBeVisible();
+      await expect(page.locator("main")).not.toContainText("وفق الإعلان التعريفي المرفق");
+    }
+    await page.goto(`/${locale}/projects`);
+    await expect(page.locator(".awaed-photo-story .awaed-media-note")).toHaveCount(0);
+  });
+}
