@@ -80,10 +80,9 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
               <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt="تصور مستقبلي للدوحة هيلز" width={1200} height={675} unoptimized className="h-auto w-full" /></picture>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071c32] to-transparent px-4 pb-4 pt-12 text-center"><p className="text-xl font-bold sm:text-3xl">الدوحة هيلز</p></div>
             </div>
-            <p className="mt-5 text-center text-xs text-white/70">المسافات تقريبية.</p>
           </div>
         </div>
-        <p className="mt-3 text-xs text-ink-soft">التصوّر المعماري للمشروع توضيحي.</p>
+        <p className="mt-3 text-xs text-ink-soft">التصوّر المعماري للمشروع توضيحي، والمسافات تقريبية، والعرض ليس خريطة بمقياس رسم.</p>
       </section>
       <section id="contact" className="bg-ink px-6 py-12 text-white">
         <div className="mx-auto max-w-2xl">
