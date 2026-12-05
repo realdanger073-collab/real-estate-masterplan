@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient, createPublicClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/server";
+import { salesService } from "@/lib/supabase/sales-service";
 import { checkInquiryRateLimit } from "@/lib/rate-limit";
 
 export type InquiryActionState = {
@@ -58,7 +59,7 @@ export async function submitInquiry(
   if (!rateLimit.allowed) return { status: "error" };
 
   try {
-    const supabase = await createClient();
+    const supabase = salesService();
     let verifiedPlotId: string | null = null;
     if (plotId) {
       const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
