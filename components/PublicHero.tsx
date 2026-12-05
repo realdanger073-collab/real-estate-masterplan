@@ -24,6 +24,7 @@ export function PublicHero({ image, title, lead, caption, children, controls, pr
   children?: ReactNode; controls?: ReactNode; priority?: boolean;
 }) {
   return (
+    <>
     <header className="awaed-photo-hero">
       {image && <HeroPhoto image={image} priority={priority} />}
       <div className="awaed-photo-hero__content">
@@ -31,10 +32,11 @@ export function PublicHero({ image, title, lead, caption, children, controls, pr
         {lead && <p className="awaed-photo-hero__lead">{lead}</p>}
         {children && <div className="awaed-photo-hero__actions">{children}</div>}
       </div>
-      {(controls || caption) && <div className="awaed-photo-hero__footer">
+      {controls && <div className="awaed-photo-hero__footer">
         {controls}
-        {caption && <p className="awaed-media-note">{caption}</p>}
       </div>}
     </header>
+    {caption && <p data-testid="hero-concept-disclosure" className="awaed-shell py-2 text-xs text-ink-soft">{caption}</p>}
+    </>
   );
 }
