@@ -1,10 +1,19 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n";
 import { getPublishedProjects, type ProjectEntry } from "@/lib/projects";
 import { RiwaProjects } from "@/components/RiwaProjects";
 import { portfolio } from "@/lib/portfolio";
 import { getFutureProjectImage } from "@/lib/project-imagery";
+
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{
+  const {locale}=await params;
+  if(!isLocale(locale))return {};
+  const title=locale==="ar"?"مشاريع عوايد العقارية":"Awaed Real Estate Projects";
+  const description=locale==="ar"?"استكشف مشاريع عوايد العقارية والمخططات التفاعلية.":"Explore Awaed Real Estate projects and interactive plans.";
+  return {title,description,alternates:{canonical:`/${locale}/projects`,languages:{ar:"/ar/projects",en:"/en/projects","x-default":"/ar/projects"}},openGraph:{title,description,url:`/${locale}/projects`}};
+}
 
 export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
