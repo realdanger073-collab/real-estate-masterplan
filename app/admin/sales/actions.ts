@@ -2,8 +2,8 @@
 import {getDohaPreviewEstimates} from "@/lib/doha-preview-estimates";
 import { requireSales } from "@/lib/supabase/sales-auth";
 import { salesService } from "@/lib/supabase/sales-service";
-import { getPublicPlan } from "@/lib/public-plan";
-import { parseQuoteRate, quoteTotals } from "@/lib/quote-rates";
+import { getPublicPlan, getTransactionRates } from "@/lib/public-plan";
+import { parseQuoteRate, quoteTotals, staffQuoteRatesAllowed } from "@/lib/quote-rates";
 import { redirect } from "next/navigation";
 import { randomUUID } from "node:crypto";
 export async function createQuote(form: FormData) {
@@ -27,6 +27,7 @@ export async function createQuote(form: FormData) {
   const transferRate = parseQuoteRate(form.get("transfer"));
   if (brokerageRate === null || vatRate === null || transferRate === null) throw new Error("Invalid quote rates");
   const rates = { brokerage: brokerageRate, vat: vatRate, transfer: transferRate };
+  if (!isAdmin && !staffQuoteRatesAllowed(rates, await getTransactionRates())) throw new Error("Quote rates exceed configured staff limits");
   const items=demo?demoItems:plots.flatMap(p=>p?[{id:p.id,project:p.project_key,plot:p.plot_number,block:p.block_number,area:p.area_m2,price:p.price!}]:[]);
   const totals = quoteTotals(items.map(({ price }) => price), rates);
   const id=randomUUID();
