@@ -27,7 +27,6 @@ export function DohaMediaGallery({ locale }: { locale: Locale }) {
       {groups.map(({ id, heading, items }) => (
         <section key={id} aria-labelledby={id}>
           <h3 id={id} className="mb-4 text-xl font-semibold text-[#042A46]">{heading}</h3>
-          {id === "concept-images" && <p className="mb-4 text-sm text-ink-soft">{ar ? "هذه التصوّرات لأغراض توضيحية ولا تمثّل الوضع الحالي للموقع." : "These concepts are illustrative and do not depict the site today."}</p>}
           <div className="awaed-gallery-grid grid gap-4 sm:grid-cols-3">
             {items.map(({ file, ...caption }) => (
               <figure key={file} className="overflow-hidden rounded-xl border border-stone bg-white">
