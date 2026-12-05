@@ -8,6 +8,7 @@ import {
 import { useLeadMessage } from "@/lib/use-lead-message";
 import { primarySalesPhone, salesWhatsAppUrl } from "@/lib/sales-contacts";
 import { trackAwaedEvent } from "@/components/WebsiteAnalytics";
+import { trackCampaignContact } from "@/components/CampaignAnalytics";
 
 const initialInquiryState = { status: "idle" as const };
 
@@ -44,6 +45,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
   useEffect(() => { setStartedAt(Date.now()); }, []);
   useEffect(() => {
     if (state.whatsappReady) {
+      trackCampaignContact("whatsapp");
       trackAwaedEvent("awaed_whatsapp_click");
       window.location.assign(whatsappUrl);
     }
