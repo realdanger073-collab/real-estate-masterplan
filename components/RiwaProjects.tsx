@@ -22,7 +22,6 @@ export function RiwaProjects({ locale, includeDoha = false }: { locale: Locale; 
           </article>
         ))}
       </div>
-      <p className="mt-3 text-xs text-ink-soft">{locale === "ar" ? "صور المشاريع تصوّرات مستقبلية توضيحية." : "Project images are illustrative future concepts."}</p>
     </section>
   );
 }
