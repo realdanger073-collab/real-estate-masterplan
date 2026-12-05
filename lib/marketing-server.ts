@@ -5,6 +5,7 @@ import { salesService } from "@/lib/supabase/sales-service";
 import { campaignCodePattern, campaignUuidPattern, isCampaignTarget, normalizedCampaignPhone } from "@/lib/marketing-model";
 
 export const MARKETING_COOKIE = "awaed_campaign";
+export const MARKETING_CONSENT_COOKIE = "awaed_campaign_consent";
 export const MARKETING_TTL = 30*86400;
 export type Attribution = { code: string; visitor: string; expires: number };
 export function marketingEnabled() {
@@ -54,7 +55,9 @@ export async function writeCampaignEvent(a:Attribution, kind:"visit"|"whatsapp"|
 export async function attributeSavedLead(kind:"inquiry"|"interest"|"partnership", leadId:string, phone:string, project?:string) {
   if(!marketingEnabled()) return;
   try {
-    const a=readAttribution((await cookies()).get(MARKETING_COOKIE)?.value);
+    const jar=await cookies();
+    if(jar.get(MARKETING_CONSENT_COOKIE)?.value!=="yes")return;
+    const a=readAttribution(jar.get(MARKETING_COOKIE)?.value);
     if(a) await writeCampaignEvent(a,kind,leadId,phone,leadId,project);
   } catch { console.warn("Campaign attribution unavailable"); }
 }
