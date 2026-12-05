@@ -21,9 +21,9 @@ export function HeroPhoto({ image, priority = false, sizes = "100vw", active }: 
   );
 }
 
-export function PublicHero({ image, images, title, lead, children, controls, priority = true }: {
+export function PublicHero({ image, images, title, lead, children, controls, priority = true, cornerActions = false }: {
   image?: HeroImage; images?: readonly HeroImage[]; title: string; lead?: string;
-  children?: ReactNode; controls?: ReactNode; priority?: boolean;
+  children?: ReactNode; controls?: ReactNode; priority?: boolean; cornerActions?: boolean;
 }) {
   const photos = images?.length ? images : image ? [image] : [];
   const count = photos.length;
@@ -36,6 +36,7 @@ export function PublicHero({ image, images, title, lead, children, controls, pri
   const [visible, setVisible] = useState(true);
   const header = useRef<HTMLElement>(null);
   const gesture = useRef<{x:number;y:number;id:number} | null>(null);
+  const touch = useRef<{x:number;y:number} | null>(null);
   const ar = /[\u0600-\u06ff]/.test(title);
   const active = count ? index % count : 0;
   const advance = (direction: number) => { if (count > 1) setIndex(current => (current + direction + count) % count); };
@@ -59,7 +60,7 @@ export function PublicHero({ image, images, title, lead, children, controls, pri
   }, [active, count, paused, hovered, focused, reduced, visible, inView]);
 
   return (
-    <header ref={header} className={`awaed-photo-hero${count > 1 ? " awaed-swipe-hero" : ""}`}
+    <header ref={header} className={`awaed-photo-hero${count > 1 ? " awaed-swipe-hero" : ""}${cornerActions ? " awaed-corner-actions" : ""}`}
       data-slide={active} data-slide-count={count}
       tabIndex={count > 1 ? 0 : undefined}
       aria-label={count > 1 ? (ar ? title + " — اسحب الصور أو استخدم الأسهم، واضغط المسافة لإيقاف العرض أو استئنافه" : title + " — swipe or use arrow keys; press Space to pause or resume") : undefined}
@@ -67,8 +68,22 @@ export function PublicHero({ image, images, title, lead, children, controls, pri
       onPointerLeave={() => { setHovered(false); gesture.current = null; }}
       onFocusCapture={() => setFocused(true)}
       onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}
+      onTouchStart={event => {
+        if (count < 2 || event.touches.length !== 1 || (event.target as HTMLElement).closest("a,button,input,video,select,textarea")) { touch.current = null; return; }
+        const point=event.touches[0];
+        touch.current={x:point.clientX,y:point.clientY};
+      }}
+      onTouchCancel={() => {touch.current=null;}}
+      onTouchEnd={event => {
+        const start=touch.current; touch.current=null;
+        const point=event.changedTouches[0];
+        if(!start || !point || event.touches.length) return;
+        const dx=point.clientX-start.x,dy=point.clientY-start.y;
+        if(Math.abs(dx)>35 && Math.abs(dx)>Math.abs(dy)*1.2) advance(dx<0?1:-1);
+        else if(Math.abs(dx)<8 && Math.abs(dy)<8) setPaused(value=>!value);
+      }}
       onPointerDown={event => {
-        if (count < 2 || !event.isPrimary || event.button !== 0 || (event.target as HTMLElement).closest("a,button,input,video,select,textarea")) return;
+        if (event.pointerType === "touch" || count < 2 || !event.isPrimary || event.button !== 0 || (event.target as HTMLElement).closest("a,button,input,video,select,textarea")) return;
         gesture.current = {x:event.clientX,y:event.clientY,id:event.pointerId};
         event.currentTarget.setPointerCapture(event.pointerId);
       }}
@@ -89,9 +104,10 @@ export function PublicHero({ image, images, title, lead, children, controls, pri
       <div className="awaed-photo-hero__content">
         <h1 className="awaed-display">{title}</h1>
         {lead && <p className="awaed-photo-hero__lead">{lead}</p>}
-        {children && <div className="awaed-photo-hero__actions">{children}</div>}
+        {!cornerActions && children && <div className="awaed-photo-hero__actions">{children}</div>}
       </div>
       {controls && <div className="awaed-photo-hero__footer">{controls}</div>}
+      {cornerActions && children && <div className="awaed-photo-hero__actions awaed-photo-hero__actions--corner">{children}</div>}
       {count>1 && <button type="button" className="sr-only focus:not-sr-only focus:absolute focus:bottom-3 focus:end-3 focus:z-10 focus:rounded focus:bg-[#042A46] focus:px-4 focus:py-3" aria-pressed={paused} onClick={()=>setPaused(value=>!value)}>{ar ? (paused?"استئناف الصور":"إيقاف الصور") : (paused?"Resume images":"Pause images")}</button>}
     </header>
   );
