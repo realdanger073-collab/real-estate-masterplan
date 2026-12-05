@@ -22,7 +22,7 @@ import { getSiteUrl } from "@/lib/site-url";
 export const metadata: Metadata = {
   title: "الدوحة هيلز",
   description: "استكشف مشروع الدوحة هيلز شمال جدة ومخططه التفاعلي لدى عوايد العقارية.",
-  alternates: { canonical: new URL("/doha", getSiteUrl()) },
+  alternates: { canonical: new URL("/doha", getSiteUrl()), languages:{ar:new URL("/doha",getSiteUrl()),en:new URL("/en/projects/doha-hills",getSiteUrl()),"x-default":new URL("/doha",getSiteUrl())} },
   openGraph: { images: [new URL("/doha-hills/concept-overview.webp", getSiteUrl())] },
 };
 
