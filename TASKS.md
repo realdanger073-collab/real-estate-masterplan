@@ -100,3 +100,9 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 
 ## Doha plan 722 GIS geometry - 2026-12-05
 - Replace visual residential and facility boundaries using supplied 722 PARCEL LAND USE and 722 LANDSCAPE layers (EPSG:32637 to EPSG:4326, nine decimal places). Preserve commercial inventory, pricing, CAD streets and road dimensions, and database. Pending owner/survey review; preview only.
+
+
+## Marketing attribution — isolated maintenance
+- Branch maintenance/marketing-attribution, based on 416b90d. No merge/deploy/DB changes.
+- Prepared first-party opaque campaign URLs, opt-in, signed cookie, per-link metrics, private admin dashboard and saved-lead attribution. Review SQL only in docs/marketing-attribution; feature disabled by default.
+- Validate tests and local SQL/fixture behavior before activation. See docs/marketing-attribution/README.md for limits and release gates. No external pixels or paid services configured.
