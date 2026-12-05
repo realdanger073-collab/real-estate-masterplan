@@ -7,7 +7,7 @@ type RateLimitResult =
   | { allowed: false; configured: boolean; retryAfterSeconds: number };
 
 type RateLimitPolicy = {
-  scope: "inquiry" | "admin-login" | "admin-recovery" | "property-interest";
+  scope: "inquiry" | "admin-login" | "admin-recovery" | "property-interest" | "marketing";
   windowSeconds: number;
   maxRequests: number;
 };
@@ -116,4 +116,8 @@ export function checkAdminRecoveryRateLimit(): Promise<RateLimitResult> {
 
 export function checkPropertyInterestRateLimit(): Promise<RateLimitResult> {
   return checkRateLimit({ scope: "property-interest", windowSeconds: 300, maxRequests: 24 });
+}
+
+export function checkMarketingRateLimit(): Promise<RateLimitResult> {
+  return checkRateLimit({ scope: "marketing", windowSeconds: 300, maxRequests: 60 });
 }
