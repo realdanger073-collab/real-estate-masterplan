@@ -105,3 +105,41 @@ test("reduced motion disables automatic hero cycling but keeps manual navigation
   await hero.press("ArrowLeft");
   await expect(hero).toHaveAttribute("data-slide","1");
 });
+
+
+test("compact home actions preserve the photo and native touch swipes", async ({page, context}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/ar");
+  const hero = page.locator(".awaed-home-hero header");
+  const actions = hero.locator(".awaed-photo-hero__actions--corner");
+  await expect(actions).toBeVisible();
+  await expect(actions.locator("a")).toHaveCount(2);
+  await expect(actions.locator('a[href="/ar/masterplan"]')).toBeVisible();
+  await expect(actions.locator('a[href="/ar#contact"]')).toBeVisible();
+  const box=(await hero.boundingBox())!;
+  const buttons=(await actions.boundingBox())!;
+  expect(buttons.y + buttons.height).toBeGreaterThan(box.y+box.height-70);
+  expect(buttons.y).toBeGreaterThan(box.y+box.height*.5);
+  expect(await actions.locator("a").first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeLessThan(16);
+  if(test.info().project.name==="chromium-mobile"){
+    const client=await context.newCDPSession(page);
+    const x=Math.round(box.x+box.width*.8), y=Math.round(box.y+box.height*.25);
+    await expect(hero).toHaveAttribute("data-slide","0");
+    await client.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x,y}]});
+    for(let i=1;i<=8;i++){
+      await client.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:Math.round(x-box.width*.6*i/8),y}]});
+      await page.waitForTimeout(35);
+    }
+    await client.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+    await expect(hero).toHaveAttribute("data-slide","1");
+    await expect.poll(()=>hero.locator('img[data-active="true"]').evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
+    await client.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:Math.round(box.x+box.width*.2),y}]});
+    for(let i=1;i<=8;i++){
+      await client.send("Input.dispatchTouchEvent",{type:"touchMove",touchPoints:[{x:Math.round(box.x+box.width*.2+box.width*.6*i/8),y}]});
+      await page.waitForTimeout(35);
+    }
+    await client.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+    await expect(hero).toHaveAttribute("data-slide","0");
+    await client.detach();
+  }
+});
