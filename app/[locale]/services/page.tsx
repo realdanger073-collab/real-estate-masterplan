@@ -32,8 +32,8 @@ export default async function ServicesPage({params}:{params:Promise<{locale:stri
         <p className="mt-3 max-w-2xl leading-8 text-white/90">{ar ? "مجالات العمل والخدمات التي تقدمها الشركة في الاستثمار والتطوير العقاري." : "The company’s service areas across real estate investment and development."}</p>
       </div>
       <figure>
-        <img src="/doha-hills/site-overview-mobile.webp" srcSet="/doha-hills/site-overview-mobile.webp 800w, /doha-hills/site-overview-medium.webp 1280w" sizes="(min-width: 768px) 45vw, 90vw" alt="" className="aspect-[2/1] w-full rounded-sm object-cover" decoding="async" />
-        <figcaption className="mt-2 text-xs text-white/80">{ar ? "لقطة من موقع الدوحة هيلز" : "A view from the Doha Hills site"}</figcaption>
+        <img src="/doha-hills/concept-overview-mobile.webp" srcSet="/doha-hills/concept-overview-mobile.webp 800w, /doha-hills/concept-overview-medium.webp 1280w" sizes="(min-width: 768px) 45vw, 90vw" alt="" className="aspect-[2/1] w-full rounded-sm object-cover" decoding="async" />
+        <figcaption className="mt-2 text-xs text-white/80">{ar ? "تصوّر مستقبلي توضيحي للدوحة هيلز" : "Illustrative future concept of Doha Hills"}</figcaption>
       </figure>
     </div>
   </section>
