@@ -42,7 +42,7 @@ export async function inviteSalesUser(form: FormData) {
 }
 
 export async function setSalesUserActive(form: FormData) {
-  await requireAdmin();
+  const { user } = await requireAdmin();
   const id = String(form.get("id") ?? "");
   const active = form.get("active");
   if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id) || (active !== "true" && active !== "false")) {
@@ -52,7 +52,7 @@ export async function setSalesUserActive(form: FormData) {
   let result = "failed";
   try {
     const { data, error } = await salesService().from("sales_members")
-      .update({ active: active === "true" }).eq("user_id", id).select("user_id").maybeSingle();
+      .update({ active: active === "true", last_changed_by: user.id }).eq("user_id", id).select("user_id").maybeSingle();
     if (!error && data) result = "updated";
   } catch {
     console.warn("Sales membership service unavailable");
