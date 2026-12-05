@@ -23,7 +23,6 @@ for (const locale of ["ar","en"]) {
  await page.getByRole("button",{name:locale==="ar"?album.ar:album.en,exact:true}).click();
  const grid=page.getByTestId("gallery-images");
  await expect(grid.locator("button")).toHaveCount(Math.min(12,album.images.length));
- if(!album.images.length) continue;
  await expect(grid.locator("img").first()).toHaveAttribute("src",album.images[0].replace(/([^/]+)\.[^.]+$/, "thumbs/$1.webp"));
  await grid.locator("button").first().click();
  await expect(page.locator("main dialog")).toBeVisible();

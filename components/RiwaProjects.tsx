@@ -12,7 +12,7 @@ export function RiwaProjects({ locale, includeDoha = false }: { locale: Locale; 
         {portfolio.slice(includeDoha ? 0 : 1).map(project => (
           <article key={project.key} className={project.key === "doha-hills" ? "awaed-portfolio-feature" : undefined}>
             <Link href={portfolioHref(locale, project)} className="awaed-photo-story awaed-reveal">
-              {projectImages[project.key] && <HeroPhoto image={projectImages[project.key]!} sizes={project.key === "doha-hills" ? "(min-width: 1600px) 1440px, 90vw" : "(min-width: 1600px) 720px, (min-width: 768px) 45vw, 90vw"} />}
+              <HeroPhoto image={projectImages[project.key]} sizes={project.key === "doha-hills" ? "(min-width: 1600px) 1440px, 90vw" : "(min-width: 1600px) 720px, (min-width: 768px) 45vw, 90vw"} />
               <div className="awaed-photo-story__copy">
                 <h3>{project.name[locale]}</h3>
                 <p>{project.summary[locale]}</p>

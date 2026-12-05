@@ -4,15 +4,15 @@ import { stationProjects } from "./station-projects";
 import { projectImages } from "./project-imagery";
 
 export const portfolio = [
-  { key: "doha-hills", album: "doha", kind: "sale", cover: projectImages["doha-hills"]?.src ?? "",
+  { key: "doha-hills", album: "doha", kind: "sale", cover: projectImages["doha-hills"].src,
     name: demandProjects["doha-hills"], summary: { ar: "مخطط أراضٍ في شمال جدة.", en: "A land development in North Jeddah." }, route: "/projects/doha-hills", contact: "contact" },
-  { key: "riwa-1", album: "riwa-1", kind: "upcoming", cover: projectImages["riwa-1"]?.src ?? "",
+  { key: "riwa-1", album: "riwa-1", kind: "upcoming", cover: projectImages["riwa-1"].src,
     name: demandProjects["riwa-1"], summary: { ar: "مشروع قادم يستقبل رغبات الشراء.", en: "An upcoming project accepting purchase interest." }, route: "/riwa1", contact: "interest" },
-  { key: "riwa-2", album: "riwa-2", kind: "upcoming", cover: projectImages["riwa-2"]?.src ?? "",
+  { key: "riwa-2", album: "riwa-2", kind: "upcoming", cover: projectImages["riwa-2"].src,
     name: demandProjects["riwa-2"], summary: { ar: "مشروع قادم يستقبل رغبات الشراء.", en: "An upcoming project accepting purchase interest." }, route: "/riwa2", contact: "interest" },
-  { key: "al-bashayer", album: "albashayer", kind: "lease", cover: projectImages["al-bashayer"]?.src ?? "",
+  { key: "al-bashayer", album: "albashayer", kind: "lease", cover: projectImages["al-bashayer"].src,
     name: { ar: "البشاير", en: "Al Bashayer" }, summary: { ar: stationProjects["al-bashayer"].ar.offer, en: stationProjects["al-bashayer"].en.offer }, route: "/stations/al-bashayer", contact: "contact" },
-  { key: "dhahban", album: "dhahban", kind: "sale", cover: projectImages.dhahban?.src ?? "",
+  { key: "dhahban", album: "dhahban", kind: "sale", cover: projectImages.dhahban.src,
     name: { ar: "ذهبان", en: "Dhahban" }, summary: { ar: stationProjects.dhahban.ar.offer, en: stationProjects.dhahban.en.offer }, route: "/stations/dhahban", contact: "contact" },
 ] as const;
 

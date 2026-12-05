@@ -1,0 +1,37 @@
+import { expect, test } from "@playwright/test";
+import albums from "../../data/gallery-draft.json";
+
+test("exclude only Doha promotional signage while keeping future concepts", () => {
+  const doha = albums.find(a => a.id === "doha")!;
+  for (const n of ["001","002","003","004"]) expect(doha.images).not.toContain("/gallery/doha/"+n+".webp");
+  expect(doha.images).toContain("/gallery/doha/005.webp");
+  expect(doha.images).toContain("/gallery/doha/019.webp");
+  expect(albums.find(a => a.id === "riwa-1")!.images.length).toBeGreaterThan(0);
+  expect(albums.find(a => a.id === "riwa-2")!.images.length).toBeGreaterThan(0);
+  expect(albums.find(a => a.id === "dhahban")!.images.length).toBeGreaterThan(0);
+});
+
+for (const locale of ["ar","en"] as const) {
+  const ar=locale==="ar";
+  const routes=[
+    [ar?"/doha":"/en/projects/doha-hills","contact"],
+    [ar?"/riwa1":"/en/riwa1","interest"],
+    [ar?"/riwa2":"/en/riwa2","interest"],
+    ["/"+locale+"/stations/al-bashayer","contact"],
+    ["/"+locale+"/stations/dhahban","contact"],
+  ];
+  for (const [route,target] of routes) {
+    test("single interest link and project-specific gallery "+route, async ({page}) => {
+      await page.goto(route);
+      const nav=page.getByRole("navigation",{name:ar?"أقسام المشروع":"Project sections",exact:true});
+      await expect(nav.getByRole("link")).toHaveCount(1);
+      await expect(nav.getByRole("link",{name:ar?"رغبة الشراء":"Purchase interest",exact:true})).toHaveAttribute("href","#"+target);
+      const name=await page.locator("main h1").first().innerText();
+      const gallery=page.locator(".awaed-project-gallery");
+      await expect(gallery.getByRole("heading",{name:ar?"معرض "+name:name+" Gallery",exact:true})).toBeVisible();
+      await expect(gallery.getByTestId("gallery-images").locator("img").first()).toBeVisible();
+      await nav.getByRole("link").click();
+      await expect(page.locator("#"+target+" form").first()).toBeVisible();
+    });
+  }
+}
