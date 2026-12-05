@@ -9,6 +9,7 @@ import { attributeSavedLead, marketingEnabled } from "@/lib/marketing-server";
 export type InquiryActionState = {
   status: "idle" | "success" | "error";
   whatsappReady?: boolean;
+  persisted?: boolean;
   savedMessage?: string;
   fieldErrors?: Partial<Record<"name" | "email" | "phone" | "message", string>>;
 };
@@ -88,7 +89,7 @@ export async function submitInquiry(
     if(leadId) await attributeSavedLead("inquiry",leadId,phone);
     revalidatePath("/admin");
     revalidatePath("/admin/clients");
-    return { status: "success", whatsappReady: whatsapp, ...(whatsapp ? { savedMessage: message } : {}) };
+    return { status: "success", persisted: true, whatsappReady: whatsapp, ...(whatsapp ? { savedMessage: message } : {}) };
   } catch {
     // Keep unexpected failures private and avoid logging visitor-submitted data.
     console.error("Inquiry submission failed", { code: "unexpected" });
