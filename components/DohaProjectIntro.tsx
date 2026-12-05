@@ -2,7 +2,6 @@
 
 import { PublicHero } from "./PublicHero";
 import { dohaImage, futureConcept } from "@/lib/project-imagery";
-import Link from "next/link";
 import { useState } from "react";
 
 const slides = [
@@ -41,7 +40,6 @@ export function DohaProjectIntro({ locale, name, location, description }: {
         <a href="#contact" className="awaed-button awaed-button-glass">{ar ? "سجّل اهتمامك" : "Register your interest"}</a>
       </PublicHero>
       <section className="awaed-shell awaed-section awaed-editorial-intro">
-        <Link href={`/${locale}/projects`} className="awaed-button awaed-button-outline">{ar ? "مشاريع عوايد العقارية" : "Awaed Real Estate projects"}</Link>
         {description && <p className="mt-5 max-w-prose whitespace-pre-line leading-8">{description}</p>}
       </section>
     </>
