@@ -6,7 +6,6 @@ import { ParcelExplorer } from "@/components/ParcelExplorer";
 import { getPublicPlan, getSalesWhatsapp } from "@/lib/public-plan";
 import { getPublishedProjects } from "@/lib/projects";
 import { getSiteUrl } from "@/lib/site-url";
-import { futureConcept } from "@/lib/project-imagery";
 import { portfolio, portfolioHref } from "@/lib/portfolio";
 import Link from "next/link";
 import type { Position } from "@/lib/parcel-plan";
@@ -79,7 +78,7 @@ export default async function MasterplanPage({ params, searchParams }: {
             {entries.map(item => <Link key={item.key} prefetch={false} scroll={false} href={selectionHref(item.key)}
               aria-current={selected?.key === item.key ? "true" : undefined} className="flex items-center gap-3 rounded-xl border bg-white p-3 aria-[current=true]:border-ink">
               {item.cover && <img src={item.cover} alt="" loading="lazy" className="h-14 w-20 shrink-0 rounded object-cover" />}
-              <span><strong className="block">{item.name}</strong><span className="line-clamp-2 text-sm text-ink-soft">{item.description}</span>{portfolio.some(project => project.key === item.key) && <span className="mt-1 block text-xs text-ink-soft">{futureConcept[locale]}</span>}</span>
+              <span><strong className="block">{item.name}</strong><span className="line-clamp-2 text-sm text-ink-soft">{item.description}</span></span>
             </Link>)}
           </aside>
           <div className="min-w-0 space-y-3">
