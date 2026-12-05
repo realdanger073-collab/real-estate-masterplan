@@ -1,6 +1,7 @@
 const base = (process.env.SMOKE_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 
-const expectNoIndex = process.env.SMOKE_EXPECT_NOINDEX === "1" || new URL(base).hostname === "awaed-real-estate-preview.realdanger073.workers.dev";
+const expectNoIndex = process.env.SMOKE_EXPECT_NOINDEX !== "0";
+// All builds default to noindex. Set SMOKE_EXPECT_NOINDEX=0 only for an approved indexable release.
 const requirePublishedProject = process.env.SMOKE_REQUIRE_PROJECT_REDIRECT === "1"
   || new URL(base).hostname === "awaed-real-estate-preview.realdanger073.workers.dev";
 
@@ -124,14 +125,14 @@ for (const route of routes) {
       const blocked = /^user-agent:\s*\*$/im.test(body) && /^disallow:[ \t]*\/[ \t]*$/im.test(body);
       if (expectNoIndex ? !blocked || hasSitemap : !hasSitemap) {
         failed = true;
-        console.error(expectNoIndex ? "FAIL /robots.txt — preview must disallow crawling and omit the sitemap declaration." : "FAIL /robots.txt — sitemap declaration is missing.");
+        console.error(expectNoIndex ? "FAIL /robots.txt — non-indexable builds must disallow crawling and omit the sitemap declaration." : "FAIL /robots.txt — sitemap declaration is missing.");
         continue;
       }
     }
 
     if (expectNoIndex && route.path === "/ar" && !/\bnoindex\b/i.test(response.headers.get("x-robots-tag") || "")) {
       failed = true;
-      console.error("FAIL /ar — preview must send the noindex header.");
+      console.error("FAIL /ar — non-indexable builds must send the noindex header.");
       continue;
     }
 
