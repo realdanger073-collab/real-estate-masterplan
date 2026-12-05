@@ -97,3 +97,6 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 
 ## Scroll reveal timing adjustment - 2026-12-05
 - Slow reveal duration to 850ms and sibling stagger to 75ms at owner request; preserve all other behavior.
+
+## Doha plan 722 GIS geometry - 2026-12-05
+- Replace visual residential and facility boundaries using supplied 722 PARCEL LAND USE and 722 LANDSCAPE layers (EPSG:32637 to EPSG:4326, nine decimal places). Preserve commercial inventory, pricing, CAD streets and road dimensions, and database. Pending owner/survey review; preview only.

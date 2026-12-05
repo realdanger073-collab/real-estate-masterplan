@@ -14,7 +14,8 @@ import PropertyFavorite from "./PropertyFavorite";
 import PropertyCostCalculator from "./PropertyCostCalculator";
 import dynamic from "next/dynamic";
 import { usePlanViewport } from "./usePlanViewport";
-import { DohaRoadLayout } from "./DohaRoadLayout";
+import { DohaRoadLayout, DohaFacilityLayout } from "./DohaRoadLayout";
+import { gisPlots, toPlanPixel } from "@/lib/doha-gis";
 import { CustomerRequestForm } from "./CustomerRequestForm";
 import { InquiryForm } from "./InquiryForm";
 import type { getDictionary } from "@/lib/dictionaries";
@@ -88,9 +89,9 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   }
 
   return <section aria-label={t("المخطط السكني", "Residential plan")} ref={container} className={geo?"relative space-y-2 bg-white":"space-y-4 rounded-2xl border border-stone bg-white p-4"}>
-    <p className={`${geo?"hidden":""} rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950`}>{t("حدود مرسومة من الصورة المرجعية بإحداثياتها الأصلية. العرض تجريبي وغير معتمد مساحيًا. الألوان للفئات السعرية الأولية. الطرق والمرافق مرسومة توضيحيًا.", "Boundaries traced in the reference image coordinates. This preview is not a survey. Colors indicate preliminary pricing tiers. Roads and amenities are schematic.")}</p>
+    <p className={`${geo?"hidden":""} rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950`}>{t("حدود GIS مسقطة على المخطط المرسوم. بانتظار الاعتماد المساحي. الألوان للفئات السعرية الأولية. الشوارع باقية على الرسم السابق.", "GIS plot boundaries projected into the schematic frame. This preview is not a survey. Pending survey approval. Colors indicate preliminary pricing tiers. Roads retain their previous schematic alignment.")}</p>
     {!geo && mode === "sale" && <div className="flex flex-wrap gap-3 text-sm">{Object.entries(parcelStatuses).map(([key,value])=><span key={key} className="flex items-center gap-1"><i className="size-3 rounded" style={{ backgroundColor:key==="reserved"?"#C45C17":value.color }} />{key==="not_offered" ? t("غير مطروحة أو غير معتمدة", "Not offered or unverified") : value[locale]}</span>)}</div>}
-    {mode === "facilities" && <p className="text-sm">{t("يُعرض توزيع المرافق من الصورة المرجعية. أنواع المرافق وعروض الطرق لم تُوثق رسميًا.", "Facility areas follow the reference picture. Facility types and road widths have not been officially verified.")}</p>}
+    {mode === "facilities" && <p className="text-sm">{t("حدود المرافق واستخداماتها من ملفات GIS المرسلة. عروض الطرق والاعتماد المساحي لم يُتحقق منهما.", "Facility boundaries and uses follow the supplied GIS files. Road widths and survey approval remain unverified.")}</p>}
     {mode === "tier" && <div className="flex flex-wrap gap-3 text-sm">{tierColors.map((color, i) => <div className="flex items-center gap-1" key={color}><span className="size-4 rounded border border-slate-600" style={{ background: color }} />{t("الفئة", "Tier")} {i+1}</div>)}</div>}
     <div className={`${geo?"hidden":"flex"} flex-wrap items-center gap-2 [&_button]:rounded-lg [&_button]:bg-[#042A46] [&_button]:px-3 [&_button]:py-2 [&_button]:text-white [&_button:disabled]:opacity-50`}>
       <button type="button" disabled={zoom >= 8} onClick={() => adjustZoom(1.5)}>{t("تكبير", "Zoom in")}</button>
@@ -104,8 +105,11 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
     <div className="flex gap-2 bg-white/95 rounded-lg shadow"><button type="button" aria-pressed={geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(true)}>{t("الخريطة الجغرافية","Geographic map")}</button><button type="button" aria-pressed={!geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(false)}>{t("المخطط المرسوم","Schematic plan")}</button></div>
     {demo&&<p className="bg-amber-100 px-3 py-2 text-sm font-bold text-amber-950">{t("معاينة تجريبية — حالات البيع افتراضية وغير حقيقية","Demo preview — simulated sale statuses")}</p>}<p role="status" className="px-2 text-xs text-slate-700">{shown.length} {t("قطعة مطابقة", "matching plots")}</p>{geo ? <div className="relative"><DohaGeoPlan key={mapReset} ar={ar} onSelect={select} items={plots.map(plot=>({plot,enabled:visible.has(plot.number),picked:selected.includes(plot.number),color:mode!=="tier"?parcelStatuses[statusFor(plot)].color:tierColors[plot.tier-1]}))}/><div className="flex flex-wrap justify-center gap-2 px-2 py-2"><a href="/doha-hills/concept-overview.webp" target="_blank" rel="noreferrer" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow">{t("الصور","Images")}</a><button type="button" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow" onClick={()=>{setMode("facilities");setStatusFilter("all")}}>{t("المرافق","Facilities")}</button><button type="button" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow" onClick={()=>{setMode("sale");clearFilters();setMapReset(n=>n+1)}}>{t("المخطط","Plan")}</button></div><div className="flex flex-wrap justify-center gap-2 px-2 pb-2">{["all","available","reserved","sold","not_offered"].map((key)=><button key={key} type="button" aria-pressed={statusFilter===key} className={`rounded-xl px-3 py-3 text-xs font-bold shadow ${statusFilter===key?"ring-2 ring-[#042A46] ring-offset-2":""}`} style={{backgroundColor:({all:"#042A46",available:parcelStatuses.available.color,reserved:parcelStatuses.reserved.color,sold:parcelStatuses.sold.color,not_offered:parcelStatuses.not_offered.color} as Record<string,string>)[key],color:key==="reserved"?"#042A46":"#FFFFFF"}} onClick={()=>{setMode("sale");setStatusFilter(key)}}>{key==="all"?t("الكل","All"):parcelStatuses[key as keyof typeof parcelStatuses][locale]}</button>)}</div></div> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-none"}`}
       {...svgProps}>
-      {referenceMode ? <image href="/doha-residential-reference.webp" width="1600" height="1558" /> : <DohaRoadLayout ar={ar} />}
+      {referenceMode ? <><image href="/doha-residential-reference.webp" width="1600" height="1558" /><DohaFacilityLayout ar={ar} /></> : <DohaRoadLayout ar={ar} />}
       {plots.map((row) => {
+        const gis = gisPlots.get(row.number);
+        const ring = gis ? gis.geometry.coordinates[0].map(toPlanPixel) : row.ring;
+        const center = gis ? toPlanPixel(gis.properties.label) : row.label;
         const enabled = visible.has(row.number);
         const picked = selected.includes(row.number);
         const status = statusFor(row);
@@ -114,10 +118,10 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
         return <g key={row.number} role={enabled ? "button" : undefined} tabIndex={enabled ? 0 : undefined} aria-label={enabled ? label : undefined} aria-pressed={enabled ? picked : undefined}
           onClick={enabled ? () => { if (!ignoreClick.current) select(row.number); } : undefined}
           onKeyDown={enabled ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(row.number); } } : undefined} className={enabled ? "cursor-pointer hover:[&_polygon]:stroke-[#042A46] focus:[&_polygon]:stroke-[#042A46] focus:[&_polygon]:stroke-2" : undefined}>
-          <polygon points={row.ring.map((position) => position.join(",")).join(" ")} fill={fill}
+          <polygon points={ring.map((position) => position.join(",")).join(" ")} fill={fill}
             fillOpacity={picked ? .95 : enabled ? (referenceMode ? .13 : .92) : .16} stroke={picked ? "#042A46" : "#475569"} strokeOpacity={enabled ? .85 : .24}
             strokeWidth={picked ? 2.5 : 1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-          {enabled && (!referenceMode || zoom < 2) && <text x={row.label[0]} y={row.label[1]} fontSize="28" fontWeight="700" style={{ fontVariantNumeric: "tabular-nums" }} textAnchor="middle" dominantBaseline="central" paintOrder="stroke" stroke="#FFFDF7" strokeWidth="3" strokeLinejoin="round" fill="#000000" pointerEvents="none">{row.number}</text>}
+          {enabled && (!referenceMode || zoom < 2) && <text x={center[0]} y={center[1]} fontSize="28" fontWeight="700" style={{ fontVariantNumeric: "tabular-nums" }} textAnchor="middle" dominantBaseline="central" paintOrder="stroke" stroke="#FFFDF7" strokeWidth="3" strokeLinejoin="round" fill="#000000" pointerEvents="none">{row.number}</text>}
         </g>;
       })}
     </svg>}

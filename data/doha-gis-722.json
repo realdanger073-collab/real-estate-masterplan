@@ -1,0 +1,3231 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "plot-1",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 898.582106,
+        "label": [
+          39.137582174,
+          21.837559378
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137694122,
+              21.837721079
+            ],
+            [
+              39.137408992,
+              21.837661017
+            ],
+            [
+              39.137472886,
+              21.837396622
+            ],
+            [
+              39.137727757,
+              21.837450309
+            ],
+            [
+              39.137749881,
+              21.837482755
+            ],
+            [
+              39.137694122,
+              21.837721079
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-2",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137327663,
+          21.837504958
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137408992,
+              21.837661017
+            ],
+            [
+              39.13718244,
+              21.837613295
+            ],
+            [
+              39.137246334,
+              21.837348899
+            ],
+            [
+              39.137472886,
+              21.837396622
+            ],
+            [
+              39.137408992,
+              21.837661017
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-3",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137101111,
+          21.837457235
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.13718244,
+              21.837613295
+            ],
+            [
+              39.136955888,
+              21.837565571
+            ],
+            [
+              39.137019782,
+              21.837301176
+            ],
+            [
+              39.137246334,
+              21.837348899
+            ],
+            [
+              39.13718244,
+              21.837613295
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-4",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.136874559,
+          21.837409512
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 4
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136955888,
+              21.837565571
+            ],
+            [
+              39.136729336,
+              21.837517848
+            ],
+            [
+              39.136793231,
+              21.837253452
+            ],
+            [
+              39.137019782,
+              21.837301176
+            ],
+            [
+              39.136955888,
+              21.837565571
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-5",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.136648007,
+          21.837361788
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136729336,
+              21.837517848
+            ],
+            [
+              39.136502784,
+              21.837470124
+            ],
+            [
+              39.136566679,
+              21.837205729
+            ],
+            [
+              39.136793231,
+              21.837253452
+            ],
+            [
+              39.136729336,
+              21.837517848
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-6",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.136421456,
+          21.837314064
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 6
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136502784,
+              21.837470124
+            ],
+            [
+              39.136276232,
+              21.8374224
+            ],
+            [
+              39.136340128,
+              21.837158005
+            ],
+            [
+              39.136566679,
+              21.837205729
+            ],
+            [
+              39.136502784,
+              21.837470124
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-7",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.136194904,
+          21.83726634
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136276232,
+              21.8374224
+            ],
+            [
+              39.13604968,
+              21.837374676
+            ],
+            [
+              39.136113576,
+              21.83711028
+            ],
+            [
+              39.136340128,
+              21.837158005
+            ],
+            [
+              39.136276232,
+              21.8374224
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-8",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.135968353,
+          21.837218616
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 8
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.13604968,
+              21.837374676
+            ],
+            [
+              39.135823129,
+              21.837326951
+            ],
+            [
+              39.135887025,
+              21.837062556
+            ],
+            [
+              39.136113576,
+              21.83711028
+            ],
+            [
+              39.13604968,
+              21.837374676
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-9",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 1028.619956,
+        "label": [
+          39.135695056,
+          21.837158719
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 9
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135823129,
+              21.837326951
+            ],
+            [
+              39.135554232,
+              21.837270305
+            ],
+            [
+              39.135479049,
+              21.837084979
+            ],
+            [
+              39.135750536,
+              21.836988976
+            ],
+            [
+              39.135770421,
+              21.837037992
+            ],
+            [
+              39.135887025,
+              21.837062556
+            ],
+            [
+              39.135823129,
+              21.837326951
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-10",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 780.0,
+        "label": [
+          39.135549669,
+          21.836876447
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 10
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135729971,
+              21.836938282
+            ],
+            [
+              39.135458484,
+              21.837034285
+            ],
+            [
+              39.135369368,
+              21.836814611
+            ],
+            [
+              39.135640854,
+              21.836718608
+            ],
+            [
+              39.135729971,
+              21.836938282
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-11",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.135463981,
+          21.836665222
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 11
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135640854,
+              21.836718608
+            ],
+            [
+              39.135369368,
+              21.836814611
+            ],
+            [
+              39.135287107,
+              21.836611835
+            ],
+            [
+              39.135558593,
+              21.836515832
+            ],
+            [
+              39.135640854,
+              21.836718608
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-12",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.13538172,
+          21.836462445
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 12
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135558593,
+              21.836515832
+            ],
+            [
+              39.135287107,
+              21.836611835
+            ],
+            [
+              39.135204846,
+              21.836409058
+            ],
+            [
+              39.135476332,
+              21.836313056
+            ],
+            [
+              39.135558593,
+              21.836515832
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-13",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.135299459,
+          21.836259669
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 13
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135476332,
+              21.836313056
+            ],
+            [
+              39.135204846,
+              21.836409058
+            ],
+            [
+              39.135122586,
+              21.836206282
+            ],
+            [
+              39.135394072,
+              21.83611028
+            ],
+            [
+              39.135476332,
+              21.836313056
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-14",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.135217199,
+          21.836056893
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 14
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135394072,
+              21.83611028
+            ],
+            [
+              39.135122586,
+              21.836206282
+            ],
+            [
+              39.135040326,
+              21.836003506
+            ],
+            [
+              39.135311811,
+              21.835907504
+            ],
+            [
+              39.135394072,
+              21.83611028
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-15",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.135134938,
+          21.835854117
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 15
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135311811,
+              21.835907504
+            ],
+            [
+              39.135040326,
+              21.836003506
+            ],
+            [
+              39.134958066,
+              21.835800729
+            ],
+            [
+              39.135229551,
+              21.835704727
+            ],
+            [
+              39.135311811,
+              21.835907504
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-16",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.134970419,
+          21.835448564
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 16
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135147291,
+              21.835501951
+            ],
+            [
+              39.134875806,
+              21.835597953
+            ],
+            [
+              39.134793547,
+              21.835395176
+            ],
+            [
+              39.135065031,
+              21.835299175
+            ],
+            [
+              39.135147291,
+              21.835501951
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-17",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.135052678,
+          21.83565134
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 17
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135229551,
+              21.835704727
+            ],
+            [
+              39.134958066,
+              21.835800729
+            ],
+            [
+              39.134875806,
+              21.835597953
+            ],
+            [
+              39.135147291,
+              21.835501951
+            ],
+            [
+              39.135229551,
+              21.835704727
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-18",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.134867594,
+          21.835195093
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 18
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135044466,
+              21.835248481
+            ],
+            [
+              39.134772982,
+              21.835344482
+            ],
+            [
+              39.134690723,
+              21.835141706
+            ],
+            [
+              39.134962206,
+              21.835045704
+            ],
+            [
+              39.135044466,
+              21.835248481
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-19",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.134785335,
+          21.834992317
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 19
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.134962206,
+              21.835045704
+            ],
+            [
+              39.134690723,
+              21.835141706
+            ],
+            [
+              39.134608464,
+              21.834938929
+            ],
+            [
+              39.134879947,
+              21.834842928
+            ],
+            [
+              39.134962206,
+              21.835045704
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-20",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.134703076,
+          21.83478954
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 20
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.134879947,
+              21.834842928
+            ],
+            [
+              39.134608464,
+              21.834938929
+            ],
+            [
+              39.134526205,
+              21.834736152
+            ],
+            [
+              39.134797688,
+              21.834640151
+            ],
+            [
+              39.134879947,
+              21.834842928
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-21",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.134620817,
+          21.834586764
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 21
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.134797688,
+              21.834640151
+            ],
+            [
+              39.134526205,
+              21.834736152
+            ],
+            [
+              39.134443946,
+              21.834533376
+            ],
+            [
+              39.134715429,
+              21.834437375
+            ],
+            [
+              39.134797688,
+              21.834640151
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-22",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.134538559,
+          21.834383987
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 22
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.134715429,
+              21.834437375
+            ],
+            [
+              39.134443946,
+              21.834533376
+            ],
+            [
+              39.134361688,
+              21.834330599
+            ],
+            [
+              39.134633171,
+              21.834234598
+            ],
+            [
+              39.134715429,
+              21.834437375
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-23",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.1344563,
+          21.83418121
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 23
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.134633171,
+              21.834234598
+            ],
+            [
+              39.134361688,
+              21.834330599
+            ],
+            [
+              39.13427943,
+              21.834127822
+            ],
+            [
+              39.134550912,
+              21.834031821
+            ],
+            [
+              39.134633171,
+              21.834234598
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-24",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 760.864823,
+        "label": [
+          39.134361494,
+          21.833974465
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 24
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.134550912,
+              21.834031821
+            ],
+            [
+              39.13427943,
+              21.834127822
+            ],
+            [
+              39.134174125,
+              21.833868231
+            ],
+            [
+              39.134482364,
+              21.833862841
+            ],
+            [
+              39.134550912,
+              21.834031821
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-25",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 918.685823,
+        "label": [
+          39.134371264,
+          21.833734188
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 25
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.134482364,
+              21.833862841
+            ],
+            [
+              39.134174125,
+              21.833868231
+            ],
+            [
+              39.134276627,
+              21.833583825
+            ],
+            [
+              39.134568874,
+              21.833622803
+            ],
+            [
+              39.134482364,
+              21.833862841
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-26",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 802.75836,
+        "label": [
+          39.137401435,
+          21.837071078
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 26
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137514182,
+              21.837220084
+            ],
+            [
+              39.137259305,
+              21.837166395
+            ],
+            [
+              39.137237181,
+              21.837133949
+            ],
+            [
+              39.137286343,
+              21.836923825
+            ],
+            [
+              39.137569963,
+              21.836981666
+            ],
+            [
+              39.137514182,
+              21.837220084
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-27",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 808.922361,
+        "label": [
+          39.137683366,
+          21.837129515
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 27
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137803574,
+              21.837253259
+            ],
+            [
+              39.13776906,
+              21.837273773
+            ],
+            [
+              39.137514182,
+              21.837220084
+            ],
+            [
+              39.137569963,
+              21.836981666
+            ],
+            [
+              39.137853583,
+              21.837039506
+            ],
+            [
+              39.137803574,
+              21.837253259
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-28",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137452934,
+          21.836846826
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 28
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137569963,
+              21.836981666
+            ],
+            [
+              39.137286343,
+              21.836923825
+            ],
+            [
+              39.137335905,
+              21.836711986
+            ],
+            [
+              39.137619524,
+              21.836769827
+            ],
+            [
+              39.137569963,
+              21.836981666
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-29",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137736554,
+          21.836904667
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 29
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137853583,
+              21.837039506
+            ],
+            [
+              39.137569963,
+              21.836981666
+            ],
+            [
+              39.137619524,
+              21.836769827
+            ],
+            [
+              39.137903144,
+              21.836827668
+            ],
+            [
+              39.137853583,
+              21.837039506
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-30",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137502496,
+          21.836634987
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 30
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137619524,
+              21.836769827
+            ],
+            [
+              39.137335905,
+              21.836711986
+            ],
+            [
+              39.137385467,
+              21.836500148
+            ],
+            [
+              39.137669086,
+              21.836557989
+            ],
+            [
+              39.137619524,
+              21.836769827
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-31",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137786115,
+          21.836692828
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 31
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137903144,
+              21.836827668
+            ],
+            [
+              39.137619524,
+              21.836769827
+            ],
+            [
+              39.137669086,
+              21.836557989
+            ],
+            [
+              39.137952706,
+              21.836615829
+            ],
+            [
+              39.137903144,
+              21.836827668
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-32",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137552057,
+          21.836423149
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 32
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137669086,
+              21.836557989
+            ],
+            [
+              39.137385467,
+              21.836500148
+            ],
+            [
+              39.137435029,
+              21.836288309
+            ],
+            [
+              39.137718648,
+              21.83634615
+            ],
+            [
+              39.137669086,
+              21.836557989
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-33",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137835676,
+          21.83648099
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 33
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137952706,
+              21.836615829
+            ],
+            [
+              39.137669086,
+              21.836557989
+            ],
+            [
+              39.137718648,
+              21.83634615
+            ],
+            [
+              39.138002267,
+              21.836403991
+            ],
+            [
+              39.137952706,
+              21.836615829
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-34",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137601619,
+          21.83621131
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 34
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137718648,
+              21.83634615
+            ],
+            [
+              39.137435029,
+              21.836288309
+            ],
+            [
+              39.13748459,
+              21.836076471
+            ],
+            [
+              39.137768209,
+              21.836134312
+            ],
+            [
+              39.137718648,
+              21.83634615
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-35",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137885238,
+          21.836269151
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.138002267,
+              21.836403991
+            ],
+            [
+              39.137718648,
+              21.83634615
+            ],
+            [
+              39.137768209,
+              21.836134312
+            ],
+            [
+              39.138051828,
+              21.836192152
+            ],
+            [
+              39.138002267,
+              21.836403991
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-36",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 789.107896,
+        "label": [
+          39.137655337,
+          21.835989574
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 36
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137768209,
+              21.836134312
+            ],
+            [
+              39.13748459,
+              21.836076471
+            ],
+            [
+              39.137531871,
+              21.83587438
+            ],
+            [
+              39.137566639,
+              21.835852696
+            ],
+            [
+              39.137823989,
+              21.835895893
+            ],
+            [
+              39.137768209,
+              21.836134312
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-37",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 822.578832,
+        "label": [
+          39.137938576,
+          21.836042234
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 37
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.138051828,
+              21.836192152
+            ],
+            [
+              39.137768209,
+              21.836134312
+            ],
+            [
+              39.137823989,
+              21.835895893
+            ],
+            [
+              39.138081338,
+              21.83593909
+            ],
+            [
+              39.138103716,
+              21.835970365
+            ],
+            [
+              39.138051828,
+              21.836192152
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-38",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 757.077844,
+        "label": [
+          39.135644117,
+          21.83592605
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 38
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135740974,
+              21.836097016
+            ],
+            [
+              39.135613597,
+              21.836075634
+            ],
+            [
+              39.135574742,
+              21.83604549
+            ],
+            [
+              39.135465144,
+              21.835775326
+            ],
+            [
+              39.135792346,
+              21.835830252
+            ],
+            [
+              39.135740974,
+              21.836097016
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-39",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 651.50812,
+        "label": [
+          39.135507765,
+          21.835626554
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 39
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135587577,
+              21.835795878
+            ],
+            [
+              39.135465144,
+              21.835775326
+            ],
+            [
+              39.135355546,
+              21.83550516
+            ],
+            [
+              39.135373835,
+              21.83548461
+            ],
+            [
+              39.135638949,
+              21.835529114
+            ],
+            [
+              39.135587577,
+              21.835795878
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-40",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.135715648,
+          21.835679683
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 40
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135792346,
+              21.835830252
+            ],
+            [
+              39.135587577,
+              21.835795878
+            ],
+            [
+              39.135638949,
+              21.835529114
+            ],
+            [
+              39.135843718,
+              21.835563487
+            ],
+            [
+              39.135792346,
+              21.835830252
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-41",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.135869044,
+          21.835980821
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 41
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135945743,
+              21.836131389
+            ],
+            [
+              39.135740974,
+              21.836097016
+            ],
+            [
+              39.135792346,
+              21.835830252
+            ],
+            [
+              39.135997115,
+              21.835864625
+            ],
+            [
+              39.135945743,
+              21.836131389
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-42",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.135920416,
+          21.835714056
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 42
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135997115,
+              21.835864625
+            ],
+            [
+              39.135792346,
+              21.835830252
+            ],
+            [
+              39.135843718,
+              21.835563487
+            ],
+            [
+              39.136048486,
+              21.835597861
+            ],
+            [
+              39.135997115,
+              21.835864625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-43",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.136073813,
+          21.836015194
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 43
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136150512,
+              21.836165763
+            ],
+            [
+              39.135945743,
+              21.836131389
+            ],
+            [
+              39.135997115,
+              21.835864625
+            ],
+            [
+              39.136201884,
+              21.835898998
+            ],
+            [
+              39.136150512,
+              21.836165763
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-44",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.136125185,
+          21.835748429
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 44
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136201884,
+              21.835898998
+            ],
+            [
+              39.135997115,
+              21.835864625
+            ],
+            [
+              39.136048486,
+              21.835597861
+            ],
+            [
+              39.136253255,
+              21.835632234
+            ],
+            [
+              39.136201884,
+              21.835898998
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-45",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.136278583,
+          21.836049567
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 45
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136355282,
+              21.836200136
+            ],
+            [
+              39.136150512,
+              21.836165763
+            ],
+            [
+              39.136201884,
+              21.835898998
+            ],
+            [
+              39.136406653,
+              21.835933371
+            ],
+            [
+              39.136355282,
+              21.836200136
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-46",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.136329954,
+          21.835782802
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 46
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136406653,
+              21.835933371
+            ],
+            [
+              39.136201884,
+              21.835898998
+            ],
+            [
+              39.136253255,
+              21.835632234
+            ],
+            [
+              39.136458023,
+              21.835666607
+            ],
+            [
+              39.136406653,
+              21.835933371
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-47",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.136540497,
+          21.836093532
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 47
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136617196,
+              21.836244101
+            ],
+            [
+              39.136412427,
+              21.836209728
+            ],
+            [
+              39.136463797,
+              21.835942963
+            ],
+            [
+              39.136668567,
+              21.835977336
+            ],
+            [
+              39.136617196,
+              21.836244101
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-48",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.136591867,
+          21.835826768
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 48
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136668567,
+              21.835977336
+            ],
+            [
+              39.136463797,
+              21.835942963
+            ],
+            [
+              39.136515168,
+              21.835676199
+            ],
+            [
+              39.136719937,
+              21.835710571
+            ],
+            [
+              39.136668567,
+              21.835977336
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-49",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.136745266,
+          21.836127905
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 49
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136821966,
+              21.836278473
+            ],
+            [
+              39.136617196,
+              21.836244101
+            ],
+            [
+              39.136668567,
+              21.835977336
+            ],
+            [
+              39.136873336,
+              21.836011708
+            ],
+            [
+              39.136821966,
+              21.836278473
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-50",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.136796636,
+          21.83586114
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 50
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136873336,
+              21.836011708
+            ],
+            [
+              39.136668567,
+              21.835977336
+            ],
+            [
+              39.136719937,
+              21.835710571
+            ],
+            [
+              39.136924706,
+              21.835744944
+            ],
+            [
+              39.136873336,
+              21.836011708
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-51",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.136950035,
+          21.836162277
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 51
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137026735,
+              21.836312845
+            ],
+            [
+              39.136821966,
+              21.836278473
+            ],
+            [
+              39.136873336,
+              21.836011708
+            ],
+            [
+              39.137078105,
+              21.83604608
+            ],
+            [
+              39.137026735,
+              21.836312845
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-52",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 645.0,
+        "label": [
+          39.137001405,
+          21.835895512
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 52
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137078105,
+              21.83604608
+            ],
+            [
+              39.136873336,
+              21.836011708
+            ],
+            [
+              39.136924706,
+              21.835744944
+            ],
+            [
+              39.137129475,
+              21.835779316
+            ],
+            [
+              39.137078105,
+              21.83604608
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-53",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 631.902101,
+        "label": [
+          39.137153245,
+          21.836194257
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 53
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137229657,
+              21.836319387
+            ],
+            [
+              39.137194889,
+              21.836341071
+            ],
+            [
+              39.137026735,
+              21.836312845
+            ],
+            [
+              39.137078105,
+              21.83604608
+            ],
+            [
+              39.137285457,
+              21.836080886
+            ],
+            [
+              39.137229657,
+              21.836319387
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-54",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 665.373037,
+        "label": [
+          39.13720951,
+          21.835930158
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 54
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137285457,
+              21.836080886
+            ],
+            [
+              39.137078105,
+              21.83604608
+            ],
+            [
+              39.137129475,
+              21.835779316
+            ],
+            [
+              39.13731888,
+              21.835811108
+            ],
+            [
+              39.137341257,
+              21.835842384
+            ],
+            [
+              39.137285457,
+              21.836080886
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-55",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 737.817066,
+        "label": [
+          39.138064136,
+          21.835613093
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 55
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.138157435,
+              21.835740751
+            ],
+            [
+              39.138122668,
+              21.835762435
+            ],
+            [
+              39.137920889,
+              21.835728567
+            ],
+            [
+              39.137972257,
+              21.835461802
+            ],
+            [
+              39.138213233,
+              21.83550225
+            ],
+            [
+              39.138157435,
+              21.835740751
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-56",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137832284,
+          21.835576
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 56
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137920889,
+              21.835728567
+            ],
+            [
+              39.13769231,
+              21.835690199
+            ],
+            [
+              39.137743678,
+              21.835423434
+            ],
+            [
+              39.137972257,
+              21.835461802
+            ],
+            [
+              39.137920889,
+              21.835728567
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-57",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137603705,
+          21.835537633
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 57
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.13769231,
+              21.835690199
+            ],
+            [
+              39.137463731,
+              21.835651831
+            ],
+            [
+              39.137515099,
+              21.835385066
+            ],
+            [
+              39.137641391,
+              21.835406265
+            ],
+            [
+              39.137743678,
+              21.835423434
+            ],
+            [
+              39.13769231,
+              21.835690199
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-58",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137375126,
+          21.835499264
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 58
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137463731,
+              21.835651831
+            ],
+            [
+              39.137235152,
+              21.835613463
+            ],
+            [
+              39.137286521,
+              21.835346698
+            ],
+            [
+              39.137515099,
+              21.835385066
+            ],
+            [
+              39.137463731,
+              21.835651831
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-59",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.137146547,
+          21.835460896
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 59
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137235152,
+              21.835613463
+            ],
+            [
+              39.137006573,
+              21.835575094
+            ],
+            [
+              39.137057942,
+              21.835308329
+            ],
+            [
+              39.137286521,
+              21.835346698
+            ],
+            [
+              39.137235152,
+              21.835613463
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-60",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.136917968,
+          21.835422527
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 60
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137006573,
+              21.835575094
+            ],
+            [
+              39.136777994,
+              21.835536725
+            ],
+            [
+              39.136829364,
+              21.835269961
+            ],
+            [
+              39.137057942,
+              21.835308329
+            ],
+            [
+              39.137006573,
+              21.835575094
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-61",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.136689389,
+          21.835384158
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 61
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136777994,
+              21.835536725
+            ],
+            [
+              39.136549415,
+              21.835498356
+            ],
+            [
+              39.136600785,
+              21.835231591
+            ],
+            [
+              39.136829364,
+              21.835269961
+            ],
+            [
+              39.136777994,
+              21.835536725
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-62",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.136403666,
+          21.835336197
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 62
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.13649227,
+              21.835488764
+            ],
+            [
+              39.136263692,
+              21.835450394
+            ],
+            [
+              39.136315062,
+              21.835183629
+            ],
+            [
+              39.136543641,
+              21.835221999
+            ],
+            [
+              39.13649227,
+              21.835488764
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-63",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.136175088,
+          21.835297827
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 63
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136263692,
+              21.835450394
+            ],
+            [
+              39.136035113,
+              21.835412024
+            ],
+            [
+              39.136086484,
+              21.83514526
+            ],
+            [
+              39.136315062,
+              21.835183629
+            ],
+            [
+              39.136263692,
+              21.835450394
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-64",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.13594651,
+          21.835259457
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 64
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136035113,
+              21.835412024
+            ],
+            [
+              39.135806535,
+              21.835373654
+            ],
+            [
+              39.135857906,
+              21.835106889
+            ],
+            [
+              39.136086484,
+              21.83514526
+            ],
+            [
+              39.136035113,
+              21.835412024
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-65",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 720.0,
+        "label": [
+          39.135717932,
+          21.835221086
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 65
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135806535,
+              21.835373654
+            ],
+            [
+              39.135577956,
+              21.835335283
+            ],
+            [
+              39.135629328,
+              21.835068519
+            ],
+            [
+              39.135857906,
+              21.835106889
+            ],
+            [
+              39.135806535,
+              21.835373654
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-66",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 930.048371,
+        "label": [
+          39.135443265,
+          21.835190853
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 66
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135577956,
+              21.835335283
+            ],
+            [
+              39.135293915,
+              21.835287602
+            ],
+            [
+              39.135255061,
+              21.835257458
+            ],
+            [
+              39.135212646,
+              21.835152904
+            ],
+            [
+              39.135508592,
+              21.835048251
+            ],
+            [
+              39.135629328,
+              21.835068519
+            ],
+            [
+              39.135577956,
+              21.835335283
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-67",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 894.881116,
+        "label": [
+          39.135330935,
+          21.834986834
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 67
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135508592,
+              21.835048251
+            ],
+            [
+              39.135212646,
+              21.835152904
+            ],
+            [
+              39.135126959,
+              21.834941678
+            ],
+            [
+              39.135478868,
+              21.834817236
+            ],
+            [
+              39.135508592,
+              21.835048251
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-68",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 1049.48607,
+        "label": [
+          39.135273352,
+          21.834766183
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 68
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135478868,
+              21.834817236
+            ],
+            [
+              39.135126959,
+              21.834941678
+            ],
+            [
+              39.135041272,
+              21.834730453
+            ],
+            [
+              39.135449144,
+              21.834586221
+            ],
+            [
+              39.135478868,
+              21.834817236
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-69",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 1204.091023,
+        "label": [
+          39.135215738,
+          21.834545411
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 69
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.135449144,
+              21.834586221
+            ],
+            [
+              39.135041272,
+              21.834730453
+            ],
+            [
+              39.134955585,
+              21.834519228
+            ],
+            [
+              39.13541942,
+              21.834355206
+            ],
+            [
+              39.135449144,
+              21.834586221
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-70",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 1590.434673,
+        "label": [
+          39.135153304,
+          21.834306171
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 70
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.13541942,
+              21.834355206
+            ],
+            [
+              39.134955585,
+              21.834519228
+            ],
+            [
+              39.134856189,
+              21.834274206
+            ],
+            [
+              39.13538494,
+              21.834087228
+            ],
+            [
+              39.13541942,
+              21.834355206
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plot-71",
+      "properties": {
+        "land_use": "residential",
+        "source_area_m2": 2226.162636,
+        "label": [
+          39.1350264,
+          21.834026002
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review",
+        "plot_number": 71
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.13538494,
+              21.834087228
+            ],
+            [
+              39.134856189,
+              21.834274206
+            ],
+            [
+              39.13470056,
+              21.833890563
+            ],
+            [
+              39.134752649,
+              21.833829843
+            ],
+            [
+              39.135362285,
+              21.833911151
+            ],
+            [
+              39.13538494,
+              21.834087228
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "commercial",
+      "properties": {
+        "land_use": "commercial",
+        "source_area_m2": 2135.452446,
+        "label": [
+          39.136960436,
+          21.836792889
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.137048384,
+              21.837094179
+            ],
+            [
+              39.13701387,
+              21.837114694
+            ],
+            [
+              39.13674033,
+              21.837057072
+            ],
+            [
+              39.136877357,
+              21.836471362
+            ],
+            [
+              39.137153559,
+              21.836517725
+            ],
+            [
+              39.137175936,
+              21.836549001
+            ],
+            [
+              39.137048384,
+              21.837094179
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "garden",
+      "properties": {
+        "land_use": "garden",
+        "source_area_m2": 3280.156165,
+        "label": [
+          39.136572248,
+          21.836717163
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.13674033,
+              21.837057072
+            ],
+            [
+              39.136277066,
+              21.836959484
+            ],
+            [
+              39.136386862,
+              21.836389028
+            ],
+            [
+              39.136877357,
+              21.836471362
+            ],
+            [
+              39.13674033,
+              21.837057072
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kindergarten",
+      "properties": {
+        "land_use": "kindergarten",
+        "source_area_m2": 1443.0,
+        "label": [
+          39.136081513,
+          21.836768337
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136277011,
+              21.836959472
+            ],
+            [
+              39.135942866,
+              21.836889082
+            ],
+            [
+              39.135904264,
+              21.836857769
+            ],
+            [
+              39.135795402,
+              21.836589424
+            ],
+            [
+              39.136331238,
+              21.836678028
+            ],
+            [
+              39.136277011,
+              21.836959472
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mosque",
+      "properties": {
+        "land_use": "mosque",
+        "source_area_m2": 2147.0,
+        "label": [
+          39.136044077,
+          21.836473868
+        ],
+        "source_crs": "EPSG:32637",
+        "approval_status": "pending_review"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.136331238,
+              21.836678028
+            ],
+            [
+              39.135795402,
+              21.836589424
+            ],
+            [
+              39.135675228,
+              21.836293192
+            ],
+            [
+              39.135693518,
+              21.836272642
+            ],
+            [
+              39.136386862,
+              21.836389028
+            ],
+            [
+              39.136331238,
+              21.836678028
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
