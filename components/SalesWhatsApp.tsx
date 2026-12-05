@@ -30,6 +30,7 @@ export function SalesWhatsApp({locale, phone = primarySalesPhone, message, plotI
     if (state.whatsappReady && url && !opened.current) {
       opened.current = true;
       onSaved?.();
+      if(state.persisted) trackAwaedEvent("awaed_generate_lead");
       trackCampaignContact("whatsapp");
       trackAwaedEvent("awaed_whatsapp_click");
       window.location.assign(url);
