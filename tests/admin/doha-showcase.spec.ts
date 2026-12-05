@@ -71,7 +71,11 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.getByLabel("Display mode").selectOption("sale");
   await expect(page.getByText("Not offered or unverified", { exact: true })).toBeVisible();
   if (process.env.AWAED_UI_CAPTURE) await page.locator("#project-plan").screenshot({ path: process.env.AWAED_UI_CAPTURE + "/" + test.info().project.name + "-doha.png" });
-  await expect(page.getByRole("link", { name: "Find project listings" })).toHaveAttribute("href", "/en/properties?project=doha-hills");
+  const projectNav = page.getByRole("navigation", { name: "Project sections", exact: true });
+  await expect(projectNav.getByRole("link")).toHaveCount(1);
+  await expect(projectNav.getByRole("link", { name: "Purchase interest", exact: true })).toHaveAttribute("href", "#contact");
+  await expect(page.locator("#contact form input[name=project]")).toHaveValue("doha-hills");
+  await expect(page.getByRole("link", { name: "Find project listings", exact: true })).toHaveCount(0);
   await expect(page.locator("#project-plan table tbody tr")).toHaveCount(71);
 
   const id = "da722001-0510-4000-8000-000000000001";
