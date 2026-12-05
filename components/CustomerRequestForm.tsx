@@ -6,6 +6,7 @@ import { demandProjects, partnershipTypes, type DemandProject } from "@/lib/lead
 import type { Locale } from "@/lib/i18n";
 
 import { trackAwaedEvent } from "@/components/WebsiteAnalytics";
+import { trackCampaignContact } from "@/components/CampaignAnalytics";
 import { useLeadMessage } from "@/lib/use-lead-message";
 import { primarySalesPhone, salesWhatsAppUrl } from "@/lib/sales-contacts";
 
@@ -50,6 +51,7 @@ export function CustomerRequestForm({ locale, project, plotId, plotNumber }: { l
   }, [project, saved]);
   useEffect(() => {
     if (result === "success_whatsapp" && savedMessage) {
+      trackCampaignContact("whatsapp");
       trackAwaedEvent("awaed_whatsapp_click");
       window.location.assign(whatsappUrl);
     }
