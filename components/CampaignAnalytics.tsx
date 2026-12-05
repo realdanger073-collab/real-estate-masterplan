@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { campaignCodePattern, isCampaignPublicPath } from "@/lib/marketing-model";
 
 const KEY="awaed-campaign-consent";
+let trackingEnabled=false;
 const CONSENT_COOKIE="awaed_campaign_consent";
 function consentCookie(value:"yes"|"no"){
   document.cookie=CONSENT_COOKIE+"="+value+"; Path=/; Max-Age=2592000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");
@@ -16,7 +17,7 @@ async function send(body:Record<string,string>){
 }
 export function trackCampaignContact(kind:"whatsapp"|"call"){
   try{
-    if(!isCampaignPublicPath(location.pathname)||localStorage.getItem(KEY)!=="yes")return;
+    if(!trackingEnabled||!isCampaignPublicPath(location.pathname)||localStorage.getItem(KEY)!=="yes"||new URLSearchParams(location.search).has("ref"))return;
     void send({kind,id:crypto.randomUUID()});
   }catch{}
 }
@@ -28,6 +29,7 @@ export function CampaignAnalytics({enabled}:{enabled:boolean}){
   const [ready,setReady]=useState(false);
   const [error,setError]=useState(false);
   const event=useRef<{code:string;id:string;pending:boolean}|null>(null);
+  useEffect(()=>{trackingEnabled=enabled;return()=>{trackingEnabled=false;};},[enabled]);
   useEffect(()=>{
     if(!enabled||!publicPage)return;
     const code=new URLSearchParams(location.search).get("ref");
@@ -38,15 +40,16 @@ export function CampaignAnalytics({enabled}:{enabled:boolean}){
     }catch{}
     setReady(true);
   },[enabled,publicPage,path]);
-  function cleanRef(){
+  function cleanRef(expected?:string){
     const url=new URL(location.href);
+    if(expected && url.searchParams.get("ref")!==expected)return;
     url.searchParams.delete("ref");
     window.history.replaceState(window.history.state,"",url.pathname+url.search+url.hash);
     setRef("");
   }
   useEffect(()=>{
     if(!enabled||!publicPage||!ready||!ref||choice===null)return;
-    if(choice==="no"){cleanRef();return;}
+    if(choice==="no"){cleanRef(ref);return;}
     if(event.current?.code!==ref)event.current={code:ref,id:crypto.randomUUID(),pending:false};
     const current=event.current;
     if(current.pending)return;
@@ -56,7 +59,7 @@ export function CampaignAnalytics({enabled}:{enabled:boolean}){
       if(event.current!==current)return;
       if(ok){
         if(localStorage.getItem(KEY)!=="yes"){void send({kind:"revoke"});return;}
-        cleanRef();event.current=null;setError(false);
+        cleanRef(current.code);event.current=null;setError(false);
       }else setError(true);
     }).catch(()=>setError(true));
   },[enabled,publicPage,ready,ref,choice]);
@@ -78,7 +81,7 @@ export function CampaignAnalytics({enabled}:{enabled:boolean}){
   function choose(value:"yes"|"no"){
     try{localStorage.setItem(KEY,value);consentCookie(value);}catch{return;}
     setChoice(value);setError(false);
-    if(value==="no"){event.current=null;void send({kind:"revoke"});if(ref)cleanRef();}
+    if(value==="no"){event.current=null;void send({kind:"revoke"});if(ref)cleanRef(ref);}
   }
   if(!enabled||!publicPage||!ready||(!ref&&choice===null))return null;
   const en=path?.startsWith("/en");
