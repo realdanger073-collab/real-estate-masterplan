@@ -1,15 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 for (const locale of ["ar", "en"] as const) {
-  test(`Riwa 1 photo, concept label and interest journey in ${locale}`, async ({ page }) => {
+  test(`Riwa 1 photo, clean hero and interest journey in ${locale}`, async ({ page }) => {
     const ar = locale === "ar";
     const response = await page.goto(ar ? "/riwa1" : "/en/riwa1");
     expect(response?.ok()).toBeTruthy();
     const hero = page.locator("main > header").first();
     await expect(hero.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(hero.getByText(ar ? "تصوّر مستقبلي توضيحي" : "Illustrative future concept")).toHaveCount(0);
-    await expect(page.getByTestId("hero-concept-disclosure")).toHaveText(ar ? "تصوّر مستقبلي توضيحي" : "Illustrative future concept");
-    const photo = hero.locator("img");
+    await expect(page.getByTestId("hero-concept-disclosure")).toHaveCount(0);
+    const photo = hero.locator("img").first();
     await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
     await expect(photo).toHaveAttribute("fetchpriority", "high");
     await hero.getByRole("link", { name: ar ? "سجّل رغبتك بالشراء" : "Register purchase interest" }).click();
@@ -20,14 +20,14 @@ for (const locale of ["ar", "en"] as const) {
   });
 }
 
-test("the hero and concept label remain readable without JavaScript", async ({ browser }) => {
+test("the hero remains readable without JavaScript", async ({ browser }) => {
   test.skip(test.info().project.name !== "chromium-desktop", "Same server-rendered content on all viewports");
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   try {
     const page = await context.newPage();
     await page.goto(new URL("/riwa1", test.info().project.use.baseURL).href);
     await expect(page.locator("main h1")).toBeVisible();
-    await expect(page.getByText("تصوّر مستقبلي توضيحي")).toBeVisible();
+    await expect(page.locator("main > header img").first()).toBeVisible();
     await page.locator("main a[href='#interest']").first().click();
     await expect(page).toHaveURL(/#interest$/);
     await expect(page.locator("#interest form")).toBeVisible();
@@ -49,7 +49,7 @@ test("project marketing imagery uses the same curated future concepts in the cat
   for (let i = 0; i < images.length; i++) await expect(thumbnails.nth(i)).toHaveAttribute("src", images[i]);
   await page.goto("/ar/services");
   await expect(page.locator("main .awaed-editorial-banner img")).toHaveAttribute("src","/doha-hills/concept-overview-mobile.webp");
-  await expect(page.locator("main .awaed-editorial-banner figcaption")).toContainText("تصوّر مستقبلي");
+  await expect(page.locator("main .awaed-editorial-banner figcaption")).toHaveCount(0);
 });
 
 for (const locale of ["ar","en"] as const) {
@@ -74,3 +74,34 @@ for (const locale of ["ar","en"] as const) {
     await expect(page.locator(".awaed-photo-story .awaed-media-note")).toHaveCount(0);
   });
 }
+
+
+test("hero automatically changes images and supports a manual pointer swipe", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/riwa1");
+  const hero=page.locator("main > header.awaed-swipe-hero");
+  await expect(hero).toHaveAttribute("data-slide-count","3");
+  await expect(hero).toHaveAttribute("data-slide","0");
+  await page.mouse.move(1,1);
+  await expect(hero).toHaveAttribute("data-slide","1",{timeout:12000});
+  const box=(await hero.boundingBox())!;
+  const y=box.y+Math.min(70,box.height/5);
+  await page.mouse.move(box.x+box.width*.8,y);
+  await page.mouse.down();
+  await page.mouse.move(box.x+box.width*.2,y,{steps:8});
+  await page.mouse.up();
+  await expect(hero).toHaveAttribute("data-slide","2");
+  await expect(hero.locator('img[data-active="true"]')).toHaveCount(1);
+});
+
+test("reduced motion disables automatic hero cycling but keeps manual navigation", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/riwa1");
+  const hero=page.locator("main > header.awaed-swipe-hero");
+  await expect(hero).toHaveAttribute("data-slide","0");
+  await page.waitForTimeout(7000);
+  await expect(hero).toHaveAttribute("data-slide","0");
+  await hero.focus();
+  await hero.press("ArrowLeft");
+  await expect(hero).toHaveAttribute("data-slide","1");
+});
