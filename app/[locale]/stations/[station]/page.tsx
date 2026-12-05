@@ -5,7 +5,7 @@ import { ProjectNavigation } from "@/components/ProjectNavigation";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { PublicPlan } from "@/components/PublicPlan";
 import { PublicHero } from "@/components/PublicHero";
-import { futureConcept, projectImages } from "@/lib/project-imagery";
+import { getProjectHeroImages } from "@/lib/project-imagery";
 import { portfolio } from "@/lib/portfolio";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
@@ -37,7 +37,7 @@ export default async function StationPage({ params }: Props) {
 
   return (
     <main id="main-content" tabIndex={-1} className="text-ink">
-      <PublicHero image={projectImages[station]} title={project.name} caption={futureConcept[locale]} lead={project.offer}>
+      <PublicHero images={getProjectHeroImages(station)} title={project.name} lead={project.offer}>
         <a href="#contact" className="awaed-button awaed-button-gold">{contact}</a>
       </PublicHero>
       <ProjectNavigation locale={locale} sections={[
