@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Alexandria } from "next/font/google";
 import "./globals.css";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
+import { CampaignAnalytics } from "@/components/CampaignAnalytics";
+import { marketingEnabled } from "@/lib/marketing-server";
 
 const plex = Alexandria({
   subsets: ["arabic", "latin"],
@@ -27,7 +29,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" className={plex.variable}>
-      <body className="min-h-screen antialiased">{children}<WebsiteAnalytics /></body>
+      <body className="min-h-screen antialiased">{children}<WebsiteAnalytics /><CampaignAnalytics enabled={marketingEnabled()} /></body>
     </html>
   );
 }
