@@ -19,7 +19,7 @@ export function campaignDestination(target: unknown, code: string) {
   return target + "?ref=" + encodeURIComponent(code);
 }
 export function isCampaignPublicPath(path: string) {
-  return /^\/(?:ar|en)(?:\/(?:projects(?:\/(?:doha-hills|riwa-1|riwa-2|al-bashayer|dhahban))?|upcoming\/(?:riwa-1|riwa-2)|properties(?:\/[0-9a-f-]{36})?|masterplan|about|contact|services|gallery|privacy))?\/?$/i.test(path)
+  return /^\/(?:ar|en)(?:\/(?:projects(?:\/(?:doha-hills|riwa-1|riwa-2|al-bashayer|dhahban))?|upcoming\/(?:riwa-1|riwa-2)|stations\/(?:al-bashayer|dhahban)|riwa[12]|offers|properties(?:\/[0-9a-f-]{36})?|masterplan|about|contact|services|gallery|privacy))?\/?$/i.test(path)
     || /^\/(?:doha|riwa1|riwa2)\/?$/.test(path);
 }
 export function normalizedCampaignPhone(value: string) {
