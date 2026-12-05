@@ -2,6 +2,7 @@ import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import { PublicHero } from "@/components/PublicHero";
+import { getFutureProjectImage, futureConcept } from "@/lib/project-imagery";
 import { DohaProjectIntro } from "@/components/DohaProjectIntro";
 import { cache } from "react";
 import type { Metadata } from "next";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const path = "/" + locale + suffix;
   return { title,
     alternates: { canonical: path, languages: { ar: "/ar" + suffix, en: "/en" + suffix, "x-default": "/ar" + suffix } },
-    openGraph: { title, url: path, images: project?.image_url ? [project.image_url] : [] } };
+    openGraph: { title, url: path, images: getFutureProjectImage(key) ? [getFutureProjectImage(key)!.src] : [] } };
 }
 
 export default async function ProjectPage({ params, searchParams }: { params: Promise<{ locale: string; project: string }>; searchParams: Promise<{ plot?: string }> }) {
@@ -37,7 +38,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   if (!project && key !== DOHA_PROJECT) notFound();
   const ar = locale === "ar";
   const name = project?.[`name_${locale}`] ?? (ar ? "الدوحة هيلز" : "Doha Hills");
-  const image = project?.image_url || (key === DOHA_PROJECT ? "/doha-hills-plan-cover.webp" : "");
+  const image = getFutureProjectImage(key);
   const preview = key === DOHA_PROJECT && isAwaedPreview();
   const { plot } = await searchParams;
   const initialPlot = typeof plot === "string" && /^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? plot : undefined;
@@ -45,11 +46,12 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   return <main id="main-content" tabIndex={-1} className="bg-[#F6F8FA]">
     {key === DOHA_PROJECT ? <DohaProjectIntro locale={locale} name={name} location={project?.[`location_${locale}`] || (ar ? "شمال جدة" : "North Jeddah")} description={project?.[`description_${locale}`] ?? ""} /> :
     <>
-      <PublicHero image={image ? { src: image } : undefined} title={name} lead={project?.[`location_${locale}`]}>
+      <PublicHero image={image} caption={image ? futureConcept[locale] : undefined} title={name} lead={project?.[`location_${locale}`]}>
         <a href="#project-plan" className="awaed-button awaed-button-gold">{ar ? "استكشف المخطط" : "Explore the plan"}</a>
         <Link href={`/${locale}/properties?project=${key}`} className="awaed-button awaed-button-glass">{ar ? "ابحث في عقارات المشروع" : "Find project listings"}</Link>
       </PublicHero>
       <div className="awaed-shell awaed-section">
+        {!image && project?.image_url && <figure className="mb-6 max-w-3xl"><img src={project.image_url} alt={name} loading="lazy" className="aspect-video w-full rounded-xl object-cover" /><figcaption className="mt-2 text-sm text-ink-soft">{ar ? "صورة تعريفية للمشروع" : "Project reference image"}</figcaption></figure>}
         {project?.[`description_${locale}`] && <p className="mb-5 max-w-prose whitespace-pre-line leading-8">{project[`description_${locale}`]}</p>}
         <nav aria-label={ar ? "أدوات المشروع" : "Project tools"} className="flex flex-wrap gap-4">
           <Link href={`/${locale}/projects`} className="awaed-button awaed-button-outline">{ar ? "مشاريع عوايد العقارية" : "Awaed Real Estate projects"}</Link>
