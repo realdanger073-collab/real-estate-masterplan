@@ -2,7 +2,7 @@ import Link from "next/link";
 import { portfolio, portfolioHref } from "@/lib/portfolio";
 import type { Locale } from "@/lib/i18n";
 import { HeroPhoto } from "./PublicHero";
-import { futureConcept, projectImages } from "@/lib/project-imagery";
+import { projectImages } from "@/lib/project-imagery";
 
 export function RiwaProjects({ locale, includeDoha = false }: { locale: Locale; includeDoha?: boolean }) {
   return (
@@ -14,7 +14,6 @@ export function RiwaProjects({ locale, includeDoha = false }: { locale: Locale; 
             <Link href={portfolioHref(locale, project)} className="awaed-photo-story awaed-reveal">
               <HeroPhoto image={projectImages[project.key]} sizes={project.key === "doha-hills" ? "(min-width: 1600px) 1440px, 90vw" : "(min-width: 1600px) 720px, (min-width: 768px) 45vw, 90vw"} />
               <div className="awaed-photo-story__copy">
-                <p className="awaed-media-note">{futureConcept[locale]}</p>
                 <h3>{project.name[locale]}</h3>
                 <p>{project.summary[locale]}</p>
                 <span className="awaed-photo-story__link">{locale === "ar" ? "تفاصيل المشروع" : "Project details"} <span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span></span>
@@ -23,6 +22,7 @@ export function RiwaProjects({ locale, includeDoha = false }: { locale: Locale; 
           </article>
         ))}
       </div>
+      <p className="mt-3 text-xs text-ink-soft">{locale === "ar" ? "صور المشاريع تصوّرات مستقبلية توضيحية." : "Project images are illustrative future concepts."}</p>
     </section>
   );
 }
