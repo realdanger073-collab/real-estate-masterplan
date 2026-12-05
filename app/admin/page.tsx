@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AdminWorkspace } from "@/components/AdminWorkspace";
 import { AdminMutationForm, AdminSubmitButton, CopyValueButton } from "@/components/AdminActionButtons";
@@ -287,6 +288,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
   const legacySection = parameter(params, "plot_q") || parameter(params, "plot_status") || parameter(params, "plot_page") ? "plots"
     : parameter(params, "inquiry_q") || parameter(params, "inquiry_status") || parameter(params, "inquiry_page") ? "inquiries" : "";
   const section = getAdminSection(parameter(params, "section") || legacySection);
+  if(section==="marketing")redirect("/admin/marketing");
   return (
     <AdminWorkspace section={section} email={user.email} signOut={signOut}>
       <Suspense key={JSON.stringify(params)} fallback={<p role="status" className="animate-pulse rounded-xl bg-white p-5 font-semibold">جارٍ تحميل بيانات القسم…</p>}>
