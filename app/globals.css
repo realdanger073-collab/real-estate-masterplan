@@ -408,3 +408,9 @@ body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; over
   :is(.awaed-photo-story .awaed-hero-photo, .awaed-gallery-thumb img) { transition: transform 580ms var(--awaed-ease); }
   :is(.awaed-photo-story, .awaed-gallery-thumb):is(:hover, :focus-visible) img { transform: scale(1.035); }
 }
+
+/* Responsive image slideshow, without visual pagination. */
+.awaed-swipe-hero { touch-action: pan-y pinch-zoom; }
+.awaed-swipe-hero > .awaed-hero-photo { animation: none; opacity: 0; transition: opacity 800ms ease-in-out; pointer-events: none; user-select: none; }
+.awaed-swipe-hero > .awaed-hero-photo[data-active="true"] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .awaed-swipe-hero > .awaed-hero-photo { transition: none; } }
