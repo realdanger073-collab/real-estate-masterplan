@@ -12,19 +12,16 @@ export default function LuxuryHero({ locale, primary, secondary }: { locale: Loc
     {
       image: "concept-overview",
       title: ar ? "الدوحة هيلز" : "Doha Hills",
-      label: ar ? "تصوّر مستقبلي توضيحي · جدة" : "ILLUSTRATIVE CONCEPT · JEDDAH",
       detail: ar ? "اكتشف مخطط الأراضي والمرافق في شمال جدة." : "Discover the land masterplan and planned amenities in North Jeddah.",
     },
     {
       image: "concept-street",
       title: ar ? "اكتشف مخطط الدوحة هيلز" : "Explore the Doha Hills masterplan",
-      label: ar ? "تصوّر مستقبلي توضيحي" : "ILLUSTRATIVE CONCEPT",
       detail: ar ? "استعرض توزيع القطع والطرق والمرافق الموضحة بالمخطط." : "Explore the plots, roads and amenities shown on the plan.",
     },
     {
       image: "concept-park",
-      title: ar ? "تصوّر مستقبلي للدوحة هيلز" : "A vision for Doha Hills",
-      label: ar ? "تصوّر مستقبلي توضيحي" : "ILLUSTRATIVE CONCEPT",
+      title: ar ? "مستقبل الدوحة هيلز" : "The future of Doha Hills",
       detail: ar ? "مشهد تصوّري للأحياء والمساحات العامة." : "A conceptual view of the neighbourhoods and public spaces.",
     },
   ];
