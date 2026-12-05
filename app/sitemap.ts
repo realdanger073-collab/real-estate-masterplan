@@ -49,14 +49,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.75,
       })),
     );
-    const projectEntries: MetadataRoute.Sitemap = projects.filter(project => project.key !== "doha-hills").flatMap((project) => {
+    const projectEntries: MetadataRoute.Sitemap = projects.filter(project => !["doha-hills","riwa-1","riwa-2","al-bashayer","dhahban"].includes(project.key)).flatMap((project) => {
       const path = "/projects/" + project.key;
       const ar = baseUrl + "/ar" + path;
       const en = baseUrl + "/en" + path;
       return [ar, en].map((url) => ({ url, lastModified: project.updated_at,
         alternates: { languages: { ar, en, "x-default": ar } } }));
     });
-    return [...staticEntries, ...projectEntries, ...propertyEntries];
+    return [...new Map([...staticEntries, ...projectEntries, ...propertyEntries].map(entry => [entry.url, entry])).values()];
   } catch {
     return staticEntries;
   }
