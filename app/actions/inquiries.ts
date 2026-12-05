@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { createClient, createPublicClient } from "@/lib/supabase/server";
 import { checkInquiryRateLimit } from "@/lib/rate-limit";
+import { randomUUID } from "node:crypto";
+import { attributeSavedLead, marketingEnabled } from "@/lib/marketing-server";
 
 export type InquiryActionState = {
   status: "idle" | "success" | "error";
@@ -68,7 +70,9 @@ export async function submitInquiry(
       if (plotError || !plot) return { status: "error" };
       verifiedPlotId = plot.id;
     }
+    const leadId = marketingEnabled() ? randomUUID() : null;
     const { error } = await supabase.from("inquiries").insert({
+      ...(leadId ? { id: leadId } : {}),
       name,
       email: email || null,
       phone: phone || null,
@@ -81,6 +85,7 @@ export async function submitInquiry(
       console.error("Inquiry submission failed", { code: error.code ?? "unknown" });
       return { status: "error" };
     }
+    if(leadId) await attributeSavedLead("inquiry",leadId,phone);
     revalidatePath("/admin");
     revalidatePath("/admin/clients");
     return { status: "success", whatsappReady: whatsapp, ...(whatsapp ? { savedMessage: message } : {}) };
