@@ -22,7 +22,7 @@ export async function POST(request:NextRequest) {
     const previous=readAttribution(request.cookies.get(MARKETING_COOKIE)?.value);
     if(body.kind==="visit"){
       if(typeof body.code!=="string" || !campaignCodePattern.test(body.code) || !await lookupCampaign(body.code))return reply(404);
-      const a=freshAttribution(body.code,previous);
+      const a=freshAttribution(body.code,previous,body.id);
       if(!await writeCampaignEvent(a,"visit",body.id))return reply(503);
       const response=reply();
       response.cookies.set(MARKETING_COOKIE,signAttribution(a),{...options,maxAge:MARKETING_TTL});
