@@ -414,3 +414,12 @@ body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; over
 .awaed-swipe-hero > .awaed-hero-photo { animation: none; opacity: 0; transition: opacity 800ms ease-in-out; pointer-events: none; user-select: none; }
 .awaed-swipe-hero > .awaed-hero-photo[data-active="true"] { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .awaed-swipe-hero > .awaed-hero-photo { transition: none; } }
+
+/* Compact home calls to action, aligned to the logical start corner. */
+.awaed-corner-actions .awaed-photo-hero__actions--corner { position:absolute; inset-inline-start:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vh,2rem); z-index:1; display:flex; align-items:flex-start; flex-direction:column; gap:.5rem; margin:0; max-width:calc(100% - 2rem); }
+.awaed-corner-actions .awaed-photo-hero__actions--corner .awaed-button { min-height:44px; padding:.55rem .9rem; font-size:.82rem; line-height:1.45; border-radius:.5rem; }
+.awaed-corner-actions .awaed-photo-hero__footer { justify-items:end; padding-block-end:clamp(1rem,3vh,2rem); }
+.awaed-corner-actions .awaed-photo-hero__footer h2 { font-size:.9rem; }
+.awaed-corner-actions .awaed-photo-hero__content { pointer-events:none; }
+.awaed-corner-actions .awaed-photo-hero__actions--corner { pointer-events:auto; }
+@media (min-width:768px) { .awaed-corner-actions .awaed-photo-hero__actions--corner { flex-direction:row; } }
