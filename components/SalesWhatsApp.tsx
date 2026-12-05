@@ -5,6 +5,7 @@ import { submitInquiry } from "@/app/actions/inquiries";
 import { useLeadMessage } from "@/lib/use-lead-message";
 import { primarySalesPhone, salesWhatsAppUrl } from "@/lib/sales-contacts";
 import { trackAwaedEvent } from "@/components/WebsiteAnalytics";
+import { trackCampaignContact } from "@/components/CampaignAnalytics";
 
 const initial = { status: "idle" as const };
 
@@ -29,6 +30,7 @@ export function SalesWhatsApp({locale, phone = primarySalesPhone, message, plotI
     if (state.whatsappReady && url && !opened.current) {
       opened.current = true;
       onSaved?.();
+      trackCampaignContact("whatsapp");
       trackAwaedEvent("awaed_whatsapp_click");
       window.location.assign(url);
     }
