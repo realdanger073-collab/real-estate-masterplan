@@ -9,6 +9,7 @@ import { riyadhDate } from "../OperationsOverview";
 import { signOut } from "../actions";
 import { saveCustomer } from "../customer-record-actions";
 import { CustomerRegister } from "./CustomerRegister";
+import { ADMIN_PAGE_SIZE, adminPage, adminSearch, containsFilter, adminPageLink } from "@/lib/admin-pagination";
 
 type Staff = { user_id: string; name: string; active: boolean };
 
@@ -45,36 +46,41 @@ function CustomerForm({ entry, staff }: { entry?: { key: string; version: string
   );
 }
 
-export default async function ClientsPage({ searchParams }: { searchParams: Promise<{ filter?: string; q?: string; result?: string }> }) {
+export default async function ClientsPage({ searchParams }: { searchParams: Promise<{ filter?: string; q?: string; result?: string; page?: string; registerPage?: string; registerQ?: string; registerSource?: string }> }) {
   const { user, supabase } = await requireAdmin();
-  const { filter, q, result } = await searchParams;
-  const [{ data, error }, { parcels }, { data: staff, error: staffError }] = await Promise.all([
-    supabase.from("project_content").select("key,value,updated_at").like("key", "crm:%").order("updated_at", { ascending: false }).limit(200),
+  const { filter, q, result, page: pageParam, registerPage, registerQ, registerSource } = await searchParams;
+  const page = adminPage(pageParam), search = adminSearch(q);
+  const today = riyadhDate();
+  let recordsQuery = supabase.from("project_content").select("key,value,updated_at", {count:"exact"}).like("key","crm:%");
+  if (filter === "vip") recordsQuery = recordsQuery.eq("value->>vip","true");
+  else if (filter === "due") recordsQuery = recordsQuery.neq("value->>followup","").lte("value->>followup",today);
+  else if (typeof filter === "string" && Object.hasOwn(clientStages,filter)) recordsQuery = recordsQuery.eq("value->>stage",filter);
+  if (search) { const pattern=containsFilter(search); recordsQuery=recordsQuery.or(`value->>name.ilike.${pattern},value->>phone.ilike.${pattern},value->>email.ilike.${pattern}`); }
+  const [{ data, error, count }, { parcels }, { data: staff, error: staffError }] = await Promise.all([
+    recordsQuery.order("updated_at",{ascending:false}).order("key").range((page-1)*ADMIN_PAGE_SIZE,page*ADMIN_PAGE_SIZE-1),
     getPublicPlan(),
     supabase.from("sales_members").select("user_id,name,active").order("name"),
   ]);
-  const search = q?.slice(0, 120).toLocaleLowerCase().trim();
-  const today = riyadhDate();
-  const records = (data ?? []).map(({ key, updated_at, value }) => ({ key, version: updated_at, value: value as Customer }))
-    .filter(({ value }) => (filter === "vip" ? value.vip : filter === "due" ? value.followup && value.followup <= today : !filter || value.stage === filter) &&
-      (!search || [value.name, value.phone, value.email].some((part) => part.toLocaleLowerCase().includes(search))));
+  const records = (data ?? []).map(({ key, updated_at, value }) => ({ key, version: updated_at, value: value as Customer }));
 
   return (
     <AdminWorkspace section="clients" email={user.email} signOut={signOut}>
       <div className="space-y-4">
-        <CustomerRegister supabase={supabase} />
+        <CustomerRegister supabase={supabase} pageParam={registerPage} queryParam={registerQ} sourceParam={registerSource} preserve={{filter,q,page:pageParam}} />
         {result === "saved" && <p role="status">تم حفظ العميل.</p>}
         {result === "stale" && <p role="alert">تعذر الحفظ. حدّث الصفحة وأعد المحاولة.</p>}
         {error || staffError ? <p role="alert">تعذر تحميل العملاء أو حسابات الموظفين.</p> : <>
           <RecordCard title="إضافة عميل"><CustomerForm staff={staff ?? []} /></RecordCard>
           <form className="flex flex-wrap items-end gap-3 rounded border bg-white p-4">
-            <RecordField label="البحث" name="q" maxLength={120} defaultValue={q} />
+            <RecordField label="البحث" name="q" maxLength={120} defaultValue={search} />
+            {registerPage && <input type="hidden" name="registerPage" value={registerPage}/>}{registerQ && <input type="hidden" name="registerQ" value={registerQ}/>}{registerSource && <input type="hidden" name="registerSource" value={registerSource}/>}
             <label>الفئة<select name="filter" defaultValue={filter ?? ""} className={recordInput}>
               <option value="">الكل</option><option value="vip">العملاء المميزون</option><option value="due">المتابعات المستحقة</option>
               {Object.entries(clientStages).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
             </select></label>
             <button className="rounded border px-4 py-2">تصفية</button>
           </form>
+          <nav aria-label="صفحات العملاء اليدويين" className="flex flex-wrap items-center gap-4">{page>1&&<a href={adminPageLink("/admin/clients",page-1,{filter,q:search,registerPage,registerQ,registerSource})}>السابق</a>}<span>صفحة {page} · {count??0} سجل</span>{page*ADMIN_PAGE_SIZE<(count??0)&&<a href={adminPageLink("/admin/clients",page+1,{filter,q:search,registerPage,registerQ,registerSource})}>التالي</a>}</nav>
           {!records.length && <p>لا توجد سجلات مطابقة.</p>}
           {records.map((entry) => {
             const customer = entry.value;
