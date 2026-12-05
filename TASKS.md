@@ -100,3 +100,12 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 
 ## Doha plan 722 GIS geometry - 2026-12-05
 - Replace visual residential and facility boundaries using supplied 722 PARCEL LAND USE and 722 LANDSCAPE layers (EPSG:32637 to EPSG:4326, nine decimal places). Preserve commercial inventory, pricing, CAD streets and road dimensions, and database. Pending owner/survey review; preview only.
+
+
+## Isolated security and CRM maintenance (no release)
+
+- Branch `maintenance/security-crm-hardening`, base `63ef0da`. Do not merge or deploy; no database changes. Codex map work is independent.
+- Draft SQL and activation/retention review: `docs/security-maintenance/README.md` and `01-review-only.sql` in the same directory.
+- [x] Prepare narrower grants, audit triggers, unpublished estimates RPC review, server-only inquiry path, CSP report-only, staff quote caps and admin pagination/search.
+- [x] Verify preview MFA enrollment counts and password advisor via read-only metadata; prepare staged rollout and customer retention review.
+- [ ] Run full isolated tests, rehearse SQL locally, approve fee cap policy, implement/enroll MFA, approve retention rules and CSP enforcement. Do not apply SQL or deploy without explicit approval.
