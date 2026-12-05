@@ -111,3 +111,7 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - Prepared opt-in route coverage, sanitized campaign URLs, page-view deduplication, saved-inquiry and contact events; GA4 gate off by default.
 - Prepared official-domain-only SEO release gate, canonical/hreflang portfolio pairs, sitemap deduplication. Preview still blocked. No production, GTM, database, DNS, or ad changes.
 - Verify focused policy tests, CI and actual GTM tags/DebugView before approval. Four inherited portfolio browser failures require separate Codex review; no geometry/test bypass in this branch. See docs/marketing-attribution/GA4-GTM-SEO.md.
+
+### Independent verification
+- Prior run 47575480599 passed data, worker, TypeScript and general browser steps; canceled by subsequent commits before admin/build completion. No confirmed tracking/indexing failure identified in completed steps.
+- Added branch-restricted Isolated marketing validation workflow, local Playwright configuration and three focused browser cases with synthetic GTM stub and intercepted official-host requests. No external measurement requests or remote database credentials. Run 47575981143 pending verification. Existing portfolio tests remain unchanged; do not bypass or modify map work.
