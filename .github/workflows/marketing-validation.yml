@@ -1,0 +1,42 @@
+name: Isolated marketing validation
+on:
+  push:
+    branches: [maintenance/marketing-attribution]
+    paths:
+      - "components/WebsiteAnalytics.tsx"
+      - "lib/website-analytics.ts"
+      - "app/robots.ts"
+      - "app/sitemap.ts"
+      - "app/layout.tsx"
+      - "app/**/layout.tsx"
+      - "next.config.ts"
+      - "tests/data/website-analytics.test.mjs"
+      - "tests/data/marketing-attribution.test.mjs"
+      - "tests/marketing/**"
+      - "playwright.marketing.config.ts"
+      - ".github/workflows/marketing-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: marketing-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  marketing:
+    if: github.ref == 'refs/heads/maintenance/marketing-attribution'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: npm install --global npm@10.8.2
+      - run: npm ci --no-audit --no-fund
+      - name: Policy tests
+        run: node --test tests/data/website-analytics.test.mjs tests/data/marketing-attribution.test.mjs
+      - name: TypeScript
+        run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - name: Isolated analytics and indexing browser tests
+        run: npx playwright test --config playwright.marketing.config.ts
