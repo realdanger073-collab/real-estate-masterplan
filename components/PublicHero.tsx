@@ -22,7 +22,7 @@ export function HeroPhoto({ image, priority = false, sizes = "100vw", active }: 
 }
 
 export function PublicHero({ image, images, title, lead, children, controls, priority = true }: {
-  image?: HeroImage; images?: readonly HeroImage[]; title: string; lead?: string; caption?: string;
+  image?: HeroImage; images?: readonly HeroImage[]; title: string; lead?: string;
   children?: ReactNode; controls?: ReactNode; priority?: boolean;
 }) {
   const photos = images?.length ? images : image ? [image] : [];
@@ -38,7 +38,7 @@ export function PublicHero({ image, images, title, lead, children, controls, pri
   const gesture = useRef<{x:number;y:number;id:number} | null>(null);
   const ar = /[\u0600-\u06ff]/.test(title);
   const active = count ? index % count : 0;
-  const advance = (direction: number) => setIndex(current => (current + direction + count) % count);
+  const advance = (direction: number) => { if (count > 1) setIndex(current => (current + direction + count) % count); };
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
