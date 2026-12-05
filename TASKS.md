@@ -106,3 +106,8 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - Branch maintenance/marketing-attribution, based on 416b90d. No merge/deploy/DB changes.
 - Prepared first-party opaque campaign URLs, opt-in, signed cookie, per-link metrics, private admin dashboard and saved-lead attribution. Review SQL only in docs/marketing-attribution; feature disabled by default.
 - Validate tests and local SQL/fixture behavior before activation. See docs/marketing-attribution/README.md for limits and release gates. No external pixels or paid services configured.
+
+## GA4 / GTM / indexing preparation — 2026-12-06
+- Prepared opt-in route coverage, sanitized campaign URLs, page-view deduplication, saved-inquiry and contact events; GA4 gate off by default.
+- Prepared official-domain-only SEO release gate, canonical/hreflang portfolio pairs, sitemap deduplication. Preview still blocked. No production, GTM, database, DNS, or ad changes.
+- Verify focused policy tests, CI and actual GTM tags/DebugView before approval. Four inherited portfolio browser failures require separate Codex review; no geometry/test bypass in this branch. See docs/marketing-attribution/GA4-GTM-SEO.md.
