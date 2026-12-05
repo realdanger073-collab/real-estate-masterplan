@@ -10,6 +10,7 @@ export const adminSections = {
   inquiries: "الاستفسارات والعملاء",
   purchaseInterest: "رغبات الشراء",
   clients: "إدارة العملاء",
+  marketing: "الحملات التسويقية",
   resale: "إعادة البيع",
   partnerships: "الشراكات العقارية",
   openingInvitations: "دعوات الافتتاح",
