@@ -2,7 +2,7 @@ import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import { PublicHero } from "@/components/PublicHero";
-import { getFutureProjectImage, futureConcept } from "@/lib/project-imagery";
+import { getFutureProjectImage, getProjectHeroImages } from "@/lib/project-imagery";
 import { DohaProjectIntro } from "@/components/DohaProjectIntro";
 import { cache } from "react";
 import type { Metadata } from "next";
@@ -46,7 +46,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   return <main id="main-content" tabIndex={-1} className="bg-[#F6F8FA]">
     {key === DOHA_PROJECT ? <DohaProjectIntro locale={locale} name={name} location={ar ? "حي قباء – شمال جدة" : "Quba District — North Jeddah"} description={project?.[`description_${locale}`] ?? ""} /> :
     <>
-      <PublicHero image={image} caption={image ? futureConcept[locale] : undefined} title={name} lead={project?.[`location_${locale}`]}>
+      <PublicHero images={getProjectHeroImages(key)} title={name} lead={project?.[`location_${locale}`]}>
         <a href="#project-plan" className="awaed-button awaed-button-gold">{ar ? "استكشف المخطط" : "Explore the plan"}</a>
         <Link href={`/${locale}/properties?project=${key}`} className="awaed-button awaed-button-glass">{ar ? "ابحث في عقارات المشروع" : "Find project listings"}</Link>
       </PublicHero>
