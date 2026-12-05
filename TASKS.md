@@ -86,3 +86,7 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - [x] عرض أرقام التواصل المعتمدة في التذييل مع خيارات اتصال أو واتساب؛ إضافة ملف CSV خاص بسجل العملاء الموحد، من المصادر الأصلية دون تكرار التخزين.
 - [ ] تشغيل الاختبارات المستهدفة وإثبات حفظ السجل قبل التحويل وفشل التحويل عند تعذر الحفظ.
 - [ ] اعتماد وتطبيق migration whatsapp_inquiry_optional_email على Supabase المعاينة فقط بعد موافقة صريحة؛ يجب تطبيقه قبل نشر التعديلات كي تعمل استفسارات واتساب بدون بريد. لا تغيير للإنتاج.
+
+## Real project photography — 2026-12-05
+- [x] Exclude renderings and project banners from curated public still-image galleries and covers. Preserve source assets and videos. Use photo-free branded covers when verified site photos are unavailable.
+- [ ] Verify preview deployment and visual regression checks.

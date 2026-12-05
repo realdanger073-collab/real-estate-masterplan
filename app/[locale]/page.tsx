@@ -44,7 +44,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <section className="awaed-home-feature">
-        <HeroPhoto image={projectImages["doha-hills"]} />
+        <HeroPhoto image={projectImages["doha-hills"]!} />
         <div className="awaed-shell awaed-reveal">
           <div className="awaed-photo-story__copy">
             <h2>{ar ? "الدوحة هيلز" : "Doha Hills"}</h2>

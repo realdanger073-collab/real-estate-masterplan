@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: "الدوحة هيلز",
   description: "استكشف مشروع الدوحة هيلز شمال جدة ومخططه التفاعلي لدى عوايد العقارية.",
   alternates: { canonical: new URL("/doha", getSiteUrl()) },
-  openGraph: { images: [new URL("/doha-hills/concept-overview.webp", getSiteUrl())] },
+  openGraph: { images: [new URL("/doha-hills/site-real-overview.webp", getSiteUrl())] },
 };
 
 export default async function DohaPage({ searchParams }: { searchParams: Promise<{ plot?: string }> }) {
@@ -62,7 +62,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       <section className="mx-auto max-w-[1600px] px-4 py-10 sm:px-6">
         <h2 className="mb-5 text-3xl font-bold">معالم شمال جدة</h2>
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#071c32] text-white">
-          <Image src="/doha-hills/site-overview.webp" alt="" fill unoptimized className="-z-20 object-cover opacity-35" />
+          <Image src="/doha-hills/site-real-overview.webp" alt="" fill unoptimized className="-z-20 object-cover opacity-35" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#071c32]/95 via-[#071c32]/40 to-[#071c32]" />
           <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-12 sm:py-16">
             <div className="relative grid grid-cols-2 gap-x-4 gap-y-8 pb-16 text-center sm:grid-cols-5 sm:gap-x-3">
@@ -77,7 +77,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
               ))}
             </div>
             <div className="relative mx-auto max-w-3xl overflow-hidden rounded-xl border border-[#d7b66d]/60 shadow-2xl">
-              <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt="تصور مستقبلي للدوحة هيلز" width={1200} height={675} unoptimized className="h-auto w-full" /></picture>
+              <picture><source media="(max-width: 767px)" srcSet="/doha-hills/site-real-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/site-real-overview-medium.webp" /><Image src="/doha-hills/site-real-overview.webp" alt="صورة جوية للدوحة هيلز" width={1200} height={675} unoptimized className="h-auto w-full" /></picture>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071c32] to-transparent px-4 pb-4 pt-12 text-center"><p className="text-xl font-bold sm:text-3xl">الدوحة هيلز</p></div>
             </div>
           </div>

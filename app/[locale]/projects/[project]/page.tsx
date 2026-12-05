@@ -2,7 +2,7 @@ import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import { PublicHero } from "@/components/PublicHero";
-import { getFutureProjectImage, getProjectHeroImages } from "@/lib/project-imagery";
+import { getProjectPhoto, getProjectHeroImages } from "@/lib/project-imagery";
 import { DohaProjectIntro } from "@/components/DohaProjectIntro";
 import { cache } from "react";
 import type { Metadata } from "next";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const path = "/" + locale + suffix;
   return { title,
     alternates: { canonical: path, languages: { ar: "/ar" + suffix, en: "/en" + suffix, "x-default": "/ar" + suffix } },
-    openGraph: { title, url: path, images: getFutureProjectImage(key) ? [getFutureProjectImage(key)!.src] : [] } };
+    openGraph: { title, url: path, images: getProjectPhoto(key) ? [getProjectPhoto(key)!.src] : [] } };
 }
 
 export default async function ProjectPage({ params, searchParams }: { params: Promise<{ locale: string; project: string }>; searchParams: Promise<{ plot?: string }> }) {
@@ -38,7 +38,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   if (!project && key !== DOHA_PROJECT) notFound();
   const ar = locale === "ar";
   const name = project?.[`name_${locale}`] ?? (ar ? "الدوحة هيلز" : "Doha Hills");
-  const image = getFutureProjectImage(key);
+  const image = getProjectPhoto(key);
   const preview = key === DOHA_PROJECT && isAwaedPreview();
   const { plot } = await searchParams;
   const initialPlot = typeof plot === "string" && /^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? plot : undefined;
