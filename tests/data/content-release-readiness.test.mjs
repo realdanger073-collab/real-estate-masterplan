@@ -38,3 +38,29 @@ test("preview deployment remains manual, restricted to unified branch and exact 
   assert.doesNotMatch(workflow,/randomBytes/);
   assert.match(workflow,/wrangler deploy --config wrangler.jsonc --env preview/);
 });
+
+const serviceCopy=await load("lib/public-service-copy.ts");
+test("service copy retains authored language and marks mismatches without pretending to translate",()=>{
+  const ar={id:"1",title:"الاستثمار العقاري",description:"فرص استثمارية"};
+  const en={id:"2",title:"Real Estate Investment",description:"Investment opportunities"};
+  assert.equal(serviceCopy.serviceTextLanguage(ar.title),"ar");
+  assert.equal(serviceCopy.serviceTextLanguage(en.title),"en");
+  assert.equal(serviceCopy.serviceTextLanguage("Awaed عوايد"),undefined);
+  assert.equal(serviceCopy.serviceTextLanguage("123"),undefined);
+  assert.equal(serviceCopy.serviceUsesOtherLanguage(ar,"en"),true);
+  assert.equal(serviceCopy.serviceUsesOtherLanguage(en,"ar"),true);
+  assert.equal(serviceCopy.serviceUsesOtherLanguage(ar,"ar"),false);
+  assert.deepEqual(serviceCopy.filterPublicServices([ar,en,{id:"3",title:"المقاولات العامة",description:"خدمة"}]),[ar,en]);
+  assert.match(serviceCopy.serviceWhatsAppNote("ar"),/بعد حفظ بياناتك/);
+  assert.match(serviceCopy.serviceWhatsAppNote("en"),/after your details are saved/);
+});
+test("service pages share one policy and use anonymous published reads",async()=>{
+  for(const path of ["app/[locale]/services/page.tsx","components/CompanyServices.tsx"]){
+    const s=await source(path);
+    assert.match(s,/createPublicClient\(\)/);
+    assert.match(s,/\.eq\("is_published",true\)/);
+    assert.match(s,/filterPublicServices/);
+    assert.match(s,/dir="auto"/);
+  }
+  assert.match(await source("app/[locale]/services/page.tsx"),/initialServices=\{services\}/);
+});

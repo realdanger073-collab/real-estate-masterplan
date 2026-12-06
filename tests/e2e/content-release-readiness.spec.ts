@@ -12,3 +12,24 @@ for(const locale of ["ar","en"] as const){
     await expect(page).toHaveURL(new RegExp("/"+locale+"#contact$"));
   });
 }
+
+for(const locale of ["ar","en"] as const){
+  test("services disclose save-before-WhatsApp and offer a localized fallback: "+locale,async({page})=>{
+    const ar=locale==="ar";
+    await page.goto("/"+locale+"/services");
+    const main=page.locator("main");
+    await expect(main.getByRole("heading",{name:ar?"خدماتنا":"Our Services",exact:true})).toBeVisible();
+    const investment=main.getByRole("heading",{name:ar?"الاستثمار العقاري":"Real Estate Investment",exact:true});
+    await expect(investment).toBeVisible();
+    const action=investment.locator("..").getByRole("button",{name:ar?"استفسر عبر واتساب":"Enquire via WhatsApp",exact:true});
+    await expect(action).toBeEnabled();
+    await action.click();
+    const dialog=page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('input[name="name"]')).toHaveAttribute("required","");
+    await expect(dialog.locator('input[name="phone"]')).toHaveAttribute("required","");
+    await expect(dialog.getByRole("button",{name:ar?"متابعة إلى واتساب":"Continue to WhatsApp"})).toBeVisible();
+    await dialog.getByRole("button",{name:ar?"إغلاق النموذج":"Close form"}).click();
+    await expect(dialog).not.toBeVisible();
+  });
+}

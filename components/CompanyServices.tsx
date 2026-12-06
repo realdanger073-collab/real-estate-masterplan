@@ -1,14 +1,14 @@
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/server";
+import { filterPublicServices, serviceTextLanguage, serviceUsesOtherLanguage, serviceLanguageNote, serviceWhatsAppLabel, serviceWhatsAppNote, type PublicService } from "@/lib/public-service-copy";
 import { SalesWhatsApp } from "./SalesWhatsApp";
 import { salesContacts } from "@/lib/sales-contacts";
 
-type ServiceRecord = { id: string; title: string; description: string };
-
-export async function CompanyServices({locale}:{locale:string}) {
+export async function CompanyServices({locale,initialServices}:{locale:string;initialServices?:PublicService[]}) {
  const ar=locale==="ar";
- let services:ServiceRecord[]=[];
- if(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY){
-  try{const supabase=await createClient();const {data}=await supabase.from("services").select("id,title,description").eq("is_published",true).order("sort_order").order("created_at");services=((data??[]) as ServiceRecord[]).filter(service=>!/(contracting|المقاولات|مقاولات|survey|engineering|soil test|architectural|structural|interior|exterior design|subdivision|land planning|deed processing|المساح|الهندس|فحص الترب|الخرائط|الديكور|فرز الوحدات|تقسيم الأراض|تخطيط الأراض|الصكوك)/i.test(`${service.title} ${service.description}`));}catch{services=[];}
+ const language=ar?"ar":"en";
+ let services=initialServices??[];
+ if(initialServices===undefined&&process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY){
+  try{const supabase=createPublicClient();const {data}=await supabase.from("services").select("id,title,description").eq("is_published",true).order("sort_order").order("created_at");services=filterPublicServices((data??[]) as PublicService[]);}catch{services=[];}
  }
  const sections=ar?[
  ["الاستثمار العقاري",["فرص استثمارية في القطاع العقاري"]],
@@ -19,9 +19,9 @@ export async function CompanyServices({locale}:{locale:string}) {
  ];
  return <section id="services" className="bg-[#042A46] py-16 text-white"><div className="mx-auto awaed-shell">
  <p className="text-xs font-bold tracking-[.18em] text-[#F7CE1C]">{ar?"خدماتنا":"OUR SERVICES"}</p>
- <h2 className="mt-3 text-3xl font-light sm:text-4xl">{ar?"حلول عقارية متكاملة":"Integrated real estate solutions"}</h2>
- {services.length>0?<div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.slice(0,6).map((service)=><article key={service.id} className="rounded-xl border border-white/20 bg-white/[.06] p-6 sm:p-8"><h3 className="mt-3 text-xl font-bold">{service.title}</h3><p className="mt-4 whitespace-pre-line border-t border-white/15 pt-4 text-sm leading-7 text-white/75">{service.description}</p><div className="mt-4"><SalesWhatsApp locale={ar?"ar":"en"} message={(ar?"استفسار عن خدمة: ":"Service inquiry: ")+service.title} label={ar?"استفسار عبر واتساب — المبيعات مباشرة":"Ask sales directly on WhatsApp"}/></div></article>)}</div>:
- <div className="mt-8 grid gap-4 sm:grid-cols-2">{sections.map(([title,items])=><article key={String(title)} className="rounded-xl border border-white/20 bg-white/[.06] p-6 sm:p-8"><h3 className="mt-3 text-xl font-bold">{title}</h3><ul className="mt-5 space-y-3 border-t border-white/15 pt-5">{(items as string[]).map(item=><li key={item} className="text-sm leading-7 text-white/75">• {item}</li>)}</ul><div className="mt-4"><SalesWhatsApp locale={ar?"ar":"en"} message={(ar?"استفسار عن خدمة: ":"Service inquiry: ")+String(title)} label={ar?"استفسار عبر واتساب — المبيعات مباشرة":"Ask sales directly on WhatsApp"}/></div></article>)}</div>}
+ <h2 className="mt-3 text-3xl font-light sm:text-4xl">{ar?"حلول عقارية متكاملة":"Integrated real estate solutions"}</h2><p className="mt-3 text-sm text-white/85">{serviceWhatsAppNote(language)}</p>
+ {services.length>0?<div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.slice(0,6).map((service)=><article key={service.id} className="rounded-xl border border-white/20 bg-white/[.06] p-6 sm:p-8"><h3 lang={serviceTextLanguage(service.title)} dir="auto" className="mt-3 text-xl font-bold">{service.title}</h3><p lang={serviceTextLanguage(service.description)} dir="auto" className="mt-4 whitespace-pre-line border-t border-white/15 pt-4 text-sm leading-7 text-white/75">{service.description}</p>{serviceUsesOtherLanguage(service,language)&&<p className="mt-2 text-xs text-white/85">{serviceLanguageNote(language)}</p>}<div className="mt-4"><SalesWhatsApp locale={ar?"ar":"en"} message={(ar?"استفسار عن خدمة: ":"Service inquiry: ")+service.title} label={serviceWhatsAppLabel(language)}/></div></article>)}</div>:
+ <div className="mt-8 grid gap-4 sm:grid-cols-2">{sections.map(([title,items])=><article key={String(title)} className="rounded-xl border border-white/20 bg-white/[.06] p-6 sm:p-8"><h3 className="mt-3 text-xl font-bold">{title}</h3><ul className="mt-5 space-y-3 border-t border-white/15 pt-5">{(items as string[]).map(item=><li key={item} className="text-sm leading-7 text-white/75">• {item}</li>)}</ul><div className="mt-4"><SalesWhatsApp locale={ar?"ar":"en"} message={(ar?"استفسار عن خدمة: ":"Service inquiry: ")+String(title)} label={serviceWhatsAppLabel(language)}/></div></article>)}</div>}
  </div></section>;
 }
 export function ProjectLocation({locale}:{locale:string}) {

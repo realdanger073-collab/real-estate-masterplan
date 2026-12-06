@@ -4,6 +4,9 @@ on:
     branches: [maintenance/content-release-readiness]
     paths:
       - "lib/dictionaries.ts"
+      - "lib/public-service-copy.ts"
+      - "components/CompanyServices.tsx"
+      - "app/**/services/page.tsx"
       - "lib/portfolio.ts"
       - "lib/station-projects.ts"
       - "app/**/about/page.tsx"
