@@ -131,7 +131,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
         </g>;
       })}
     </svg>}
-    <p className="text-sm text-ink-soft">{t("اختر قطعة لعرض تفاصيلها. بعد التكبير، حرّك المخطط بالسحب أو بمفاتيح الأسهم. يمكنك مقارنة ثلاث قطع.", "Select a plot to view its details. After zooming in, drag or use the arrow keys to pan. You can compare up to three plots.")}</p>
+    <p className="text-sm text-ink-soft">{t("اختر القطعة", "Select a plot")}</p>
     </div>
     <div className="flex flex-wrap items-center gap-2 px-1">
       <p role="status" className="me-auto text-sm font-semibold text-ink">{shown.length} {t("قطعة مطابقة", "matching plots")}</p>

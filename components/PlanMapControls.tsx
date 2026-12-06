@@ -34,8 +34,8 @@ export function PlanMapControls({ arabic, satellite, toggleSatellite, ready = tr
 }) {
   const mode = satellite ? (arabic ? "المخطط الهندسي" : "Engineering plan") : (arabic ? "القمر الصناعي" : "Satellite");
   const expand = fullscreen ? (arabic ? "إنهاء ملء الشاشة" : "Exit full screen") : (arabic ? "ملء الشاشة" : "Full screen");
-  const button = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#042A46]/15 bg-white px-3 text-xs font-bold text-[#042A46] shadow-sm hover:border-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#042A46] disabled:opacity-50";
-  return <div dir="ltr" className="pointer-events-none absolute inset-x-3 top-3 z-10 flex flex-wrap gap-2 pe-12">
+  const button = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#042A46]/15 bg-white px-2 text-xs font-bold text-[#042A46] shadow-sm hover:border-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#042A46] disabled:opacity-50";
+  return <div dir="ltr" className="pointer-events-none absolute inset-x-2 top-3 z-10 flex flex-wrap gap-1.5 pe-9">
     {toggleSatellite && <button type="button" aria-pressed={satellite} onClick={toggleSatellite} disabled={!ready}
       dir={arabic ? "rtl" : "ltr"} className={button + " pointer-events-auto"}>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-4">
