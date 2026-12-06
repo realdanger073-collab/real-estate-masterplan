@@ -6,6 +6,13 @@ on:
       - "docs/data/doha-hills-preliminary-pricing.json"
       - "data/doha-residential-plan.json"
       - "data/doha-gis-722.json"
+      - "lib/company-identity.ts"
+      - "components/CompanyIdentity.tsx"
+      - "lib/project-visibility.ts"
+      - "lib/projects.ts"
+      - "app/admin/ProjectCatalog.tsx"
+      - "app/admin/project-actions.ts"
+      - "tests/admin/project-catalog.spec.ts"
       - "lib/dictionaries.ts"
       - "lib/public-service-copy.ts"
       - "components/CompanyServices.tsx"
@@ -72,4 +79,4 @@ jobs:
           AWAED_MARKETING_ENABLED: "0"
           AWAED_INDEXING_ENABLED: "0"
           AWAED_PRIVATE_PLAN_FILE: ""
-        run: npx playwright test --config playwright.admin.config.ts tests/admin/sales-contact.spec.ts tests/admin/doha-showcase.spec.ts --workers=1
+        run: npx playwright test --config playwright.admin.config.ts tests/admin/sales-contact.spec.ts tests/admin/doha-showcase.spec.ts tests/admin/project-catalog.spec.ts --workers=1

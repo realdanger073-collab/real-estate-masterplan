@@ -27,7 +27,6 @@ test("retired opening links lead to the project in the requested language", asyn
 
 test("station pages present separate commercial enquiries and alternate languages", async ({ page }) => {
   for (const [slug, name, message] of [
-    ["al-bashayer", "Aramco Station – Al Bashayer", "leasing a retail unit"],
     ["dhahban", "Dhahban Station", "buying the Dhahban Station project"],
   ]) {
     await page.goto(`/ar/stations/${slug}`);

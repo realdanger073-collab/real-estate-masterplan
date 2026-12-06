@@ -55,3 +55,27 @@ for(const locale of ["ar","en"] as const){
     await expect(main).not.toContainText(/البحث باللغة الطبيعية|Natural language search|راجع الفلاتر المستخرجة/);
   });
 }
+
+for(const locale of ["ar","en"] as const){
+  test("approved corporate identity and hidden default portfolio: "+locale,async({page})=>{
+    const ar=locale==="ar";
+    for(const path of ["","/about"]){
+      await page.goto("/"+locale+path);
+      const main=page.locator("main");
+      await expect(main.getByRole("heading",{name:ar?"رؤيتنا":"Our vision",exact:true})).toBeVisible();
+      await expect(main.getByRole("heading",{name:ar?"رسالتنا":"Our mission",exact:true})).toBeVisible();
+      await expect(main.locator("#company-values h3")).toHaveCount(5);
+      await expect(main.locator("#company-fields h3")).toHaveCount(6);
+      await expect(main).toContainText(ar?"نُسوّق الفرص ونصنع القيمة":"We market opportunities and create value");
+      await expect(main.locator('a[href*="al-bashayer"]')).toHaveCount(0);
+    }
+    await page.goto("/"+locale+"/projects");
+    await expect(page.locator('main a[href*="al-bashayer"]')).toHaveCount(0);
+    await page.goto("/"+locale+"/masterplan?project=al-bashayer");
+    await expect(page.locator('main a[href*="project=al-bashayer"]')).toHaveCount(0);
+    await page.goto("/"+locale+"/gallery");
+    await expect(page.locator('main video[src*="albashayer"]')).toHaveCount(0);
+    await page.goto("/"+locale+"/stations/al-bashayer");
+    await expect(page.locator("#project-plan")).toHaveCount(0);
+  });
+}

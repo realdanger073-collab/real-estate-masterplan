@@ -150,3 +150,18 @@ test("Doha Hills approved rates cover exactly 71 residential plots without chang
   assert.ok(residential.every(f=>expected.has(Number(f.properties.plot_number))));
   assert.equal(rows.reduce((sum,p)=>sum+Math.round(p.area*100)*p.rate,0)/100,179027412);
 });
+
+test("Al Bashayer visibility fails closed until explicitly enabled",async()=>{
+  const {bashayerVisibility}=await load("lib/project-visibility.ts");
+  for(const value of [null,{}, {published:true}, {published:false,portfolio_visible:true}, {published:true,portfolio_visible:false}]) assert.equal(bashayerVisibility(value),false);
+  assert.equal(bashayerVisibility({published:true,portfolio_visible:true}),true);
+});
+test("owner-approved corporate identity is complete in both languages",async()=>{
+  const {companyIdentity}=await load("lib/company-identity.ts");
+  assert.equal(companyIdentity.ar.slogan,"نُسوّق الفرص ونصنع القيمة");
+  for(const lang of ["ar","en"]){
+    assert.equal(companyIdentity[lang].values.length,5);
+    assert.equal(companyIdentity[lang].fields.length,6);
+    for(const field of ["about","vision","mission","slogan"])assert.ok(companyIdentity[lang][field].length>0);
+  }
+});
