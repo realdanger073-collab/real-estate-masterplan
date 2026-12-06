@@ -30,7 +30,7 @@ test.beforeEach(async ({ request }) => {
   expect((await request.post(fixture + "/__fixture/reset")).ok()).toBeTruthy();
 });
 
-test("role guard, collapsible RTL navigation, actual counts, empty and error states", async ({ page, request }, info) => {
+test("role guard, collapsible RTL navigation, actual counts, empty and error states", async ({ page, request }) => {
   await page.goto("/admin?section=media");
   await expect(page).toHaveURL(/\/admin\/login/);
   await login(page, "viewer@example.test");
@@ -42,8 +42,9 @@ test("role guard, collapsible RTL navigation, actual counts, empty and error sta
   await expect(metrics.locator("article").filter({ hasText: "أراضٍ مباعة" })).toHaveText(/٠$/);
   await expect(metrics.locator("article").filter({ hasText: "الاستفسارات الجديدة" })).toHaveText(/١٠٣$/);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  if (info.project.name.endsWith("mobile")) {
-    await page.getByRole("button", { name: "فتح القائمة" }).click();
+  const menu = page.getByRole("button", { name: "فتح القائمة" });
+  if (await menu.isVisible()) {
+    await menu.click();
   } else {
     await page.getByRole("button", { name: "طي القائمة الجانبية" }).click();
     await expect(page.getByRole("button", { name: "توسيع القائمة الجانبية" })).toHaveAttribute("aria-expanded", "false");

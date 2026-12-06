@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("administrators can invite a sales employee and manage activation", async ({ page, request }, testInfo) => {
+test("administrators can invite a sales employee and manage activation", async ({ page, request }) => {
   const fixture = "http://127.0.0.1:13912";
   await request.post(fixture + "/__fixture/reset");
   await page.goto("/admin/invitations");
@@ -10,9 +10,8 @@ test("administrators can invite a sales employee and manage activation", async (
   await page.getByRole("button", { name: "دخول", exact: true }).click();
   await page.waitForURL(/\/admin(?:\?|$)/);
 
-  if (testInfo.project.name === "admin-mobile") {
-    await page.getByRole("button", { name: "فتح القائمة" }).click();
-  }
+  const menu = page.getByRole("button", { name: "فتح القائمة" });
+  if (await menu.isVisible()) await menu.click();
   await page.getByRole("link", { name: "دعوات الموظفين" }).click();
   await expect(page).toHaveURL(/\/admin\/invitations$/);
   await page.getByLabel("اسم الموظف").fill("موظف الاختبار");

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("an admin can share and revoke a private visitor invitation", async ({ page, browser, request }, testInfo) => {
+test("an admin can share and revoke a private visitor invitation", async ({ page, browser, request }) => {
   await request.post("http://127.0.0.1:13912/__fixture/reset");
   await page.goto("/admin/guest-invitations");
   await expect(page).toHaveURL(/\/admin\/login/);
@@ -9,7 +9,7 @@ test("an admin can share and revoke a private visitor invitation", async ({ page
   await page.getByRole("button", { name: "دخول", exact: true }).click();
   await page.waitForURL(/\/admin(?:\?|$)/);
   const menu = page.getByRole("button", { name: "فتح القائمة" });
-  if (testInfo.project.name === "admin-mobile") await menu.click();
+  if (await menu.isVisible()) await menu.click();
   await page.getByRole("link", { name: "دعوات العملاء والزوار" }).click();
   await page.getByLabel("اسم المدعو").fill("زائر الاختبار");
   await page.getByLabel("نص الدعوة").fill("ندعوك لزيارة الدوحة هيلز.");

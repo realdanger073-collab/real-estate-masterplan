@@ -107,7 +107,7 @@ test("reduced motion disables automatic hero cycling but keeps manual navigation
 });
 
 
-test("compact home actions preserve the photo and native touch swipes", async ({page, context}) => {
+test("compact home actions preserve the photo and native touch swipes", async ({page, context, isMobile}) => {
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/ar");
   const hero = page.locator(".awaed-home-hero header");
@@ -121,7 +121,7 @@ test("compact home actions preserve the photo and native touch swipes", async ({
   expect(buttons.y + buttons.height).toBeGreaterThan(box.y+box.height-70);
   expect(buttons.y).toBeGreaterThan(box.y+box.height*.5);
   expect(await actions.locator("a").first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeLessThan(16);
-  if(test.info().project.name==="chromium-mobile"){
+  if(isMobile){
     const client=await context.newCDPSession(page);
     const x=Math.round(box.x+box.width*.8), y=Math.round(box.y+box.height*.25);
     await expect(hero).toHaveAttribute("data-slide","0");
