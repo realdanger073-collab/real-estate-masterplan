@@ -33,7 +33,9 @@ test("admin can enroll, retry an invalid code and complete a later TOTP challeng
       new URL(response.url()).pathname === "/admin/mfa" && response.request().method() === "POST"),
     verify.click(),
   ]);
-  expect(rejected.ok()).toBeTruthy();
+  expect(rejected.status()).toBe(303);
+  await expect(page).toHaveURL(/\/admin\/mfa\?error=invalid-code$/);
+  await page.reload();
   await expect(code).toHaveAttribute("aria-invalid", "true");
   await expect(page.getByRole("alert").filter({ hasText: "تعذر التحقق من الرمز" })).toBeVisible();
   await code.fill("١٢٣٤٥٦");

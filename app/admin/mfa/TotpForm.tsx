@@ -7,10 +7,9 @@ import { startAdminTotp, verifyAdminTotp } from "./actions";
 
 type FactorOption = { id: string; label: string };
 
-export function TotpForm({ factors }: { factors: FactorOption[] }) {
-  const [state, action] = useActionState(verifyAdminTotp, {});
+export function TotpForm({ factors, error }: { factors: FactorOption[]; error?: string }) {
   return (
-    <form action={action} className="mt-5 space-y-4">
+    <form action={verifyAdminTotp} className="mt-5 space-y-4">
       {factors.length === 1 ? <input type="hidden" name="factorId" value={factors[0].id} /> :
         <label className="block text-sm font-medium">عامل التحقق
           <select name="factorId" className={adminAuthInputClass}>
@@ -19,29 +18,34 @@ export function TotpForm({ factors }: { factors: FactorOption[] }) {
         </label>}
       <label className="block text-sm font-medium">رمز التحقق
         <input name="code" dir="ltr" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9٠-٩۰-۹]{6}"
-          maxLength={6} required className={adminAuthInputClass} aria-invalid={Boolean(state.error)} />
+          maxLength={6} required className={adminAuthInputClass} aria-invalid={Boolean(error)} />
       </label>
-      {state.error && <p role="alert" className="text-sm text-red-800">{state.error}</p>}
+      {error && <p role="alert" className="text-sm text-red-800">{error}</p>}
       <AdminSubmitButton label="تحقّق" pendingLabel="جارٍ التحقق…" className={adminAuthButtonClass} />
     </form>
   );
 }
 
-export function TotpEnrollment() {
+export function TotpEnrollment({ pendingFactorId, error }: { pendingFactorId?: string; error?: string }) {
   const [state, action] = useActionState(startAdminTotp, {});
-  if (state.factorId) {
-    return <>
-      <p className="mt-4 text-sm text-ink-soft">امسح الرمز بتطبيق المصادقة أو أدخل المفتاح يدويًا، ثم أدخل رمز التحقق.</p>
-      <img src={state.qrCode} alt="رمز إضافة الحساب في تطبيق المصادقة" width={180} height={180} className="mx-auto mt-4" />
-      <p className="mt-3 text-sm">المفتاح اليدوي <code dir="ltr" className="block break-all">{state.secret}</code></p>
-      <TotpForm factors={[{ id: state.factorId, label: "عوايد" }]} />
-    </>;
-  }
+  const factorId = state.factorId ?? pendingFactorId;
+
   return (
-    <form action={action} className="mt-5 space-y-3">
-      <p className="text-sm text-ink-soft">اربط حساب الإدارة بتطبيق مصادقة يولّد رموزًا مؤقتة.</p>
-      {state.error && <p role="alert" className="text-sm text-red-800">{state.error}</p>}
-      <AdminSubmitButton label="إعداد تطبيق المصادقة" pendingLabel="جارٍ إعداد الرمز…" className={adminAuthButtonClass} />
-    </form>
+    <>
+      {state.factorId ? <>
+        <p className="mt-4 text-sm text-ink-soft">امسح الرمز بتطبيق المصادقة أو أدخل المفتاح يدويًا، ثم أدخل رمز التحقق.</p>
+        <img src={state.qrCode} alt="رمز إضافة الحساب في تطبيق المصادقة" width={180} height={180} className="mx-auto mt-4" />
+        <p className="mt-3 text-sm">المفتاح اليدوي <code dir="ltr" className="block break-all">{state.secret}</code></p>
+      </> : <p className="mt-4 text-sm text-ink-soft">{pendingFactorId
+        ? "إذا أضفت الحساب إلى تطبيق المصادقة، أدخل رمزه الحالي لإكمال الإعداد."
+        : "اربط حساب الإدارة بتطبيق مصادقة يولّد رموزًا مؤقتة."}</p>}
+      {factorId ? <TotpForm factors={[{ id: factorId, label: "عوايد" }]} error={error} /> :
+        error && <p role="alert" className="mt-4 text-sm text-red-800">{error}</p>}
+      {!state.factorId && <form action={action} className="mt-5 space-y-3">
+        {state.error && <p role="alert" className="text-sm text-red-800">{state.error}</p>}
+        <AdminSubmitButton label={pendingFactorId ? "إصدار رمز إعداد جديد" : "إعداد تطبيق المصادقة"}
+          pendingLabel="جارٍ إعداد الرمز…" className={adminAuthButtonClass} />
+      </form>}
+    </>
   );
 }

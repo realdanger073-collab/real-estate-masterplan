@@ -2,6 +2,8 @@ import { isAuthSessionMissingError, type User } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { createClient } from "./server";
 
+export const adminTotpFactorName = "Awaed admin";
+
 export async function requireAdminIdentity() {
   if (
     !process.env.NEXT_PUBLIC_SUPABASE_URL ||

@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_URL: "${{ github.ref == 'refs/heads/maintenance/security-crm-hardening' && 'http://127.0.0.1:13912' || 'https://example.supabase.co' }}"
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
       NEXT_PUBLIC_SITE_URL: https://example.com
       AWAED_CSP_MODE: "${{ github.ref == 'refs/heads/maintenance/security-crm-hardening' && 'enforce' || '' }}"
@@ -83,9 +83,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          fixture_pid=""
+          if [ "$GITHUB_REF" = "refs/heads/maintenance/security-crm-hardening" ]; then
+            node tests/admin/supabase-fixture.mjs > /tmp/masterplan-fixture.log 2>&1 &
+            fixture_pid=$!
+          fi
           npm run start > /tmp/masterplan-next.log 2>&1 &
           server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          cleanup() {
+            kill "$server_pid" 2>/dev/null || true
+            if [ -n "$fixture_pid" ]; then
+              kill "$fixture_pid" 2>/dev/null || true
+            fi
+          }
+          trap cleanup EXIT
 
           ready=0
           for attempt in {1..30}; do
