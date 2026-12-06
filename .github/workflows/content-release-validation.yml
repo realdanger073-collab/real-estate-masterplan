@@ -33,6 +33,8 @@ on:
       - ".github/workflows/content-release-validation.yml"
       - "tests/data/content-release-readiness.test.mjs"
       - "tests/e2e/content-release-readiness.spec.ts"
+      - "tests/admin/sales-contact.spec.ts"
+      - "tests/admin/doha-showcase.spec.ts"
   workflow_dispatch:
 permissions:
   contents: read
@@ -64,3 +66,10 @@ jobs:
           AWAED_MARKETING_ENABLED: "0"
           AWAED_INDEXING_ENABLED: "0"
         run: npx playwright test tests/e2e/content-release-readiness.spec.ts --workers=1
+      - name: Verify edited labels and unchanged save-before-WhatsApp behavior with local fixture
+        env:
+          AWAED_GA4_ENABLED: "0"
+          AWAED_MARKETING_ENABLED: "0"
+          AWAED_INDEXING_ENABLED: "0"
+          AWAED_PRIVATE_PLAN_FILE: ""
+        run: npx playwright test --config playwright.admin.config.ts tests/admin/sales-contact.spec.ts tests/admin/doha-showcase.spec.ts --workers=1
