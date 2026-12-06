@@ -9,6 +9,7 @@ test("administrators can invite a sales employee and manage activation", async (
   await page.getByLabel("كلمة المرور").fill("local-test-password");
   await page.getByRole("button", { name: "دخول", exact: true }).click();
   await page.waitForURL(/\/admin(?:\?|$)/);
+  await expect(page.getByRole("heading", { name: "نظرة عامة" })).toBeVisible();
 
   const menu = page.getByRole("button", { name: "فتح القائمة" });
   if (await menu.isVisible()) await menu.click();
