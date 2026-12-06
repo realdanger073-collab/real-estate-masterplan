@@ -26,8 +26,8 @@ const riwaNotice = [
   "Reference plan from the project sheets. Colors distinguish land uses. Outlines and areas are subject to survey reconciliation.",
 ] as const;
 
-const road32 = ["شارع بعرض ٣٢ م وفق اللوحة", "32 m road on source drawing"] as const;
-const road20 = ["شارع بعرض ٢٠ م وفق اللوحة", "20 m road on source drawing"] as const;
+const road32 = ["شارع عرض ٣٢ م", "32 m road"] as const;
+const road20 = ["شارع عرض ٢٠ م", "20 m road"] as const;
 
 // Sheet coordinates traced from the reference panels listed in docs/engineering-review.
 export const localProjectPlans: Record<string, LocalPlan> = {
@@ -127,7 +127,7 @@ export const localProjectPlans: Record<string, LocalPlan> = {
     notice: ["مخطط مرجعي لمحطة ذهبان. المشروع معروض للبيع بالكامل. حدود الرسم وعناصره تخضع للمطابقة المساحية.",
       "Reference drawing of Dhahban Station. The project is offered for sale as a whole. The layout and features are subject to survey reconciliation."],
     roads: [
-      { path: "M91 265 Q67 401 194 499 Q321 554 572 532", width: 16, label: ["شارع خدمة بعرض ٢٥ م وفق اللوحة", "25 m service road on source drawing"] },
+      { path: "M91 265 Q67 401 194 499 Q321 554 572 532", width: 16, label: ["شارع خدمة عرض ٢٥ م", "25 m service road"] },
       { path: "M726 513 L904 245", width: 18, label: road32 },
     ],
     regions: [

@@ -83,7 +83,7 @@ export default async function MasterplanPage({ params, searchParams }: {
           </aside>
           <div className="min-w-0 space-y-3">
             <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} projectOnly={selected?.key} overviewProjects={markers} />
-            {!markers.length && !plan.parcels.some(parcel => parcel.geometry) && <p className="text-sm text-ink-soft">{ar ? "تظهر مؤشرات المشاريع عند اعتماد إحداثياتها الجغرافية." : "Project pins appear when their geographic coordinates are verified."}</p>}
+            {!markers.length && !plan.parcels.some(parcel => parcel.geometry) && <p className="text-sm text-ink-soft">{ar ? "الموقع الجغرافي غير متاح حاليًا." : "Geographic location is currently unavailable."}</p>}
           </div>
         </div>
         {selected && <div className="flex flex-wrap gap-3">

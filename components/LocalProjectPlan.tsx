@@ -66,7 +66,7 @@ export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: Local
     if (active && dialog.current && !dialog.current.open) dialog.current.showModal();
   }, [active]);
 
-  return <section ref={container} aria-label={ar ? "المخطط التفاعلي المرجعي" : "Interactive reference plan"}
+  return <section ref={container} aria-label={ar ? "المخطط التفاعلي" : "Interactive plan"}
     className={`awaed-map-workspace min-w-0 space-y-4 rounded-2xl border border-stone bg-white p-3 sm:p-4 ${fullscreenClass}`}>
     <p className="rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950">{plan.notice[lang]}</p>
     <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-center gap-2">
@@ -145,8 +145,7 @@ export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: Local
         <h3 id={detailHeading} className="text-xl font-bold">{active.label[lang]}</h3>
         <dl className="my-4 grid gap-2 text-sm">
           <div><dt className="font-semibold">{ar ? "نوع العنصر" : "Feature type"}</dt><dd>{terminology[active.kind][lang]}</dd></div>
-          <div><dt className="font-semibold">{ar ? "المرجع" : "Source"}</dt><dd>{active.source?.[lang] ?? plan.source[lang]}</dd></div>
-          {active.areaM2 !== undefined && <div><dt className="font-semibold">{ar ? "مساحة الرسم المرجعي" : "Reference area"}</dt>
+          {active.areaM2 !== undefined && <div><dt className="font-semibold">{ar ? "المساحة التقديرية" : "Estimated area"}</dt>
             <dd>{new Intl.NumberFormat(locale, { maximumFractionDigits: 4 }).format(active.areaM2)} {ar ? "م²" : "m²"}</dd></div>}
           {active.description && <div><dt className="font-semibold">{ar ? "التفاصيل" : "Details"}</dt><dd>{active.description[lang]}</dd></div>}
         </dl>
