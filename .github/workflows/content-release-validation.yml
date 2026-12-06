@@ -10,6 +10,8 @@ on:
       - "lib/portfolio.ts"
       - "lib/station-projects.ts"
       - "app/**/about/page.tsx"
+      - "app/*/page.tsx"
+      - "app/doha/page.tsx"
       - ".github/workflows/deploy-cloudflare.yml"
       - ".github/workflows/content-release-validation.yml"
       - "tests/data/content-release-readiness.test.mjs"

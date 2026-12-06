@@ -64,3 +64,18 @@ test("service pages share one policy and use anonymous published reads",async()=
   }
   assert.match(await source("app/[locale]/services/page.tsx"),/initialServices=\{services\}/);
 });
+
+test("public editorial copy does not describe the project as an attached advertisement",async()=>{
+  for(const locale of ["ar","en"]){
+    const d=getDictionary(locale);
+    for(const copy of [d.home.mapCaption,d.home.overviewText,d.project.intro,d.project.aboutText,d.masterplan.intro]){
+      assert.doesNotMatch(copy,/المرفق|وفق الإعلان|حسب الإعلان|supplied (flyer|project|materials)|source plan/i);
+    }
+    assert.match(d.demo.note,/نموذجية|sample data/);
+    assert.match(d.masterplan.schematicNote,/قيد الاعتماد|pending confirmation/);
+  }
+  const home=await source("app/[locale]/page.tsx");
+  assert.doesNotMatch(home,/المرفقين|وفق الإعلان|supplied flyer|source plan/i);
+  assert.match(home,/شراكات التطوير العقاري/);
+  assert.match(await source("components/CompanyServices.tsx"),/رخصة فال/);
+});

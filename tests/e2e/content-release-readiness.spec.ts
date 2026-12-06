@@ -33,3 +33,12 @@ for(const locale of ["ar","en"] as const){
     await expect(dialog).not.toBeVisible();
   });
 }
+
+for(const locale of ["ar","en"] as const){
+  test("homepage has institutional property copy rather than source notes: "+locale,async({page})=>{
+    await page.goto("/"+locale);
+    const main=page.locator("main");
+    await expect(main.getByRole("heading",{name:locale==="ar"?"شراكات التطوير العقاري":"Real estate development partnerships",exact:true})).toBeVisible();
+    await expect(main).not.toContainText(/المخطط المرفق|وفق الإعلان|supplied flyer|source plan/i);
+  });
+}
