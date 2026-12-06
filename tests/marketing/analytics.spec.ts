@@ -126,7 +126,7 @@ test("consent commands precede initialization and withdrawal applies across open
       const layer=(window as Window & {dataLayer?:unknown[]}).dataLayer??[];
       return layer.map(entry=>{
         if(entry&&typeof entry==="object"&&"event" in entry)return (entry as {event:string}).event;
-        if(entry&&typeof entry==="object"&&0 in entry)return Array.from(entry as ArrayLike<unknown>);
+        if(entry&&typeof entry==="object"&&0 in entry&&"length" in entry&&typeof entry.length==="number")return Array.from(entry as ArrayLike<unknown>);
         return null;
       });
     });
