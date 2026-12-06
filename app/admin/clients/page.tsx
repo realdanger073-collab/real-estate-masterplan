@@ -9,7 +9,7 @@ import { riyadhDate } from "../OperationsOverview";
 import { signOut } from "../actions";
 import { saveCustomer } from "../customer-record-actions";
 import { CustomerRegister } from "./CustomerRegister";
-import { ADMIN_PAGE_SIZE, adminPage, adminSearch, containsFilter, adminPageLink } from "@/lib/admin-pagination";
+import { ADMIN_PAGE_SIZE, adminPage, adminSearch, adminPageLink, adminSearchFilter } from "@/lib/admin-pagination";
 
 type Staff = { user_id: string; name: string; active: boolean };
 
@@ -55,7 +55,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
   if (filter === "vip") recordsQuery = recordsQuery.eq("value->>vip","true");
   else if (filter === "due") recordsQuery = recordsQuery.neq("value->>followup","").lte("value->>followup",today);
   else if (typeof filter === "string" && Object.hasOwn(clientStages,filter)) recordsQuery = recordsQuery.eq("value->>stage",filter);
-  if (search) { const pattern=containsFilter(search); recordsQuery=recordsQuery.or(`value->>name.ilike.${pattern},value->>phone.ilike.${pattern},value->>email.ilike.${pattern}`); }
+  if (search) recordsQuery = recordsQuery.or(adminSearchFilter(search, "value->>name", "value->>phone", "value->>email"));
   const [{ data, error, count }, { parcels }, { data: staff, error: staffError }] = await Promise.all([
     recordsQuery.order("updated_at",{ascending:false}).order("key").range((page-1)*ADMIN_PAGE_SIZE,page*ADMIN_PAGE_SIZE-1),
     getPublicPlan(),

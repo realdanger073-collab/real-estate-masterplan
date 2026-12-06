@@ -108,4 +108,7 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - Draft SQL and activation/retention review: `docs/security-maintenance/README.md` and `01-review-only.sql` in the same directory.
 - [x] Prepare narrower grants, audit triggers, unpublished estimates RPC review, server-only inquiry path, CSP report-only, staff quote caps and admin pagination/search.
 - [x] Verify preview MFA enrollment counts and password advisor via read-only metadata; prepare staged rollout and customer retention review.
-- [ ] Run full isolated tests, rehearse SQL locally, approve fee cap policy, implement/enroll MFA, approve retention rules and CSP enforcement. Do not apply SQL or deploy without explicit approval.
+- [x] Verify Project validation and Cloudflare compatibility on the branch baseline `2d89075`.
+- [x] Rehearse the review SQL with synthetic records in local PostgreSQL. Correct the assignment audit flag and literal search for customers and quotes.
+- [x] Verify the fixes locally. The Next.js build, 35 route checks and 14 focused desktop/mobile browser tests passed. See the maintenance README for local limits.
+- [ ] Approve fee caps and retention rules, stage MFA enrollment and enforcement, and resolve report-only CSP violations before enforcing the policy. Leaked-password protection requires an authorized Supabase configuration change.

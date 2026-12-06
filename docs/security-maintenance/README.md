@@ -31,5 +31,14 @@ Base: 63ef0da. No merge, deploy, database changes, secret changes, or paid upgra
 4. Review quote limit decision, auth plan and retention decisions; complete MFA implementation and full CSP enforcement separately after successful tests.
 5. Prepare rollback and release order (deploy server-only inquiry path before revoking old insert permission, or coordinate atomic maintenance window); the staff-account update expects last_changed_by column, so add that before deploying the code. No apply/publish without explicit owner approval.
 
+## Verification on 6 December 2026
+
+- Project validation run [47534894778](https://github.com/realdanger073-collab/real-estate-masterplan/actions/runs/47534894778) passed on the branch baseline, commit `2d89075`, with 110 public and 58 admin browser tests, TypeScript, Next.js build, route smoke checks, and zero reported production dependency vulnerabilities.
+- Cloudflare compatibility run [47536964962](https://github.com/realdanger073-collab/real-estate-masterplan/actions/runs/47536964962) passed on the same commit. It built OpenNext, exercised the preview limiter in workerd, and checked the health endpoint and Arabic homepage locally.
+- In disposable PostgreSQL (PGlite), applied the repository schema and migrations, followed by the review SQL. Existing row counts were identical before and after. Verified the restricted grants, public plot visibility, existing quote ownership across four synthetic accounts, service-role inquiry insert, and 10 audit entries with only the expected metadata. Fixed the request audit flag so a new unassigned record reports no assignment change.
+- Fixed literal CRM and quote search. PostgREST treats asterisks as wildcards with ILIKE, so the changed routes now use a case-insensitive regex with escaped metacharacters. Verified literal matches in PostgreSQL JSON fields and pagination with more than 200 synthetic customers and more than 100 quotes. Windows Application Control blocked starting the standalone PostgREST binary, so the local application tests use the HTTP fixture.
+- With Node.js 24 and npm 10.8.2, the local Next.js build, smoke checks across 35 routes, and 14 focused Playwright admin tests passed. The browser tests covered literal search and pagination, quotes, and inquiry persistence on desktop and mobile. Chromium observed report-only script violations on /ar, /en, /doha and /admin/login.
+- The full local browser runs were stopped after timeouts under concurrent execution. The two public cases and one admin case that timed out passed when rerun sequentially.
+
 ## Files
 `01-review-only.sql` intentionally outside supabase/migrations; it is a review draft, never auto-applied. This branch is not deployment-ready until tests and approvals above are complete.

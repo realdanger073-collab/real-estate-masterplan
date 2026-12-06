@@ -4,7 +4,7 @@ import { requireSales } from "@/lib/supabase/sales-auth";
 import { signOut } from "../actions";
 import { getPublicPlan, getTransactionRates } from "@/lib/public-plan";
 import { QuoteForm } from "./QuoteForm";
-import { ADMIN_PAGE_SIZE, adminPage, adminSearch, containsFilter, adminPageLink } from "@/lib/admin-pagination";
+import { ADMIN_PAGE_SIZE, adminPage, adminSearch, adminPageLink, adminSearchFilter } from "@/lib/admin-pagination";
 export const dynamic="force-dynamic";
 export const metadata={title:"عروض أسعار عوايد العقارية",robots:{index:false,follow:false}};
 export default async function Sales({searchParams}:{searchParams:Promise<{page?:string;q?:string}>}){
@@ -12,7 +12,7 @@ export default async function Sales({searchParams}:{searchParams:Promise<{page?:
  const params = await searchParams;
  const page = adminPage(params.page), q = adminSearch(params.q);
  let history = supabase.from("project_content").select("key,updated_at",{count:"exact"}).like("key","sales-quote:%");
- if(q){ const pattern=containsFilter(q); history=history.or(`key.ilike.${pattern},value->>customer.ilike.${pattern},value->>phone.ilike.${pattern}`); }
+ if (q) history = history.or(adminSearchFilter(q, "key", "value->>customer", "value->>phone"));
  const [{parcels},{data,error,count}]=await Promise.all([getPublicPlan(),history.order("updated_at",{ascending:false}).order("key").range((page-1)*ADMIN_PAGE_SIZE,page*ADMIN_PAGE_SIZE-1)]);
  const [estimates, defaults] = await Promise.all([getDohaPreviewEstimates(true), getTransactionRates()]);
  const plots=parcels.filter(p=>p.status==="available"&&p.geometry&&p.price!==null&&p.price>0&&p.area_m2>0);

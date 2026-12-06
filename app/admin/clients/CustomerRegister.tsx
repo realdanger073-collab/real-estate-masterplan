@@ -1,7 +1,7 @@
 import type { requireAdmin } from "@/lib/supabase/admin";
 import { demandProjects, type DemandProject } from "@/lib/lead-options";
 import { clientStages, type Customer } from "@/lib/customer-records";
-import { ADMIN_PAGE_SIZE, adminPage, adminSearch, containsFilter } from "@/lib/admin-pagination";
+import { ADMIN_PAGE_SIZE, adminPage, adminSearch, adminSearchFilter } from "@/lib/admin-pagination";
 
 const sources = {requests:"طلبات العملاء", inquiries:"الاستفسارات", manual:"سجل العملاء اليدوي"} as const;
 
@@ -13,24 +13,23 @@ export async function CustomerRegister({ supabase, pageParam, queryParam, source
   const source = typeof sourceParam === "string" && Object.hasOwn(sources,sourceParam) ? sourceParam as keyof typeof sources : "requests";
   const page = adminPage(pageParam), q = adminSearch(queryParam);
   const first = (page-1)*ADMIN_PAGE_SIZE, last=page*ADMIN_PAGE_SIZE-1;
-  const pattern = containsFilter(q);
   let rows: {id:string;name:string;phone:string;project:string;plot:string;status:string}[] = [];
   let count = 0, failed = false;
   if (source === "requests") {
     let query = supabase.from("customer_requests").select("id,name,phone,project,plot_id,category,status",{count:"exact"});
-    if(q) query = query.or(`name.ilike.${pattern},phone.ilike.${pattern}`);
+    if (q) query = query.or(adminSearchFilter(q, "name", "phone"));
     const result=await query.order("created_at",{ascending:false}).order("id").range(first,last);
     failed=!!result.error; count=result.count??0;
     rows=(result.data??[]).map(c=>({id:c.id,name:c.name,phone:c.phone??"",project:c.category === "partnership" ? "شراكة عقارية" : demandProjects[c.project as DemandProject]?.ar ?? c.project ?? "غير محدد",plot:c.plot_id ? "قطعة محددة في الطلب" : "غير محددة",status:({new:"جديد",contacted:"تم التواصل",closed:"مغلق"} as Record<string,string>)[c.status]??c.status}));
   } else if(source==="inquiries") {
     let query=supabase.from("inquiries").select("id,name,phone,status,plot_id",{count:"exact"});
-    if(q) query=query.or(`name.ilike.${pattern},phone.ilike.${pattern}`);
+    if (q) query = query.or(adminSearchFilter(q, "name", "phone"));
     const result=await query.order("created_at",{ascending:false}).order("id").range(first,last);
     failed=!!result.error; count=result.count??0;
     rows=(result.data??[]).map(c=>({id:c.id,name:c.name,phone:c.phone??"",project:"استفسار",plot:c.plot_id?"قطعة محددة في الاستفسار":"غير محددة",status:({new:"جديد",contacted:"تم التواصل",closed:"مغلق"} as Record<string,string>)[c.status]??"غير محددة"}));
   } else {
     let query=supabase.from("project_content").select("key,value",{count:"exact"}).like("key","crm:%");
-    if(q) query=query.or(`value->>name.ilike.${pattern},value->>phone.ilike.${pattern},value->>email.ilike.${pattern}`);
+    if (q) query = query.or(adminSearchFilter(q, "value->>name", "value->>phone", "value->>email"));
     const result=await query.order("updated_at",{ascending:false}).order("key").range(first,last);
     failed=!!result.error; count=result.count??0;
     rows=(result.data??[]).map(({key,value})=>{const c=value as Customer;return {id:key,name:c.name,phone:c.phone,project:demandProjects[c.project as DemandProject]?.ar??c.project,plot:c.plots,status:clientStages[c.stage]??"غير محددة"};});

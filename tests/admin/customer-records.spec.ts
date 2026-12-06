@@ -42,3 +42,42 @@ test("customer and resale records are internal, and resale keeps the original pl
   const publicRows = await (await request.get(fixture + "/rest/v1/project_content")).json();
   expect(publicRows).toEqual([]);
 });
+
+test("customer registers and quotes find literal search text beyond the first page", async ({ page, request }) => {
+  const fixture = "http://127.0.0.1:13912";
+  await request.post(fixture + "/__fixture/reset");
+  const seeded = await request.post(fixture + "/__fixture/crm-search");
+  expect(seeded.ok()).toBeTruthy();
+  const { name, quoteId } = await seeded.json();
+  await page.goto("/admin/login");
+  await page.getByLabel("البريد الإلكتروني").fill("admin@example.test");
+  await page.getByLabel("كلمة المرور").fill("local-test-password");
+  await page.getByRole("button", { name: "دخول", exact: true }).click();
+  await page.waitForURL(/\/admin(?:\?|$)/);
+
+  const registerPage = page.getByRole("navigation", { name: "صفحات سجل العملاء" });
+  const manualPage = page.getByRole("navigation", { name: "صفحات العملاء اليدويين" });
+  await page.goto("/admin/clients?registerSource=manual&registerPage=10&page=11");
+  await expect(manualPage).toContainText("صفحة 11 · 205 سجل");
+  await expect(page.getByRole("cell", { name, exact: true })).toHaveCount(0);
+  await registerPage.getByRole("link", { name: "التالي" }).click();
+  await expect(registerPage).toContainText("صفحة 11 · 205 سجل");
+  await expect(page.getByRole("cell", { name, exact: true })).toBeVisible();
+
+  const filters = new URLSearchParams({ registerSource: "manual", registerQ: name, q: name });
+  await page.goto("/admin/clients?" + filters);
+  await expect(registerPage).toContainText("صفحة 1 · 1 سجل");
+  await expect(manualPage).toContainText("صفحة 1 · 1 سجل");
+  await expect(page.getByRole("cell", { name, exact: true })).toBeVisible();
+
+  const quotePage = page.getByRole("navigation", { name: "صفحات العروض" });
+  await page.goto("/admin/sales?page=6");
+  await expect(quotePage).toContainText("صفحة 6 · 105 عرض");
+  await expect(page.locator('a[href^="/admin/sales/"]')).toHaveCount(5);
+  await page.getByRole("textbox", { name: "بحث العروض" }).fill(name);
+  await page.getByRole("button", { name: "بحث", exact: true }).click();
+  await expect(quotePage).toContainText("صفحة 1 · 1 عرض");
+  const quoteLinks = page.locator('a[href^="/admin/sales/"]');
+  await expect(quoteLinks).toHaveCount(1);
+  await expect(quoteLinks).toHaveAttribute("href", "/admin/sales/" + quoteId);
+});

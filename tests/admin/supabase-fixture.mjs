@@ -39,9 +39,14 @@ function filterRows(rows, params) {
       if (value.startsWith("in.(") && !value.slice(4, -1).split(",").includes(String(row[column]))) return false;
     }
     if (!selected) return true;
-    return [...selected.matchAll(/(\w+)\.ilike\.("(?:\\.|[^"\\])*")/g)].some(([, column, quoted]) => {
-      const needle = JSON.parse(quoted).slice(1, -1).replace(/\\(.)/g, "$1");
-      return String(row[column] ?? "").toLowerCase().includes(needle.toLowerCase());
+    return [...selected.matchAll(/(\w+(?:->>\w+)?)\.(ilike|imatch)\.("(?:\\.|[^"\\])*")/g)].some(([, field, operator, quoted]) => {
+      const [column, jsonKey] = field.split("->>");
+      const value = row[column];
+      const text = String((jsonKey ? value?.[jsonKey] : value) ?? "");
+      const pattern = JSON.parse(quoted);
+      if (operator === "imatch") return new RegExp(pattern, "i").test(text);
+      const needle = pattern.slice(1, -1).replaceAll("*", "%").replace(/\\(.)/g, "$1");
+      return text.toLowerCase().includes(needle.toLowerCase());
     });
   });
 }
@@ -85,6 +90,25 @@ const server = createServer(async (request, response) => {
     for (let index = 2; index <= 4; index++) db.plots.push({ ...db.plots[0], id: randomUUID(), plot_number: String(100 + index), title: "Comparable plot " + index });
     db.plots.push({ ...db.plots[0], id: randomUUID(), plot_number: "DRAFT", is_published: false });
     return json(200, {});
+  }
+  if (pathname === "/__fixture/crm-search") {
+    const name = 'أحمد O\'Neil "اختبار", 20%*';
+    const similarName = name.replace("*", "%");
+    const quoteId = randomUUID();
+    for (const [prefix, count] of [["crm", 205], ["sales-quote", 105]]) {
+      for (let index = 0; index < count; index++) {
+        const text = index === 0 ? name : index === 1 ? similarName : "عميل تجريبي " + index;
+        const value = prefix === "crm"
+          ? { name: text, project: "doha-hills", stage: "potential", phone: "0500000000", budget: null, area: null, contacts: [] }
+          : { customer: text, phone: "0500000000" };
+        db.project_content.push({
+          key: prefix + ":" + (prefix === "sales-quote" && index === 0 ? quoteId : randomUUID()),
+          updated_at: new Date(Date.UTC(2026, 0, 1, 0, index)).toISOString(),
+          value,
+        });
+      }
+    }
+    return json(200, { name, quoteId });
   }
   if (pathname === "/__fixture/plan") {
     db.project_content.push({ key: "site_profile", value: { whatsapp: "+966500000000" } });

@@ -66,7 +66,7 @@ begin
   elsif TG_TABLE_NAME = 'customer_requests' then
     rid := (row_data->>'id')::uuid;
     fields := jsonb_build_object('status', row_data->'status', 'assignment_changed',
-      (row_data->'assigned_to') is distinct from (prior->'assigned_to'));
+      (row_data->>'assigned_to') is distinct from (prior->>'assigned_to'));
   elsif TG_TABLE_NAME = 'inquiries' and TG_OP = 'DELETE' then
     rid := (row_data->>'id')::uuid;
     fields := jsonb_build_object('record_deleted', true);

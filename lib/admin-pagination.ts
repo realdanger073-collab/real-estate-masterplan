@@ -7,10 +7,10 @@ export function adminPage(value?: string) {
 export function adminSearch(value?: string) {
   return (typeof value === "string" ? value : "").normalize("NFC").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,120);
 }
-export function containsFilter(value: string) {
-  // Quoted PostgREST value, with literal LIKE wildcards and escaping.
-  const pattern = "%" + value.replace(/[\\%_*]/g, c => "\\" + c) + "%";
-  return '"' + pattern.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+export function adminSearchFilter(value: string, ...columns: string[]) {
+  // PostgREST rewrites asterisks in ILIKE patterns. Use a literal, unanchored regex.
+  const pattern = JSON.stringify(value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return columns.map((column) => column + ".imatch." + pattern).join(",");
 }
 export function adminPageLink(path: string, page: number, filters: Record<string,string|undefined>) {
   const q = new URLSearchParams();

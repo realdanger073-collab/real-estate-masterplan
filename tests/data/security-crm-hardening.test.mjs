@@ -8,7 +8,7 @@ async function load(name) {
   const javascript = stripTypeScriptTypes(source);
   return import("data:text/javascript;base64," + Buffer.from(javascript).toString("base64"));
 }
-const { adminPage, adminSearch, containsFilter, adminPageLink } = await load("admin-pagination");
+const { adminPage, adminSearch, adminSearchFilter, adminPageLink } = await load("admin-pagination");
 const { staffQuoteRatesAllowed, parseQuoteRate, quoteTotals } = await load("quote-rates");
 
 test("page number and search are bounded, including repeated URL parameters", () => {
@@ -21,11 +21,19 @@ test("page number and search are bounded, including repeated URL parameters", ()
   assert.equal(adminSearch("  وليد  "),"وليد");
   assert.equal(adminSearch("x".repeat(121)).length,120);
 });
-test("filter syntax quotes and escapes search content", () => {
-  assert.equal(containsFilter("أحمد"),'"%أحمد%"');
-  assert.equal(containsFilter('a"b'),'"%a\\"b%"');
-  assert.equal(containsFilter("a,b"),'"%a,b%"');
-  assert.equal(containsFilter("a%b"),'"%a\\\\%b%"');
+test("customer and quote filters match literal search text, including asterisks", () => {
+  const column = "value->>customer";
+  const prefix = column + ".imatch.";
+  for (const value of ["أحمد", "O'Neil", 'a"b', "a,b", "a%b", "a*b", "a_b", "a\\b", "a(b).c"]) {
+    const filter = adminSearchFilter(value, column);
+    assert.ok(filter.startsWith(prefix));
+    const pattern = new RegExp(JSON.parse(filter.slice(prefix.length)), "i");
+    assert.ok(pattern.test("before " + value.toUpperCase() + " after"));
+    assert.ok(!pattern.test("aXb"));
+  }
+  const asterisk = new RegExp(JSON.parse(adminSearchFilter("a*b", column).slice(prefix.length)), "i");
+  assert.ok(!asterisk.test("a%b"));
+  assert.equal(adminSearchFilter("a,b", "name", "phone"), 'name.imatch."a,b",phone.imatch."a,b"');
   const link = new URL(adminPageLink("/admin/clients",2,{q:"أحمد & محمد"}),"https://example.test");
   assert.equal(link.searchParams.get("q"),"أحمد & محمد");
   assert.equal(link.searchParams.get("page"),"2");
