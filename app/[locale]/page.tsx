@@ -60,17 +60,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="mx-auto grid max-w-[1600px] gap-px bg-[#DCE5EB] sm:grid-cols-3" aria-label={ar ? "استكشف عوايد العقارية" : "Explore Awaed Real Estate"}>
         {[["masterplan", ar ? "المخطط التفاعلي" : "Interactive masterplan", ar ? "استكشف القطع وتفاصيلها" : "Explore plots and details"], ["services", ar ? "خدماتنا العقارية" : "Real estate services", ar ? "اكتشف فرص الاستثمار والتطوير" : "Discover investment and development opportunities"], ["#contact", ar ? "تواصل مع المبيعات" : "Contact sales", ar ? "أرسل استفسارك" : "Send an enquiry"]].map(([path,title,detail]) => <Link key={path} href={`/${locale}${path.startsWith("#") ? path : "/"+path}`} className="awaed-reveal awaed-quick-link group flex items-center justify-between gap-4 bg-white p-6 sm:p-8"><div><h2 className="mt-2 text-xl font-semibold">{title}</h2><p className="mt-2 text-sm text-[#456074]">{detail}</p></div><span aria-hidden="true" className="text-2xl text-[#8A6B16]">{ar ? "←" : "→"}</span></Link>)}
       </section>
-      <section className="awaed-reveal mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar ? "الدوحة هيلز" : "DOHA HILLS"}</p><h2 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">{ar ? "مرافق الحي" : "Community amenities"}</h2><p className="mt-3 max-w-2xl leading-8 text-[#456074]">{ar ? "مرافق مخططة لخدمة الحي." : "Planned neighbourhood amenities."}</p></div>
-          <Link href={`/${locale}/masterplan`} className="awaed-button awaed-button-navy shrink-0">{t.ctaPrimary}</Link>
-        </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <Amenity title={ar ? "مسجد" : "Mosque"} color="#8ab36c" />
-          <Amenity title={ar ? "حضانة" : "Nursery"} color="#d88ab6" />
-          <Amenity title={ar ? "مركز تجاري" : "Commercial center"} color="#637b96" />
-        </div>
-      </section>
+
 
       <section className="awaed-reveal mx-auto max-w-[1600px] px-5 py-12 sm:px-8 lg:px-12"><div className="flex flex-wrap items-center justify-between gap-5 rounded-none border border-[#E8EEF2] bg-[#F6F8FA] p-7 sm:p-10"><div><h2 className="text-2xl font-bold text-[#042A46]">{ar ? "استكشف مشاريع عوايد العقارية" : "Explore Awaed Real Estate projects"}</h2><p className="mt-2 text-[#456074]">{ar ? "المشاريع الحالية والقادمة والسابقة في مكان واحد." : "Current, upcoming and past projects in one place."}</p></div><Link href={`/${locale}/projects`} className="rounded-none bg-[#042A46] px-6 py-3 font-bold text-white">{ar ? "جميع المشاريع" : "All projects"}</Link></div></section>
       <HomeHighlights locale={locale} />
@@ -102,8 +92,4 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
     </main>
   );
-}
-
-function Amenity({ title, color }: { title: string; color: string }) {
-  return <div className="flex items-start gap-4 rounded-none border border-[#E8EEF2] bg-white p-5 shadow-sm"><span className="mt-1 size-3 shrink-0 rounded-sm" style={{ backgroundColor: color }} /><div><h3 className="font-bold text-[#174D70]">{title}</h3></div></div>;
 }

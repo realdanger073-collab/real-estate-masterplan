@@ -52,7 +52,7 @@ export default async function MasterplanPage({ params, searchParams }: {
     entries.push({ key: row.key, name: row[`name_${locale}`], description: row[`description_${locale}`],
       position: row.map_position, cover: row.image_url, page: `/${locale}/projects/${row.key}`, contact: "project-plan" });
   }
-  const selected = entries.find(item => item.key === query.project);
+  const selected = entries.find(item => item.key === query.project) ?? entries[0];
   const dohaPreview = selected?.key === "doha-hills" && isAwaedPreview();
   const localPlan = await getPreviewProjectPlan(selected?.key);
   const [plan, whatsapp] = selected && configured
@@ -91,9 +91,8 @@ export default async function MasterplanPage({ params, searchParams }: {
             </Link>)}
           </aside>
           <div className="min-w-0 space-y-3">
-            <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp}
-              origin={getSiteUrl()} projectOnly={selected?.key} overviewProjects={markers} />
-            {!markers.length && !plan.parcels.some(parcel => parcel.geometry) && <p className="text-sm text-ink-soft">{ar ? "الموقع الجغرافي غير متاح حاليًا." : "Geographic location is currently unavailable."}</p>}
+            {dohaPreview ? <DohaPreviewPlan locale={locale} /> : localPlan && !plan.parcels.length ? <LocalProjectPlan key={selected?.key} locale={locale} plan={localPlan} /> : <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} projectOnly={selected?.key} />}
+            <details className="rounded-xl border bg-white p-4"><summary className="cursor-pointer font-semibold">{ar ? "خريطة مواقع المشاريع" : "Project locations map"}</summary><div className="mt-4"><ParcelExplorer parcels={[]} unavailable={false} locale={locale} whatsapp={null} origin={getSiteUrl()} overviewProjects={markers} /></div></details>
           </div>
         </div>
         {selected && <div className="flex flex-wrap gap-3">
@@ -102,9 +101,7 @@ export default async function MasterplanPage({ params, searchParams }: {
           <Link href={`${selected.page}#${selected.contact}`} className="awaed-button">{ar ? "تواصل بشأن المشروع" : "Contact about this project"}</Link>
           <Link href={filterHref} className="awaed-button">{ar ? "العودة إلى عرض المشاريع" : "Return to project overview"}</Link>
         </div>}
-        {dohaPreview && <DohaPreviewPlan locale={locale} />}
-        {selected && !plan.parcels.length && localPlan
-          && <LocalProjectPlan key={selected.key} locale={locale} plan={localPlan} />}
+
       </section>
     </main>
   );

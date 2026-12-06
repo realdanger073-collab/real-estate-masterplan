@@ -39,7 +39,7 @@ export function ScrollReveal() {
         steps.set(parent, step + 1);
         const animation = element.animate(
           [{ opacity: 0, translate: "0 24px" }, { opacity: 1, translate: "0 0" }],
-          { duration: 700, delay: Math.min(step, 3) * 75, easing: "cubic-bezier(.22,.61,.36,1)", fill: "backwards" },
+          { duration: 900, delay: Math.min(step, 3) * 75, easing: "cubic-bezier(.22,.61,.36,1)", fill: "backwards" },
         );
         running.set(element, animation);
         const release = () => running.delete(element);

@@ -28,7 +28,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   const companyName = (ar ? profile.company_name_ar : profile.company_name_en) || dict.brand.name;
   const about = companyIdentity[locale].slogan;
   const address = (ar ? profile.address_ar : profile.address_en) || "";
-  const socials = companySocialLinks(profile);
+  const socials = companySocialLinks({ ...profile, snapchat: profile.snapchat || "https://www.snapchat.com/add/awaedreal", tiktok: profile.tiktok || "https://www.tiktok.com/@awaedreal" });
 
   return (
     <footer className="awaed-site-footer border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">
@@ -70,7 +70,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
           <div>
             <h2 className="font-semibold text-[#F7CE1C]">{ar ? "تابعنا" : "Follow us"}</h2>
             <div className="mt-3 flex flex-wrap gap-3 text-base text-white/75">
-              {socials.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-[#F7CE1C] hover:underline">{name}</a>)}
+              {socials.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-[#F7CE1C] hover:underline">{name === "Snapchat" ? <svg aria-hidden="true" viewBox="0 0 24 24" className="inline-block size-5 me-2" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M12 3c-3 0-5 2-5 5v3l-3 2 3 2 1 3 4-1 4 1 1-3 3-2-3-2V8c0-3-2-5-5-5Z" strokeLinejoin="round"/></svg> : name === "TikTok" ? <svg aria-hidden="true" viewBox="0 0 24 24" className="inline-block size-5 me-2" fill="currentColor"><path d="M14 3h3c0 3 2 5 5 5v3c-2 0-4-1-5-2v8a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3Z"/></svg> : null}{name}</a>)}
             </div>
           </div>
         )}
