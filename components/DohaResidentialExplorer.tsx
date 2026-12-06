@@ -15,6 +15,7 @@ import PropertyCostCalculator from "./PropertyCostCalculator";
 import dynamic from "next/dynamic";
 import { usePlanViewport } from "./usePlanViewport";
 import { usePlanFullscreen } from "./usePlanFullscreen";
+import { DeferredPlanMap } from "./DeferredPlanMap";
 import { DohaRoadLayout, DohaFacilityLayout } from "./DohaRoadLayout";
 import { gisPlots, toPlanPixel } from "@/lib/doha-gis";
 import { CustomerRequestForm } from "./CustomerRequestForm";
@@ -37,7 +38,8 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const [inquiry, setInquiry] = useState<number | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(Boolean(initialPlot));
   const details = useRef<HTMLDialogElement>(null);
-  const [mapReset,setMapReset]=useState(0); const [statusFilter,setStatusFilter]=useState("all"); const [geo,setGeo] = useState(true);
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [geo, setGeo] = useState(true);
   const { zoom, adjustZoom, reset, svgProps, ignoreClick } = usePlanViewport(1600, 1558);
   const [mode, setMode] = useState<"tier" | "sale" | "engineering" | "facilities">("sale");
   const container = useRef<HTMLElement>(null);
@@ -99,12 +101,14 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       <button type="button" disabled={zoom >= 8} onClick={() => adjustZoom(1.5)}>{t("تكبير", "Zoom in")}</button>
       <button type="button" disabled={zoom <= 1} onClick={() => adjustZoom(1 / 1.5)}>{t("تصغير", "Zoom out")}</button>
       <button type="button" onClick={reset}>{t("إعادة ضبط", "Reset view")}</button>
-      <a href="/doha-residential-reference.webp" className="px-2 underline" target="_blank" rel="noreferrer">{t("الصورة المرجعية", "Reference image")}</a>
-      
+      <button type="button" aria-pressed={fullscreen} onClick={() => void toggleFullscreen()}>{fullscreen ? t("إنهاء ملء الشاشة", "Exit full screen") : t("ملء الشاشة", "Full screen")}</button>
     </div>
     <div>
-    <div className="flex flex-wrap gap-2 rounded-lg bg-white/95 shadow [&_button]:min-h-11"><button type="button" aria-pressed={geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(true)}>{t("الخريطة الجغرافية","Geographic map")}</button><button type="button" aria-pressed={!geo} className="rounded-lg border px-3 py-2" onClick={()=>setGeo(false)}>{t("المخطط المرسوم","Schematic plan")}</button><button type="button" aria-pressed={fullscreen} className="rounded-lg border px-3 py-2" onClick={() => void toggleFullscreen()}>{fullscreen ? t("إنهاء ملء الشاشة", "Exit full screen") : t("ملء الشاشة", "Full screen")}</button></div>
-    {demo&&<p className="bg-amber-100 px-3 py-2 text-sm font-bold text-amber-950">{t("معاينة تجريبية — حالات البيع افتراضية وغير حقيقية","Demo preview — simulated sale statuses")}</p>}<p role="status" className="px-2 text-xs text-slate-700">{shown.length} {t("قطعة مطابقة", "matching plots")}</p>{geo ? <div className="relative"><DohaGeoPlan key={mapReset} ar={ar} onSelect={select} items={plots.map(plot=>({plot,enabled:visible.has(plot.number),picked:selected.includes(plot.number),color:mode!=="tier"?parcelStatuses[statusFor(plot)].color:tierColors[plot.tier-1]}))}/><div className="flex flex-wrap justify-center gap-2 px-2 py-2"><a href="/doha-hills/concept-overview.webp" target="_blank" rel="noreferrer" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow">{t("الصور","Images")}</a><button type="button" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow" onClick={()=>{setMode("facilities");setStatusFilter("all")}}>{t("المرافق","Facilities")}</button><button type="button" className="rounded-lg bg-[#CDAF73] px-4 py-3 text-sm font-bold text-[#042A46] shadow" onClick={()=>{setMode("sale");clearFilters();setMapReset(n=>n+1)}}>{t("المخطط","Plan")}</button></div><div className="flex flex-wrap justify-center gap-2 px-2 pb-2">{["all","available","reserved","sold","not_offered"].map((key)=><button key={key} type="button" aria-pressed={statusFilter===key} className={`rounded-xl px-3 py-3 text-xs font-bold shadow ${statusFilter===key?"ring-2 ring-[#042A46] ring-offset-2":""}`} style={{backgroundColor:({all:"#042A46",available:parcelStatuses.available.color,reserved:parcelStatuses.reserved.color,sold:parcelStatuses.sold.color,not_offered:parcelStatuses.not_offered.color} as Record<string,string>)[key],color:key==="reserved"?"#042A46":"#FFFFFF"}} onClick={()=>{setMode("sale");setStatusFilter(key)}}>{key==="all"?t("الكل","All"):parcelStatuses[key as keyof typeof parcelStatuses][locale]}</button>)}</div></div> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-none"}`}
+    {demo && <p className="bg-amber-100 px-3 py-2 text-sm font-bold text-amber-950">{t("معاينة تجريبية — حالات البيع افتراضية وغير حقيقية", "Demo preview — simulated sale statuses")}</p>}
+    {geo ? <DeferredPlanMap><DohaGeoPlan ar={ar} onSelect={select}
+      fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} onUnavailable={() => setGeo(false)}
+      items={plots.map(plot => ({ plot, enabled: visible.has(plot.number), picked: selected.includes(plot.number),
+        color: mode === "tier" ? tierColors[plot.tier - 1] : parcelStatuses[statusFor(plot)].color }))} /></DeferredPlanMap> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-none"}`}
       {...svgProps}>
       {referenceMode ? <><image href="/doha-residential-reference.webp" width="1600" height="1558" /><DohaFacilityLayout ar={ar} /></> : <DohaRoadLayout ar={ar} />}
       {plots.map((row) => {
@@ -128,6 +132,26 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
     </svg>}
     <p className="text-sm text-ink-soft">{t("اختر قطعة لعرض تفاصيلها. بعد التكبير، حرّك المخطط بالسحب أو بمفاتيح الأسهم. يمكنك مقارنة ثلاث قطع.", "Select a plot to view its details. After zooming in, drag or use the arrow keys to pan. You can compare up to three plots.")}</p>
     </div>
+    <div className="flex flex-wrap items-center gap-2 px-1">
+      <p role="status" className="me-auto text-sm font-semibold text-ink">{shown.length} {t("قطعة مطابقة", "matching plots")}</p>
+      {["all", "available", "reserved", "sold", "not_offered"].map(key => {
+        const status = key === "all" ? undefined : parcelStatuses[key as keyof typeof parcelStatuses];
+        return <button key={key} type="button" aria-pressed={statusFilter === key} onClick={() => setStatusFilter(key)}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-stone px-3 text-xs font-semibold text-ink aria-pressed:border-[#042A46] aria-pressed:bg-[#EEF3F6]">
+          {status && <span aria-hidden="true" className="size-2.5 rounded-full border border-black/15" style={{ background: status.color }} />}
+          {key === "not_offered" ? t("غير مطروحة أو غير معتمدة", "Not offered or unverified") : status?.[locale] ?? t("الكل", "All")}
+        </button>;
+      })}
+    </div>
+    <details className="rounded-xl border border-stone px-4 py-3">
+      <summary className="cursor-pointer text-sm font-semibold text-[#042A46]">{t("القطع المطابقة للبحث", "Matching plots")}</summary>
+      <ul className="mt-2 flex max-h-52 flex-wrap gap-2 overflow-y-auto">
+        {shown.map(row => <li key={row.number}><button type="button" className="min-h-11 rounded-xl border border-stone px-3 text-sm font-semibold"
+          aria-pressed={selected.includes(row.number)} onClick={() => select(row.number)}>
+          {t("القطعة", "Plot")} {row.number} · {t("البلوك", "Block")} {row.block}
+        </button></li>)}
+      </ul>
+    </details>
     {selection.length > 0 && (
       <button type="button" className="rounded-lg border border-[#042A46] px-4 py-2 text-sm font-semibold" onClick={() => setDetailsOpen(true)}>
         {t("عرض القطع المحددة", "View selected plots")} ({selection.length})

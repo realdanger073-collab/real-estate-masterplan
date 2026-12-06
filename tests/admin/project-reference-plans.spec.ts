@@ -12,15 +12,23 @@ for (const project of projects) {
     const ar = project.language === "ar";
     await page.goto(project.route);
     const plan = page.getByRole("region", { name: ar ? "المخطط التفاعلي المرجعي" : "Interactive reference plan" });
-    const svg = plan.locator("svg");
+    const svg = plan.locator("svg[aria-label]");
+    const geographic = project.route.endsWith("/dhahban");
     await expect(plan).toBeVisible();
-    const initial = await svg.getAttribute("viewBox");
-    await plan.getByRole("button", { name: ar ? "تكبير" : "Zoom in", exact: true }).click();
-    await expect(svg).not.toHaveAttribute("viewBox", initial!);
+    if (geographic) {
+      await expect(plan.locator("canvas")).toBeVisible({ timeout: 30000 });
+      await plan.getByRole("button", { name: "Zoom in", exact: true }).click();
+      await plan.getByRole("button", { name: "Satellite", exact: true }).click();
+      await expect(plan.locator("[data-plan-mode]")).toHaveAttribute("data-plan-mode", "satellite");
+    } else {
+      const initial = await svg.getAttribute("viewBox");
+      await plan.getByRole("button", { name: ar ? "تكبير" : "Zoom in", exact: true }).click();
+      await expect(svg).not.toHaveAttribute("viewBox", initial!);
+    }
 
     await plan.getByRole("searchbox").fill(project.search);
     const feature = plan.getByRole("button", { name: project.feature, exact: true });
-    await expect(feature).toHaveCount(2);
+    await expect(feature).toHaveCount(geographic ? 1 : 2);
     await feature.last().click();
     const dialog = plan.getByRole("dialog");
     await expect(dialog.getByRole("heading", { name: project.feature, exact: true })).toBeVisible();

@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { usePlanFullscreen } from "./usePlanFullscreen";
 import { usePlanViewport } from "./usePlanViewport";
 import type { Locale } from "@/lib/i18n";
 import type { LocalPlan, PlanDrawing, PlanRegion } from "@/data/local-project-plans";
+
+const GeographicDrawing = dynamic(() => import("./GeographicDrawing").then(m => m.GeographicDrawing), {
+  ssr: false, loading: () => <div className="h-[65svh] rounded-2xl bg-stone" aria-busy="true" />,
+});
 
 const styles = {
   boundary: { fill: "#fffdfa99", stroke: "#9c8346" },
@@ -92,10 +97,14 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<PlanRegion["kind"] | "all">("all");
   const [active, setActive] = useState<PlanRegion>();
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [showSource, setShowSource] = useState(false);
   const [interactive, setInteractive] = useState(false);
   const [page, setPage] = useState(0);
   const [pixels, setPixels] = useState(0);
+  const [mapUnavailable, setMapUnavailable] = useState(false);
+  const geographic = useMemo(() => !mapUnavailable && plan.geographic ? { ...plan, geographic: plan.geographic } : undefined,
+    [mapUnavailable, plan]);
   const container = useRef<HTMLElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -126,16 +135,21 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
     });
     observer.observe(svg.current);
     return () => observer.disconnect();
-  }, [plan.view]);
+  }, [plan.view, geographic]);
+
+  function select(region: PlanRegion) {
+    setActive(region);
+    setDetailsOpen(true);
+  }
 
   useEffect(() => {
-    if (active && dialog.current && !dialog.current.open) dialog.current.showModal();
-  }, [active]);
+    if (detailsOpen && active && dialog.current && !dialog.current.open) dialog.current.showModal();
+  }, [active, detailsOpen]);
 
   return <section ref={container} aria-label={ar ? "المخطط التفاعلي المرجعي" : "Interactive reference plan"}
     className={`awaed-map-workspace min-w-0 space-y-4 rounded-2xl border border-stone bg-white p-3 sm:p-4 ${fullscreenClass}`}>
     <p className="rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950">{plan.notice[lang]}</p>
-    <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-center gap-2">
+    {!geographic && <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-center gap-2">
       <button type="button" className={button} onClick={() => adjustZoom(1.5)} disabled={zoom >= 8}>{ar ? "تكبير" : "Zoom in"}</button>
       <button type="button" className={button} onClick={() => adjustZoom(1 / 1.5)} disabled={zoom <= 1}>{ar ? "تصغير" : "Zoom out"}</button>
       <button type="button" className={button} onClick={reset}>{ar ? "إعادة ضبط" : "Reset view"}</button>
@@ -145,7 +159,7 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
       {plan.referenceImage && <button type="button" className={button} aria-pressed={showSource} onClick={() => { setShowSource(value => !value); reset(); }}>
         {showSource ? (ar ? "الرسم التفاعلي" : "Interactive drawing") : (ar ? "اللوحة الأصلية" : "Source sheet")}
       </button>}
-    </fieldset>
+    </fieldset>}
     <fieldset disabled={!interactive} className={showSource ? "hidden" : "flex min-w-0 flex-wrap items-end gap-2 text-sm"}>
       <label className="grid min-w-0 grow gap-1 sm:max-w-xs">
         {ar ? "بحث في المخطط" : "Search the plan"}
@@ -159,7 +173,14 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
         </select>
       </label>
     </fieldset>
-    <svg {...svgProps} ref={svg} aria-label={ar ? "حدود المخطط المرجعي" : "Reference plan outlines"}
+    {geographic ? <GeographicDrawing
+      plan={geographic} locale={locale}
+      matching={plan.regions.flatMap((region, index) => matching.has(region) ? [index] : [])}
+      active={active ? plan.regions.indexOf(active) : -1}
+      onSelect={index => select(plan.regions[index])}
+      onUnavailable={() => setMapUnavailable(true)}
+      fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} />
+    : <svg {...svgProps} ref={svg} aria-label={ar ? "حدود المخطط المرجعي" : "Reference plan outlines"}
       className={`mx-auto block h-auto max-h-[76dvh] w-full rounded-xl border border-stone bg-[#F5F0E4] ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
       style={{ ...svgProps.style, aspectRatio: plan.view.join("/"), maxWidth: `${76 * plan.view[0] / plan.view[1]}dvh` }}>
       {showSource && plan.referenceImage ? <image href={plan.referenceImage} width={plan.view[0]} height={plan.view[1]} /> : <>
@@ -172,15 +193,16 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
         const symbol = symbolKey in symbols ? symbols[symbolKey as keyof typeof symbols] : undefined;
         const showIcon = labels.has(region) || (region.symbol && zoom >= 1.5);
         return <g key={region.id ?? region.label[1]} role={visible ? "button" : undefined} tabIndex={visible && region.kind !== "plot" ? 0 : undefined}
-          aria-label={visible ? region.label[lang] : undefined} opacity={matches ? 1 : 0.5}
-          onClick={() => { if (visible && !ignoreClick.current) setActive(region); }}
+          aria-label={visible ? region.label[lang] : undefined} aria-pressed={visible ? region === active : undefined} opacity={matches ? 1 : 0.5}
+          onClick={() => { if (visible && !ignoreClick.current) select(region); }}
           onKeyDown={event => {
             if (!visible || (event.key !== "Enter" && event.key !== " ")) return;
             event.preventDefault();
-            setActive(region);
+            select(region);
           }}
           className={visible ? "cursor-pointer hover:[&_polygon]:stroke-ink focus-visible:outline-2 focus-visible:outline-ink focus-visible:[&_polygon]:stroke-ink focus-visible:[&_polygon]:stroke-3" : undefined}>
-          {region.points && <polygon points={region.points} stroke={style.stroke} strokeWidth={region.kind === "plot" ? ".8" : "1.5"} vectorEffect="non-scaling-stroke"
+          {region.points && <polygon points={region.points} stroke={region === active ? "#A17D19" : style.stroke}
+            strokeWidth={region === active ? "2.5" : region.kind === "plot" ? ".8" : "1.5"} vectorEffect="non-scaling-stroke"
             strokeLinejoin="round" fill={style.fill} />}
           {(region.symbol || !region.points || (symbol && zoom >= 1.5)) && units > 0 && <g transform={`translate(${x} ${y}) scale(${units})`}>
             <circle r={showIcon ? 10 : 5} fill="#fffdfa" stroke={style.stroke} strokeWidth="1.5" />
@@ -207,10 +229,11 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
         </text>)}
       </g>
       </>}
-    </svg>
+    </svg>}
     <ul className={showSource ? "hidden" : "flex flex-wrap gap-2"}>
-      {Array.from(matching).slice(page * pageSize, (page + 1) * pageSize).map(region => <li key={region.id ?? region.label[1]}><button type="button" disabled={!interactive} onClick={() => setActive(region)}
-        className="min-h-11 rounded-lg border border-stone px-3 text-sm font-semibold hover:border-ink">{region.label[lang]}</button></li>)}
+      {Array.from(matching).slice(page * pageSize, (page + 1) * pageSize).map(region => <li key={region.id ?? region.label[1]}><button type="button" disabled={!interactive}
+        aria-pressed={region === active} onClick={() => select(region)}
+        className="min-h-11 rounded-lg border border-stone px-3 text-sm font-semibold hover:border-ink aria-pressed:border-[#A17D19] aria-pressed:bg-[#FFF7D9]">{region.label[lang]}</button></li>)}
     </ul>
     {!showSource && matching.size > pageSize && <nav aria-label={ar ? "صفحات العناصر" : "Feature pages"} className="flex flex-wrap items-center gap-2 text-sm">
       <button type="button" disabled={page === 0} className={button} onClick={() => setPage(page - 1)}>{ar ? "السابق" : "Previous"}</button>
@@ -218,7 +241,7 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
       <button type="button" disabled={(page + 1) * pageSize >= matching.size} className={button} onClick={() => setPage(page + 1)}>{ar ? "التالي" : "Next"}</button>
     </nav>}
     {!showSource && !matching.size && <p role="status">{ar ? "لا توجد نتائج مطابقة." : "No matching features."}</p>}
-    <dialog ref={dialog} onClose={() => setActive(undefined)} aria-labelledby={detailHeading}
+    <dialog ref={dialog} onClose={() => setDetailsOpen(false)} aria-labelledby={detailHeading}
       className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-[34rem] overflow-y-auto overscroll-contain rounded-xl bg-white p-4 text-ink backdrop:bg-ink/60 sm:p-6">
       {active && <>
         <h3 id={detailHeading} className="text-xl font-bold">{active.label[lang]}</h3>

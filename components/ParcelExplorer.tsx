@@ -1,15 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DOHA_PROJECT, parcelStatuses, projectName, type Parcel } from "@/lib/parcel-plan";
 import { ParcelFacts, ParcelSales } from "./ParcelFacts";
-import { Roadmap, type PreviewImagery, type ProjectMarker } from "./Roadmap";
+import { Roadmap, type ProjectMarker } from "./Roadmap";
 
 const input = "w-full rounded-lg border border-stone bg-white px-3 py-2 text-sm text-ink";
 
-export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable, projectOnly, locationReference, previewImagery, overviewProjects }: {
-  previewImagery?: PreviewImagery;
+export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable, projectOnly, locationReference, overviewProjects }: {
   parcels: Parcel[]; locale: "ar" | "en"; whatsapp: string | null; origin: string;
   unavailable: boolean; projectOnly?: string; locationReference?: { id: number; lng: number; lat: number }[];
   overviewProjects?: ProjectMarker[];
@@ -25,6 +24,7 @@ export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable,
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [active, setActive] = useState<Parcel | null>(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [mapRequested, setMapRequested] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const filtered = useMemo(() => {
@@ -41,7 +41,11 @@ export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable,
   const knownShapes = useMemo(() => filtered.filter(parcel => parcel.geometry), [filtered]);
   const projectShapes = useMemo(() => parcels.filter(parcel => parcel.project_key === project && parcel.geometry), [parcels, project]);
   const reference = project === DOHA_PROJECT && !projectShapes.length ? locationReference : undefined;
-  useEffect(() => { if (active && !dialog.current?.open) dialog.current?.showModal(); }, [active]);
+  const select = useCallback((parcel: Parcel) => {
+    setActive(parcel);
+    setDetailsOpen(true);
+  }, []);
+  useEffect(() => { if (active && detailsOpen && !dialog.current?.open) dialog.current?.showModal(); }, [active, detailsOpen]);
 
   if (unavailable && !reference && !overviewProjects) return <p role="alert" className="rounded-2xl border border-stone bg-white p-6 text-ink-soft">{ar ? "تعذر تحميل المخطط الآن. حاول مرة أخرى لاحقًا." : "The plan could not load. Try again later."}</p>;
   if (parcels.length === 0 && !reference && !overviewProjects) return <p className="rounded-2xl border border-stone bg-white p-6 text-ink-soft">{ar ? "ستظهر القطع وحدودها بعد اعتمادها ونشرها." : "Parcels and boundaries will appear after approval and publication."}</p>;
@@ -65,18 +69,20 @@ export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable,
       </>}
       {reference && <p className="bg-amber-50 px-4 py-3 text-sm">{ar ? "النقاط تحدد موقع المشروع تقريبًا. تظهر حدود القطع عند اعتمادها ونشرها." : "The points show the approximate project location. Parcel boundaries appear after approval and publication."}</p>}
       {overviewProjects ? (
-        <Roadmap locale={locale} parcels={knownShapes} projectParcels={projectShapes} onSelect={setActive} overview projects={overviewProjects} selectedProject={projectOnly} />
+        <Roadmap locale={locale} parcels={knownShapes} projectParcels={projectShapes} onSelect={select}
+          activeParcelId={active?.id} overview projects={overviewProjects} selectedProject={projectOnly} />
       ) : projectShapes.length > 0 || reference ? (
-        mapRequested ? <Roadmap imagery={previewImagery} reference={reference} locale={locale} parcels={knownShapes} projectParcels={projectShapes} onSelect={setActive} /> :
-          <div className="bg-[#F6F8FA] p-5"><button type="button" onClick={() => setMapRequested(true)} className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">{previewImagery ? (ar ? "عرض خريطة المشروع" : "Show project map") : (ar ? "عرض خريطة الطرق" : "Show road map")}</button></div>
+        mapRequested ? <Roadmap reference={reference} locale={locale} parcels={knownShapes} projectParcels={projectShapes}
+          onSelect={select} activeParcelId={active?.id} /> :
+          <div className="bg-[#F6F8FA] p-5"><button type="button" onClick={() => setMapRequested(true)} className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">{ar ? "عرض خريطة الطرق" : "Show road map"}</button></div>
       ) : <p className="bg-[#F6F8FA] p-5 text-sm text-ink-soft">{ar ? "خريطة الطرق غير متاحة لهذه النتائج حاليًا." : "The road map is currently unavailable for these results."}</p>}
       {parcels.length > 0 && <div className="p-4">
         <p role="status" className="mb-3 text-sm text-ink-soft">{ar ? `${filtered.length} قطعة` : `${filtered.length} parcels`}</p>
         {filtered.length ? <ul className="grid max-h-[24rem] gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map(parcel => <li key={parcel.id}><button type="button" onClick={() => setActive(parcel)} className="flex w-full items-center justify-between gap-2 rounded-xl border border-stone px-3 py-3 text-start text-sm hover:bg-stone"><span className="font-semibold">{ar ? `قطعة ${parcel.plot_number} · بلك ${parcel.block_number}` : `Plot ${parcel.plot_number} · Block ${parcel.block_number}`}</span><span className="text-xs text-ink-soft">{parcelStatuses[parcel.status]?.[locale]}</span></button></li>)}
+          {filtered.map(parcel => <li key={parcel.id}><button type="button" onClick={() => select(parcel)} aria-pressed={parcel.id === active?.id} className="flex w-full items-center justify-between gap-2 rounded-xl border border-stone px-3 py-3 text-start text-sm hover:bg-stone aria-pressed:border-[#A17D19] aria-pressed:bg-[#FFF7D9]"><span className="font-semibold">{ar ? `قطعة ${parcel.plot_number} · بلك ${parcel.block_number}` : `Plot ${parcel.plot_number} · Block ${parcel.block_number}`}</span><span className="text-xs text-ink-soft">{parcelStatuses[parcel.status]?.[locale]}</span></button></li>)}
         </ul> : <p className="text-sm text-ink-soft">{ar ? "لا توجد قطع تطابق عوامل التصفية." : "No parcels match these filters."}</p>}
       </div>}
-      <dialog ref={dialog} aria-labelledby="selected-parcel-title" onClose={() => setActive(null)} className="m-auto max-h-[88dvh] w-[min(94vw,40rem)] overflow-y-auto rounded-2xl bg-white p-5 text-ink shadow-2xl backdrop:bg-ink/60 sm:p-7">
+      <dialog ref={dialog} aria-labelledby="selected-parcel-title" onClose={() => setDetailsOpen(false)} className="m-auto max-h-[88dvh] w-[min(94vw,40rem)] overflow-y-auto rounded-2xl bg-white p-5 text-ink shadow-2xl backdrop:bg-ink/60 sm:p-7">
         {active && <>
           <header className="mb-4 flex items-center justify-between gap-3">
             <h2 id="selected-parcel-title" className="text-xl font-bold">{ar ? `تفاصيل القطعة ${active.plot_number}` : `Plot ${active.plot_number} details`}</h2>

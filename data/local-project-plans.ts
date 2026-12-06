@@ -22,6 +22,10 @@ export type PlanDrawing = {
   linework?: string[];
   roads?: { path: string; width: number; label?: Bilingual }[];
   referenceImage?: string;
+  geographic?: {
+    corners: [[number, number], [number, number], [number, number], [number, number]];
+    imagery: "dhahban" | "al-bashayer";
+  };
 };
 
 export type LocalPlan = PlanDrawing & {
@@ -65,6 +69,10 @@ export const localProjectPlans: Record<string, LocalPlan> = {
       { points: "561,207 594,216 595,249 555,246", label: ["مسجد شمال المخطط", "North mosque"], anchor: [577,232], kind: "facility", symbol: "mosque" },
       { points: "347,427 400,425 404,461 354,467", label: ["مسجد غرب المخطط", "West mosque"], anchor: [376,447], kind: "facility", symbol: "mosque" },
       { points: "949,220 989,223 990,264 951,260", label: ["مسجد شرق المخطط", "East mosque"], anchor: [973,243], kind: "facility", symbol: "mosque" },
+      { points: "550,312 551,316 553,317 554,316 568,316 568,315 575,315 575,314 587,314 588,312 592,311 592,309 596,306 597,292 592,291 592,290 584,290 584,289 579,289 579,288 571,288 568,286 555,285 554,293 553,293 553,300 552,300 552,305 551,305 551,312 550,312", label: ["مرفق تعليمي شمالي", "North education site"], anchor: [574.125, 302.5], kind: "facility", symbol: "school", source: ["لوحة تسويق المشروع · رقمنة مرجعية", "Project presentation · reference digitization"] },
+      { points: "349,402 348,410 349,410 349,423 350,424 375,422 375,410 374,410 373,400 349,402", label: ["مرفق تعليمي غربي", "West education site"], anchor: [362.0, 416.0], kind: "facility", symbol: "school", source: ["لوحة تسويق المشروع · رقمنة مرجعية", "Project presentation · reference digitization"] },
+      { points: "543,412 544,414 544,438 545,438 545,444 546,444 546,453 548,456 552,456 560,452 564,452 571,448 581,446 582,444 587,444 588,442 597,440 599,438 603,438 605,436 610,436 614,434 614,432 616,431 614,422 612,419 612,412 610,410 608,391 606,389 600,390 598,392 594,392 592,394 588,394 586,396 583,396 575,400 571,400 564,404 560,404 559,406 549,408 547,410 544,410 543,412", label: ["مرفق تعليمي أوسط", "Central education site"], anchor: [579.5, 426.5], kind: "facility", symbol: "school", source: ["لوحة تسويق المشروع · رقمنة مرجعية", "Project presentation · reference digitization"] },
+      { points: "957,314 956,319 957,319 957,326 958,326 958,334 960,337 960,343 962,345 962,350 964,352 964,356 965,356 966,363 968,365 970,374 975,376 977,374 981,374 982,372 987,372 994,368 1005,365 1006,360 1002,352 1002,349 1000,347 1000,341 998,339 998,335 997,335 996,327 994,323 992,302 981,305 976,308 972,308 965,312 960,312 959,314 957,314", label: ["مرفق تعليمي شرقي", "East education site"], anchor: [979.5, 340.0], kind: "facility", symbol: "school", source: ["لوحة تسويق المشروع · رقمنة مرجعية", "Project presentation · reference digitization"] },
     ],
   },
   "riwa-2": {
@@ -85,12 +93,12 @@ export const localProjectPlans: Record<string, LocalPlan> = {
         kind: "boundary", description: ["تُقرأ أرقام القطع من تبويب اللوحة الأصلية. الرقم المرجعي للمخطط 743 ج/س.", "Individual plot numbers appear in the source sheet. The reference plan number is 743 J/S."] },
       { points: "366,345 580,319 583,293 606,300 611,335 574,339 371,358",
         label: ["ممر الحدائق الأوسط", "Central garden corridor"], anchor: [475,337], kind: "facility" },
-      { points: "432,182 473,185 473,222 429,216", label: ["المركز الصحي", "Health center"], anchor: [451,202], kind: "facility", symbol: "health" },
-      { points: "421,218 453,221 450,250 417,254", label: ["مسجد شمالي", "North mosque"], anchor: [433,236], kind: "facility", symbol: "mosque" },
       { points: "322,333 353,330 363,353 345,371 324,370", label: ["مسجد الممر الأوسط", "Central corridor mosque"], anchor: [342,350], kind: "facility", symbol: "mosque" },
       { points: "449,465 471,462 477,493 453,503", label: ["مسجد جنوبي", "South mosque"], anchor: [462,481], kind: "facility", symbol: "mosque" },
-      { points: "432,151 474,154 480,182 432,178", label: ["المدرسة الشمالية", "North school"], anchor: [453,169], kind: "facility", symbol: "school" },
-      { points: "383,449 431,435 430,470 417,507 378,523", label: ["المدرسة الجنوبية", "South school"], anchor: [395,478], kind: "facility", symbol: "school" },
+      { points: "430,178 431,181 434,181 434,182 441,182 441,183 447,183 447,184 455,184 457,186 466,186 466,187 476,188 478,184 478,177 479,177 479,172 480,172 480,164 481,164 480,158 473,158 472,156 455,155 449,152 435,152 434,160 432,164 431,178 430,178", label: ["المدرسة الشمالية", "North school"], anchor: [455.857, 168.0], kind: "facility", symbol: "school", source: ["لوحة تسويق المشروع · رقمنة مرجعية", "Project presentation · reference digitization"] },
+      { points: "376,517 376,524 383,524 384,522 395,520 396,518 400,518 401,516 405,516 406,514 415,512 416,501 417,501 417,496 418,496 418,489 420,485 422,463 423,463 423,457 424,457 425,446 426,446 426,440 407,440 403,442 392,442 391,444 388,445 386,465 384,468 384,477 383,477 382,489 381,489 381,495 380,495 380,503 379,503 379,508 378,508 378,515 376,517", label: ["المدرسة الجنوبية", "South school"], anchor: [401.515, 481.0], kind: "facility", symbol: "school", source: ["لوحة تسويق المشروع · رقمنة مرجعية", "Project presentation · reference digitization"] },
+      { points: "439,204 438,218 472,223 476,192 474,192 472,189 469,189 468,191 463,190 463,188 454,189 453,186 450,186 450,185 446,186 443,184 441,186 443,190 443,194 440,197 441,204 439,204", label: ["المركز الصحي", "Health center"], anchor: [457.702, 200.5], kind: "facility", symbol: "health", source: ["لوحة تسويق المشروع · رقمنة مرجعية", "Project presentation · reference digitization"] },
+      { points: "419,250 420,251 434,251 434,250 442,250 442,249 451,248 451,244 453,242 452,241 453,234 455,233 454,223 451,221 444,222 441,219 438,219 438,221 435,221 435,218 423,217 422,219 423,226 420,229 421,237 419,237 419,250", label: ["مسجد شمالي", "North mosque"], anchor: [436.799, 235.5], kind: "facility", symbol: "mosque", source: ["لوحة تسويق المشروع · رقمنة مرجعية", "Project presentation · reference digitization"] },
     ],
   },
   "al-bashayer": {

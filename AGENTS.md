@@ -7,3 +7,9 @@
 - Cloudflare only. No production deployment, main merge, DNS change, database mutation, secret disclosure or preview deployment without explicit approval. Isolated preview project kjajmbhuntdouhockaao only; keep RLS and security controls.
 - Official domain awaedreal.sa. Preserve coming-soon production until approved launch. No payment or booking scope expansion.
 - Report actual changed files, test results, blockers and remaining work in concise Arabic. Mark completed only after verification. Update TASKS.md; do not repeat completed work.
+
+## البحث وتحليل المواقع باستخدام Firecrawl
+
+- استخدم Firecrawl عبر MCP للبحث الخارجي وتحليل المواقع وفحص السيو ضمن الوضع المجاني.
+- الميزانية صفر ريال. يلزم إذن المستخدم الصريح لأي اشتراك مدفوع أو شراء أرصدة. استخدم بدائل مجانية عند نفاد الحصة أو تعذّر التأكد من مجانية الطلب.
+- أرسل الروابط العامة وعبارات البحث اللازمة فقط. احفظ بيانات العملاء والمرفقات الهندسية الخاصة ومفاتيح API والأسرار خارج الخدمات الخارجية.

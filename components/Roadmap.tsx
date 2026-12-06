@@ -3,6 +3,9 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MapInstance, StyleSpecification } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
+import images from "@/data/plan-satellite.json";
+import { PlanMapControls, SatelliteCredit, showSatellite, type SatelliteImage } from "./PlanMapControls";
+import { usePlanFullscreen } from "./usePlanFullscreen";
 import { parcelStatuses, type Parcel, type Position } from "@/lib/parcel-plan";
 
 const style = "https://tiles.openfreemap.org/styles/liberty";
@@ -12,31 +15,31 @@ const fallbackStyle: StyleSpecification = {
 };
 const parcelSource = "awaed-parcels";
 const fillLayer = "awaed-parcel-fill";
-type ImageOverlay = { url: string; coordinates: [Position, Position, Position, Position] };
-export type PreviewImagery = { plan: ImageOverlay; satellite: ImageOverlay & { date: string } };
+const image = images.jeddah as SatelliteImage;
 type ReferencePoint = { id: number; lng: number; lat: number };
 export type ProjectMarker = { key: string; name: string; position: Position; href: string };
 const noReference: ReferencePoint[] = [];
 const noProjects: ProjectMarker[] = [];
 
-export function Roadmap({ locale, parcels, projectParcels, onSelect, reference = noReference, imagery, projects = noProjects, selectedProject, overview = false }: {
+export function Roadmap({ locale, parcels, projectParcels, onSelect, activeParcelId, reference = noReference, projects = noProjects, selectedProject, overview = false }: {
   locale: "ar" | "en";
   parcels: Parcel[];
   projectParcels: Parcel[];
   onSelect?: (parcel: Parcel) => void;
+  activeParcelId?: string;
   reference?: ReferencePoint[];
-  imagery?: PreviewImagery;
   projects?: ProjectMarker[];
   selectedProject?: string;
   overview?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const { fullscreen, toggleFullscreen, fullscreenClass } = usePlanFullscreen(frame);
   const [map, setMap] = useState<MapInstance | null>(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const ar = locale === "ar";
-  const [satellite, setSatellite] = useState(true);
-  const [showPlan, setShowPlan] = useState(true);
+  const [satellite, setSatellite] = useState(false);
 
   useEffect(() => {
     let disposed = false;
@@ -73,15 +76,6 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
       current.addControl(new AttributionControl({ compact: false }), "bottom-right");
       current.on("error", () => setError(true));
       current.on("load", () => {
-        if (imagery) {
-          for (const [id, image] of Object.entries({ "awaed-satellite": imagery.satellite, "awaed-plan-image": imagery.plan })) {
-            current.addSource(id, { type: "image", url: image.url, coordinates: image.coordinates });
-            current.addLayer({ id, type: "raster", source: id, paint: {
-              "raster-opacity": id === "awaed-plan-image" ? 0.72 : 1,
-              "raster-fade-duration": 0,
-            } });
-          }
-        }
         current.addSource(parcelSource, { type: "geojson", data: { type: "FeatureCollection", features: [] } });
         current.addLayer({
           id: fillLayer, source: parcelSource, type: "fill",
@@ -89,7 +83,8 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
         });
         current.addLayer({
           id: "awaed-parcel-outline", source: parcelSource, type: "line",
-          paint: { "line-color": "#042A46", "line-width": 1.5 },
+          paint: { "line-color": ["case", ["get", "active"], "#A17D19", "#042A46"],
+            "line-width": ["case", ["get", "active"], 3, 1.5] },
         });
         if (style.glyphs) current.addLayer({
           id: "awaed-parcel-label", source: parcelSource, type: "symbol", minzoom: 16,
@@ -109,7 +104,7 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
       controller.abort();
       instance?.remove();
     };
-  }, [ar, attempt, imagery]);
+  }, [ar, attempt]);
 
   useEffect(() => {
     if (!map || !overview) return;
@@ -175,7 +170,8 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
       features: parcels.flatMap(parcel => parcel.geometry ? [{
         type: "Feature",
         geometry: parcel.geometry,
-        properties: { parcelId: parcel.id, number: parcel.plot_number, color: parcelStatuses[parcel.status]?.color ?? parcelStatuses.not_offered.color },
+        properties: { parcelId: parcel.id, number: parcel.plot_number, active: parcel.id === activeParcelId,
+          color: parcelStatuses[parcel.status]?.color ?? parcelStatuses.not_offered.color },
       }] : []),
     });
     const click = map.on("click", fillLayer, event => {
@@ -189,31 +185,24 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
       enter.unsubscribe();
       leave.unsubscribe();
     };
-  }, [map, parcels, onSelect]);
+  }, [map, parcels, onSelect, activeParcelId]);
 
   useEffect(() => {
-    if (!map || !imagery) return;
-    map.setLayoutProperty("awaed-satellite", "visibility", satellite ? "visible" : "none");
-    map.setLayoutProperty("awaed-plan-image", "visibility", showPlan ? "visible" : "none");
-  }, [map, imagery, satellite, showPlan]);
+    if (!map) return;
+    showSatellite(map, image, satellite, fillLayer);
+    map.setPaintProperty(fillLayer, "fill-opacity", satellite ? .45 : .68);
+  }, [map, satellite]);
 
   return (
-    <div className="bg-[#F6F8FA]">
-      {imagery && <div className="flex flex-wrap gap-2 border-b border-stone p-3 text-sm">
-        <button type="button" aria-pressed={!satellite} onClick={() => setSatellite(false)} className="rounded-lg border px-3 py-1.5 aria-pressed:bg-[#042A46] aria-pressed:text-white">
-          {ar ? "الطرق" : "Roads"}
-        </button>
-        <button type="button" aria-pressed={satellite} onClick={() => setSatellite(true)} className="rounded-lg border px-3 py-1.5 aria-pressed:bg-[#042A46] aria-pressed:text-white">
-          {ar ? "الأقمار الصناعية" : "Satellite"}
-        </button>
-        <button type="button" aria-pressed={showPlan} onClick={() => setShowPlan(value => !value)} className="rounded-lg border px-3 py-1.5 aria-pressed:bg-[#042A46] aria-pressed:text-white">
-          {ar ? "صورة المخطط" : "Plan image"}
-        </button>
-        {showPlan && <p className="basis-full text-ink-soft">{ar ? "موضع صورة المخطط تقريبي." : "The plan image is approximately aligned."}</p>}
-      </div>}
-      <div className="relative" dir="ltr">
-        <div ref={host} role="region" aria-label={overview ? (ar ? "خريطة مشاريع عوايد" : "Awaed projects map") : (ar ? "خريطة طرق المشروع" : "Project road map")} className="h-[26rem] md:h-[34rem]" />
-        {(!map || error) && <div dir={ar ? "rtl" : "ltr"} className="absolute start-3 top-3 max-w-[75%] rounded-lg bg-white px-3 py-2 text-sm text-ink shadow">
+    <div ref={frame} className={`bg-[#F6F8FA] ${fullscreenClass}`}>
+      <div className="awaed-plan-frame relative isolate bg-[#F6F2E8]" dir="ltr" data-plan-mode={satellite ? "satellite" : "engineering"}>
+        <PlanMapControls arabic={ar} satellite={satellite} ready={!!map}
+          toggleSatellite={() => setSatellite(value => !value)} fullscreen={fullscreen}
+          toggleFullscreen={() => void toggleFullscreen()} />
+        {satellite && <SatelliteCredit image={image} />}
+        <div ref={host} role="region" aria-label={overview ? (ar ? "خريطة مشاريع عوايد" : "Awaed projects map") : (ar ? "خريطة طرق المشروع" : "Project road map")}
+          className={fullscreen ? "h-[calc(100dvh-3rem)] w-full" : "h-[clamp(22rem,62svh,64rem)] w-full"} />
+        {(!map || error) && <div dir={ar ? "rtl" : "ltr"} className="absolute start-3 bottom-10 max-w-[75%] rounded-lg bg-white px-3 py-2 text-sm text-ink shadow">
           <p role={error ? "alert" : "status"}>{error
             ? (ar ? "تعذّر تحميل بعض عناصر الخريطة." : "Some map resources could not load.")
             : (ar ? "جارٍ تحميل الخريطة…" : "Loading the map…")}</p>
@@ -224,7 +213,6 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
           }}>{ar ? "إعادة المحاولة" : "Retry"}</button>}
         </div>}
       </div>
-      {imagery && satellite && <p className="px-3 py-2 text-xs text-ink-soft" dir="ltr">Contains modified Copernicus Sentinel data {imagery.satellite.date.slice(0, 4)} · <time dateTime={imagery.satellite.date}>{imagery.satellite.date}</time></p>}
     </div>
   );
 }

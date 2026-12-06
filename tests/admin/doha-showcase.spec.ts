@@ -11,32 +11,27 @@ test("Doha is featured and its review geometry stays separate from published inv
   ]) await request.post(fixture + "/rest/v1/project_content", { data: { key: "project:" + key, value: {
     name_ar: name, name_en: name, stage, display_order: order, published: true,
   } } });
+  await page.route("https://tiles.openfreemap.org/styles/liberty", route => route.fulfill({
+    json: { version: 8, sources: {}, layers: [] },
+  }));
   await page.goto("/en/projects");
   await expect(page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Doha Hills", exact: true }) }).getByRole("link", { name: "Project details" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Upcoming projects" }).getByRole("link", { name: /Future lot/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "Past projects" }).getByRole("link", { name: /Past estate/ })).toBeVisible();
   await page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Doha Hills", exact: true }) }).getByRole("link", { name: "Project details" }).click();
   const residentialPlan = page.getByRole("region", { name: "Residential plan" });
-  await residentialPlan.getByRole("button", { name: "Schematic plan" }).click();
-  await expect(page.getByText(/This preview is not a survey/)).toBeVisible();
-  await page.getByText("Project location map", { exact: true }).click();
-  await expect(page.getByText(/points show the approximate project location/)).toBeVisible();
-  await page.route("https://tiles.openfreemap.org/styles/liberty", route => route.fulfill({
-    json: { version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf", sources: {}, layers: [] },
-  }));
+  await residentialPlan.scrollIntoViewIfNeeded();
+  const map = residentialPlan.getByRole("region", { name: "Geographic plot map" });
+  await expect(map.locator("canvas")).toBeVisible({ timeout: 30000 });
+  const canvas = await map.locator("canvas").elementHandle();
   const satelliteImage = page.waitForResponse(response => response.url().endsWith("/doha-sentinel-2.webp") && response.ok());
-  const planImage = page.waitForResponse(response => response.url().endsWith("/doha-plan-overlay.webp") && response.ok());
-  await page.getByRole("button", { name: "Show project map" }).click();
-  await Promise.all([satelliteImage, planImage]);
-  await expect(page.getByRole("region", { name: "Project road map" }).locator("canvas")).toBeVisible();
-  await expect(page.getByText("Loading the map…")).toHaveCount(0);
-  await expect(page.getByText("Some map resources could not load.")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Satellite", pressed: true })).toBeVisible();
-  await expect(page.getByText(/Contains modified Copernicus Sentinel data/)).toBeVisible();
-  await page.getByRole("button", { name: "Roads", exact: true }).click();
-  await expect(page.getByText(/Contains modified Copernicus Sentinel data/)).toHaveCount(0);
-  await page.getByRole("button", { name: "Plan image", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Plan image", pressed: false })).toBeVisible();
+  await residentialPlan.getByRole("button", { name: "Satellite", exact: true }).click();
+  await satelliteImage;
+  await expect(residentialPlan.getByText(/Contains modified Copernicus Sentinel data/)).toBeVisible();
+  await residentialPlan.getByRole("button", { name: "Engineering plan", exact: true }).click();
+  await expect(residentialPlan.getByText(/Contains modified Copernicus Sentinel data/)).toHaveCount(0);
+  expect(await map.locator("canvas").evaluate((element, original) => element === original, canvas)).toBeTruthy();
+  await residentialPlan.getByText("Matching plots", { exact: true }).click();
   await expect(residentialPlan.getByRole("status")).toHaveText("71 matching plots");
   await page.getByRole("button", { name: "Plot 1 · Block 1", exact: true }).focus();
   await page.keyboard.press("Enter");
@@ -103,23 +98,13 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.goto("/doha?plot=1");
   await expect(page.getByRole("dialog").getByText("محجوزة", { exact: true })).toBeVisible();
   await page.goto("/en/projects/doha-hills");
-  await expect(page.getByRole("button", {name:"Geographic map",exact:true})).toHaveAttribute("aria-pressed","true");
-  await page.getByRole("button", {name:"Schematic plan",exact:true}).click();
-  const map = page.getByLabel("Reference residential plot boundaries");
-  const initialView = await map.getAttribute("viewBox");
-  await page.getByRole("button", {name:"Zoom in",exact:true}).click();
-  await expect(map).not.toHaveAttribute("viewBox", initialView!);
-  const centeredZoom = await map.getAttribute("viewBox");
-  await map.press("ArrowRight");
-  await expect(map).not.toHaveAttribute("viewBox", centeredZoom!);
-  await page.getByRole("button", {name:"Zoom out",exact:true}).click();
-  await expect(map).toHaveAttribute("viewBox", initialView!);
-  await map.evaluate(el => { const event = new Event("touchstart", {bubbles:true}); Object.defineProperty(event,"touches",{value:[{clientX:100,clientY:100},{clientX:150,clientY:100}]}); el.dispatchEvent(event); });
-  await map.evaluate(el => { const event = new Event("touchmove", {bubbles:true}); Object.defineProperty(event,"touches",{value:[{clientX:50,clientY:100},{clientX:200,clientY:100}]}); el.dispatchEvent(event); });
-  await expect(map).not.toHaveAttribute("viewBox", initialView!);
-  await map.evaluate(el => { const event = new Event("touchend", {bubbles:true}); Object.defineProperty(event,"touches",{value:[]}); el.dispatchEvent(event); });
-  await page.getByRole("button", {name:"Reset view",exact:true}).click();
-  await expect(map).toHaveAttribute("viewBox", initialView!);
+  await residentialPlan.scrollIntoViewIfNeeded();
+  await expect(map.locator("canvas")).toBeVisible({ timeout: 30000 });
+  await map.getByRole("button", { name: "Zoom in", exact: true }).click();
+  await map.locator("canvas").press("ArrowRight");
+  await residentialPlan.getByRole("button", { name: "Full screen", exact: true }).click();
+  await expect(residentialPlan.getByRole("button", { name: "Exit full screen", exact: true })).toBeVisible();
+  await residentialPlan.getByRole("button", { name: "Exit full screen", exact: true }).click();
   await page.goto("/en/projects/doha-hills?plot=1");
   await expect(page.getByText("Recorded area 899.01 m²")).toBeVisible();
   await expect(preliminaryPrice.getByText("3,150,000 SAR", { exact: true })).toBeVisible();

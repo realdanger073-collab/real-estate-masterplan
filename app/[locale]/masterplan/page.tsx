@@ -9,7 +9,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { portfolio, portfolioHref } from "@/lib/portfolio";
 import Link from "next/link";
 import type { Position } from "@/lib/parcel-plan";
-import { getPreviewProjectPlan } from "@/lib/preview-project-plan";
+import { getPreviewProjectLocation, getPreviewProjectPlan } from "@/lib/preview-project-plan";
 import { LocalProjectPlan } from "@/components/LocalProjectPlan";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
@@ -51,13 +51,14 @@ export default async function MasterplanPage({ params, searchParams }: {
       position: row.map_position, cover: row.image_url, page: `/${locale}/projects/${row.key}`, contact: "project-plan" });
   }
   const selected = entries.find(item => item.key === query.project);
+  const dohaPreview = selected?.key === "doha-hills" && isAwaedPreview();
   const localPlan = await getPreviewProjectPlan(selected?.key);
   const [plan, whatsapp] = selected && configured
     ? await Promise.all([getPublicPlan(selected.key), getSalesWhatsapp()])
     : [{ parcels: [], unavailable: false }, null];
   const selectionHref = (key: string) => `${filterHref}${kind === "all" ? "?" : "&"}project=${key}`;
   const markers = entries.flatMap(item => {
-    const reference = item.key === selected?.key ? localPlan?.reviewPosition : undefined;
+    const reference = (item.key === selected?.key ? localPlan?.reviewPosition : undefined) ?? getPreviewProjectLocation(item.key);
     const position = item.position ?? reference;
     const name = reference && !item.position
       ? item.name + (ar ? " · موقع مرجعي" : " · Reference location") : item.name;
@@ -88,8 +89,11 @@ export default async function MasterplanPage({ params, searchParams }: {
             </Link>)}
           </aside>
           <div className="min-w-0 space-y-3">
-            <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} projectOnly={selected?.key} overviewProjects={markers} />
-            {!markers.length && !plan.parcels.some(parcel => parcel.geometry) && <p className="text-sm text-ink-soft">{ar ? "تظهر مؤشرات المشاريع عند اعتماد إحداثياتها الجغرافية." : "Project pins appear when their geographic coordinates are verified."}</p>}
+            {dohaPreview ? <DohaPreviewPlan locale={locale} />
+              : localPlan && !plan.parcels.length ? <LocalProjectPlan key={selected?.key} locale={locale} plan={localPlan} />
+              : <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp}
+                  origin={getSiteUrl()} projectOnly={selected?.key} overviewProjects={markers} />}
+            {!selected && !markers.length && <p className="text-sm text-ink-soft">{ar ? "تظهر مؤشرات المشاريع عند اعتماد إحداثياتها الجغرافية." : "Project pins appear when their geographic coordinates are verified."}</p>}
           </div>
         </div>
         {selected && <div className="flex flex-wrap gap-3">
@@ -98,9 +102,6 @@ export default async function MasterplanPage({ params, searchParams }: {
           <Link href={`${selected.page}#${selected.contact}`} className="awaed-button">{ar ? "تواصل بشأن المشروع" : "Contact about this project"}</Link>
           <Link href={filterHref} className="awaed-button">{ar ? "العودة إلى عرض المشاريع" : "Return to project overview"}</Link>
         </div>}
-        {selected?.key === "doha-hills" && isAwaedPreview() && <DohaPreviewPlan locale={locale} />}
-        {selected && !plan.parcels.length && localPlan
-          && <LocalProjectPlan key={selected.key} locale={locale} plan={localPlan} />}
       </section>
     </main>
   );

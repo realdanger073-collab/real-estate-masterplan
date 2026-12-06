@@ -3,6 +3,8 @@ import { isAbsolute } from "node:path";
 import { headers } from "next/headers";
 import { getLocalProjectPlan, type LocalPlan, type PlanDrawing, type PlanRegion } from "@/data/local-project-plans";
 import { isAwaedPreview } from "./preview-site";
+import siteFootprints from "@/data/preview-site-footprints.json";
+import dohaImagery from "@/data/doha-map-imagery.json";
 
 const projects = new Set(["dhahban", "al-bashayer", "riwa-1", "riwa-2"]);
 const kinds = new Set(["boundary", "facility", "shop", "parking", "access", "component", "block", "plot"]);
@@ -75,7 +77,14 @@ function readDrawing(value: unknown): PlanDrawing | undefined {
       linework.push(points);
     }
   }
-  return { view, regions, source: value.source, notice: value.notice, linework };
+  const placement = value.geographic;
+  const geographic = record(placement) && (placement.imagery === "dhahban" || placement.imagery === "al-bashayer")
+    && Array.isArray(placement.corners) && placement.corners.length === 4
+    && placement.corners.every(p => Array.isArray(p) && p.length === 2
+      && p.every(Number.isFinite) && p[0] >= 39 && p[0] <= 40 && p[1] >= 21 && p[1] <= 23)
+    ? { imagery: placement.imagery, corners: placement.corners } as PlanDrawing["geographic"]
+    : undefined;
+  return { view, regions, source: value.source, notice: value.notice, linework, geographic };
 }
 
 function readPlan(value: unknown): LocalPlan | undefined {
@@ -103,9 +112,24 @@ export async function isPrivatePlanReview() {
     || (host === "localhost:13100" && request.get("x-forwarded-host") === "127.0.0.1:13100");
 }
 
+export function getPreviewProjectLocation(key: string): [number, number] | undefined {
+  if (!isAwaedPreview()) return;
+  const footprints: Record<string, unknown> = siteFootprints;
+  const corners = key === "doha-hills" ? dohaImagery.plan.coordinates : readDrawing(footprints[key])?.geographic?.corners;
+  if (corners) return [
+    corners.reduce((sum, [x]) => sum + x, 0) / corners.length,
+    corners.reduce((sum, [, y]) => sum + y, 0) / corners.length,
+  ];
+}
+
 export async function getPreviewProjectPlan(key?: string) {
   if (!isAwaedPreview()) return;
-  const fallback = getLocalProjectPlan(key);
+  const schematic = getLocalProjectPlan(key);
+  const footprints: Record<string, unknown> = siteFootprints;
+  const footprint = key && readDrawing(footprints[key]);
+  // Release builds contain only the display outlines. Original drawings and inventory stay in local review.
+  const fallback: LocalPlan | undefined = footprint && key === "dhahban" ? footprint
+    : footprint && key === "al-bashayer" && schematic ? { ...schematic, survey: footprint } : schematic;
   const filename = process.env.AWAED_PRIVATE_PLAN_FILE;
   if (!key || !projects.has(key) || !filename || !isAbsolute(filename) || !await isPrivatePlanReview()) return fallback;
   try {
@@ -116,8 +140,8 @@ export async function getPreviewProjectPlan(key?: string) {
       const dataset: unknown = JSON.parse(await file.readFile("utf8"));
       const plan = record(dataset) ? readPlan(dataset[key]) : undefined;
       if (!plan) return fallback;
-      if (fallback && plan.view.every((n, i) => n === fallback.view[i])) {
-        return { ...plan, referenceImage: fallback.referenceImage, roads: fallback.roads };
+      if (schematic && plan.view.every((n, i) => n === schematic.view[i])) {
+        return { ...plan, referenceImage: schematic.referenceImage, roads: schematic.roads };
       }
       return plan;
     } finally {
