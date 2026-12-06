@@ -1,3 +1,4 @@
+import { isBashayerPublic } from "@/lib/projects";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/InquiryForm";
@@ -16,6 +17,7 @@ type Props = { params: Promise<{ locale: string; station: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, station } = await params;
   if (!isLocale(locale) || !isStationProject(station)) return {};
+  if (station === "al-bashayer" && !(await isBashayerPublic())) return { robots: { index: false, follow: false } };
   const { name, description } = stationProjects[station][locale];
   const suffix = `/stations/${station}`;
   return {
@@ -28,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StationPage({ params }: Props) {
   const { locale, station } = await params;
   if (!isLocale(locale) || !isStationProject(station)) notFound();
+  if (station === "al-bashayer" && !(await isBashayerPublic())) notFound();
   const ar = locale === "ar";
   const project = stationProjects[station][locale];
   const listing = portfolio.find(item => item.key === station)!;

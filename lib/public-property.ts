@@ -1,3 +1,5 @@
+import { isBashayerPublic } from "./projects";
+import { isBashayer } from "./project-visibility";
 import "server-only";
 import { cache } from "react";
 import { createPublicClient } from "@/lib/supabase/server";
@@ -21,6 +23,7 @@ export const getPublicProperty = cache(async (id: string): Promise<(Property & R
   if (error?.code === "42703") ({ data, error } = await read(columns));
   if (error || !data) return null;
   const row = data as unknown as Property;
+  if (isBashayer(row.project_key) && !(await isBashayerPublic())) return null;
   return { ...row, ...toParcel(row) };
 });
 

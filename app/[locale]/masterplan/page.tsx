@@ -4,7 +4,7 @@ import { isAwaedPreview } from "@/lib/preview-site";
 import { DohaPreviewPlan } from "@/components/DohaPreviewPlan";
 import { ParcelExplorer } from "@/components/ParcelExplorer";
 import { getPublicPlan, getSalesWhatsapp } from "@/lib/public-plan";
-import { getPublishedProjects } from "@/lib/projects";
+import { getPublishedProjects, isBashayerPublic } from "@/lib/projects";
 import { getSiteUrl } from "@/lib/site-url";
 import { portfolio, portfolioHref } from "@/lib/portfolio";
 import Link from "next/link";
@@ -36,9 +36,10 @@ export default async function MasterplanPage({ params, searchParams }: {
   const filterHref = kind === "all" ? path : `${path}?kind=${kind}`;
   const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
   const catalog = configured ? (await getPublishedProjects()).projects : [];
+  const showBashayer = await isBashayerPublic();
   const entries: { key: string; name: string; description: string; position?: Position | null; cover: string; page: string; contact: string }[] = portfolio.flatMap(item => {
     const row = catalog.find(project => project.key === item.key);
-    return row?.masterplan_visible === false || (kind !== "all" && item.kind !== kind) ? [] : [{
+    return (item.key === "al-bashayer" && !showBashayer) || row?.masterplan_visible === false || (kind !== "all" && item.kind !== kind) ? [] : [{
       key: item.key, name: row?.[`name_${locale}`] ?? item.name[locale],
       description: row?.[`description_${locale}`] || item.summary[locale],
       position: row?.map_position, cover: item.cover,

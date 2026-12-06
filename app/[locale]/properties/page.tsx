@@ -1,3 +1,4 @@
+import { isBashayerPublic } from "@/lib/projects";
 import Link from "next/link";
 import { isAwaedPreview } from "@/lib/preview-site";
 import PropertyFavorite from "@/components/PropertyFavorite";
@@ -46,6 +47,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
   const block = (value("block") || normalized.match(/(?:بلك|بلوك|block)\s*(?:رقم|number|#)?\s*(\d+)/u)?.[1] || "").trim().slice(0, 40);
   const validNumber = (v: string) => v.trim() !== "" && Number.isFinite(Number(v)) && Number(v) >= 0;
   const ar = locale === "ar";
+  const showBashayer = await isBashayerPublic();
   let properties: Property[] = [];
   let loadFailed = false;
   try {
@@ -53,6 +55,7 @@ export default async function PropertiesPage({ params, searchParams }: { params:
     let query = supabase.from("plots")
       .select("id,title,plot_number,block_number,area_m2,price,status,location_label,cover_image_url,description")
       .eq("is_published", true).eq("is_demo", false);
+    if (!showBashayer) query = query.neq("project_key", "al-bashayer").neq("project_key", "albashayer");
     if (isProjectKey(project)) query = query.eq("project_key", project);
     if (Object.hasOwn(parcelStatuses, status)) query = query.eq("status", status);
     if (plot) query = query.eq("plot_number", plot);

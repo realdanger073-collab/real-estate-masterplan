@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { createPublicClient } from "@/lib/supabase/server";
-import { getPublishedProjects } from "@/lib/projects";
+import { getPublishedProjects, isBashayerPublic } from "@/lib/projects";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
+  const showBashayer = await isBashayerPublic();
   const staticPaths = [
     "/ar", "/en",
     "/ar/properties", "/en/properties",
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ar/projects", "/en/projects",
     "/ar/gallery", "/en/gallery",
     "/ar/masterplan", "/en/masterplan",
-    "/ar/stations/al-bashayer", "/en/stations/al-bashayer",
+    ...(showBashayer ? ["/ar/stations/al-bashayer", "/en/stations/al-bashayer"] : []),
     "/ar/stations/dhahban", "/en/stations/dhahban",
   ];
   const staticEntries: MetadataRoute.Sitemap = staticPaths.map((path) => ({
@@ -37,10 +38,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const supabase = createPublicClient();
     const [{ data }, { projects }] = await Promise.all([
-      supabase.from("plots").select("id,updated_at").eq("is_published", true).eq("is_demo", false).order("id").limit(1000),
+      supabase.from("plots").select("id,updated_at,project_key").eq("is_published", true).eq("is_demo", false).order("id").limit(1000),
       getPublishedProjects(),
     ]);
-    const propertyEntries: MetadataRoute.Sitemap = (data ?? []).flatMap((property) =>
+    const propertyEntries: MetadataRoute.Sitemap = (data ?? []).filter(property => showBashayer || !["al-bashayer","albashayer"].includes(property.project_key)).flatMap((property) =>
       (["ar", "en"] as const).map((locale) => ({
         url: `${baseUrl}/${locale}/properties/${property.id}`,
         lastModified: property.updated_at ? new Date(property.updated_at) : undefined,

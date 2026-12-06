@@ -36,6 +36,7 @@ export async function saveProject(form: FormData) {
     location_ar: read("location_ar", 160), location_en: read("location_en", 160),
     image_url: image, published: form.get("published") === "on",
     masterplan_visible: form.get("masterplan_visible") === "on",
+    ...(slug === "al-bashayer" ? { portfolio_visible: form.get("published") === "on" } : {}),
     map_position: mapPosition, map_source: mapSource,
   };
   if (!value.name_ar || !value.name_en) throw new Error("Both project names are required.");
@@ -44,6 +45,7 @@ export async function saveProject(form: FormData) {
     ? await supabase.from("project_content").update({ value, updated_by: user.id }).eq("key", key).eq("updated_at", version).select("key").maybeSingle()
     : await supabase.from("project_content").insert({ key, value, updated_by: user.id }).select("key").single();
   if (result.error || !result.data) throw new Error("Project save failed or the record changed.");
+  revalidatePath("/sitemap.xml");
   revalidatePath("/admin");
   revalidatePath("/[locale]", "layout");
 }
