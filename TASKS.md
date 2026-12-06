@@ -100,3 +100,9 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 
 ## Doha plan 722 GIS geometry - 2026-12-05
 - Replace visual residential and facility boundaries using supplied 722 PARCEL LAND USE and 722 LANDSCAPE layers (EPSG:32637 to EPSG:4326, nine decimal places). Preserve commercial inventory, pricing, CAD streets and road dimensions, and database. Pending owner/survey review; preview only.
+
+## استكمال المراجعة الهندسية المحلية — ٦ ديسمبر ٢٠٢٦
+
+- [x] جرد الملاحق وفصل نطاق التصميم عن حدود الملكية وتجهيز بيانات المراجعة المتجهية للمحطتين ورِواء. بقيت هندسة الدوحة 722 ومجموعة العرض التجريبية في مساراتهما.
+- [x] تحسين تكبير اللمس والتسميات وبطاقات التفاصيل وربط معاينة المخططات بالمخطط العام والإدارة المحلية. [تشغيل المراجعة المحلية](docs/engineering-review/local-review.md)
+- [ ] اعتماد الإسناد والحدود المساحية، مطابقة سجل التأجير لمحطة البشائر، وتوفير مضلعات القطع الفردية لرِواء.

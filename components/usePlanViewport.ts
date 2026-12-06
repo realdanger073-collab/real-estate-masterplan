@@ -7,7 +7,7 @@ export function usePlanViewport(planWidth: number, planHeight: number) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const ignoreClick = useRef(false);
-  const pinch = useRef<{ distance: number; zoom: number } | null>(null);
+  const pinch = useRef<{ distance: number; zoom: number; anchor: { x: number; y: number } } | null>(null);
   const width = planWidth / zoom;
   const height = planHeight / zoom;
   function limitOffset(x: number, y: number, scale: number) {
@@ -21,6 +21,15 @@ export function usePlanViewport(planWidth: number, planHeight: number) {
     setOffset((old) => limitOffset(old.x, old.y, next));
   }
   function reset() { setZoom(1); setOffset({ x: 0, y: 0 }); }
+
+  function touchPosition(element: SVGSVGElement, a: React.Touch, b: React.Touch, scale: number) {
+    const rect = element.getBoundingClientRect();
+    const unitsPerPixel = Math.max(planWidth / rect.width, planHeight / rect.height) / scale;
+    return {
+      x: ((a.clientX + b.clientX) / 2 - rect.left - rect.width / 2) * unitsPerPixel,
+      y: ((a.clientY + b.clientY) / 2 - rect.top - rect.height / 2) * unitsPerPixel,
+    };
+  }
 
   const svgProps: SVGProps<SVGSVGElement> = {
       viewBox: [(planWidth - width) / 2 + offset.x, (planHeight - height) / 2 + offset.y, width, height].join(" "),
@@ -36,9 +45,29 @@ export function usePlanViewport(planWidth: number, planHeight: number) {
         event.preventDefault();
         setOffset((old) => limitOffset(old.x + direction[0] * width / 12, old.y + direction[1] * height / 12, zoom));
       },
-      onTouchStart: (event) => { if (event.touches.length === 2) { const [a,b] = Array.from(event.touches); pinch.current = { distance: Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY), zoom }; drag.current = null; ignoreClick.current = true; } },
-      onTouchMove: (event) => { if (event.touches.length !== 2 || !pinch.current) return; const [a,b] = Array.from(event.touches); const next = Math.min(8, Math.max(1, pinch.current.zoom * Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY) / Math.max(1,pinch.current.distance))); setZoom(next); setOffset(old => limitOffset(old.x,old.y,next)); },
-      onTouchEnd: () => { pinch.current = null; }, onTouchCancel: () => { pinch.current = null; },
+      onTouchStart: (event) => {
+        if (event.touches.length !== 2) return;
+        const [a, b] = Array.from(event.touches);
+        const center = touchPosition(event.currentTarget, a, b, zoom);
+        pinch.current = {
+          distance: Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)),
+          zoom,
+          anchor: { x: offset.x + center.x, y: offset.y + center.y },
+        };
+        drag.current = null;
+        ignoreClick.current = true;
+      },
+      onTouchMove: (event) => {
+        const gesture = pinch.current;
+        if (event.touches.length !== 2 || !gesture) return;
+        const [a, b] = Array.from(event.touches);
+        const next = Math.min(8, Math.max(1, gesture.zoom * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / gesture.distance));
+        const center = touchPosition(event.currentTarget, a, b, next);
+        setZoom(next);
+        setOffset(limitOffset(gesture.anchor.x - center.x, gesture.anchor.y - center.y, next));
+      },
+      onTouchEnd: () => { pinch.current = null; },
+      onTouchCancel: () => { pinch.current = null; },
       onPointerDown: (event) => { if (event.isPrimary && event.button === 0) { ignoreClick.current = false; drag.current = { x: event.clientX, y: event.clientY, moved: false }; } },
       onPointerMove: (event) => {
         const point = drag.current;
@@ -55,5 +84,5 @@ export function usePlanViewport(planWidth: number, planHeight: number) {
       onPointerCancel: () => { drag.current = null; },
       onPointerLeave: () => { if (!drag.current?.moved) drag.current = null; },
   };
-  return { zoom, adjustZoom, reset, svgProps, ignoreClick };
+  return { zoom, offset, adjustZoom, reset, svgProps, ignoreClick };
 }

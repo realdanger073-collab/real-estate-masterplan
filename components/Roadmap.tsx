@@ -121,7 +121,10 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, reference =
         const link = document.createElement("a");
         link.href = project.href;
         link.textContent = project.name;
-        link.className = "rounded-full border border-[#042A46] bg-[#F7CE1C] px-3 py-2 text-sm font-bold text-[#042A46] shadow";
+        // Keep link semantics and the project name when MapLibre adds marker defaults.
+        link.setAttribute("role", "link");
+        link.setAttribute("aria-label", project.name);
+        link.className = "inline-flex min-h-11 items-center rounded-full border border-[#042A46] bg-[#F7CE1C] px-3 py-2 text-sm font-bold text-[#042A46] shadow";
         if (project.key === selectedProject) link.setAttribute("aria-current", "true");
         return new Marker({ element: link }).setLngLat(project.position).addTo(map);
       });

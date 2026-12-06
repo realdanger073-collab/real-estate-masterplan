@@ -1,9 +1,12 @@
 import type { requireAdmin } from "@/lib/supabase/admin";
+import Link from "next/link";
 import { catalogPrefix, readProject, type ProjectEntry } from "@/lib/projects";
 import { AdminMutationForm, AdminSubmitButton } from "@/components/AdminActionButtons";
 import { Field, button, input } from "./management-forms";
 import { ProjectLicenses } from "./ProjectRegisters";
 import { saveProject } from "./project-actions";
+import { isPrivatePlanReview } from "@/lib/preview-project-plan";
+import { portfolio } from "@/lib/portfolio";
 
 function ProjectForm({ project }: { project?: ProjectEntry }) {
   return <AdminMutationForm action={saveProject} resetOnSuccess={!project} className="grid gap-4 p-4 sm:grid-cols-2">
@@ -31,8 +34,16 @@ export async function ProjectCatalog({ supabase }: { supabase: Awaited<ReturnTyp
   const { data, error } = await supabase.from("project_content").select("key,value,updated_at").like("key", "project:%").order("key").limit(100);
   if (error) return <p role="alert">تعذر تحميل سجل المشاريع.</p>;
   const projects = (data ?? []).flatMap((row) => readProject(row.key.slice(catalogPrefix.length), row.value, row.updated_at) ?? []);
+  const review = await isPrivatePlanReview();
   return <div className="space-y-3">
     <p>اربط العقار والمخطط بمعرّف المشروع نفسه. إخفاء المشروع يحجب قطعه عن الجمهور بعد تطبيق ترحيل الصلاحيات.</p>
+    {review && <nav aria-label="مراجعة المخططات الهندسية" className="flex flex-wrap gap-2">
+      {portfolio.map(project => <Link key={project.key}
+        href={`/ar/masterplan?project=${project.key}`}
+        className="inline-flex min-h-11 items-center rounded-lg border border-stone bg-white px-3 text-sm font-semibold">
+        {project.name.ar}
+      </Link>)}
+    </nav>}
     <details className="rounded-xl border border-stone bg-white p-3"><summary className="cursor-pointer font-semibold">إضافة مشروع</summary><ProjectForm /></details>
     {projects.map((project) => <details className="rounded-xl border border-stone bg-white p-3" key={project.key}>
       <summary className="cursor-pointer font-semibold">{project.name_ar} · {project.published ? "منشور" : "مخفي"}</summary>

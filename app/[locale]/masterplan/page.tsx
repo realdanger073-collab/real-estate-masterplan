@@ -9,7 +9,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { portfolio, portfolioHref } from "@/lib/portfolio";
 import Link from "next/link";
 import type { Position } from "@/lib/parcel-plan";
-import { getLocalProjectPlan } from "@/data/local-project-plans";
+import { getPreviewProjectPlan } from "@/lib/preview-project-plan";
 import { LocalProjectPlan } from "@/components/LocalProjectPlan";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
@@ -51,12 +51,18 @@ export default async function MasterplanPage({ params, searchParams }: {
       position: row.map_position, cover: row.image_url, page: `/${locale}/projects/${row.key}`, contact: "project-plan" });
   }
   const selected = entries.find(item => item.key === query.project);
-  const localPlan = isAwaedPreview() ? getLocalProjectPlan(selected?.key) : undefined;
+  const localPlan = await getPreviewProjectPlan(selected?.key);
   const [plan, whatsapp] = selected && configured
     ? await Promise.all([getPublicPlan(selected.key), getSalesWhatsapp()])
     : [{ parcels: [], unavailable: false }, null];
   const selectionHref = (key: string) => `${filterHref}${kind === "all" ? "?" : "&"}project=${key}`;
-  const markers = entries.flatMap(item => item.position ? [{ key: item.key, name: item.name, position: item.position, href: selectionHref(item.key) }] : []);
+  const markers = entries.flatMap(item => {
+    const reference = item.key === selected?.key ? localPlan?.reviewPosition : undefined;
+    const position = item.position ?? reference;
+    const name = reference && !item.position
+      ? item.name + (ar ? " · موقع مرجعي" : " · Reference location") : item.name;
+    return position ? [{ key: item.key, name, position, href: selectionHref(item.key) }] : [];
+  });
   const intro = ar ? "استكشف مواقع المشاريع المعتمدة ومخططاتها من مكان واحد." : "Explore verified project locations and their plans in one place.";
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F6F8FA]">

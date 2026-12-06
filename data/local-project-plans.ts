@@ -1,24 +1,32 @@
 type Bilingual = readonly [string, string];
 
 export type PlanRegion = {
+  id?: string;
   points: string;
   label: Bilingual;
   anchor: [number, number];
-  kind: "boundary" | "facility" | "shop" | "parking" | "access" | "component" | "block";
+  kind: "boundary" | "facility" | "shop" | "parking" | "access" | "component" | "block" | "plot";
   source?: Bilingual;
   symbol?: "mosque" | "school" | "health";
   description?: Bilingual;
   number?: string;
   areaM2?: number;
+  dimensions?: Bilingual;
 };
 
-export type LocalPlan = {
+export type PlanDrawing = {
   view: [number, number];
   source: Bilingual;
   notice: Bilingual;
   regions: PlanRegion[];
+  linework?: string[];
   roads?: { path: string; width: number; label?: Bilingual }[];
   referenceImage?: string;
+};
+
+export type LocalPlan = PlanDrawing & {
+  reviewPosition?: [number, number];
+  survey?: PlanDrawing;
 };
 
 const riwaNotice = [

@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { usePlanFullscreen } from "./usePlanFullscreen";
 import { usePlanViewport } from "./usePlanViewport";
 import type { Locale } from "@/lib/i18n";
-import type { LocalPlan, PlanRegion } from "@/data/local-project-plans";
+import type { LocalPlan, PlanDrawing, PlanRegion } from "@/data/local-project-plans";
 
 const styles = {
   boundary: { fill: "#fffdfa99", stroke: "#9c8346" },
@@ -14,6 +14,7 @@ const styles = {
   parking: { fill: "#e8edf0", stroke: "#64748b" },
   access: { fill: "#f1e4c5", stroke: "#94713c" },
   component: { fill: "#e8edf0", stroke: "#416079" },
+  plot: { fill: "#f4e8cd", stroke: "#94713c" },
 } satisfies Record<PlanRegion["kind"], { fill: string; stroke: string }>;
 
 const terminology = {
@@ -24,6 +25,7 @@ const terminology = {
   parking: ["المواقف", "Parking"],
   access: ["المداخل والمخارج", "Access"],
   component: ["مكونات الموقع", "Site components"],
+  plot: ["القطع", "Plots"],
 } as const;
 
 const symbols = {
@@ -37,7 +39,54 @@ const symbols = {
   component: "M-5 6V-3L0-6 5-3V6ZM0 1V6",
 } as const;
 
+const pageSize = 18;
+const priority: Record<PlanRegion["kind"], number> = {
+  boundary: 0, facility: 1, block: 2, access: 3, shop: 4, component: 5, parking: 6, plot: 7,
+};
+
+function readableLabels(regions: PlanRegion[], language: 0 | 1, units: number, zoom: number, view: number[]) {
+  const labels = new Map<PlanRegion, { width: number; height: number; y: number; lines: string[] }>();
+  if (!units) return labels;
+  const [left, top, width, height] = view;
+  const area = new Intl.NumberFormat(language === 0 ? "ar" : "en", { maximumFractionDigits: 2 });
+  for (const region of regions.toSorted((a, b) => priority[a.kind] - priority[b.kind])) {
+    if (region.kind === "plot" && zoom < 1.5) continue;
+    const [x, y] = region.anchor;
+    const centerY = y + (region.symbol || !region.points ? 20 * units : 0);
+    const lines = [region.number ?? region.label[language]];
+    if (zoom >= 2.25 && region.areaM2 !== undefined) lines.push(`${area.format(region.areaM2)} ${language === 0 ? "م²" : "m²"}`);
+    const dimensions = region.dimensions?.[language];
+    if (zoom >= 3.375 && dimensions && dimensions.length <= 28) lines.push(dimensions);
+    const labelWidth = (Math.max(...lines.map(line => line.length)) * 8 + 12) * units;
+    const labelHeight = (17 + (lines.length - 1) * 14) * units;
+    if (x - labelWidth / 2 < left || x + labelWidth / 2 > left + width
+      || centerY - labelHeight / 2 < top || centerY + labelHeight / 2 > top + height) continue;
+    if ([...labels].some(([other, size]) => Math.abs(other.anchor[0] - x) < (size.width + labelWidth) / 2
+      && Math.abs(size.y - centerY) < (size.height + labelHeight) / 2)) continue;
+    labels.set(region, { width: labelWidth, height: labelHeight, y: centerY, lines });
+  }
+  return labels;
+}
+
 export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: LocalPlan }) {
+  const [survey, setSurvey] = useState(false);
+  const drawing = survey && plan.survey ? plan.survey : plan;
+  return <>
+    {plan.survey && <div className="flex flex-wrap gap-2" role="group" aria-label={locale === "ar" ? "مصدر الرسم" : "Drawing source"}>
+      <button type="button" aria-pressed={!survey} onClick={() => setSurvey(false)}
+        className="min-h-11 rounded-lg border bg-white px-3 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
+        {locale === "ar" ? "التصميم المعماري" : "Architectural drawing"}
+      </button>
+      <button type="button" aria-pressed={survey} onClick={() => setSurvey(true)}
+        className="min-h-11 rounded-lg border bg-white px-3 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
+        {locale === "ar" ? "حدود القرار المساحي" : "Survey decision outline"}
+      </button>
+    </div>}
+    <PlanDrawingView key={String(survey)} locale={locale} plan={drawing} />
+  </>;
+}
+
+function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }) {
   const ar = locale === "ar";
   const lang = ar ? 0 : 1;
   const [query, setQuery] = useState("");
@@ -45,12 +94,15 @@ export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: Local
   const [active, setActive] = useState<PlanRegion>();
   const [showSource, setShowSource] = useState(false);
   const [interactive, setInteractive] = useState(false);
+  const [page, setPage] = useState(0);
+  const [pixels, setPixels] = useState(0);
   const container = useRef<HTMLElement>(null);
+  const svg = useRef<SVGSVGElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const detailHeading = useId();
   const roadLabel = useId();
   const { fullscreen, toggleFullscreen, fullscreenClass } = usePlanFullscreen(container);
-  const { zoom, adjustZoom, reset, svgProps, ignoreClick } = usePlanViewport(...plan.view);
+  const { zoom, offset, adjustZoom, reset, svgProps, ignoreClick } = usePlanViewport(...plan.view);
 
   const normalize = (value: string) => value.toLowerCase().replace(/[\u064B-\u065F\u0670]/g, "")
     .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
@@ -58,9 +110,23 @@ export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: Local
   const kinds = Array.from(new Set(plan.regions.map(region => region.kind)));
   const matching = new Set(plan.regions.filter(region => (kind === "all" || region.kind === kind)
     && [region.label[lang], region.number ?? ""].some(value => normalize(value).includes(term))));
+  const [width, height] = plan.view.map(n => n / zoom);
+  const view = [(plan.view[0] - width) / 2 + offset.x, (plan.view[1] - height) / 2 + offset.y, width, height];
+  const displayScale = Math.min(1.4, Math.max(1, pixels * Math.max(...plan.view) / 1050));
+  const units = pixels ? displayScale / (pixels * zoom) : 0;
+  const labels = readableLabels(Array.from(matching), lang, units, zoom, view);
   const button = "min-h-11 rounded-lg bg-ink px-3 text-sm font-semibold text-white disabled:opacity-50";
 
   useEffect(() => setInteractive(true), []);
+
+  useEffect(() => {
+    if (!svg.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setPixels(Math.min(entry.contentRect.width / plan.view[0], entry.contentRect.height / plan.view[1]));
+    });
+    observer.observe(svg.current);
+    return () => observer.disconnect();
+  }, [plan.view]);
 
   useEffect(() => {
     if (active && dialog.current && !dialog.current.open) dialog.current.showModal();
@@ -83,19 +149,19 @@ export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: Local
     <fieldset disabled={!interactive} className={showSource ? "hidden" : "flex min-w-0 flex-wrap items-end gap-2 text-sm"}>
       <label className="grid min-w-0 grow gap-1 sm:max-w-xs">
         {ar ? "بحث في المخطط" : "Search the plan"}
-        <input type="search" value={query} onChange={event => setQuery(event.target.value)} className="min-h-11 min-w-0 rounded-lg border border-stone bg-white px-3" />
+        <input type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} className="min-h-11 min-w-0 rounded-lg border border-stone bg-white px-3" />
       </label>
       <label className="grid min-w-0 gap-1">
         {ar ? "نوع العنصر" : "Feature type"}
-        <select value={kind} onChange={event => setKind(event.target.value as typeof kind)} className="min-h-11 rounded-lg border border-stone bg-white px-3">
+        <select value={kind} onChange={event => { setKind(event.target.value as typeof kind); setPage(0); }} className="min-h-11 rounded-lg border border-stone bg-white px-3">
           <option value="all">{ar ? "الكل" : "All"}</option>
           {kinds.map(value => <option key={value} value={value}>{terminology[value][lang]}</option>)}
         </select>
       </label>
     </fieldset>
-    <svg {...svgProps} aria-label={ar ? "حدود المخطط المرجعي" : "Reference plan outlines"}
+    <svg {...svgProps} ref={svg} aria-label={ar ? "حدود المخطط المرجعي" : "Reference plan outlines"}
       className={`mx-auto block h-auto max-h-[76dvh] w-full rounded-xl border border-stone bg-[#F5F0E4] ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
-      style={{ ...svgProps.style, aspectRatio: plan.view.join("/") }}>
+      style={{ ...svgProps.style, aspectRatio: plan.view.join("/"), maxWidth: `${76 * plan.view[0] / plan.view[1]}dvh` }}>
       {showSource && plan.referenceImage ? <image href={plan.referenceImage} width={plan.view[0]} height={plan.view[1]} /> : <>
       {plan.regions.map(region => {
         const matches = matching.has(region);
@@ -104,8 +170,8 @@ export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: Local
         const [x, y] = region.anchor;
         const symbolKey = region.symbol ?? region.kind;
         const symbol = symbolKey in symbols ? symbols[symbolKey as keyof typeof symbols] : undefined;
-        const label = region.number ?? region.label[lang];
-        return <g key={region.label[1]} role={visible ? "button" : undefined} tabIndex={visible ? 0 : undefined}
+        const showIcon = labels.has(region) || (region.symbol && zoom >= 1.5);
+        return <g key={region.id ?? region.label[1]} role={visible ? "button" : undefined} tabIndex={visible && region.kind !== "plot" ? 0 : undefined}
           aria-label={visible ? region.label[lang] : undefined} opacity={matches ? 1 : 0.5}
           onClick={() => { if (visible && !ignoreClick.current) setActive(region); }}
           onKeyDown={event => {
@@ -113,18 +179,18 @@ export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: Local
             event.preventDefault();
             setActive(region);
           }}
-          className={visible ? "cursor-pointer hover:[&_polygon]:stroke-ink focus-visible:[&_polygon]:stroke-ink focus-visible:[&_polygon]:stroke-3" : undefined}>
-          <polygon points={region.points} stroke={style.stroke} strokeWidth="1.5" vectorEffect="non-scaling-stroke"
-            strokeLinejoin="round" fill={style.fill} />
-          {symbol && <g transform={`translate(${x} ${y}) scale(${1 / Math.sqrt(zoom)})`} pointerEvents="none">
-            <circle r="10" fill="#fffdfa" stroke={style.stroke} strokeWidth="1.5" />
-            <path d={symbol} stroke="#042A46" fill="none" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+          className={visible ? "cursor-pointer hover:[&_polygon]:stroke-ink focus-visible:outline-2 focus-visible:outline-ink focus-visible:[&_polygon]:stroke-ink focus-visible:[&_polygon]:stroke-3" : undefined}>
+          {region.points && <polygon points={region.points} stroke={style.stroke} strokeWidth={region.kind === "plot" ? ".8" : "1.5"} vectorEffect="non-scaling-stroke"
+            strokeLinejoin="round" fill={style.fill} />}
+          {(region.symbol || !region.points || (symbol && zoom >= 1.5)) && units > 0 && <g transform={`translate(${x} ${y}) scale(${units})`}>
+            <circle r={showIcon ? 10 : 5} fill="#fffdfa" stroke={style.stroke} strokeWidth="1.5" />
+            {showIcon && <path d={symbol ?? symbols.component} stroke="#042A46" fill="none" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />}
           </g>}
-          {(!symbol || region.number || zoom >= 1.5) && <text x={x} y={symbol ? y + 17 / Math.sqrt(zoom) : y}
-            textAnchor="middle" dominantBaseline="central" fontSize={Math.max(5, 15 / zoom)}
-            fontWeight="700" fill="#000" stroke="#fffdfa" strokeWidth={1.8 / zoom} paintOrder="stroke" pointerEvents="none">{label}</text>}
         </g>;
       })}
+      {Boolean(plan.linework?.length) && <g fill="none" stroke="#527082" strokeOpacity=".76" aria-hidden="true" pointerEvents="none">
+        {plan.linework?.map((points, index) => <polyline key={index} points={points} vectorEffect="non-scaling-stroke" strokeWidth="1" />)}
+      </g>}
       {plan.roads?.map((road, index) => <g key={road.path} aria-hidden="true" pointerEvents="none">
         <path id={roadLabel + index} d={road.path} fill="none" stroke="#B49B62" strokeWidth={road.width} strokeLinecap="round" strokeLinejoin="round" />
         <path d={road.path} fill="none" stroke="#FFFDF7" strokeWidth={road.width * 0.77} strokeLinecap="round" strokeLinejoin="round" />
@@ -132,15 +198,28 @@ export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: Local
           <textPath href={"#" + roadLabel + index} startOffset="50%">{road.label[lang]}</textPath>
         </text>}
       </g>)}
+      <g pointerEvents="none" aria-hidden="true" fill="#042A46" stroke="#fffdfa" strokeWidth={2.7 * units}
+        paintOrder="stroke" fontWeight="700" textAnchor="middle" dominantBaseline="central">
+        {Array.from(labels, ([region, position]) => <text key={region.id ?? region.label[1]} x={region.anchor[0]} y={position.y}
+          fontSize={12 * units}>
+          {position.lines[0]}
+          {position.lines.slice(1).map(line => <tspan key={line} x={region.anchor[0]} dy={14 * units} fontSize={10 * units}>{line}</tspan>)}
+        </text>)}
+      </g>
       </>}
     </svg>
     <ul className={showSource ? "hidden" : "flex flex-wrap gap-2"}>
-      {Array.from(matching, region => <li key={region.label[1]}><button type="button" disabled={!interactive} onClick={() => setActive(region)}
+      {Array.from(matching).slice(page * pageSize, (page + 1) * pageSize).map(region => <li key={region.id ?? region.label[1]}><button type="button" disabled={!interactive} onClick={() => setActive(region)}
         className="min-h-11 rounded-lg border border-stone px-3 text-sm font-semibold hover:border-ink">{region.label[lang]}</button></li>)}
     </ul>
+    {!showSource && matching.size > pageSize && <nav aria-label={ar ? "صفحات العناصر" : "Feature pages"} className="flex flex-wrap items-center gap-2 text-sm">
+      <button type="button" disabled={page === 0} className={button} onClick={() => setPage(page - 1)}>{ar ? "السابق" : "Previous"}</button>
+      <span aria-live="polite">{page + 1} / {Math.ceil(matching.size / pageSize)}</span>
+      <button type="button" disabled={(page + 1) * pageSize >= matching.size} className={button} onClick={() => setPage(page + 1)}>{ar ? "التالي" : "Next"}</button>
+    </nav>}
     {!showSource && !matching.size && <p role="status">{ar ? "لا توجد نتائج مطابقة." : "No matching features."}</p>}
     <dialog ref={dialog} onClose={() => setActive(undefined)} aria-labelledby={detailHeading}
-      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[min(90vw,34rem)] overflow-y-auto rounded-xl bg-white p-6 text-ink backdrop:bg-ink/60">
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-[34rem] overflow-y-auto overscroll-contain rounded-xl bg-white p-4 text-ink backdrop:bg-ink/60 sm:p-6">
       {active && <>
         <h3 id={detailHeading} className="text-xl font-bold">{active.label[lang]}</h3>
         <dl className="my-4 grid gap-2 text-sm">
@@ -148,6 +227,7 @@ export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: Local
           <div><dt className="font-semibold">{ar ? "المرجع" : "Source"}</dt><dd>{active.source?.[lang] ?? plan.source[lang]}</dd></div>
           {active.areaM2 !== undefined && <div><dt className="font-semibold">{ar ? "مساحة الرسم المرجعي" : "Reference area"}</dt>
             <dd>{new Intl.NumberFormat(locale, { maximumFractionDigits: 4 }).format(active.areaM2)} {ar ? "م²" : "m²"}</dd></div>}
+          {active.dimensions && <div><dt className="font-semibold">{ar ? "الأبعاد الموثقة" : "Documented dimensions"}</dt><dd>{active.dimensions[lang]}</dd></div>}
           {active.description && <div><dt className="font-semibold">{ar ? "التفاصيل" : "Details"}</dt><dd>{active.description[lang]}</dd></div>}
         </dl>
         <button type="button" className={button} onClick={() => dialog.current?.close()}>{ar ? "إغلاق" : "Close"}</button>
