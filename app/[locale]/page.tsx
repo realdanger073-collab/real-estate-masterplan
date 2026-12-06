@@ -1,3 +1,5 @@
+import { companyIdentity } from "@/lib/company-identity";
+import { CompanyIdentity } from "@/components/CompanyIdentity";
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { RiwaProjects } from "@/components/RiwaProjects";
 import { HeroPhoto } from "@/components/PublicHero";
@@ -32,12 +34,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <LuxuryHero locale={locale} primary={t.ctaPrimary} secondary={t.ctaSecondary} />
       <section id="projects" className="awaed-intro-band">
         <div className="awaed-reveal awaed-shell grid items-center gap-6 lg:grid-cols-[1fr_1.1fr]">
-          <h2>{ar ? "الاستثمار والتطوير العقاري" : "Real estate investment and development"}</h2>
+          <h2>{ar ? "عن عوايد العقارية" : "About Awaed Real Estate"}</h2>
           <div>
-            <p>{ar ? "نعمل في عوايد على تطوير الأراضي وتسويق المشاريع العقارية، ودراسة فرص الاستثمار والشراكة." : "At Awaed, we focus on land development, real estate marketing, investment and partnership opportunities."}</p>
+            <p>{companyIdentity[locale].about}</p>
             <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
               <Link className="awaed-text-link" href={`/${locale}/projects`}>{ar ? "استكشف مشاريعنا" : "Explore our projects"}</Link>
-              <a className="awaed-text-link" href="#services">{ar ? "تعرّف على خدماتنا" : "Explore our services"}</a>
+              <Link className="awaed-text-link" href={`/${locale}/about`}>{ar ? "من نحن" : "About us"}</Link>
             </p>
           </div>
         </div>
@@ -54,6 +56,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
       <RiwaProjects locale={locale} />
+      <CompanyIdentity locale={locale} />
       <section className="mx-auto grid max-w-[1600px] gap-px bg-[#DCE5EB] sm:grid-cols-3" aria-label={ar ? "استكشف عوايد العقارية" : "Explore Awaed Real Estate"}>
         {[["masterplan", ar ? "المخطط التفاعلي" : "Interactive masterplan", ar ? "استكشف القطع وتفاصيلها" : "Explore plots and details"], ["services", ar ? "خدماتنا العقارية" : "Real estate services", ar ? "اكتشف فرص الاستثمار والتطوير" : "Discover investment and development opportunities"], ["#contact", ar ? "تواصل مع المبيعات" : "Contact sales", ar ? "أرسل استفسارك" : "Send an enquiry"]].map(([path,title,detail]) => <Link key={path} href={`/${locale}${path.startsWith("#") ? path : "/"+path}`} className="awaed-reveal awaed-quick-link group flex items-center justify-between gap-4 bg-white p-6 sm:p-8"><div><h2 className="mt-2 text-xl font-semibold">{title}</h2><p className="mt-2 text-sm text-[#456074]">{detail}</p></div><span aria-hidden="true" className="text-2xl text-[#8A6B16]">{ar ? "←" : "→"}</span></Link>)}
       </section>

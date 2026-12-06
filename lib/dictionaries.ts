@@ -8,7 +8,7 @@ const en = {
     title: "Awaed Real Estate | Investment and Development",
     description: "Awaed Real Estate — real estate investment, development and marketing of land and commercial projects.",
   },
-  brand: { name: "Awaed Real Estate", tagline: "Real Estate Development" },
+  brand: { name: "Awaed Real Estate", tagline: "We market opportunities and create value" },
   nav: { home: "Home", properties: "Properties", project: "Projects", about: "About us", masterplan: "Masterplan", services: "Services", offers: "Offers", contact: "Contact", label: "Main navigation" },
   lang: { switchTo: "العربية", switchLabel: "Switch to Arabic" },
   demo: {
@@ -105,7 +105,7 @@ const ar: Dictionary = {
     title: "عوايد العقارية | الاستثمار والتطوير العقاري",
     description: "عوايد العقارية، للاستثمار والتطوير العقاري وتسويق الأراضي والمشاريع التجارية.",
   },
-  brand: { name: "عوايد العقارية", tagline: "للتطوير العقاري" },
+  brand: { name: "عوايد العقارية", tagline: "نُسوّق الفرص ونصنع القيمة" },
   nav: { home: "الرئيسية", properties: "العقارات", project: "المشاريع", about: "من نحن", masterplan: "المخطط العام", services: "الخدمات", offers: "العروض", contact: "التواصل", label: "التنقل الرئيسي" },
   lang: { switchTo: "English", switchLabel: "التبديل إلى الإنجليزية" },
   demo: {

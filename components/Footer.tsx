@@ -1,9 +1,9 @@
+import { companyIdentity } from "@/lib/company-identity";
 import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/lib/dictionaries";
 import { createClient } from "@/lib/supabase/server";
 import { salesContacts } from "@/lib/sales-contacts";
-import { publicCompanyCopy } from "@/lib/public-company-copy";
 import { SalesWhatsApp } from "./SalesWhatsApp";
 
 type SiteProfile = {
@@ -25,7 +25,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   }
   const ar = locale === "ar";
   const companyName = (ar ? profile.company_name_ar : profile.company_name_en) || dict.brand.name;
-  const about = publicCompanyCopy(ar ? profile.about_ar : profile.about_en);
+  const about = companyIdentity[locale].slogan;
   const address = (ar ? profile.address_ar : profile.address_en) || "";
   const socials = [
     ["Instagram", profile.instagram], ["X", profile.x], ["Snapchat", profile.snapchat], ["LinkedIn", profile.linkedin],

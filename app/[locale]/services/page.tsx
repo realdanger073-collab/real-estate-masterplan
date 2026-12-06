@@ -1,3 +1,4 @@
+import { CompanyFields } from "@/components/CompanyIdentity";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CompanyServices } from "@/components/CompanyServices";
@@ -37,6 +38,7 @@ export default async function ServicesPage({params}:{params:Promise<{locale:stri
       </figure>
     </div>
   </section>
+  <CompanyFields locale={locale} />
   {services.length ? <section className="mx-auto grid max-w-7xl gap-5 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 lg:px-12">{services.map((service)=><article key={service.id} className="awaed-service-card rounded-xl border border-[#E8EEF2] bg-white p-6 sm:p-8"><h2 lang={serviceTextLanguage(service.title)} dir="auto" className="text-xl font-bold text-[#174D70]">{service.title}</h2><p lang={serviceTextLanguage(service.description)} dir="auto" className="mt-4 whitespace-pre-line text-sm leading-8 text-[#456074]">{service.description}</p><div className="mt-5"><SalesWhatsApp locale={locale} message={(ar ? "استفسار عن خدمة: " : "Service inquiry: ") + service.title} label={serviceWhatsAppLabel(locale)} /></div></article>)}</section> : <CompanyServices locale={locale} initialServices={services}/> }
   <section className="awaed-service-enquiry mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12"><h2 className="text-2xl font-bold text-[#042A46]">{ar?"استفسر عن خدماتنا":"Ask about our services"}</h2><p className="mt-2 text-sm leading-8 text-[#456074]">{ar?"يسعد فريقنا بخدمتكم والإجابة عن استفساراتكم.":"Our team is happy to assist with your enquiries."}</p><div className="mt-5 max-w-2xl rounded-xl border border-[#DCE5EB] bg-white p-5 sm:p-8"><InquiryForm locale={locale} labels={getDictionary(locale).home.inquiryForm} initialMessage={ar?"استفسار عن خدمات عوايد العقارية":"Inquiry about Awaed Real Estate services"} /></div></section>
  </main>;
