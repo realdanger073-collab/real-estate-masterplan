@@ -109,3 +109,46 @@ test("non-indexable local build and sitemap exclude private URLs",async({request
   expect(locs.length).toBeGreaterThan(10);
   expect(new Set(locs).size).toBe(locs.length);
 });
+
+test("consent commands precede initialization and withdrawal applies across open tabs",async({context,page})=>{
+  const count=await isolated(context);
+  const other=await context.newPage();
+  await page.goto(fakeOfficial+"/en/about");
+  await other.goto(fakeOfficial+"/en/about");
+  await expect(page.getByRole("button",{name:"Accept",exact:true})).toBeVisible();
+  await expect(other.getByRole("button",{name:"Accept",exact:true})).toBeVisible();
+  expect(count()).toBe(0);
+  await page.getByRole("button",{name:"Accept",exact:true}).click();
+  await expect.poll(count).toBe(2);
+  for(const tab of [page,other]){
+    await expect.poll(()=>events(tab,"awaed_page_view")).toHaveLength(1);
+    const commands=await tab.evaluate(()=>{
+      const layer=(window as Window & {dataLayer?:unknown[]}).dataLayer??[];
+      return layer.map(entry=>{
+        if(entry&&typeof entry==="object"&&"event" in entry)return (entry as {event:string}).event;
+        if(entry&&typeof entry==="object"&&0 in entry)return Array.from(entry as ArrayLike<unknown>);
+        return null;
+      });
+    });
+    const expectedDenied={analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};
+    expect(commands[0]).toEqual(["consent","default",expectedDenied]);
+    expect(commands[1]).toEqual(["consent","update",{...expectedDenied,analytics_storage:"granted"}]);
+    expect(commands.indexOf("awaed_analytics_ready")).toBeLessThan(commands.indexOf("awaed_page_view"));
+  }
+  await Promise.all([
+    other.waitForEvent("framenavigated",{predicate:frame=>frame===other.mainFrame()}),
+    clickAndWaitForReload(page,"Analytics preferences"),
+  ]);
+  await other.waitForLoadState("networkidle");
+  for(const tab of [page,other]){
+    await expect(tab.getByRole("button",{name:"Analytics preferences",exact:true})).toBeVisible();
+    await expect(tab.locator("#awaed-gtm")).toHaveCount(0);
+    expect(await tab.evaluate(()=>localStorage.getItem("awaed-analytics-consent"))).toBe("no");
+  }
+  expect(count()).toBe(2);
+  await page.getByRole("button",{name:"Analytics preferences",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Accept",exact:true})).toBeVisible();
+  expect(count()).toBe(2);
+  await page.getByRole("button",{name:"Accept",exact:true}).click();
+  await expect.poll(count).toBe(4);
+});

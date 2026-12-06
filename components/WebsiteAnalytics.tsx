@@ -39,6 +39,30 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
     return ()=>{enabledForSession=false;};
   },[enabled]);
   useEffect(()=>{
+    if(!allowed)return;
+    // Local storage consent is origin-wide. Synchronize other open tabs and
+    // restored documents; a loaded third-party script cannot be unloaded safely.
+    function syncConsent(){
+      let next="unset";
+      try{next=localStorage.getItem(KEY)??"unset";}catch{}
+      if(next!=="yes" && document.getElementById("awaed-gtm")){
+        (window as AnalyticsWindow).gtag?.("consent","update",denied);
+        location.reload();
+        return;
+      }
+      setChoice(next==="yes"||next==="no"?next:"unset");
+    }
+    function onStorage(event:StorageEvent){
+      if(event.key===KEY||event.key===null)syncConsent();
+    }
+    window.addEventListener("storage",onStorage);
+    window.addEventListener("pageshow",syncConsent);
+    return ()=>{
+      window.removeEventListener("storage",onStorage);
+      window.removeEventListener("pageshow",syncConsent);
+    };
+  },[allowed]);
+  useEffect(()=>{
     if(!allowed||!publicPage||choice!=="yes"||!consentGranted())return;
     const payload=analyticsPayload(location.href,last.current??document.referrer);
     if(!payload||last.current===payload.awaed_page_location)return;
