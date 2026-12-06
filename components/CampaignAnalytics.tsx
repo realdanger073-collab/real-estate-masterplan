@@ -6,6 +6,12 @@ import { campaignCodePattern, isCampaignPublicPath } from "@/lib/marketing-model
 const KEY="awaed-campaign-consent";
 let trackingEnabled=false;
 const CONSENT_COOKIE="awaed_campaign_consent";
+function savedChoice():"yes"|"no"|null{
+  try{
+    const value=localStorage.getItem(KEY);
+    return value==="yes"||value==="no"?value:null;
+  }catch{return null;}
+}
 function consentCookie(value:"yes"|"no"){
   document.cookie=CONSENT_COOKIE+"="+value+"; Path=/; Max-Age=2592000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");
 }
@@ -34,12 +40,32 @@ export function CampaignAnalytics({enabled}:{enabled:boolean}){
     if(!enabled||!publicPage)return;
     const code=new URLSearchParams(location.search).get("ref");
     setRef(code&&campaignCodePattern.test(code)?code:"");
-    try{
-      const saved=localStorage.getItem(KEY);
-      if(saved==="yes"||saved==="no"){consentCookie(saved);setChoice(saved);}
-    }catch{}
+    const saved=savedChoice();
+    consentCookie(saved==="yes"?"yes":"no");
+    setChoice(saved);
     setReady(true);
   },[enabled,publicPage,path]);
+  useEffect(()=>{
+    if(!enabled)return;
+    function syncConsent(){
+      const saved=savedChoice();
+      consentCookie(saved==="yes"?"yes":"no");
+      setChoice(saved);
+      if(saved!=="yes")event.current=null;
+    }
+    function onStorage(e:StorageEvent){
+      if(e.key===KEY||e.key===null){
+        syncConsent();
+        if(savedChoice()!=="yes")void send({kind:"revoke"});
+      }
+    }
+    window.addEventListener("storage",onStorage);
+    window.addEventListener("pageshow",syncConsent);
+    return ()=>{
+      window.removeEventListener("storage",onStorage);
+      window.removeEventListener("pageshow",syncConsent);
+    };
+  },[enabled]);
   function cleanRef(expected?:string){
     const url=new URL(location.href);
     if(expected && url.searchParams.get("ref")!==expected)return;
@@ -50,15 +76,21 @@ export function CampaignAnalytics({enabled}:{enabled:boolean}){
   useEffect(()=>{
     if(!enabled||!publicPage||!ready||!ref||choice===null)return;
     if(choice==="no"){cleanRef(ref);return;}
+    if(savedChoice()!=="yes" || new URLSearchParams(location.search).get("ref")!==ref)return;
     if(event.current?.code!==ref)event.current={code:ref,id:crypto.randomUUID(),pending:false};
     const current=event.current;
     if(current.pending)return;
     current.pending=true;
     void send({kind:"visit",id:current.id,code:ref}).then(ok=>{
       current.pending=false;
+      // A delayed success can set the HttpOnly attribution cookie after a
+      // previous revoke. Check persisted consent BEFORE discarding stale work.
+      if(savedChoice()!=="yes"){
+        if(ok)void send({kind:"revoke"});
+        return;
+      }
       if(event.current!==current)return;
       if(ok){
-        if(localStorage.getItem(KEY)!=="yes"){void send({kind:"revoke"});return;}
         cleanRef(current.code);event.current=null;setError(false);
       }else setError(true);
     }).catch(()=>setError(true));

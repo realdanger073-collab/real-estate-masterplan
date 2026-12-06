@@ -21,8 +21,10 @@ export default defineConfig({
       AWAED_TEST_DIST_DIR: ".next-marketing-test",
       AWAED_GA4_ENABLED: "1",
       AWAED_INDEXING_ENABLED: "0",
-      AWAED_MARKETING_ENABLED: "0",
-      AWAED_MARKETING_SIGNING_KEY: "",
+      // Enable only the consent UI using a synthetic key. Browser requests to
+      // the campaign event API are intercepted; no database is configured.
+      AWAED_MARKETING_ENABLED: "1",
+      AWAED_MARKETING_SIGNING_KEY: "isolated-browser-fixture-not-a-production-secret",
       UPSTASH_REDIS_REST_URL: "",
       UPSTASH_REDIS_REST_TOKEN: "",
       AWAED_RATE_LIMIT_BACKEND: "",

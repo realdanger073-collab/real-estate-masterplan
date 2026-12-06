@@ -14,6 +14,9 @@ async function isolated(context: BrowserContext) {
       gtm++;
       return route.fulfill({ status: 200, contentType: "application/javascript", body: "/* synthetic GTM stub */" });
     }
+    // Campaign API is disabled by default in the browser network harness.
+    // Only the dedicated test below installs an explicit in-memory response.
+    if(url.pathname==="/api/marketing/event")return route.abort();
     if ([fakeOfficial, fakePreview].includes(url.origin)) {
       const headers = {...route.request().headers()};
       delete headers.host;
@@ -44,9 +47,10 @@ async function events(page:Page, name:string) {
 test("consent, sanitized UTM, duplicate prevention and contact events",async({context,page})=>{
   const count=await isolated(context);
   await page.goto(fakeOfficial+"/en/about?utm_source=tiktok&utm_medium=paid_social&utm_campaign=awaed_marketing&ref=Ab12Cd34Ef56Gh78&email=synthetic%40example.test#contact");
-  await expect(page.getByRole("button",{name:"Accept",exact:true})).toBeVisible();
+  const googleConsent=page.locator("aside").filter({hasText:"Allow optional Google Analytics measurement?"});
+  await expect(googleConsent.getByRole("button",{name:"Accept",exact:true})).toBeVisible();
   expect(count()).toBe(0);
-  await page.getByRole("button",{name:"Accept",exact:true}).click();
+  await googleConsent.getByRole("button",{name:"Accept",exact:true}).click();
   await expect.poll(count).toBe(1);
   await expect.poll(()=>events(page,"awaed_page_view")).toHaveLength(1);
   const [view]=await events(page,"awaed_page_view");
@@ -210,4 +214,49 @@ test("history-only navigation away from the allowlist reloads and clears GTM",as
   await expect(page.locator("#awaed-gtm")).toHaveCount(0);
   expect(await page.evaluate(()=>("__publicDocument" in window)||("dataLayer" in window))).toBe(false);
   expect(count()).toBe(1);
+});
+
+test("campaign consent sync and late visit success cannot restore a revoked attribution cookie",async({context,page})=>{
+  const count=await isolated(context);
+  const requests:string[]=[];
+  let releaseVisit!:()=>void;
+  const pending=new Promise<void>(resolve=>{releaseVisit=resolve;});
+  await context.route(fakeOfficial+"/api/marketing/event",async route=>{
+    const body=route.request().postDataJSON() as {kind:string};
+    requests.push(body.kind);
+    if(body.kind==="visit"){
+      await pending;
+      return route.fulfill({json:{ok:true},headers:{"set-cookie":"awaed_campaign=synthetic-delayed; Path=/; Secure; HttpOnly; SameSite=Lax"}});
+    }
+    if(body.kind==="revoke"){
+      return route.fulfill({json:{ok:true},headers:{"set-cookie":"awaed_campaign=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax"}});
+    }
+    return route.fulfill({status:400,json:{ok:false}});
+  });
+  try{
+    await page.goto(fakeOfficial+"/en/about?ref=Ab12Cd34Ef56Gh78");
+    const campaign=page.locator("aside").filter({hasText:"Allow Awaed to measure visits and requests from this campaign?"});
+    await expect(campaign.getByRole("button",{name:"Accept",exact:true})).toBeVisible();
+    expect(requests).toEqual([]);
+    await campaign.getByRole("button",{name:"Accept",exact:true}).click();
+    await expect.poll(()=>requests.filter(k=>k==="visit").length).toBe(1);
+    const other=await context.newPage();
+    await other.goto(fakeOfficial+"/en/about");
+    await other.getByRole("button",{name:"Disable campaign analytics",exact:true}).click();
+    await expect(page.getByRole("button",{name:"Enable campaign analytics",exact:true})).toBeVisible();
+    await expect.poll(()=>requests.filter(k=>k==="revoke").length).toBeGreaterThanOrEqual(1);
+    await expect.poll(()=>new URL(page.url()).searchParams.has("ref")).toBe(false);
+    const before=requests.filter(k=>k==="revoke").length;
+    releaseVisit();
+    // The delayed response installs a cookie. The originating tab must
+    // issue a subsequent revoke even though its old visit was invalidated.
+    await expect.poll(()=>requests.filter(k=>k==="revoke").length).toBeGreaterThan(before);
+    await expect.poll(async()=>(await context.cookies(fakeOfficial)).some(c=>c.name==="awaed_campaign")).toBe(false);
+    for(const tab of [page,other]){
+      expect(await tab.evaluate(()=>localStorage.getItem("awaed-campaign-consent"))).toBe("no");
+      await tab.waitForLoadState("networkidle");
+    }
+    expect(requests.filter(k=>k==="visit")).toHaveLength(1);
+    expect(count()).toBe(0);
+  }finally{releaseVisit();}
 });
