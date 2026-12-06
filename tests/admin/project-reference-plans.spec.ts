@@ -11,7 +11,7 @@ for (const project of projects) {
   test(`reference plan for ${project.route} supports selection, zoom and full screen`, async ({ page }) => {
     const ar = project.language === "ar";
     await page.goto(project.route);
-    const plan = page.getByRole("region", { name: ar ? "المخطط التفاعلي المرجعي" : "Interactive reference plan" });
+    const plan = page.getByRole("region", { name: ar ? "المخطط التفاعلي" : "Interactive plan" });
     const svg = plan.locator("svg");
     await expect(plan).toBeVisible();
     const initial = await svg.getAttribute("viewBox");

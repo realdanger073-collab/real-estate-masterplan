@@ -86,3 +86,38 @@ test("amenity cards use concise real estate names",async()=>{
   assert.doesNotMatch(home,/مرفق للعبادة|Place of worship/);
   assert.match(home,/مرافق مخططة لخدمة الحي/);
 });
+
+test("owner-approved property and offer copy preserves factual statuses and removes internal notes",async()=>{
+  const props=await source("app/[locale]/properties/page.tsx");
+  assert.match(props,/البحث عن عقار/);
+  assert.match(props,/رقم البلك/);
+  assert.match(props,/عدد العقارات:/);
+  assert.doesNotMatch(props,/الصورة ستضاف قريبًا|البحث باللغة الطبيعية \(تجريبي\)|راجع الفلاتر المستخرجة|العقارات المنشورة/);
+  assert.match(props,/parcelStatuses\[property.status\]/);
+  assert.match(props,/\.eq\("is_demo", false\)/);
+  const offers=await source("app/[locale]/offers/page.tsx");
+  assert.doesNotMatch(offers,/اعتماد نشرها من الإدارة|العروض العقارية التي تعتمدها الشركة/);
+  assert.match(offers,/لا توجد عروض حاليًا/);
+  assert.match(await source("app/[locale]/projects/page.tsx"),/past.length > 0 && <section/);
+  assert.doesNotMatch(await source("components/Footer.tsx"),/اضغط على الرقم واختر طريقة التواصل/);
+  assert.doesNotMatch(await source("components/InquiryForm.tsx"),/جهّزنا لك الرسالة/);
+  assert.match(getDictionary("ar").home.facts.map(x=>x.label).join(" "),/المساحة الإجمالية/);
+  assert.doesNotMatch(JSON.stringify(getDictionary("ar").home.facts),/سيُضاف لاحقًا/);
+  assert.doesNotMatch(JSON.stringify(getDictionary("en").home.facts),/To be provided/);
+  assert.equal(stationProjects.dhahban.ar.offer,"المشروع للبيع بالكامل");
+});
+test("map copy removes technical source explanations but does not certify approximate or simulated data",async()=>{
+  const geo=await source("components/DohaGeoPlan.tsx");
+  assert.match(geo,/إسناد الشوارع والأبعاد تقريبي/);
+  assert.doesNotMatch(geo,/حدود القطع والمرافق من ملفات GIS/);
+  const explorer=await source("components/DohaResidentialExplorer.tsx");
+  assert.match(explorer,/المخطط غير معتمد مساحيًا/);
+  assert.match(explorer,/بيانات تجريبية — حالات البيع افتراضية/);
+  assert.match(explorer,/عروض الطرق غير مؤكدة/);
+  assert.doesNotMatch(explorer,/حدود GIS مسقطة|ملفات GIS المرسلة/);
+  const local=await source("components/LocalProjectPlan.tsx");
+  assert.match(local,/المساحة التقديرية/);
+  assert.doesNotMatch(local,/active\.source\?\.\[lang\]/);
+  assert.match(local,/plan\.notice\[lang\]/);
+  assert.match(await source("data/local-project-plans.ts"),/القرار المساحي المرفق بعرض محطة ذهبان/);
+});

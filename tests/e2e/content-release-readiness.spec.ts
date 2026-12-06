@@ -43,3 +43,15 @@ for(const locale of ["ar","en"] as const){
     await expect(main.getByRole("heading",{name:locale==="ar"?"مسجد":"Mosque",exact:true})).toBeVisible();
   });
 }
+
+for(const locale of ["ar","en"] as const){
+  test("property search uses concise labels and retains filters: "+locale,async({page})=>{
+    const ar=locale==="ar";
+    await page.goto("/"+locale+"/properties");
+    const main=page.locator("main");
+    await expect(main.getByLabel(ar?"البحث عن عقار":"Find a property",{exact:true})).toBeVisible();
+    await expect(main.getByLabel(ar?"رقم البلك":"Block number",{exact:true})).toBeVisible();
+    await expect(main.getByLabel(ar?"رقم القطعة":"Plot number",{exact:true})).toBeVisible();
+    await expect(main).not.toContainText(/البحث باللغة الطبيعية|Natural language search|راجع الفلاتر المستخرجة/);
+  });
+}

@@ -10,7 +10,7 @@ test("GIS plot boundaries and individual facility labels retain plot selection a
   }));
   await page.goto(ar ? "/doha" : "/en/projects/doha-hills");
   const plan=page.getByRole("region",{name:ar?"المخطط السكني":"Residential plan"});
-  await expect(plan.getByText(ar?"حدود القطع والمرافق من ملفات GIS؛ الشوارع والأبعاد من CAD بإسناد تقريبي. بانتظار الاعتماد المساحي.":"Plot and facility boundaries from GIS; roads and dimensions retain approximate CAD alignment. Pending survey approval.",{exact:true})).toBeAttached({timeout:30000});
+  await expect(plan.getByText(ar?"إسناد الشوارع والأبعاد تقريبي.":"Road and dimension alignment is approximate.",{exact:true})).toBeAttached({timeout:30000});
   await expect(plan.locator("canvas").first()).toBeAttached({timeout:30000});
   await plan.getByRole("button",{name:ar?"المخطط المرسوم":"Schematic plan",exact:true}).click();
   const svg=plan.locator("svg[aria-label]").first();
