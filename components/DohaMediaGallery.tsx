@@ -3,7 +3,7 @@ import { DohaGalleryVideo } from "./DohaGalleryVideo";
 import type { Locale } from "@/lib/i18n";
 
 const sitePhotos = [
-  { file: "site-overview", ar: "لقطة جوية عامة للموقع", en: "Aerial overview of the site" },
+  { file: "site-overview", ar: "الموقع من الأعلى", en: "Aerial site overview" },
   { file: "site-roads", ar: "الطرق الداخلية من الأعلى", en: "Aerial view of the internal roads" },
   { file: "site-center", ar: "لقطة جوية للمنطقة المركزية", en: "Aerial view of the central area" },
 ];
@@ -17,7 +17,7 @@ const concepts = [
 export function DohaMediaGallery({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
   const groups = [
-    { id: "concept-images", heading: ar ? "تصوّرات مستقبلية توضيحية" : "Illustrative future concepts", items: concepts },
+    { id: "concept-images", heading: ar ? "تصوّرات مستقبلية" : "Future concepts", items: concepts },
     { id: "site-photos", heading: ar ? "لقطات جوية للموقع" : "Aerial site photography", items: sitePhotos },
   ];
 

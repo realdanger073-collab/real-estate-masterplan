@@ -23,7 +23,7 @@ test("clean hero supports keyboard navigation and preserves aerial video in the 
 test("the Arabic project page distinguishes site photos from future concepts", async ({ page }) => {
   await page.goto("/doha");
   const photos = page.getByRole("region", { name: "لقطات جوية للموقع" });
-  const concepts = page.getByRole("region", { name: "تصوّرات مستقبلية توضيحية" });
+  const concepts = page.getByRole("region", { name: "تصوّرات مستقبلية" });
   await expect(page.locator("section[aria-labelledby=concept-images] ~ section[aria-labelledby=site-photos]")).toHaveCount(1);
   await expect(photos.locator("figure")).toHaveCount(3);
   await expect(concepts.locator("figure")).toHaveCount(3);

@@ -59,13 +59,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
       <section className="awaed-reveal mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar ? "الدوحة هيلز" : "DOHA HILLS"}</p><h2 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">{ar ? "مرافق الحي" : "Community amenities"}</h2><p className="mt-3 max-w-2xl leading-8 text-[#456074]">{ar ? "يضم تخطيط الدوحة هيلز مرافق دينية وتعليمية وتجارية، ضمن شبكة الطرق الداخلية للحي." : "Doha Hills incorporates planned religious, educational and commercial amenities within its internal road network."}</p></div>
+          <div><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar ? "الدوحة هيلز" : "DOHA HILLS"}</p><h2 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">{ar ? "مرافق الحي" : "Community amenities"}</h2><p className="mt-3 max-w-2xl leading-8 text-[#456074]">{ar ? "مرافق مخططة لخدمة الحي." : "Planned neighbourhood amenities."}</p></div>
           <Link href={`/${locale}/masterplan`} className="awaed-button awaed-button-navy shrink-0">{t.ctaPrimary}</Link>
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <Amenity title={ar ? "المسجد" : "Mosque"} detail={ar ? "مرفق للعبادة" : "Place of worship"} color="#8ab36c" />
-          <Amenity title={ar ? "الحضانة" : "Nursery"} detail={ar ? "رعاية الطفولة المبكرة" : "Early childhood care"} color="#d88ab6" />
-          <Amenity title={ar ? "المركز التجاري" : "Commercial center"} detail={ar ? "خدمات تجارية" : "Commercial amenities"} color="#637b96" />
+          <Amenity title={ar ? "مسجد" : "Mosque"} color="#8ab36c" />
+          <Amenity title={ar ? "حضانة" : "Nursery"} color="#d88ab6" />
+          <Amenity title={ar ? "مركز تجاري" : "Commercial center"} color="#637b96" />
         </div>
       </section>
 
@@ -101,6 +101,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   );
 }
 
-function Amenity({ title, detail, color }: { title: string; detail: string; color: string }) {
-  return <div className="flex items-start gap-4 rounded-none border border-[#E8EEF2] bg-white p-5 shadow-sm"><span className="mt-1 size-3 shrink-0 rounded-sm" style={{ backgroundColor: color }} /><div><h3 className="font-bold text-[#174D70]">{title}</h3><p className="mt-2 text-sm leading-6 text-[#456074]">{detail}</p></div></div>;
+function Amenity({ title, color }: { title: string; color: string }) {
+  return <div className="flex items-start gap-4 rounded-none border border-[#E8EEF2] bg-white p-5 shadow-sm"><span className="mt-1 size-3 shrink-0 rounded-sm" style={{ backgroundColor: color }} /><div><h3 className="font-bold text-[#174D70]">{title}</h3></div></div>;
 }

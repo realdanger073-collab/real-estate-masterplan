@@ -79,3 +79,10 @@ test("public editorial copy does not describe the project as an attached adverti
   assert.match(home,/شراكات التطوير العقاري/);
   assert.match(await source("components/CompanyServices.tsx"),/رخصة فال/);
 });
+
+test("amenity cards use concise real estate names",async()=>{
+  const home=await source("app/[locale]/page.tsx");
+  assert.match(home,/title=\{ar \? "مسجد" : "Mosque"\}/);
+  assert.doesNotMatch(home,/مرفق للعبادة|Place of worship/);
+  assert.match(home,/مرافق مخططة لخدمة الحي/);
+});
