@@ -43,7 +43,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
       </div>}
       {past.length > 0 && <section aria-labelledby="past-projects">
         <h2 id="past-projects" className="mb-4 text-2xl font-bold">{ar ? "المشاريع السابقة" : "Past projects"}</h2>
-        {past.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{past.map((project) => card(project))}</div> : <p className="text-ink-soft">{ar ? "لا توجد مشاريع سابقة منشورة." : "No past projects have been published."}</p>}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{past.map((project) => card(project))}</div>
       </section>}
     </div>
   </main>;

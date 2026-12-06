@@ -31,8 +31,6 @@ const en = {
     facts: [
       { label: "Location", value: "Jeddah, Saudi Arabia" },
       { label: "Total area", value: "442,172.86 m²" },
-      { label: "Number of plots", value: "To be provided" },
-      { label: "Handover", value: "To be provided" },
     ],
     availabilityTitle: "Plot availability",
     availabilityText: "Live counts from the demo data below.",
@@ -129,8 +127,6 @@ const ar: Dictionary = {
     facts: [
       { label: "الموقع", value: "جدة، المملكة العربية السعودية" },
       { label: "المساحة الإجمالية", value: "442,172.86 م²" },
-      { label: "عدد القطع", value: "سيُضاف لاحقًا" },
-      { label: "موعد التسليم", value: "سيُضاف لاحقًا" },
     ],
     availabilityTitle: "توفر القطع",
     availabilityText: "الأعداد التالية محسوبة من البيانات التجريبية.",
@@ -179,7 +175,7 @@ const ar: Dictionary = {
     emptyText: "اختر قطعة على الخريطة، أو استخدم مفتاح Tab للتنقل بين القطع.",
     detailsTitle: "تفاصيل القطعة",
     plotNumber: "رقم القطعة",
-    block: "البلوك",
+    block: "البلك",
     area: "المساحة",
     areaUnit: "م²",
     price: "السعر",

@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const title = locale === "ar" ? "العقارات والأراضي" : "Properties & Land";
-  const description = locale === "ar" ? "استعرض العقارات والأراضي المنشورة وتفاصيلها وصورها ومواقعها." : "Browse published properties and land listings, with details, photos and map locations.";
+  const description = locale === "ar" ? "استعرض العقارات والأراضي وتفاصيلها وصورها ومواقعها." : "Explore properties and land, with details, photos and locations.";
   return { title, description, alternates: { canonical: `/${locale}/properties` }, openGraph: { title, description } };
 }
 
@@ -78,24 +78,23 @@ export default async function PropertiesPage({ params, searchParams }: { params:
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-bold tracking-[.18em] text-[#F7CE1C]">{ar ? "اكتشف العقارات" : "DISCOVER PROPERTIES"}</p>
           <h1 className="mt-3 text-4xl font-light sm:text-6xl">{ar ? "الأراضي والعقارات" : "Properties & Land"}</h1>
-          <p className="mt-3 max-w-2xl leading-8 text-white/90">{ar ? "تصفح العقارات المنشورة وتعرّف على مواصفاتها ومواقعها." : "Explore published listings and review their specifications and locations."}</p>
+          <p className="mt-3 max-w-2xl leading-8 text-white/90">{ar ? "استعرض العقارات وتعرّف على مواصفاتها ومواقعها." : "Explore properties, specifications and locations."}</p>
           <Link href={`/${locale}/favorites`} className="mt-4 inline-block font-semibold text-[#F7CE1C] underline">{ar ? "المفضلة والمقارنة" : "Favorites and comparison"}</Link>
-          <p className="mt-5 text-sm text-white/60">{ar ? `${properties.length} عقار منشور` : `${properties.length} published listings`}</p>
+          <p className="mt-5 text-sm text-white/60">{ar ? `عدد العقارات: ${properties.length}` : `Properties: ${properties.length}`}</p>
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
-        {project === "doha-hills" && isAwaedPreview() && <Link className="mb-5 inline-block font-semibold underline" href={`/${locale}/projects/doha-hills${/^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? "?plot=" + plot : ""}#project-plan`}>{ar ? "المخطط السكني المرجعي والأسعار المبدئية" : "Reference residential plan and preliminary pricing"}</Link>}
+        {project === "doha-hills" && isAwaedPreview() && <Link className="mb-5 inline-block font-semibold underline" href={`/${locale}/projects/doha-hills${/^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? "?plot=" + plot : ""}#project-plan`}>{ar ? "المخطط السكني" : "Residential masterplan"}</Link>}
         <form method="get" className="awaed-info-panel mb-5 grid gap-3">
           {isProjectKey(project) && <input type="hidden" name="project" value={project} />}
-          <label className="grid gap-2 font-semibold">{ar ? "البحث باللغة الطبيعية (تجريبي)" : "Natural language search (beta)"}<input name="q" maxLength={200} defaultValue={natural} list="natural-search-examples" placeholder={ar ? "ميزانيتي 2.5 مليون مساحة 720 متاح" : "budget 2.5 million area 720 available"} className="rounded-none border p-3" /></label>
+          <label className="grid gap-2 font-semibold">{ar ? "البحث عن عقار" : "Find a property"}<input name="q" maxLength={200} defaultValue={natural} list="natural-search-examples" placeholder={ar ? "ميزانيتي 2.5 مليون مساحة 720 متاح" : "budget 2.5 million area 720 available"} className="rounded-none border p-3" /></label>
           <datalist id="natural-search-examples">{(ar ? ["ميزانيتي 2.5 مليون", "مساحة بين 600 و800", "ارخص ارض متاحة", "قطعة رقم 25"] : ["budget 2.5 million", "area between 600 and 800", "cheapest available", "plot 25"]).map(example => <option key={example} value={example} />)}</datalist>
-          <p className="text-sm">{ar ? "يدعم الميزانية ونطاق المساحة والحالة ورقم القطعة والبلوك والترتيب. راجع الفلاتر المستخرجة؛ المواصفات الأخرى لا تُطبق." : "Search by budget, area, status, plot number or block. Review the filters applied to your search."}</p>
           <button className="rounded-none bg-[#042A46] p-3 font-bold text-white">{ar ? "بحث" : "Search"}</button>
         </form>
         <form method="get" className="awaed-info-panel mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {isProjectKey(project) && <input type="hidden" name="project" value={project} />}
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم القطعة" : "Plot number"}<input name="plot" maxLength={40} defaultValue={plot} className="rounded-none border p-3" /></label>
-          <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم البلوك" : "Block number"}<input name="block" maxLength={40} defaultValue={block} className="rounded-none border p-3" /></label>
+          <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم البلك" : "Block number"}<input name="block" maxLength={40} defaultValue={block} className="rounded-none border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "الحالة" : "Status"}<select name="status" defaultValue={status} className="rounded-none border p-3"><option value="">{ar ? "الكل" : "All"}</option>{Object.entries(parcelStatuses).map(([key, value]) => <option value={key} key={key}>{value[locale]}</option>)}</select></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقصى سعر (ر.س)" : "Maximum price (SAR)"}<input name="budget" type="number" min="0" defaultValue={budget} className="rounded-none border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "أقل مساحة (م²)" : "Minimum area (m²)"}<input name="area" type="number" min="0" step="any" defaultValue={minArea} className="rounded-none border p-3" /></label>
@@ -109,12 +108,12 @@ export default async function PropertiesPage({ params, searchParams }: { params:
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {properties.map((property) => <article key={property.id} className="overflow-hidden rounded-none border border-[#E8EEF2] bg-white transition hover:border-[#042A46]/40">
             <div className="relative aspect-[16/10] bg-[#E8EEF2]">
-              {property.cover_image_url ? <img src={property.cover_image_url} alt={property.title ?? (ar ? "صورة العقار" : "Property image")} loading="lazy" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-sm text-[#456074]">{ar ? "الصورة ستضاف قريبًا" : "Property photo coming soon"}</div>}
+              {property.cover_image_url ? <img src={property.cover_image_url} alt={property.title ?? (ar ? "صورة العقار" : "Property image")} loading="lazy" className="h-full w-full object-cover" /> : null}
               <span className="absolute start-3 top-3 rounded-none bg-white/95 px-3 py-1 text-xs font-semibold text-[#174D70]">{parcelStatuses[property.status]?.[locale]}</span>
             </div>
             <div className="p-5">
               <h2 className="text-lg font-bold text-[#174D70]">{property.title || (ar ? `قطعة ${property.plot_number}` : `Plot ${property.plot_number}`)}</h2>
-              <p className="mt-2 text-sm text-[#456074]">{property.location_label || (ar ? "الموقع يحدد عند الاستفسار" : "Location available on inquiry")}</p>
+              <p className="mt-2 text-sm text-[#456074]">{property.location_label || (ar ? "الموقع عند الطلب" : "Location on request")}</p>
               <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-[#E8EEF2] py-4 text-sm">
                 <div><dt className="text-[#456074]">{ar ? "المساحة" : "Area"}</dt><dd className="mt-2 text-2xl lg:text-3xl font-bold tabular-nums text-[#174D70]">{Number(property.area_m2).toLocaleString(ar ? "ar-SA" : "en-US")} {ar ? "م²" : "m²"}</dd></div>
                 <div><dt className="text-[#456074]">{ar ? "السعر" : "Price"}</dt><dd className="mt-1 font-semibold text-[#174D70]">{property.price == null ? (ar ? "عند الاستفسار" : "On request") : `${Number(property.price).toLocaleString(ar ? "ar-SA" : "en-US")} ${ar ? "ر.س" : "SAR"}`}</dd></div>

@@ -45,7 +45,7 @@ export default async function RiwaPage({ params }: Props) {
       <ProjectNavigation locale={locale} target="interest" />
       <section id="overview" className="awaed-shell awaed-section awaed-editorial-intro">
         <h2 className="awaed-section-title">{ar ? `عن مشروع ${name}` : `About ${name}`}</h2>
-        <p className="mt-4 max-w-prose leading-8">{ar ? "تُعرض تفاصيل المخطط والقطع بعد اعتمادها. سجّل رغبتك ليتمكن فريق عوايد العقارية من التواصل معك عند توفر التفاصيل." : "The site plan and plot details will be published once approved. Register your interest so the Awaed team can contact you when details are available."}</p>
+        <p className="mt-4 max-w-prose leading-8">{ar ? "قريبًا، سجّل اهتمامك." : "Coming soon. Register your interest."}</p>
       </section>
       <section id="project-plan" className="awaed-shell awaed-section space-y-4">
         <h2 className="text-3xl font-bold">{ar ? "المخطط التفاعلي" : "Interactive plan"}</h2>
