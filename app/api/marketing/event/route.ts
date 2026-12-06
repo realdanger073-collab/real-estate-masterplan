@@ -12,24 +12,28 @@ export async function POST(request:NextRequest) {
     if(Number(request.headers.get("content-length")??0)>1024)return reply(400);
     const raw=await request.text();
     if(raw.length>1024)return reply(400);
-    const body=JSON.parse(raw);
+    let body: unknown;
+    try{body=JSON.parse(raw);}catch{return reply(400);}
     if(!body || typeof body!=="object" || Array.isArray(body))return reply(400);
-    if(body.kind==="revoke"){const response=reply();response.cookies.set(MARKETING_COOKIE,"",{...options,maxAge:0});return response;}
+    const event=body as Record<string,unknown>;
+    if(event.kind==="revoke"){const response=reply();response.cookies.set(MARKETING_COOKIE,"",{...options,maxAge:0});return response;}
     if(request.cookies.get(MARKETING_CONSENT_COOKIE)?.value!=="yes")return reply(403);
-    if(typeof body.id!=="string" || !campaignUuidPattern.test(body.id))return reply(400);
+    if(typeof event.id!=="string" || !campaignUuidPattern.test(event.id))return reply(400);
+    if(event.kind!=="visit" && event.kind!=="whatsapp" && event.kind!=="call")return reply(400);
+    if(event.kind==="visit" && (typeof event.code!=="string" || !campaignCodePattern.test(event.code)))return reply(400);
     const rate=await checkMarketingRateLimit();
     if(!rate.allowed)return reply(429);
     const previous=readAttribution(request.cookies.get(MARKETING_COOKIE)?.value);
-    if(body.kind==="visit"){
-      if(typeof body.code!=="string" || !campaignCodePattern.test(body.code) || !await lookupCampaign(body.code))return reply(404);
-      const a=freshAttribution(body.code,previous,body.id);
-      if(!await writeCampaignEvent(a,"visit",body.id))return reply(503);
+    if(event.kind==="visit"){
+      if(typeof event.code!=="string" || !await lookupCampaign(event.code))return reply(404);
+      const a=freshAttribution(event.code,previous,event.id);
+      if(!await writeCampaignEvent(a,"visit",event.id))return reply(503);
       const response=reply();
       response.cookies.set(MARKETING_COOKIE,signAttribution(a),{...options,maxAge:MARKETING_TTL});
       return response;
     }
-    if(body.kind!=="whatsapp" && body.kind!=="call")return reply(400);
+    if(event.kind!=="whatsapp" && event.kind!=="call")return reply(400);
     if(!previous)return reply(404);
-    return reply(await writeCampaignEvent(previous,body.kind,body.id)?200:503);
+    return reply(await writeCampaignEvent(previous,event.kind,event.id)?200:503);
   } catch {return reply(503);}
 }

@@ -152,3 +152,48 @@ test("consent commands precede initialization and withdrawal applies across open
   await page.getByRole("button",{name:"Accept",exact:true}).click();
   await expect.poll(count).toBe(4);
 });
+
+test("leaving an opted-in public page through a private link starts a clean document",async({context,page})=>{
+  const count=await isolated(context);
+  await page.goto(fakeOfficial+"/en/about");
+  await page.getByRole("button",{name:"Accept",exact:true}).click();
+  await expect.poll(count).toBe(1);
+  await expect.poll(()=>events(page,"awaed_page_view")).toHaveLength(1);
+  await page.evaluate(()=>{
+    // A simulated SPA link attempts to change history unless the guard cancels it.
+    const a=document.createElement("a");a.href="/admin/login";a.textContent="Synthetic private navigation";
+    a.addEventListener("click",e=>{if(e.defaultPrevented)return;e.preventDefault();history.pushState(history.state,"",a.href);});
+    document.body.appendChild(a);
+    Object.assign(window,{__publicDocument:true});
+  });
+  await Promise.all([
+    page.waitForRequest(r=>r.isNavigationRequest()&&new URL(r.url()).pathname==="/admin/login"),
+    page.getByRole("link",{name:"Synthetic private navigation"}).click(),
+  ]);
+  await page.waitForURL(fakeOfficial+"/admin/login");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("#awaed-gtm")).toHaveCount(0);
+  expect(await page.evaluate(()=>("__publicDocument" in window)||("dataLayer" in window))).toBe(false);
+  expect(count()).toBe(1);
+  await page.goto(fakeOfficial+"/en/about");
+  await expect.poll(count).toBe(2);
+});
+
+test("history-only navigation away from the allowlist reloads and clears GTM",async({context,page})=>{
+  const count=await isolated(context);
+  await page.goto(fakeOfficial+"/en/about");
+  await page.getByRole("button",{name:"Accept",exact:true}).click();
+  await expect.poll(count).toBe(1);
+  await Promise.all([
+    page.waitForRequest(r=>r.isNavigationRequest()&&new URL(r.url()).pathname==="/admin/login"),
+    page.evaluate(()=>{
+      Object.assign(window,{__publicDocument:true});
+      history.pushState(null,"","/admin/login");
+    }),
+  ]);
+  await page.waitForURL(fakeOfficial+"/admin/login");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("#awaed-gtm")).toHaveCount(0);
+  expect(await page.evaluate(()=>("__publicDocument" in window)||("dataLayer" in window))).toBe(false);
+  expect(count()).toBe(1);
+});

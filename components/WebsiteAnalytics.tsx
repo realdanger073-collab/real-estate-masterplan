@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { isOfficialAnalyticsHost, isWebsiteAnalyticsPath, safeAnalyticsLocation, safeAnalyticsReferrer } from "@/lib/website-analytics";
 
@@ -86,9 +86,31 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
     w.dataLayer.push({event:"awaed_page_view",...payload});
     last.current=payload.awaed_page_location;
   },[allowed,publicPage,choice,path,search]);
+  // A loaded third-party script cannot be removed reliably in-place.
+  // Use a new document for ordinary links leaving the public allowlist.
+  // The layout-effect reload is a fallback for programmatic/history transitions,
+  // not a sandbox for arbitrary third-party scripts.
   useEffect(()=>{
-    if(!publicPage)last.current=null;
-  },[publicPage]);
+    if(!allowed)return;
+    function leavePublic(event:MouseEvent){
+      if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      if(!document.getElementById("awaed-gtm"))return;
+      const a=event.target instanceof Element?event.target.closest<HTMLAnchorElement>("a[href]"):null;
+      if(!a||a.hasAttribute("download")||(a.target&&a.target!=="_self"))return;
+      let destination:URL;
+      try{destination=new URL(a.href,location.href);}catch{return;}
+      if(destination.origin!==location.origin||isWebsiteAnalyticsPath(destination.pathname))return;
+      event.preventDefault();
+      location.assign(destination.href);
+    }
+    document.addEventListener("click",leavePublic,true);
+    return ()=>document.removeEventListener("click",leavePublic,true);
+  },[allowed]);
+  useLayoutEffect(()=>{
+    if(publicPage)return;
+    last.current=null;
+    if(document.getElementById("awaed-gtm"))location.reload();
+  },[publicPage,path]);
   useEffect(()=>{
     if(!allowed||!publicPage||choice!=="yes")return;
     function click(event:MouseEvent){

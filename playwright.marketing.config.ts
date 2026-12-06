@@ -22,6 +22,10 @@ export default defineConfig({
       AWAED_GA4_ENABLED: "1",
       AWAED_INDEXING_ENABLED: "0",
       AWAED_MARKETING_ENABLED: "0",
+      AWAED_MARKETING_SIGNING_KEY: "",
+      UPSTASH_REDIS_REST_URL: "",
+      UPSTASH_REDIS_REST_TOKEN: "",
+      AWAED_RATE_LIMIT_BACKEND: "",
     },
   },
 });
