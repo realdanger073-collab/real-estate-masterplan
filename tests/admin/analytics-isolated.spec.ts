@@ -10,6 +10,10 @@ const fakePreview = "https://preview.example.test";
 // The device-specific UI checks run in the main suites. This suite validates the integration once.
 test.skip(({ isMobile }) => isMobile, "The intercepted analytics integration is exercised on desktop Chromium.");
 
+test.afterEach(async ({ context }) => {
+  await context.unrouteAll({ behavior: "ignoreErrors" });
+});
+
 async function isolated(context: BrowserContext) {
   let gtm = 0;
   await context.route("**/*", async route => {
