@@ -81,11 +81,9 @@ test("public editorial copy does not describe the project as an attached adverti
   assert.match(await source("components/CompanyServices.tsx"),/رخصة فال/);
 });
 
-test("amenity cards use concise real estate names",async()=>{
+test("homepage omits the removed amenity cards",async()=>{
   const home=await source("app/[locale]/page.tsx");
-  assert.match(home,/title=\{ar \? "مسجد" : "Mosque"\}/);
-  assert.doesNotMatch(home,/مرفق للعبادة|Place of worship/);
-  assert.match(home,/مرافق مخططة لخدمة الحي/);
+  assert.doesNotMatch(home,/Community amenities|<Amenity\b/);
 });
 
 test("owner-approved property and offer copy preserves factual statuses and removes internal notes",async()=>{
