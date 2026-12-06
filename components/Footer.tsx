@@ -4,12 +4,13 @@ import Link from "next/link";
 import type { Dictionary } from "@/lib/dictionaries";
 import { createClient } from "@/lib/supabase/server";
 import { salesContacts } from "@/lib/sales-contacts";
+import { companySocialLinks } from "@/lib/company-social";
 import { SalesWhatsApp } from "./SalesWhatsApp";
 
 type SiteProfile = {
   company_name_ar?: string; company_name_en?: string; about_ar?: string; about_en?: string;
   phone?: string; email?: string; whatsapp?: string; address_ar?: string; address_en?: string;
-  instagram?: string; x?: string; snapchat?: string; linkedin?: string;
+  instagram?: string; x?: string; snapchat?: string; tiktok?: string; linkedin?: string;
 };
 
 export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" | "en" }) {
@@ -27,9 +28,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   const companyName = (ar ? profile.company_name_ar : profile.company_name_en) || dict.brand.name;
   const about = companyIdentity[locale].slogan;
   const address = (ar ? profile.address_ar : profile.address_en) || "";
-  const socials = [
-    ["Instagram", profile.instagram], ["X", profile.x], ["Snapchat", profile.snapchat], ["LinkedIn", profile.linkedin],
-  ].filter((item): item is [string, string] => Boolean(item[1]));
+  const socials = companySocialLinks(profile);
 
   return (
     <footer className="awaed-site-footer border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">

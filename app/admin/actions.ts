@@ -1,5 +1,7 @@
 "use server";
 
+import { companySocialUrl } from "@/lib/company-social";
+
 
 import { randomUUID } from "node:crypto";
 
@@ -411,6 +413,7 @@ export async function updateSiteProfile(formData: FormData) {
     x: text(formData, "x").slice(0, 500),
     opening_location_url: text(formData, "opening_location_url").slice(0, 500),
     snapchat: text(formData, "snapchat").slice(0, 500),
+    tiktok: text(formData, "tiktok").slice(0, 500),
     linkedin: text(formData, "linkedin").slice(0, 500),
   };
   for (const rate of [profile.brokerage_rate, profile.brokerage_vat_rate, profile.transfer_tax_rate]) {
@@ -419,7 +422,10 @@ export async function updateSiteProfile(formData: FormData) {
   if (profile.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)) throw new Error("Invalid contact email.");
   if (profile.phone && !/^[0-9+().\-\s]{5,40}$/.test(profile.phone)) throw new Error("Invalid contact phone.");
   if (profile.whatsapp && !/^[0-9+]{8,20}$/.test(profile.whatsapp.replace(/[\s().-]/g, ""))) throw new Error("Invalid WhatsApp number.");
-  for (const key of ["instagram", "x", "snapchat", "linkedin", "opening_location_url"] as const) {
+  for (const network of ["snapchat", "tiktok"] as const) {
+    if (profile[network] && !companySocialUrl(network, profile[network])) throw new Error("Use a direct public profile URL.");
+  }
+  for (const key of ["instagram", "x", "snapchat", "tiktok", "linkedin", "opening_location_url"] as const) {
     const value = profile[key];
     if (value) {
       let url: URL;

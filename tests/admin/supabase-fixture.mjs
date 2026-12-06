@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 const dohaReference = JSON.parse(readFileSync(new URL("../../data/doha-residential-plan.json", import.meta.url), "utf8"));
 
@@ -21,6 +21,7 @@ function reset() {
     })),
     profiles: [{ id: userId, role: "admin" }],
     services: [], offers: [], sales_members: [], guest_invitations: [], customer_requests: [], project_content: [], plot_geometry_versions: [],
+    recovery: null, passwordUpdated: false,
     admin_audit_logs: [{ id: 1, table_name: "plots", record_id: plotId, changed_fields: { status: { old: "reserved", new: "available" } }, created_at: now }],
   };
   failingTable = null;
@@ -30,18 +31,27 @@ reset();
 
 function filterRows(rows, params) {
   const selected = params.get("or");
+  const read = (row, field) => {
+    const [column, jsonKey] = field.split("->>");
+    return jsonKey ? row[column]?.[jsonKey] : row[column];
+  };
   return rows.filter(row => {
     for (const [column, value] of params) {
-      if (value === "is.null" && row[column] != null) return false;
-      if (value.startsWith("eq.") && String(row[column]) !== value.slice(3)) return false;
-      if (value.startsWith("like.") && value.endsWith("%") && !String(row[column]).startsWith(value.slice(5, -1))) return false;
-      if (value.startsWith("neq.") && String(row[column]) === value.slice(4)) return false;
-      if (value.startsWith("in.(") && !value.slice(4, -1).split(",").includes(String(row[column]))) return false;
+      const cell = read(row, column);
+      if (value === "is.null" && cell != null) return false;
+      if (value.startsWith("eq.") && String(cell) !== value.slice(3)) return false;
+      if (value.startsWith("like.") && value.endsWith("%") && !String(cell).startsWith(value.slice(5, -1))) return false;
+      if (value.startsWith("neq.") && String(cell ?? "") === value.slice(4)) return false;
+      if (value.startsWith("lte.") && String(cell ?? "") > value.slice(4)) return false;
+      if (value.startsWith("in.(") && !value.slice(4, -1).split(",").includes(String(cell))) return false;
     }
     if (!selected) return true;
-    return [...selected.matchAll(/(\w+)\.ilike\.("(?:\\.|[^"\\])*")/g)].some(([, column, quoted]) => {
-      const needle = JSON.parse(quoted).slice(1, -1).replace(/\\(.)/g, "$1");
-      return String(row[column] ?? "").toLowerCase().includes(needle.toLowerCase());
+    return [...selected.matchAll(/(\w+(?:->>\w+)?)\.(ilike|imatch)\.("(?:\\.|[^"\\])*")/g)].some(([, field, operator, quoted]) => {
+      const pattern = JSON.parse(quoted);
+      const value = String(read(row, field) ?? "");
+      if (operator === "imatch") return new RegExp(pattern, "i").test(value);
+      const needle = pattern.slice(1, -1).replace(/\\(.)/g, "$1");
+      return value.toLowerCase().includes(needle.toLowerCase());
     });
   });
 }
@@ -95,6 +105,19 @@ const server = createServer(async (request, response) => {
   const isViewer = request.headers.authorization === "Bearer mock-viewer";
   const email = isViewer ? "viewer@example.test" : "admin@example.test";
   const user = { id: userId, email, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: now };
+  if (pathname === "/auth/v1/recover" && method === "POST") {
+    db.recovery = { email: body.email, redirectTo: searchParams.get("redirect_to"), challenge: body.code_challenge, method: body.code_challenge_method };
+    return json(200, {});
+  }
+  if (pathname === "/auth/v1/token" && searchParams.get("grant_type") === "pkce") {
+    const verifier = body.code_verifier ?? "";
+    const challenge = db.recovery?.method === "s256" ? createHash("sha256").update(verifier).digest("base64url") : verifier;
+    if (body.auth_code !== "local-recovery-code" || !verifier || challenge !== db.recovery?.challenge) {
+      return json(400, { code: "bad_code_verifier", message: "Invalid fixture recovery" });
+    }
+    db.recovery.challenge = null;
+    return json(200, { access_token: "mock-admin", refresh_token: "test-refresh", expires_in: 3600, token_type: "bearer", user });
+  }
   if (pathname === "/auth/v1/token") {
     return json(200, { access_token: body.email === "viewer@example.test" ? "mock-viewer" : "mock-admin", refresh_token: "test-refresh", expires_in: 3600, token_type: "bearer", user });
   }
@@ -111,6 +134,10 @@ const server = createServer(async (request, response) => {
       token_type: "bearer", user: { ...user, id: member.user_id, email: member.email } });
   }
   if (pathname === "/auth/v1/user" && method === "PUT") {
+    if (request.headers.authorization === "Bearer mock-admin" && body.password) {
+      db.passwordUpdated = true;
+      return json(200, user);
+    }
     if (request.headers.authorization !== "Bearer mock-sales" || !body.password) return json(403, {});
     return json(200, { ...user, id: db.sales_members[0].user_id, email: db.sales_members[0].email });
   }

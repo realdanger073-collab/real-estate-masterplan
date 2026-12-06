@@ -40,8 +40,24 @@ test("purchase and partnership requests stay private and retain project context"
   await page.getByRole("link", { name: /فتح رغبة شراء جديدة/ }).click();
   await expect(page).toHaveURL(/purchase-interest\?id=/);
   await expect(page.getByRole("heading", { name: "عميل الاختبار" })).toBeVisible();
+  const ownerId = "f523ee4f-5c9c-4e25-8829-a497cc13a139";
+  await request.post(fixture + "/rest/v1/sales_members", { data: {
+    user_id: ownerId, name: "موظف الاختبار", email: "sales@example.test", active: true,
+  } });
   await page.goto("/admin/partnerships");
-  await page.getByLabel("الحالة").selectOption("contacted");
+  await page.getByRole("combobox", { name: "الحالة", exact: true }).selectOption("contacted");
+  await page.getByLabel("الموظف المسؤول").selectOption(ownerId);
+  await page.getByLabel("ملاحظات المتابعة").fill("موعد متابعة تجريبي");
   await page.getByRole("button", { name: "حفظ الحالة" }).click();
-  await expect.poll(async () => (await (await request.get(fixture + "/__fixture/state")).json()).customer_requests[1].status).toBe("contacted");
+  await expect.poll(async () => (await (await request.get(fixture + "/__fixture/state")).json()).customer_requests[1])
+    .toMatchObject({ status: "contacted", assigned_to: ownerId, internal_notes: "موعد متابعة تجريبي", read_at: expect.any(String) });
+  await page.reload();
+  await expect(page.getByLabel("الموظف المسؤول")).toHaveValue(ownerId);
+  await expect(page.getByLabel("ملاحظات المتابعة")).toHaveValue("موعد متابعة تجريبي");
+  await page.getByLabel("بحث الطلبات").fill("مالك الاختبار");
+  await page.getByRole("button", { name: "تصفية" }).click();
+  await expect(page.getByRole("heading", { name: "مالك الاختبار" })).toBeVisible();
+  await page.getByLabel("غير المقروء فقط").check();
+  await page.getByRole("button", { name: "تصفية" }).click();
+  await expect(page.getByText("لا توجد طلبات.")).toBeVisible();
 });

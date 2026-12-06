@@ -7,8 +7,9 @@ import { createQuote } from "./actions";
 
 const money = new Intl.NumberFormat("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export function QuoteForm({ children, prices, defaults }: {
+export function QuoteForm({ children, prices, defaults, isAdmin }: {
   children: ReactNode;
+  isAdmin: boolean;
   prices: Record<string, number>;
   defaults: { brokerage: number | null; vat: number | null; transfer: number | null };
 }) {
@@ -29,10 +30,10 @@ export function QuoteForm({ children, prices, defaults }: {
       {children}
       <fieldset className="grid gap-3 rounded-lg border p-4 sm:grid-cols-3">
         <legend className="px-2 font-bold">النسب المستخدمة في هذا العرض</legend>
-        <p className="text-sm sm:col-span-3">أدخل النسب المعتمدة لهذا العرض. أدخل صفرًا للرسم الذي لا ينطبق.</p>
+        <p className="text-sm sm:col-span-3">أدخل النسب المعتمدة لهذا العرض. أدخل صفرًا للرسم الذي لا ينطبق. {!isAdmin && "لا تتجاوز النسب المحددة من الإدارة."}</p>
         {quoteRateFields.map(({ key, label, basis }) => (
           <label key={key}>{label} (%)
-            <input name={key} type="number" required min={0} max={100} step="0.01"
+            <input name={key} type="number" required min={0} max={isAdmin ? 100 : defaults[key] ?? 0} step="0.01" disabled={!isAdmin && defaults[key] === null}
               defaultValue={defaults[key] ?? ""} className="block w-full rounded border p-2" />
             <span className="text-sm">يُحتسب من {basis}</span>
           </label>

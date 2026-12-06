@@ -30,6 +30,8 @@ export default defineConfig({
         UPSTASH_REDIS_REST_TOKEN: "",
         AWAED_RATE_LIMIT_BACKEND: "",
         AWAED_LOCAL_CAD_PREVIEW: "1",
+        AWAED_RECOVERY_SIGNING_KEY: "synthetic-recovery-test-signing-key-only",
+        AWAED_GA4_ENABLED: "1",
       },
     },
   ],

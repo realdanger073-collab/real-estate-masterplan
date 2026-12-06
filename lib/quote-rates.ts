@@ -21,3 +21,8 @@ export function quoteTotals(prices: number[], rates: QuoteRates) {
   return { subtotal: subtotal / 100, brokerage: brokerage / 100, vat: vat / 100,
     transfer: transfer / 100, total: (subtotal + brokerage + vat + transfer) / 100 };
 }
+
+/** Staff may lower configured rates per quote but may not exceed them. Missing configuration fails closed. */
+export function staffQuoteRatesAllowed(rates: QuoteRates, limits: Record<keyof QuoteRates, number | null>) {
+  return quoteRateFields.every(({key}) => limits[key] !== null && Number.isFinite(limits[key]) && rates[key] >= 0 && rates[key] <= limits[key]!);
+}

@@ -46,7 +46,7 @@ export async function saveCustomer(form: FormData) {
   const note = field(form, "contactNote", 1000);
   const prior = id ? await supabase.from("project_content").select("value,updated_at").eq("key", key).single() : null;
   if (prior && (prior.error || !prior.data || prior.data.updated_at !== form.get("version"))) redirect("/admin/clients?result=stale");
-  const assignedTo = field(form, "assignedTo", 36);
+  const assignedTo = form.has("assignedTo") ? field(form, "assignedTo", 36) : prior?.data?.value.assignedTo ?? "";
   if (assignedTo && assignedTo !== prior?.data?.value.assignedTo) {
     if (!uuidPattern.test(assignedTo)) throw new Error("Invalid sales assignee");
     const { data, error } = await supabase.from("sales_members").select("user_id").eq("user_id", assignedTo).eq("active", true).maybeSingle();

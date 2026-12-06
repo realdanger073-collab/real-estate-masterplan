@@ -1,3 +1,4 @@
+import { ADMIN_PAGE_SIZE, adminPage, adminPageLink, adminSearch, adminSearchFilter } from "@/lib/admin-pagination";
 import { AdminWorkspace } from "@/components/AdminWorkspace";
 import { AdminSubmitButton } from "@/components/AdminActionButtons";
 import { requireAdmin } from "@/lib/supabase/admin";
@@ -20,37 +21,66 @@ async function updateCustomerRequest(form: FormData) {
     (followup && (!/^\d{4}-\d{2}-\d{2}$/.test(followup) || !Number.isFinite(Date.parse(followup)) ||
       new Date(followup).toISOString().slice(0, 10) !== followup))) throw new Error("Invalid request update");
 
-  if (assigned) {
-    const { data, error } = await supabase.from("sales_members").select("user_id").eq("user_id", assigned).eq("active", true).maybeSingle();
-    if (!uuidPattern.test(assigned) || error || !data) throw new Error("Invalid staff assignment");
+  const version = String(form.get("readVersion") ?? "");
+  const previous = await supabase.from("customer_requests").select("assigned_to,read_at").eq("id", id).maybeSingle();
+  if (previous.error || !previous.data || (previous.data.read_at ?? "") !== version) throw new Error("Request changed. Reload before saving.");
+  const assignee = form.has("assigned_to") ? assigned : previous.data.assigned_to ?? "";
+  if (assignee && assignee !== previous.data.assigned_to) {
+    if (!uuidPattern.test(assignee)) throw new Error("Invalid staff assignment");
+    const { data, error } = await supabase.from("sales_members").select("user_id").eq("user_id", assignee).eq("active", true).maybeSingle();
+    if (error || !data) throw new Error("Invalid staff assignment");
   }
-  const { data, error } = await supabase.from("customer_requests").update({
-    status, assigned_to: assigned || null, followup_on: followup || null, internal_notes: notes, read_at: new Date().toISOString(),
-  }).eq("id", id).select("id").maybeSingle();
+  const update = supabase.from("customer_requests").update({
+    status, assigned_to: assignee || null, followup_on: followup || null, internal_notes: notes, read_at: new Date().toISOString(),
+  }).eq("id", id);
+  const { data, error } = await (version ? update.eq("read_at", version) : update.is("read_at", null)).select("id").maybeSingle();
   if (error || !data) throw new Error("Could not update customer request");
   revalidatePath("/admin");
-    revalidatePath("/admin/partnerships");
+  revalidatePath("/admin/partnerships");
   revalidatePath("/admin/purchase-interest");
 }
 
-export async function CustomerRequestsAdmin({ category, project, id }: { category: "interest" | "partnership"; project?: string; id?: string }) {
+export async function CustomerRequestsAdmin({ category, project, id, q, status, unread, page: pageParam }: {
+  category: "interest" | "partnership"; project?: string; id?: string; q?: string; status?: string; unread?: string; page?: string;
+}) {
   const { user, supabase } = await requireAdmin();
   const interest = category === "interest";
-  const query = supabase.from("customer_requests").select("id,project,name,phone,email,land_location,land_area,partnership_type,notes,status,created_at,plot_id,assigned_to,followup_on,internal_notes,read_at")
-    .eq("category", category).order("created_at", { ascending: false }).limit(100);
+  const query = supabase.from("customer_requests").select("id,project,name,phone,email,land_location,land_area,partnership_type,notes,status,created_at,plot_id,assigned_to,followup_on,internal_notes,read_at", { count: "exact" })
+    .eq("category", category);
+  const search = adminSearch(q);
+  const page = adminPage(pageParam);
+  const path = interest ? "/admin/purchase-interest" : "/admin/partnerships";
+  const filters = { project, id, q: search, status, unread };
+  if (search) query.or(adminSearchFilter(search, "name", "phone", "email"));
+  if (typeof status === "string" && Object.hasOwn(statuses, status)) query.eq("status", status);
+  if (unread === "1") query.is("read_at", null);
   if (interest && project && Object.hasOwn(demandProjects, project)) query.eq("project", project);
   if (id && uuidPattern.test(id)) query.eq("id", id);
-  const [{ data, error }, { data: staff, error: staffError }] = await Promise.all([query, supabase.from("sales_members").select("user_id,name,active").order("name")]);
+  const [{ data, error, count }, { data: staff, error: staffError }] = await Promise.all([
+    query.order("created_at", { ascending: false }).order("id").range((page - 1) * ADMIN_PAGE_SIZE, page * ADMIN_PAGE_SIZE - 1),
+    supabase.from("sales_members").select("user_id,name,active").order("name"),
+  ]);
 
   return (
     <AdminWorkspace section={interest ? "purchaseInterest" : "partnerships"} email={user.email} signOut={signOut}>
-      {interest && <form className="mb-5 flex flex-wrap items-end gap-3">
-        <label>المشروع<select name="project" defaultValue={project ?? ""} className="block rounded border p-2">
+      <form className="mb-5 flex flex-wrap items-end gap-3">
+        {interest && <label>المشروع<select name="project" defaultValue={project ?? ""} className="block rounded border p-2">
           <option value="">كل المشاريع</option>
           {Object.entries(demandProjects).map(([key, name]) => <option key={key} value={key}>{name.ar}</option>)}
+        </select></label>}
+        <label>بحث الطلبات<input name="q" defaultValue={search} maxLength={120} className="block rounded border p-2" /></label>
+        <label>تصفية الحالة<select name="status" defaultValue={status ?? ""} className="block rounded border p-2">
+          <option value="">جميع الحالات</option>
+          {Object.entries(statuses).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
         </select></label>
+        <label><input type="checkbox" name="unread" value="1" defaultChecked={unread === "1"} /> غير المقروء فقط</label>
         <button className="rounded border bg-white px-4 py-2">تصفية</button>
-      </form>}
+      </form>
+      {!error && <nav aria-label="صفحات الطلبات" className="mb-5 flex gap-3">
+        {page > 1 && <a href={adminPageLink(path, page - 1, filters)}>السابق</a>}
+        <span>صفحة {page} · {count ?? 0} طلب</span>
+        {page * ADMIN_PAGE_SIZE < (count ?? 0) && <a href={adminPageLink(path, page + 1, filters)}>التالي</a>}
+      </nav>}
       {staffError && <p role="alert">تعذر تحميل حسابات الموظفين.</p>}
       {error && <p role="alert">تعذر تحميل الطلبات.</p>}
       {!error && !data?.length && <p>لا توجد طلبات.</p>}
@@ -70,6 +100,7 @@ export async function CustomerRequestsAdmin({ category, project, id }: { categor
             <p className="text-sm">{new Date(item.created_at).toLocaleDateString("ar-SA", { timeZone: "Asia/Riyadh", calendar: "gregory" })}</p>
             <form action={updateCustomerRequest} className="flex flex-wrap items-end gap-2">
               <input type="hidden" name="id" value={item.id} />
+              <input type="hidden" name="readVersion" value={item.read_at ?? ""} />
               <label>الحالة<select name="status" defaultValue={item.status} className="block rounded border p-2">
                 {Object.entries(statuses).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
               </select></label>

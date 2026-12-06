@@ -13,21 +13,21 @@ function cell(value: unknown) {
 
 export async function GET() {
   const { supabase } = await requireAdmin();
-  const rows: unknown[][] = [["المصدر", "الاسم", "الجوال", "المشروع", "العقار", "الحالة"]];
+  const rows: unknown[][] = [["المصدر", "الاسم", "الجوال", "البريد الإلكتروني", "المشروع", "العقار", "الحالة"]];
   // Export each source once. Never store a second copy of customer data.
   const pageSize = 500;
   for (let offset = 0; ; offset += pageSize) {
     const [requests, inquiries, manual] = await Promise.all([
-      supabase.from("customer_requests").select("id,name,phone,project,plot_id,category,status").order("id").range(offset, offset + pageSize - 1),
-      supabase.from("inquiries").select("id,name,phone,plot_id,status").order("id").range(offset, offset + pageSize - 1),
+      supabase.from("customer_requests").select("id,name,phone,email,project,plot_id,category,status").order("id").range(offset, offset + pageSize - 1),
+      supabase.from("inquiries").select("id,name,phone,email,plot_id,status").order("id").range(offset, offset + pageSize - 1),
       supabase.from("project_content").select("key,value").like("key","crm:%").order("key").range(offset, offset + pageSize - 1),
     ]);
     if (requests.error || inquiries.error || manual.error) return new Response("تعذر تحميل ملف بيانات العملاء.", { status: 500, headers: privateHeaders });
-    for (const item of requests.data ?? []) rows.push([item.category === "partnership" ? "طلب شراكة" : "رغبة شراء", item.name, item.phone, demandProjects[item.project as DemandProject]?.ar ?? item.project, item.plot_id, item.status]);
-    for (const item of inquiries.data ?? []) rows.push(["استفسار", item.name, item.phone, "", item.plot_id, item.status]);
+    for (const item of requests.data ?? []) rows.push([item.category === "partnership" ? "طلب شراكة" : "رغبة شراء", item.name, item.phone, item.email, demandProjects[item.project as DemandProject]?.ar ?? item.project, item.plot_id, item.status]);
+    for (const item of inquiries.data ?? []) rows.push(["استفسار", item.name, item.phone, item.email, "", item.plot_id, item.status]);
     for (const item of manual.data ?? []) {
       const c = item.value as Customer;
-      rows.push(["إضافة إدارية", c.name, c.phone, demandProjects[c.project as DemandProject]?.ar ?? c.project, c.plots, clientStages[c.stage] ?? c.stage]);
+      rows.push(["إضافة إدارية", c.name, c.phone, c.email, demandProjects[c.project as DemandProject]?.ar ?? c.project, c.plots, clientStages[c.stage] ?? c.stage]);
     }
     if ([requests.data, inquiries.data, manual.data].every(items => (items?.length ?? 0) < pageSize)) break;
     // Explicitly fail rather than silently producing an incomplete file.

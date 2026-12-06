@@ -9,9 +9,10 @@ export function riyadhDate() {
 
 export async function OperationsOverview({ supabase }: { supabase: AdminClient }) {
   const today = riyadhDate();
-  const [interest, partnership, clients, vip, followups, resale, latest] = await Promise.all([
+  const [interest, partnership, inquiries, clients, vip, followups, resale, latest] = await Promise.all([
     supabase.from("customer_requests").select("id", { count: "exact", head: true }).eq("category", "interest").is("read_at", null),
     supabase.from("customer_requests").select("id", { count: "exact", head: true }).eq("category", "partnership").is("read_at", null),
+    supabase.from("inquiries").select("id", { count: "exact", head: true }).eq("status", "new"),
     supabase.from("project_content").select("key", { count: "exact", head: true }).like("key", "crm:%"),
     supabase.from("project_content").select("key", { count: "exact", head: true }).like("key", "crm:%").eq("value->>vip", "true"),
     supabase.from("project_content").select("key", { count: "exact", head: true }).like("key", "crm:%").gt("value->>followup", "").lte("value->>followup", today),
@@ -24,8 +25,9 @@ export async function OperationsOverview({ supabase }: { supabase: AdminClient }
       <h2 className="text-xl font-bold">متابعة العملاء والطلبات</h2>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {([
-          ["رغبات شراء غير مقروءة", interest.count, "/admin/purchase-interest"],
-          ["طلبات شراكة غير مقروءة", partnership.count, "/admin/partnerships"],
+          ["رغبات شراء غير مقروءة", interest.count, "/admin/purchase-interest?unread=1"],
+          ["طلبات شراكة غير مقروءة", partnership.count, "/admin/partnerships?unread=1"],
+          ["استفسارات جديدة", inquiries.count, "/admin?section=inquiries&status=new"],
           ["العملاء المسجلون", clients.count, "/admin/clients"],
           ["العملاء المميزون", vip.count, "/admin/clients?filter=vip"],
           ["المتابعات المستحقة", followups.count, "/admin/clients?filter=due"],

@@ -89,8 +89,11 @@ jobs:
       - name: Check TypeScript
         run: npm run typecheck
 
-      - name: Test the preview rate limiter in workerd
-        run: npm run test:preview-rate-limit
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Validate project data and Preview Durable Objects
+        run: node --test tests/data/*.test.mjs tests/workers/*.test.mjs
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium

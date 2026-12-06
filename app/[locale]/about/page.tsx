@@ -4,11 +4,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isLocale } from "@/lib/i18n";
+import { companySocialLinks } from "@/lib/company-social";
 import { SalesWhatsApp } from "@/components/SalesWhatsApp";
 import { primarySalesPhone } from "@/lib/sales-contacts";
 import Link from "next/link";
 
-type Profile={company_name_ar?:string;company_name_en?:string;about_ar?:string;about_en?:string;phone?:string;email?:string;whatsapp?:string;address_ar?:string;address_en?:string;instagram?:string;x?:string;snapchat?:string;linkedin?:string};
+type Profile={company_name_ar?:string;company_name_en?:string;about_ar?:string;about_en?:string;phone?:string;email?:string;whatsapp?:string;address_ar?:string;address_en?:string;instagram?:string;x?:string;snapchat?:string;tiktok?:string;linkedin?:string};
 
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{
  const {locale}=await params;if(!isLocale(locale))return{};
@@ -26,7 +27,7 @@ export default async function AboutPage({params}:{params:Promise<{locale:string}
  const about=companyIdentity[locale].about;
  const phone=profile.phone?.trim() || primarySalesPhone;
  const address=(ar?profile.address_ar:profile.address_en)||"";
- const socials=[["Instagram",profile.instagram],["X",profile.x],["Snapchat",profile.snapchat],["LinkedIn",profile.linkedin]].filter((item):item is [string,string]=>Boolean(item[1]));
+ const socials=companySocialLinks(profile);
  return <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F6F8FA]">
   <section className="awaed-editorial-banner bg-[#042A46] px-5 py-14 text-white sm:px-8 lg:px-12"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold tracking-[.18em] text-[#F7CE1C]">{ar?"تعرف علينا":"GET TO KNOW US"}</p><h1 className="mt-3 text-4xl font-light sm:text-6xl">{ar?"من نحن":"About us"}</h1><p className="mt-3 max-w-2xl text-lg text-white/75">{name} · {companyIdentity[locale].slogan}</p>{about&&<p className="mt-5 max-w-3xl whitespace-pre-line text-sm leading-8 text-white/90">{about}</p>}</div></section>
   <CompanyIdentity locale={locale} />

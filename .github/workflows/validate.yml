@@ -22,10 +22,10 @@ jobs:
   validate:
     name: Typecheck, build, and route smoke test
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
-      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+      NEXT_PUBLIC_SUPABASE_URL: ""
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
       NEXT_PUBLIC_SITE_URL: https://example.com
     steps:
       - name: Check out repository
@@ -58,12 +58,6 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run bilingual inquiry browser tests
-        # Public-page browser tests do not need Supabase. Empty values keep the
-        # app's optional CMS sections disabled and prevent DNS calls to the
-        # deliberately fake example.supabase.co build placeholder.
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: ""
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
         run: npm run test:e2e
 
       - name: Test the admin workspace with a local Supabase fixture

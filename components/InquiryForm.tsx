@@ -43,6 +43,9 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
 
   useEffect(() => { setStartedAt(Date.now()); }, []);
   useEffect(() => {
+    if (state.saved) trackAwaedEvent("awaed_generate_lead");
+  }, [state]);
+  useEffect(() => {
     if (state.whatsappReady) {
       trackAwaedEvent("awaed_whatsapp_click");
       window.location.assign(whatsappUrl);
