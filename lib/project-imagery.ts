@@ -36,8 +36,8 @@ export function getFutureProjectImage(key: string): HeroImage | undefined {
 }
 
 export const futureConcept = {
-  ar: "تصوّر مستقبلي توضيحي",
-  en: "Illustrative future concept",
+  ar: "تصوّر مستقبلي",
+  en: "Future concept",
 };
 
 export function getProjectHeroImages(key: string): HeroImage[] {

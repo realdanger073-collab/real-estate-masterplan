@@ -47,7 +47,6 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
             </Link>
           </h2>
           <div className="mt-3 flex flex-col gap-2 text-base text-white/90">
-            <p className="text-xs leading-6 text-white/75">{ar ? "اضغط على الرقم واختر طريقة التواصل" : "Select a number and choose how to contact us"}</p>
             {salesContacts.map(phone => <details key={phone} name="awaed-footer-contact" className="group rounded-lg border border-white/25 bg-white/5">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-2 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F7CE1C] [&::-webkit-details-marker]:hidden">
                 <span className="flex min-w-0 items-center gap-2">
