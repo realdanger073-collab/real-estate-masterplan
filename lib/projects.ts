@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { bashayerKey, bashayerVisibility, isBashayer } from "./project-visibility";
 import "server-only";
 import { createPublicClient } from "@/lib/supabase/server";
 import { isProjectKey, object, type Position } from "@/lib/parcel-plan";
@@ -6,7 +8,7 @@ export const catalogPrefix = "project:";
 export type ProjectEntry = {
   key: string; name_ar: string; name_en: string; description_ar: string; description_en: string;
   location_ar: string; location_en: string; image_url: string; published: boolean; stage: "upcoming" | "past"; display_order: number; updated_at?: string;
-  masterplan_visible: boolean; map_position: Position | null; map_source: string;
+  portfolio_visible?: boolean; masterplan_visible: boolean; map_position: Position | null; map_source: string;
 };
 
 export function readMapPosition(input: unknown): Position | null {
@@ -27,7 +29,7 @@ export function readProject(key: string, raw: unknown, updatedAt?: string): Proj
     key, name_ar: nameAr, name_en: nameEn,
     description_ar: str("description_ar"), description_en: str("description_en"),
     location_ar: str("location_ar"), location_en: str("location_en"), image_url: str("image_url"),
-    published: value.published === true, stage: value.stage === "past" ? "past" : "upcoming",
+    published: value.published === true, portfolio_visible: isBashayer(key) ? bashayerVisibility(value) : true, stage: value.stage === "past" ? "past" : "upcoming",
     masterplan_visible: value.masterplan_visible !== false,
     map_position: str("map_source").trim() ? readMapPosition(value.map_position) : null,
     map_source: str("map_source"),
@@ -35,16 +37,25 @@ export function readProject(key: string, raw: unknown, updatedAt?: string): Proj
   };
 }
 
-export async function getPublishedProjects() {
+export const getPublishedProjects = cache(async () => {
   try {
     const { data, error } = await createPublicClient().from("project_content").select("key,value,updated_at")
       .like("key", "project:%").order("key").limit(100);
     if (error) return { projects: [], unavailable: true };
-    return { projects: (data ?? []).flatMap((row) => {
-      const project = readProject(row.key.slice(catalogPrefix.length), row.value, row.updated_at);
-      return project?.published ? [project] : [];
-    }).sort((a, b) => a.display_order - b.display_order || a.key.localeCompare(b.key)), unavailable: false };
+    const projects = (data ?? []).flatMap((row) =>
+      readProject(row.key.slice(catalogPrefix.length), row.value, row.updated_at) ?? [],
+    );
+    const showBashayer = projects.some(project => project.key === bashayerKey && project.portfolio_visible);
+    return { projects: projects.filter(project =>
+      project.published && (!isBashayer(project.key) || showBashayer),
+    ).sort((a, b) => a.display_order - b.display_order || a.key.localeCompare(b.key)), unavailable: false };
   } catch {
     return { projects: [], unavailable: true };
   }
-}
+});
+
+export const isBashayerPublic = cache(async () => {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return false;
+  const { projects } = await getPublishedProjects();
+  return projects.some(project => project.key === bashayerKey);
+});

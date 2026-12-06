@@ -164,7 +164,6 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
           spellCheck={true}
           className={`mt-1 w-full rounded-lg border px-3 py-2.5 outline-none transition focus:border-sea focus:ring-2 focus:ring-sea/20 ${state.fieldErrors?.message ? "border-red-600" : "border-ink/20"}`}
         />
-        <span className="mt-1 block text-xs text-ink-soft">{locale === "ar" ? "جهّزنا لك الرسالة، ويمكنك تعديلها قبل الإرسال." : "Your message is ready to send. You can edit it before submitting."}</span>
         {state.fieldErrors?.message && <span id="inquiry-message-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.message}</span>}
       </label>
       <p id="inquiry-message-count" className="text-xs text-ink-soft sm:col-span-2" aria-live="polite">{messageLength.toLocaleString(locale)} / 5,000</p>

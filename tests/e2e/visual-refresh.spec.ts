@@ -38,14 +38,14 @@ test("the hero remains readable without JavaScript", async ({ browser }) => {
 
 
 test("project marketing imagery uses the same curated future concepts in the catalog and masterplan", async ({page}) => {
-  const images = ["/doha-hills/concept-overview.webp", "/gallery/riwa/071.webp", "/gallery/riwa/005.webp", "/gallery/videos/albashayer-building.webp", "/gallery/dhahban/001.webp"];
+  const images = ["/doha-hills/concept-overview.webp", "/gallery/riwa/071.webp", "/gallery/riwa/005.webp", "/gallery/dhahban/001.webp"];
   await page.goto("/ar/projects");
   const covers = page.locator(".awaed-photo-story img");
-  await expect(covers).toHaveCount(5);
+  await expect(covers).toHaveCount(4);
   for (let i = 0; i < images.length; i++) await expect(covers.nth(i)).toHaveAttribute("src", images[i]);
   await page.goto("/ar/masterplan");
   const thumbnails = page.getByRole("complementary", {name:"المشاريع",exact:true}).locator("img");
-  await expect(thumbnails).toHaveCount(5);
+  await expect(thumbnails).toHaveCount(4);
   for (let i = 0; i < images.length; i++) await expect(thumbnails.nth(i)).toHaveAttribute("src", images[i]);
   await page.goto("/ar/services");
   await expect(page.locator("main .awaed-editorial-banner img")).toHaveAttribute("src","/doha-hills/concept-overview-mobile.webp");

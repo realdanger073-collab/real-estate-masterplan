@@ -1,3 +1,5 @@
+import { bashayerKey } from "@/lib/project-visibility";
+import { stationProjects } from "@/lib/station-projects";
 import type { requireAdmin } from "@/lib/supabase/admin";
 import Link from "next/link";
 import { catalogPrefix, readProject, type ProjectEntry } from "@/lib/projects";
@@ -21,7 +23,7 @@ function ProjectForm({ project }: { project?: ProjectEntry }) {
     <Field label="الموقع بالإنجليزية"><input name="location_en" className={input} maxLength={160} defaultValue={project?.location_en} dir="ltr" /></Field>
     <Field label="الوصف بالعربية"><textarea name="description_ar" className={input} maxLength={3000} defaultValue={project?.description_ar} /></Field>
     <Field label="الوصف بالإنجليزية"><textarea name="description_en" className={input} maxLength={3000} defaultValue={project?.description_en} dir="ltr" /></Field>
-    <label className="flex items-center gap-2"><input type="checkbox" name="published" defaultChecked={project?.published} /> نشر المشروع وعرض قطعه المعتمدة المنشورة</label>
+    <label className="flex items-center gap-2"><input type="checkbox" name="published" defaultChecked={project?.key === bashayerKey ? project.portfolio_visible : project?.published} /> {project?.key === bashayerKey ? "إظهار البشاير في الموقع" : "نشر المشروع وعرض قطعه المعتمدة المنشورة"}</label>
     <label className="flex items-center gap-2"><input type="checkbox" name="masterplan_visible" defaultChecked={project?.masterplan_visible ?? true} /> العرض في المخطط العام</label>
     <Field label="خط الطول المعتمد (WGS84)"><input name="map_lng" type="number" min="-180" max="180" step="any" className={input} defaultValue={project?.map_position?.[0]} dir="ltr" /></Field>
     <Field label="خط العرض المعتمد (WGS84)"><input name="map_lat" type="number" min="-85" max="85" step="any" className={input} defaultValue={project?.map_position?.[1]} dir="ltr" /></Field>
@@ -34,6 +36,17 @@ export async function ProjectCatalog({ supabase }: { supabase: Awaited<ReturnTyp
   const { data, error } = await supabase.from("project_content").select("key,value,updated_at").like("key", "project:%").order("key").limit(100);
   if (error) return <p role="alert">تعذر تحميل سجل المشاريع.</p>;
   const projects = (data ?? []).flatMap((row) => readProject(row.key.slice(catalogPrefix.length), row.value, row.updated_at) ?? []);
+  if (!projects.some(project => project.key === bashayerKey)) {
+    const station = stationProjects[bashayerKey];
+    projects.push({
+      key: bashayerKey,
+      name_ar: station.ar.name, name_en: station.en.name,
+      description_ar: station.ar.description, description_en: station.en.description,
+      location_ar: "", location_en: "", image_url: "",
+      published: false, portfolio_visible: false, masterplan_visible: true,
+      stage: "upcoming", display_order: 5, map_position: null, map_source: "",
+    });
+  }
   const review = await isPrivatePlanReview();
   return <div className="space-y-3">
     <p>اربط العقار والمخطط بمعرّف المشروع نفسه. إخفاء المشروع يحجب قطعه عن الجمهور بعد تطبيق ترحيل الصلاحيات.</p>
@@ -46,7 +59,7 @@ export async function ProjectCatalog({ supabase }: { supabase: Awaited<ReturnTyp
     </nav>}
     <details className="rounded-xl border border-stone bg-white p-3"><summary className="cursor-pointer font-semibold">إضافة مشروع</summary><ProjectForm /></details>
     {projects.map((project) => <details className="rounded-xl border border-stone bg-white p-3" key={project.key}>
-      <summary className="cursor-pointer font-semibold">{project.name_ar} · {project.published ? "منشور" : "مخفي"}</summary>
+      <summary className="cursor-pointer font-semibold">{project.name_ar} · {(project.key === bashayerKey ? project.portfolio_visible : project.published) ? "منشور" : "مخفي"}</summary>
       <ProjectForm key={project.updated_at} project={project} />
     </details>)}
     <ProjectLicenses supabase={supabase} projects={projects} />

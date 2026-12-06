@@ -93,7 +93,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   }
 
   return <section aria-label={t("المخطط السكني", "Residential plan")} ref={container} className={`awaed-map-workspace ${geo ? "space-y-2 bg-white" : "space-y-4 rounded-2xl border border-stone bg-white p-4"} ${fullscreenClass}`}>
-    <p className={`${geo?"hidden":""} rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950`}>{t("المخطط غير معتمد مساحيًا. الألوان للفئات السعرية الأولية.", "Subject to survey approval. Colors indicate preliminary pricing tiers.")}</p>
+    <p className={`${geo?"hidden":""} rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950`}>{t("المخطط غير معتمد مساحيًا. الألوان للفئات السعرية الأولية.", "Not a certified survey. Colors indicate preliminary pricing tiers.")}</p>
     {!geo && mode === "sale" && <div className="flex flex-wrap gap-3 text-sm">{Object.entries(parcelStatuses).map(([key,value])=><span key={key} className="flex items-center gap-1"><i className="size-3 rounded" style={{ backgroundColor:value.color }} />{key==="not_offered" ? t("غير مطروحة أو غير معتمدة", "Not offered or unverified") : value[locale]}</span>)}</div>}
     {mode === "facilities" && <p className="text-sm">{t("عروض الطرق غير مؤكدة.", "Road widths are unconfirmed.")}</p>}
     {mode === "tier" && <div className="flex flex-wrap gap-3 text-sm">{tierColors.map((color, i) => <div className="flex items-center gap-1" key={color}><span className="size-4 rounded border border-slate-600" style={{ background: color }} />{t("الفئة", "Tier")} {i+1}</div>)}</div>}
@@ -101,6 +101,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       <button type="button" disabled={zoom >= 8} onClick={() => adjustZoom(1.5)}>{t("تكبير", "Zoom in")}</button>
       <button type="button" disabled={zoom <= 1} onClick={() => adjustZoom(1 / 1.5)}>{t("تصغير", "Zoom out")}</button>
       <button type="button" onClick={reset}>{t("إعادة ضبط", "Reset view")}</button>
+      <a href="/doha-residential-reference.webp" className="inline-flex min-h-11 items-center px-2 underline" target="_blank" rel="noreferrer">{t("صورة المخطط الهندسي", "Masterplan image")}</a>
       <button type="button" aria-pressed={fullscreen} onClick={() => void toggleFullscreen()}>{fullscreen ? t("إنهاء ملء الشاشة", "Exit full screen") : t("ملء الشاشة", "Full screen")}</button>
     </div>
     <div>

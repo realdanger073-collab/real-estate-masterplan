@@ -8,7 +8,9 @@ const projects = [
 ] as const;
 
 for (const project of projects) {
-  test(`reference plan for ${project.route} supports selection, zoom and full screen`, async ({ page }) => {
+  test(`reference plan for ${project.route} supports selection, zoom and full screen`, async ({ page, request }) => {
+    await request.post("http://127.0.0.1:13912/__fixture/reset");
+    expect((await request.post("http://127.0.0.1:13912/rest/v1/project_content", {data: {key:"project:al-bashayer",value:{name_ar:"محطة أرامكو – البشاير",name_en:"Aramco Station – Al Bashayer",published:true,portfolio_visible:true,masterplan_visible:true}}})).ok()).toBeTruthy();
     const ar = project.language === "ar";
     await page.goto(project.route);
     const plan = page.getByRole("region", { name: ar ? "المخطط التفاعلي" : "Interactive plan" });

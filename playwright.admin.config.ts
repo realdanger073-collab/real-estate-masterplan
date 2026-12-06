@@ -11,6 +11,7 @@ export default defineConfig({
   projects: [
     { name: "admin-desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "admin-mobile", use: { ...devices["iPhone 13"], browserName: "chromium" } },
+    { name: "admin-tablet", use: { ...devices["iPad (gen 7)"], browserName: "chromium" } },
   ],
   webServer: [
     { command: "node tests/admin/supabase-fixture.mjs", url: "http://127.0.0.1:13912/__fixture/state", reuseExistingServer: false },

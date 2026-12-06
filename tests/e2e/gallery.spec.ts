@@ -19,7 +19,7 @@ import albums from "../../data/gallery-draft.json";
 for (const locale of ["ar","en"]) {
  test("all albums "+locale,async({page})=>{
  await page.goto("/"+locale+"/gallery");
- for(const album of albums){
+ for(const album of albums.filter(a=>a.id!=="albashayer")){
  await page.getByRole("button",{name:locale==="ar"?album.ar:album.en,exact:true}).click();
  const grid=page.getByTestId("gallery-images");
  await expect(grid.locator("button")).toHaveCount(Math.min(12,album.images.length));
@@ -38,7 +38,7 @@ for (const locale of ["ar","en"]) {
 for(const locale of ["ar","en"]){test("video playback "+locale,async({page})=>{
  test.setTimeout(120000);
  await page.goto("/"+locale+"/gallery");
- for(const album of albums){
+ for(const album of albums.filter(a=>a.id!=="albashayer")){
  await page.getByRole("button",{name:locale==="ar"?album.ar:album.en,exact:true}).click();
  const videos=page.locator("main video");
  await expect(videos).toHaveCount(album.id==="dhahban"?1:2);

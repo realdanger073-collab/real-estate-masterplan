@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n";
 import { getPublishedProjects, type ProjectEntry } from "@/lib/projects";
 import { RiwaProjects } from "@/components/RiwaProjects";
+import { isBashayer } from "@/lib/project-visibility";
 import { portfolio } from "@/lib/portfolio";
 import { getFutureProjectImage } from "@/lib/project-imagery";
 
@@ -11,7 +12,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
   if (!isLocale(locale)) notFound();
   const { projects, unavailable } = await getPublishedProjects();
   const ar = locale === "ar";
-  const other = projects.filter(entry => !portfolio.some(project => project.key === entry.key));
+  const other = projects.filter(entry => !isBashayer(entry.key) && !portfolio.some(project => project.key === entry.key));
   const coming = other.filter((entry) => entry.stage !== "past");
   const past = other.filter((entry) => entry.stage === "past");
   function card(project: ProjectEntry) {
@@ -43,7 +44,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
       </div>}
       {past.length > 0 && <section aria-labelledby="past-projects">
         <h2 id="past-projects" className="mb-4 text-2xl font-bold">{ar ? "المشاريع السابقة" : "Past projects"}</h2>
-        {past.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{past.map((project) => card(project))}</div> : <p className="text-ink-soft">{ar ? "لا توجد مشاريع سابقة منشورة." : "No past projects have been published."}</p>}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{past.map((project) => card(project))}</div>
       </section>}
     </div>
   </main>;

@@ -1,3 +1,5 @@
+import { companyIdentity } from "@/lib/company-identity";
+import { CompanyIdentity } from "@/components/CompanyIdentity";
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { RiwaProjects } from "@/components/RiwaProjects";
 import { HeroPhoto } from "@/components/PublicHero";
@@ -32,12 +34,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <LuxuryHero locale={locale} primary={t.ctaPrimary} secondary={t.ctaSecondary} />
       <section id="projects" className="awaed-intro-band">
         <div className="awaed-reveal awaed-shell grid items-center gap-6 lg:grid-cols-[1fr_1.1fr]">
-          <h2>{ar ? "الاستثمار والتطوير العقاري" : "Real estate investment and development"}</h2>
+          <h2>{ar ? "عن عوايد العقارية" : "About Awaed Real Estate"}</h2>
           <div>
-            <p>{ar ? "تعرّف على مشاريع عوايد وخدماتها، من تطوير الأراضي إلى دراسة فرص الشراكة." : "Explore Awaed’s projects and services, from land development to partnership opportunities."}</p>
+            <p>{companyIdentity[locale].about}</p>
             <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
               <Link className="awaed-text-link" href={`/${locale}/projects`}>{ar ? "استكشف مشاريعنا" : "Explore our projects"}</Link>
-              <a className="awaed-text-link" href="#services">{ar ? "تعرّف على خدماتنا" : "Explore our services"}</a>
+              <Link className="awaed-text-link" href={`/${locale}/about`}>{ar ? "من نحن" : "About us"}</Link>
             </p>
           </div>
         </div>
@@ -48,24 +50,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="awaed-shell awaed-reveal">
           <div className="awaed-photo-story__copy">
             <h2>{ar ? "الدوحة هيلز" : "Doha Hills"}</h2>
-            <p>{ar ? "استكشف مخطط الأراضي والمرافق في شمال جدة." : "Explore the land masterplan and planned amenities in North Jeddah."}</p>
+            <p>{ar ? "أراضٍ سكنية في حي قباء، شمال جدة." : "Residential land in Quba District, North Jeddah."}</p>
             <Link href={ar ? "/doha" : "/en/projects/doha-hills"} className="awaed-button awaed-button-gold mt-5">{t.ctaProject}<span aria-hidden="true">{ar ? "←" : "→"}</span></Link>
           </div>
         </div>
       </section>
       <RiwaProjects locale={locale} />
+      <CompanyIdentity locale={locale} />
       <section className="mx-auto grid max-w-[1600px] gap-px bg-[#DCE5EB] sm:grid-cols-3" aria-label={ar ? "استكشف عوايد العقارية" : "Explore Awaed Real Estate"}>
         {[["masterplan", ar ? "المخطط التفاعلي" : "Interactive masterplan", ar ? "استكشف القطع وتفاصيلها" : "Explore plots and details"], ["services", ar ? "خدماتنا العقارية" : "Real estate services", ar ? "اكتشف فرص الاستثمار والتطوير" : "Discover investment and development opportunities"], ["#contact", ar ? "تواصل مع المبيعات" : "Contact sales", ar ? "أرسل استفسارك" : "Send an enquiry"]].map(([path,title,detail]) => <Link key={path} href={`/${locale}${path.startsWith("#") ? path : "/"+path}`} className="awaed-reveal awaed-quick-link group flex items-center justify-between gap-4 bg-white p-6 sm:p-8"><div><h2 className="mt-2 text-xl font-semibold">{title}</h2><p className="mt-2 text-sm text-[#456074]">{detail}</p></div><span aria-hidden="true" className="text-2xl text-[#8A6B16]">{ar ? "←" : "→"}</span></Link>)}
       </section>
       <section className="awaed-reveal mx-auto max-w-[1600px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar ? "مرافق المخطط" : "MASTERPLAN AMENITIES"}</p><h2 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">{ar ? "تخطيط يجمع الأراضي والخدمات" : "Land and amenities in one plan"}</h2><p className="mt-3 max-w-2xl leading-8 text-[#456074]">{ar ? "يظهر في المخطط مسجد وحضانة ومركز تجاري، إلى جانب قطع الأراضي والطرق الداخلية." : "The source plan identifies a mosque, nursery and commercial center alongside land parcels and internal roads."}</p></div>
+          <div><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar ? "الدوحة هيلز" : "DOHA HILLS"}</p><h2 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">{ar ? "مرافق الحي" : "Community amenities"}</h2><p className="mt-3 max-w-2xl leading-8 text-[#456074]">{ar ? "مرافق مخططة لخدمة الحي." : "Planned neighbourhood amenities."}</p></div>
           <Link href={`/${locale}/masterplan`} className="awaed-button awaed-button-navy shrink-0">{t.ctaPrimary}</Link>
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <Amenity title={ar ? "المسجد" : "Mosque"} detail={ar ? "مرفق ديني محدد في المخطط" : "Religious facility marked on the plan"} color="#8ab36c" />
-          <Amenity title={ar ? "الحضانة" : "Nursery"} detail={ar ? "مرفق تعليمي محدد في المخطط" : "Educational facility marked on the plan"} color="#d88ab6" />
-          <Amenity title={ar ? "المركز التجاري" : "Commercial center"} detail={ar ? "منطقة تجارية محددة في المخطط" : "Commercial zone marked on the plan"} color="#637b96" />
+          <Amenity title={ar ? "مسجد" : "Mosque"} color="#8ab36c" />
+          <Amenity title={ar ? "حضانة" : "Nursery"} color="#d88ab6" />
+          <Amenity title={ar ? "مركز تجاري" : "Commercial center"} color="#637b96" />
         </div>
       </section>
 
@@ -81,13 +84,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="awaed-home-warm border-y border-[#F6F8FA]">
         <div className="awaed-reveal mx-auto grid max-w-[1600px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-20">
           <div><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar ? "عن المخطط" : "ABOUT THE MASTERPLAN"}</p><h2 className="mt-3 text-3xl font-light">{t.overviewTitle}</h2><p className="mt-5 max-w-xl leading-8 text-[#456074]">{t.overviewText}</p><Link href={ar ? "/doha" : "/en/projects/doha-hills"} className="mt-7 inline-flex rounded-none border border-[#174D70]/30 px-6 py-3 text-sm font-bold text-[#174D70] hover:bg-white">{t.ctaProject}</Link></div>
-          <div className="rounded-none bg-white p-7 shadow-sm sm:p-9"><h3 className="text-xl font-bold">{ar ? "بيانات الموقع" : "Site information"}</h3><dl className="mt-5 divide-y divide-[#E8EEF2] border-y border-[#E8EEF2]">{(ar ? [["المدينة","شمال جدة"],["الموقع","حي قباء – شمال جدة"],["المرافق الظاهرة","مسجد · حضانة · مركز تجاري"],["الاستفسار عن القطع","تواصل مع فريق المبيعات"]] : [["City","North Jeddah"],["Location","Quba District — North Jeddah"],["Shown amenities","Mosque · Nursery · Commercial center"],["Plot enquiries","Contact the sales team"]]).map(([label,value]) => <div key={label} className="flex items-center justify-between gap-4 py-4 text-sm"><dt className="text-[#456074]">{label}</dt><dd className="text-end font-semibold text-[#174D70]">{value}</dd></div>)}</dl><p className="mt-4 text-xs leading-6 text-[#456074]">{ar ? "الموقع والمرافق وفق الإعلان والمخطط المرفقين. تفاصيل القطع والأسعار والتوفر تُعتمد من فريق المشروع." : "Location and facilities are based on the supplied flyer and plan. Plot details, prices and availability remain subject to project-team confirmation."}</p></div>
+          <div className="rounded-none bg-white p-7 shadow-sm sm:p-9"><h3 className="text-xl font-bold">{ar ? "بيانات الموقع" : "Site information"}</h3><dl className="mt-5 divide-y divide-[#E8EEF2] border-y border-[#E8EEF2]">{(ar ? [["المدينة","شمال جدة"],["الموقع","حي قباء – شمال جدة"],["المرافق المخططة","مسجد · حضانة · مركز تجاري"],["الاستفسار عن القطع","تواصل مع فريق المبيعات"]] : [["City","North Jeddah"],["Location","Quba District — North Jeddah"],["Planned amenities","Mosque · Nursery · Commercial center"],["Plot enquiries","Contact the sales team"]]).map(([label,value]) => <div key={label} className="flex items-center justify-between gap-4 py-4 text-sm"><dt className="text-[#456074]">{label}</dt><dd className="text-end font-semibold text-[#174D70]">{value}</dd></div>)}</dl><p className="mt-4 text-xs leading-6 text-[#456074]">{ar ? "الأسعار والتوفر قابلة للتغيير." : "Prices and availability are subject to change."}</p></div>
         </div>
       </section>
 
       <section id="partnerships" className="awaed-reveal awaed-shell awaed-section awaed-contact-panel text-ink">
-        <h2 className="text-3xl font-bold">{ar ? "أرضك… فرصتنا" : "Develop or market your land with us"}</h2>
-        <p className="mt-3">{ar ? "إذا كنت تملك أرضًا خامًا وترغب في تطويرها أو تسويقها، تواصل مع عوايد العقارية لدراسة الشراكة." : "If you own undeveloped land, contact Awaed Real Estate to discuss development or marketing."}</p>
+        <h2 className="text-3xl font-bold">{ar ? "شراكات التطوير العقاري" : "Real estate development partnerships"}</h2>
+        <p className="mt-3">{ar ? "نرحب بملّاك الأراضي الراغبين في تطوير أصولهم العقارية أو تسويقها، لدراسة فرص الشراكة." : "We welcome landowners interested in development or marketing partnerships."}</p>
         <CustomerRequestForm locale={locale} />
       </section>
 
@@ -101,6 +104,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   );
 }
 
-function Amenity({ title, detail, color }: { title: string; detail: string; color: string }) {
-  return <div className="flex items-start gap-4 rounded-none border border-[#E8EEF2] bg-white p-5 shadow-sm"><span className="mt-1 size-3 shrink-0 rounded-sm" style={{ backgroundColor: color }} /><div><h3 className="font-bold text-[#174D70]">{title}</h3><p className="mt-2 text-sm leading-6 text-[#456074]">{detail}</p></div></div>;
+function Amenity({ title, color }: { title: string; color: string }) {
+  return <div className="flex items-start gap-4 rounded-none border border-[#E8EEF2] bg-white p-5 shadow-sm"><span className="mt-1 size-3 shrink-0 rounded-sm" style={{ backgroundColor: color }} /><div><h3 className="font-bold text-[#174D70]">{title}</h3></div></div>;
 }

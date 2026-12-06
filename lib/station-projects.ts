@@ -3,27 +3,27 @@ export const stationProjects = {
     ar: {
       name: "محطة أرامكو – البشاير",
       offer: "تأجير المحلات التجارية",
-      description: "تستقبل عوايد العقارية الاستفسارات عن تأجير المحلات التجارية في محطة أرامكو – البشاير. تواصل مع الفريق لمعرفة المحلات المطروحة وشروط التأجير.",
+      description: "محلات تجارية للتأجير ضمن مشروع محطة البشاير. للاستفسار عن الوحدات وشروط التأجير، تواصل مع فريق المبيعات.",
       inquiry: "أرغب في الاستفسار عن تأجير محل تجاري في محطة أرامكو – البشاير.",
     },
     en: {
       name: "Aramco Station – Al Bashayer",
       offer: "Retail units for lease",
-      description: "Awaed Real Estate welcomes enquiries about leasing retail units at Aramco Station – Al Bashayer. Contact the team for availability and lease terms.",
+      description: "Retail units for lease at Al Bashayer Station. Contact our sales team for unit availability and lease terms.",
       inquiry: "I would like to enquire about leasing a retail unit at Aramco Station – Al Bashayer.",
     },
   },
   dhahban: {
     ar: {
       name: "محطة ذهبان",
-      offer: "المشروع معروض للبيع",
-      description: "تعرض عوايد العقارية مشروع محطة ذهبان للبيع. تواصل مع الفريق للاستفسار عن تفاصيل المشروع وإجراءات البيع.",
+      offer: "المشروع للبيع بالكامل",
+      description: "فرصة استثمارية في القطاع التجاري، يشمل البيع كامل مشروع محطة ذهبان. يسعد فريق المبيعات بخدمتكم واستقبال استفساراتكم.",
       inquiry: "أرغب في الاستفسار عن شراء مشروع محطة ذهبان.",
     },
     en: {
       name: "Dhahban Station",
-      offer: "Project offered for sale",
-      description: "Awaed Real Estate is offering the Dhahban Station project for sale. Contact the team for project details and information about the sale process.",
+      offer: "Entire project offered for sale",
+      description: "A commercial real estate opportunity encompassing the entire Dhahban Station project. Our sales team welcomes your enquiries.",
       inquiry: "I would like to enquire about buying the Dhahban Station project.",
     },
   },

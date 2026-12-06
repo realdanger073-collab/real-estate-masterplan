@@ -2,7 +2,7 @@
 import {useState,useRef,useEffect} from "react";
 import albums from "@/data/gallery-draft.json";
 const projectVideos: Record<string,{file:string;ar:string;en:string}[]> = {"doha": [{"file": "doha-site", "ar": "\u062c\u0648\u0644\u0629 \u0641\u064a \u0627\u0644\u0645\u0648\u0642\u0639", "en": "Site tour"}, {"file": "doha-concept", "ar": "\u062a\u0635\u0648\u0631 \u0645\u0633\u062a\u0642\u0628\u0644\u064a", "en": "Future concept"}], "albashayer": [{"file": "albashayer-building", "ar": "\u062a\u0635\u0648\u0631 \u0645\u0628\u0646\u0649 \u0627\u0644\u0628\u0634\u0627\u0626\u0631", "en": "Al Bashayer building concept"}, {"file": "albashayer-station", "ar": "\u062a\u0635\u0648\u0631 \u0645\u062d\u0637\u0629 \u0627\u0644\u0628\u0634\u0627\u0626\u0631", "en": "Al Bashayer station concept"}], "dhahban": [{"file": "dhahban", "ar": "\u062a\u0635\u0648\u0631 \u0645\u0639\u0645\u0627\u0631\u064a", "en": "Architectural concept"}], "riwa-1": [{"file": "riwa-site", "ar": "\u0644\u0642\u0637\u0627\u062a \u0645\u0634\u062a\u0631\u0643\u0629 \u0644\u0645\u0648\u0642\u0639 \u0631\u0648\u0627\u0621", "en": "Shared Riwa site footage"}, {"file": "riwa-concept", "ar": "\u062a\u0635\u0648\u0631 \u0645\u0633\u062a\u0642\u0628\u0644\u064a \u0645\u0634\u062a\u0631\u0643 \u0644\u0631\u0648\u0627\u0621", "en": "Shared Riwa future concept"}], "riwa-2": [{"file": "riwa-concept", "ar": "\u062a\u0635\u0648\u0631 \u0645\u0633\u062a\u0642\u0628\u0644\u064a \u0645\u0634\u062a\u0631\u0643 \u0644\u0631\u0648\u0627\u0621", "en": "Shared Riwa future concept"}, {"file": "riwa-site", "ar": "\u0644\u0642\u0637\u0627\u062a \u0645\u0634\u062a\u0631\u0643\u0629 \u0644\u0645\u0648\u0642\u0639 \u0631\u0648\u0627\u0621", "en": "Shared Riwa site footage"}]};
-export function ProjectGallery({locale,project,projectName}:{locale:"ar"|"en";project?:string;projectName?:string}) {
+export function ProjectGallery({locale,project,projectName,showBashayer=false}:{locale:"ar"|"en";project?:string;projectName?:string;showBashayer?:boolean}) {
  const Heading=project?"h2":"h1";
  const ar=locale==="ar";
  const [selected,setSelected]=useState(project??"all");
@@ -10,7 +10,7 @@ export function ProjectGallery({locale,project,projectName}:{locale:"ar"|"en";pr
  const [limit,setLimit]=useState(12);
  const [active,setActive]=useState<number|null>(null);
  const dialog=useRef<HTMLDialogElement>(null);
- const visibleAlbums=project?albums.filter(a=>a.id===project):albums;
+ const visibleAlbums=project?albums.filter(a=>a.id===project):albums.filter(a=>a.id!=="albashayer"||showBashayer);
  const chosen=visibleAlbums.filter(album=>selected==="all"||album.id===selected);
  const images=[...new Map(chosen.flatMap(album=>album.images.map(src=>[src,{src,name:ar?album.ar:album.en}] as const))).values()];
  const videos=[...new Map(chosen.flatMap(album=>(projectVideos[album.id]??[]).map(video=>[video.file,video] as const))).values()];

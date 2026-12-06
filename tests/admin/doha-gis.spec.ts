@@ -13,6 +13,7 @@ test("GIS plot selection, recorded areas and background switching share a single
   await plan.scrollIntoViewIfNeeded();
   const canvas = plan.locator("canvas");
   await expect(canvas).toHaveCount(1, { timeout: 30000 });
+  await expect(plan.getByText(ar ? "إسناد الشوارع والأبعاد تقريبي." : "Road and dimension alignment is approximate.", { exact: true })).toBeVisible();
   await plan.getByText(ar ? "القطع المطابقة للبحث" : "Matching plots", { exact: true }).click();
   const choices = plan.getByRole("button", { name: ar ? /القطعة [0-9]+ · البلوك/ : /Plot [0-9]+ · Block/ });
   await expect(choices).toHaveCount(71);

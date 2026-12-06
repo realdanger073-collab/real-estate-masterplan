@@ -17,7 +17,6 @@ for (const locale of ["ar","en"] as const) {
     [ar?"/doha":"/en/projects/doha-hills","contact"],
     [ar?"/riwa1":"/en/riwa1","interest"],
     [ar?"/riwa2":"/en/riwa2","interest"],
-    ["/"+locale+"/stations/al-bashayer","contact"],
     ["/"+locale+"/stations/dhahban","contact"],
   ];
   for (const [route,target] of routes) {

@@ -1,3 +1,5 @@
+import { isBashayerPublic } from "./projects";
+import { isBashayer } from "./project-visibility";
 import "server-only";
 import { normalizeSalesPhone, primarySalesPhone } from "@/lib/sales-contacts";
 import { createPublicClient } from "@/lib/supabase/server";
@@ -40,7 +42,8 @@ export async function getPublicPlan(project?: string) {
       rows.push(...current.map(toParcel));
       if (current.length < batch) break;
     }
-    return { parcels: rows, unavailable: false };
+    const showBashayer = rows.some(row => isBashayer(row.project_key)) && await isBashayerPublic();
+    return { parcels: rows.filter(row => !isBashayer(row.project_key) || showBashayer), unavailable: false };
   } catch {
     return { parcels: [], unavailable: true };
   }

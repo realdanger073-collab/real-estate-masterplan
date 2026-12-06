@@ -27,7 +27,7 @@ const routes = [
   { path: "/doha", expected: 200, label: "standalone Doha Hills page" },
   { path: "/doha/opening", expected: 307, redirectTarget: "/doha", label: "legacy Doha link redirects to project" },
   { path: "/doha/opening?lang=en", expected: 307, redirectTarget: "/en/projects/doha-hills", label: "English legacy Doha link redirects to project" },
-  { path: "/ar/stations/al-bashayer", expected: 200, label: "Al Bashayer retail leasing" },
+  { path: "/ar/stations/al-bashayer", expected: process.env.SMOKE_BASHAYER_VISIBLE === "1" ? 200 : 404, label: "Al Bashayer visibility" },
   { path: "/en/stations/dhahban", expected: 200, label: "Dhahban station sale" },
   { path: "/ar/upcoming/riwa-1", expected: 200, label: "Arabic Riwa 1 interest page" },
   { path: "/en/upcoming/riwa-2", expected: 200, label: "English Riwa 2 interest page" },

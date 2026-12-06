@@ -1,15 +1,14 @@
 import type { Locale } from "./i18n";
 
 /**
- * All visible copy lives here. Text in [square brackets] or marked "placeholder"
- * is a stand-in for real project content that has not been supplied yet.
+ * Shared public labels. Keep evidence and internal review notes in documentation.
  */
 const en = {
   meta: {
-    title: "Awaed Real Estate | Projects and Services",
-    description: "Explore Awaed Real Estate projects and services, with a focus on property development and investment.",
+    title: "Awaed Real Estate | Investment and Development",
+    description: "Awaed Real Estate — real estate investment, development and marketing of land and commercial projects.",
   },
-  brand: { name: "Awaed Real Estate", tagline: "Real Estate Development" },
+  brand: { name: "Awaed Real Estate", tagline: "We market opportunities and create value" },
   nav: { home: "Home", properties: "Properties", project: "Projects", about: "About us", masterplan: "Masterplan", services: "Services", offers: "Offers", contact: "Contact", label: "Main navigation" },
   lang: { switchTo: "العربية", switchLabel: "Switch to Arabic" },
   demo: {
@@ -24,24 +23,22 @@ const en = {
     ctaPrimary: "Open the masterplan",
     ctaSecondary: "Contact the sales team",
     ctaProject: "Explore the project",
-    mapCaption: "Original aerial masterplan image supplied for the project.",
+    mapCaption: "Doha Hills masterplan",
     overviewTitle: "About the project",
     overviewText:
-      "The Doha Hills plan in North Jeddah identifies land parcels, internal roads and community facilities.",
+      "Located in Quba District, North Jeddah, Doha Hills brings together residential land, internal roads and planned community amenities.",
     factsTitle: "Project facts",
     facts: [
       { label: "Location", value: "Jeddah, Saudi Arabia" },
       { label: "Total area", value: "442,172.86 m²" },
-      { label: "Number of plots", value: "To be provided" },
-      { label: "Handover", value: "To be provided" },
     ],
     availabilityTitle: "Plot availability",
     availabilityText: "Live counts from the demo data below.",
     plotsSuffix: "plots",
-    contactTitle: "Talk to the sales team",
+    contactTitle: "Contact our sales team",
     contactText:
-      "Use the inquiry form below to contact the project team. Official contact details will be added when available.",
-    contactCta: "Contact details coming soon",
+      "Our sales team is happy to assist with your enquiries through the form or WhatsApp.",
+    contactCta: "Contact the sales team",
     inquiryForm: {
       title: "Send an inquiry",
       name: "Full name",
@@ -57,9 +54,9 @@ const en = {
   },
   project: {
     title: "Doha Hills | Awaed Real Estate",
-    intro: "Explore Doha Hills, a land development project presented by Awaed Real Estate.",
+    intro: "Doha Hills — residential land in North Jeddah.",
     aboutTitle: "About the project",
-    aboutText: "The project overview will be completed with approved details about its vision, location and features.",
+    aboutText: "Doha Hills is a land development project in North Jeddah, with residential plots and planned community amenities.",
     factsTitle: "Key information",
     contactTitle: "Want to know more?",
     contactText: "Send an inquiry and the project team can follow up with you.",
@@ -67,7 +64,7 @@ const en = {
   },
   masterplan: {
     title: "Doha Hills Masterplan",
-    intro: "Explore the Doha Hills land plan and the facilities identified in the supplied project materials.",
+    intro: "Explore the Doha Hills masterplan and project amenities.",
     filterLabel: "Filter by status",
     filterAll: "All",
     searchLabel: "Search plot number",
@@ -76,7 +73,7 @@ const en = {
     clearFilters: "Clear search and filters",
     mapControls: { zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset view", zoomLevel: "Zoom level", group: "Map zoom controls", attribution: "OpenStreetMap contributors", demoOverlay: "Demo plot overlays — not official parcel boundaries" },
     legend: "Legend",
-    schematicNote: "Original masterplan image; parcel data will be added after verification.",
+    schematicNote: "Masterplan — plot details pending confirmation.",
     mapInteractionHint: "Drag to pan · Scroll or double-click to zoom · Use the controls to reset the view.",
     emptyTitle: "No plot selected",
     emptyText: "Choose a plot on the map, or press Tab to move between plots.",
@@ -97,7 +94,7 @@ const en = {
   },
   footer: {
     rights: "Awaed Real Estate. All rights reserved.",
-    demoNote: "Project information is subject to confirmation by the project team.",
+    demoNote: "Prices and availability are subject to change.",
   },
 };
 
@@ -105,10 +102,10 @@ export type Dictionary = typeof en;
 
 const ar: Dictionary = {
   meta: {
-    title: "عوايد العقارية | المشاريع والخدمات",
-    description: "تعرّف على مشاريع عوايد العقارية وخدماتها في الاستثمار والتطوير العقاري.",
+    title: "عوايد العقارية | الاستثمار والتطوير العقاري",
+    description: "عوايد العقارية، للاستثمار والتطوير العقاري وتسويق الأراضي والمشاريع التجارية.",
   },
-  brand: { name: "عوايد العقارية", tagline: "للتطوير العقاري" },
+  brand: { name: "عوايد العقارية", tagline: "نُسوّق الفرص ونصنع القيمة" },
   nav: { home: "الرئيسية", properties: "العقارات", project: "المشاريع", about: "من نحن", masterplan: "المخطط العام", services: "الخدمات", offers: "العروض", contact: "التواصل", label: "التنقل الرئيسي" },
   lang: { switchTo: "English", switchLabel: "التبديل إلى الإنجليزية" },
   demo: {
@@ -123,23 +120,21 @@ const ar: Dictionary = {
     ctaPrimary: "افتح المخطط العام",
     ctaSecondary: "تواصل مع فريق المبيعات",
     ctaProject: "تعرّف على المشروع",
-    mapCaption: "الصورة الجوية الأصلية للمخطط المرفق بالمشروع.",
+    mapCaption: "المخطط العام للدوحة هيلز",
     overviewTitle: "عن المشروع",
-    overviewText: "يقع مشروع الدوحة هيلز في شمال مدينة جدة وفق الإعلان المرفق، ويظهر المخطط قطع الأراضي والطرق الداخلية والمرافق الخدمية.",
+    overviewText: "في حي قباء شمال جدة، يجمع الدوحة هيلز بين الأراضي السكنية وشبكة الطرق الداخلية والمرافق المخططة.",
     factsTitle: "معلومات المشروع",
     facts: [
       { label: "الموقع", value: "جدة، المملكة العربية السعودية" },
       { label: "المساحة الإجمالية", value: "442,172.86 م²" },
-      { label: "عدد القطع", value: "سيُضاف لاحقًا" },
-      { label: "موعد التسليم", value: "سيُضاف لاحقًا" },
     ],
     availabilityTitle: "توفر القطع",
     availabilityText: "الأعداد التالية محسوبة من البيانات التجريبية.",
     plotsSuffix: "قطعة",
-    contactTitle: "تحدث مع فريق المبيعات",
+    contactTitle: "تواصل مع فريق المبيعات",
     contactText:
-      "يمكنك استخدام نموذج الاستفسار أدناه للتواصل مع فريق المشروع. ستُضاف بيانات التواصل الرسمية عند توفرها.",
-    contactCta: "بيانات التواصل قريبًا",
+      "يسعد فريق المبيعات بخدمتكم والإجابة عن استفساراتكم عبر النموذج أو واتساب.",
+    contactCta: "تواصل مع فريق المبيعات",
     inquiryForm: {
       title: "أرسل استفسارك",
       name: "الاسم الكامل",
@@ -155,17 +150,17 @@ const ar: Dictionary = {
   },
   project: {
     title: "الدوحة هيلز | عوايد العقارية",
-    intro: "اكتشف مشروع الدوحة هيلز، وتعرّف على المخطط ومكوناته ومعلوماته الأساسية.",
+    intro: "الدوحة هيلز، أراضٍ سكنية في شمال جدة.",
     aboutTitle: "نبذة عن المشروع",
-    aboutText: "سيُستكمل تعريف المشروع بالمعلومات المعتمدة عن رؤيته وموقعه ومميزاته.",
+    aboutText: "الدوحة هيلز مشروع لتطوير الأراضي في شمال جدة، يضم قطعًا سكنية ومرافق مخططة تخدم الحي.",
     factsTitle: "معلومات أساسية",
-    contactTitle: "تحتاج معلومات إضافية؟",
+    contactTitle: "هل ترغب في معرفة المزيد؟",
     contactText: "أرسل استفسارك وسيتواصل معك فريق المشروع.",
     contactCta: "إرسال استفسار",
   },
   masterplan: {
     title: "مخطط الدوحة هيلز",
-    intro: "استعرض مخطط أراضي الدوحة هيلز والمرافق الموضحة في مواد المشروع المرفقة.",
+    intro: "استكشف أراضي الدوحة هيلز ومرافق المشروع.",
     filterLabel: "التصفية حسب الحالة",
     filterAll: "الكل",
     searchLabel: "البحث برقم القطعة",
@@ -174,13 +169,13 @@ const ar: Dictionary = {
     clearFilters: "مسح البحث والتصفية",
     mapControls: { zoomIn: "تكبير", zoomOut: "تصغير", reset: "إعادة ضبط العرض", zoomLevel: "مستوى التكبير", group: "أدوات تكبير الخريطة", attribution: "مساهمو OpenStreetMap", demoOverlay: "القطع تجريبية ولا تمثل حدودًا رسمية" },
     legend: "دليل الألوان",
-    schematicNote: "الصورة الأصلية للمخطط، وستُضاف بيانات القطع بعد اعتمادها.",
+    schematicNote: "المخطط العام — تفاصيل القطع قيد الاعتماد.",
     mapInteractionHint: "اسحب لتحريك الخريطة · مرّر أو انقر مرتين للتكبير · استخدم الأدوات لإعادة ضبط العرض.",
     emptyTitle: "لم تُحدد قطعة",
     emptyText: "اختر قطعة على الخريطة، أو استخدم مفتاح Tab للتنقل بين القطع.",
     detailsTitle: "تفاصيل القطعة",
     plotNumber: "رقم القطعة",
-    block: "المجموعة",
+    block: "البلك",
     area: "المساحة",
     areaUnit: "م²",
     price: "السعر",
@@ -195,7 +190,7 @@ const ar: Dictionary = {
   },
   footer: {
     rights: "عوايد العقارية. جميع الحقوق محفوظة.",
-    demoNote: "تُعتمد معلومات المشروع النهائية من فريق المشروع.",
+    demoNote: "الأسعار والتوفر قابلة للتغيير.",
   },
 };
 

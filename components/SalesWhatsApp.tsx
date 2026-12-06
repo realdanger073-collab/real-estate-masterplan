@@ -56,7 +56,6 @@ export function SalesWhatsApp({locale, phone = primarySalesPhone, message, plotI
         <label className="text-sm font-medium">{ar ? "رقم الجوال" : "Mobile number"}<input name="phone" value={mobile} readOnly={!lead.ready} onInvalid={() => setPhoneMissing(!mobile.trim())} onChange={e => { setMobile(e.target.value); setPhoneMissing(false); }} placeholder="05XXXXXXXX" aria-invalid={Boolean(phoneError)} required type="tel" dir="ltr" inputMode="tel" autoComplete="tel" maxLength={40} className="mt-1 block w-full rounded border p-3" />{phoneError && <span className="text-xs text-red-700">{phoneError}</span>}</label>
         <label className="text-sm font-medium">{ar ? "رسالة الاستفسار" : "Inquiry message"}
           <textarea name="message" value={lead.draft} readOnly={!lead.ready} onChange={e => lead.setDraft(e.target.value)} required minLength={5} maxLength={5000} rows={6} disabled={pending || state.whatsappReady} className="mt-1 block w-full rounded border p-3" />
-          <span className="mt-1 block text-xs text-ink-soft">{ar ? "رسالة جاهزة حسب طلبك، ويمكنك تعديلها." : "A prepared message you can edit."}</span>
           {state.fieldErrors?.message && <span className="text-xs text-red-700">{state.fieldErrors.message}</span>}
         </label>
         <p className="text-xs">{ar ? "نحفظ بيانات التواصل لمتابعة استفسارك لدى فريق المبيعات." : "We save your contact details to follow up on your inquiry."}</p>

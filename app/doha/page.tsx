@@ -39,13 +39,13 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       <Header locale="ar" dict={dictionary} />
       <ScrollReveal />
       <main id="main-content" tabIndex={-1} className="awaed-doha-page bg-white text-ink">
-      <PublicHero images={getProjectHeroImages("doha-hills")} title="الدوحة هيلز" lead="استكشف مخطط الأراضي والمرافق في شمال جدة.">
+      <PublicHero images={getProjectHeroImages("doha-hills")} title="الدوحة هيلز" lead="حي قباء – شمال جدة">
         <a href="#project-plan" className="awaed-button awaed-button-gold">استكشف المخطط</a>
         <a href="#contact" className="awaed-button awaed-button-glass">سجّل اهتمامك</a>
       </PublicHero>
       <ProjectNavigation locale="ar" />
       <section className="awaed-shell awaed-section grid gap-8 sm:grid-cols-2">
-        <div><h2 className="text-3xl font-bold">عوايد العقارية</h2><p className="mt-4 leading-8">شركة تعمل في الاستثمار والتطوير العقاري.</p></div>
+        <div><h2 className="text-3xl font-bold">عوايد العقارية</h2><p className="mt-4 leading-8">شركة متخصصة في الاستثمار والتطوير العقاري.</p></div>
         <div><h2 className="text-3xl font-bold">عن الدوحة هيلز</h2><p className="mt-4 whitespace-pre-line leading-8">{project?.description_ar || dictionary.home.overviewText}</p></div>
       </section>
       <DohaMediaGallery locale="ar" />
@@ -55,7 +55,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       </section>
       <ProjectGallery locale="ar" project="doha" projectName="الدوحة هيلز" />
       <section className="mx-auto max-w-[1600px] px-6 py-10">
-        <h2 className="text-3xl font-bold">مرافق تظهر في المخطط</h2>
+        <h2 className="text-3xl font-bold">مرافق المشروع المخططة</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-3">
           {["مسجد", "حضانة", "مركز تجاري"].map((name) => <li key={name} className="border border-stone p-5 font-semibold">{name}</li>)}
         </ul>
@@ -84,7 +84,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
             </div>
           </div>
         </div>
-        <p className="mt-3 text-xs text-ink-soft">المسافات تقريبية.</p>
+        <p className="mt-3 text-xs text-ink-soft">أوقات الوصول تقريبية.</p>
       </section>
       <section id="contact" className="bg-ink px-6 py-12 text-white">
         <div className="mx-auto max-w-2xl">

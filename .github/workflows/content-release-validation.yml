@@ -1,0 +1,82 @@
+name: Isolated content and release readiness
+on:
+  push:
+    branches: [maintenance/content-release-readiness]
+    paths:
+      - "docs/data/doha-hills-preliminary-pricing.json"
+      - "data/doha-residential-plan.json"
+      - "data/doha-gis-722.json"
+      - "lib/company-identity.ts"
+      - "components/CompanyIdentity.tsx"
+      - "lib/project-visibility.ts"
+      - "lib/projects.ts"
+      - "app/admin/ProjectCatalog.tsx"
+      - "app/admin/project-actions.ts"
+      - "tests/admin/project-catalog.spec.ts"
+      - "lib/dictionaries.ts"
+      - "lib/public-service-copy.ts"
+      - "components/CompanyServices.tsx"
+      - "app/**/services/page.tsx"
+      - "lib/portfolio.ts"
+      - "lib/station-projects.ts"
+      - "app/**/about/page.tsx"
+      - "app/*/page.tsx"
+      - "app/**/properties/page.tsx"
+      - "app/**/offers/page.tsx"
+      - "app/**/projects/page.tsx"
+      - "app/**/upcoming/**/page.tsx"
+      - "app/**/masterplan/page.tsx"
+      - "components/Footer.tsx"
+      - "components/InquiryForm.tsx"
+      - "components/SalesWhatsApp.tsx"
+      - "components/CustomerRequestForm.tsx"
+      - "components/DohaGeoPlan.tsx"
+      - "components/DohaResidentialExplorer.tsx"
+      - "components/LocalProjectPlan.tsx"
+      - "data/local-project-plans.ts"
+      - "lib/project-imagery.ts"
+      - "app/doha/page.tsx"
+      - ".github/workflows/deploy-cloudflare.yml"
+      - ".github/workflows/content-release-validation.yml"
+      - "tests/data/content-release-readiness.test.mjs"
+      - "tests/e2e/content-release-readiness.spec.ts"
+      - "tests/admin/sales-contact.spec.ts"
+      - "tests/admin/doha-showcase.spec.ts"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: content-release-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/maintenance/content-release-readiness'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: npm install --global npm@10.8.2
+      - run: npm ci --no-audit --no-fund
+      - run: node --test tests/data/content-release-readiness.test.mjs
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - name: Isolated bilingual contact journey
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ""
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
+          AWAED_GA4_ENABLED: "0"
+          AWAED_MARKETING_ENABLED: "0"
+          AWAED_INDEXING_ENABLED: "0"
+        run: npx playwright test tests/e2e/content-release-readiness.spec.ts --workers=1
+      - name: Verify edited labels and unchanged save-before-WhatsApp behavior with local fixture
+        env:
+          AWAED_GA4_ENABLED: "0"
+          AWAED_MARKETING_ENABLED: "0"
+          AWAED_INDEXING_ENABLED: "0"
+          AWAED_PRIVATE_PLAN_FILE: ""
+        run: npx playwright test --config playwright.admin.config.ts tests/admin/sales-contact.spec.ts tests/admin/doha-showcase.spec.ts tests/admin/project-catalog.spec.ts --workers=1

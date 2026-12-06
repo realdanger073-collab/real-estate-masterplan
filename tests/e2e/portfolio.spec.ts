@@ -7,14 +7,14 @@ for (const locale of ["ar", "en"] as const) {
     await expect(page.getByRole("region", { name: ar ? "خريطة مشاريع عوايد" : "Awaed projects map" })).toBeVisible();
     await page.getByRole("link", { name: ar ? "التأجير" : "Lease", exact: true }).click();
     const projects = page.getByRole("complementary", { name: ar ? "المشاريع" : "Projects", exact: true });
-    await expect(projects.getByRole("link")).toHaveCount(1);
-    await projects.getByRole("link").click();
-    const shop = ar ? "محل 1" : "Shop 1";
-    await expect(page.getByRole("link", { name: ar ? "صفحة المشروع" : "Project page", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: shop, exact: true })).toHaveCount(0);
-    await page.getByRole("link", { name: ar ? "صفحة المشروع" : "Project page", exact: true }).click();
-    await expect(page.getByRole("button", { name: shop, exact: true })).toHaveCount(0);
-    await expect(page.locator("main video")).toHaveCount(2);
+    await expect(projects.getByRole("link")).toHaveCount(0);
+    const station = await page.goto(`/${locale}/stations/al-bashayer`);
+    expect(station?.status()).toBe(404);
+    await expect(page.locator("#project-plan")).toHaveCount(0);
+
+    await page.goto(`/${locale}/stations/dhahban`);
+    await expect(page.locator("#project-plan")).toBeVisible();
+    await expect(page.getByRole("region", { name: ar ? "المخطط التفاعلي" : "Interactive plan", exact: true })).toHaveCount(0);
 
     for (const number of [1, 2]) {
       await page.goto(`/${locale}/riwa${number}`);

@@ -14,7 +14,7 @@ test("service WhatsApp requires a saved name and phone and blocks navigation on 
     await route.fulfill({body:"Test WhatsApp destination", contentType:"text/plain"});
   });
   await page.goto("/ar/services");
-  await page.getByRole("button",{name:"استفسار عبر واتساب — المبيعات مباشرة"}).first().click();
+  await page.getByRole("button",{name:"استفسر عبر واتساب",exact:true}).first().click();
   const lead=page.getByRole("dialog",{name:"تواصل مباشر مع المبيعات"});
   await expect(lead).toBeVisible();
   const next=lead.getByRole("button",{name:"متابعة إلى واتساب"});
