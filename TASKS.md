@@ -115,5 +115,5 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - [x] Add a disposable PostgREST contract to the maintenance validation workflow. It provisions synthetic data and verifies the real API and both SQL review drafts.
 - [x] Confirm sequential baseline validation on `5727d42`, the real PostgREST contract, Cloudflare compatibility, and the local production CSP and route smoke checks.
 - [x] Confirm the local CSP and required MFA browser tests on desktop and mobile.
-- [ ] Confirm the final branch run with CSP and staged MFA browser checks.
+- [x] Confirm final validation on `920b700`. 112 public, 62 admin, two required-MFA and two production-CSP browser tests passed, plus the build, 35 route checks, PostgREST and Cloudflare compatibility.
 - [ ] Approve fee caps and retention rules and verify real administrator enrollment and recovery before enabling MFA. Leaked-password protection and live CSP enforcement require approved activation.
