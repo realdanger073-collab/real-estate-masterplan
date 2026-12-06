@@ -151,6 +151,10 @@ test("consent commands precede initialization and withdrawal applies across open
   expect(count()).toBe(2);
   await page.getByRole("button",{name:"Accept",exact:true}).click();
   await expect.poll(count).toBe(4);
+  for(const tab of [page,other]){
+    await expect.poll(()=>events(tab,"awaed_page_view")).toHaveLength(1);
+    await tab.waitForLoadState("networkidle");
+  }
 });
 
 test("leaving an opted-in public page through a private link starts a clean document",async({context,page})=>{
@@ -167,16 +171,22 @@ test("leaving an opted-in public page through a private link starts a clean docu
     Object.assign(window,{__publicDocument:true});
   });
   await Promise.all([
-    page.waitForRequest(r=>r.isNavigationRequest()&&new URL(r.url()).pathname==="/admin/login"),
+    page.waitForResponse(r=>r.request().isNavigationRequest()&&new URL(r.url()).pathname==="/admin/login"),
     page.getByRole("link",{name:"Synthetic private navigation"}).click(),
   ]);
   await page.waitForURL(fakeOfficial+"/admin/login");
+  // The URL can match the old document immediately after a history mutation.
+  // Wait for the fresh document and its load before checking isolation/teardown.
+  await page.waitForFunction(()=>document.readyState==="complete"&&!("__publicDocument" in window));
+  await page.waitForLoadState("load");
   await page.waitForLoadState("networkidle");
   await expect(page.locator("#awaed-gtm")).toHaveCount(0);
   expect(await page.evaluate(()=>("__publicDocument" in window)||("dataLayer" in window))).toBe(false);
   expect(count()).toBe(1);
-  await page.goto(fakeOfficial+"/en/about");
+  await page.goto(fakeOfficial+"/en/about",{waitUntil:"networkidle"});
   await expect.poll(count).toBe(2);
+  await expect.poll(()=>events(page,"awaed_page_view")).toHaveLength(1);
+  await page.waitForLoadState("networkidle");
 });
 
 test("history-only navigation away from the allowlist reloads and clears GTM",async({context,page})=>{
@@ -185,13 +195,17 @@ test("history-only navigation away from the allowlist reloads and clears GTM",as
   await page.getByRole("button",{name:"Accept",exact:true}).click();
   await expect.poll(count).toBe(1);
   await Promise.all([
-    page.waitForRequest(r=>r.isNavigationRequest()&&new URL(r.url()).pathname==="/admin/login"),
+    page.waitForResponse(r=>r.request().isNavigationRequest()&&new URL(r.url()).pathname==="/admin/login"),
     page.evaluate(()=>{
       Object.assign(window,{__publicDocument:true});
       history.pushState(null,"","/admin/login");
     }),
   ]);
   await page.waitForURL(fakeOfficial+"/admin/login");
+  // The URL can match the old document immediately after a history mutation.
+  // Wait for the fresh document and its load before checking isolation/teardown.
+  await page.waitForFunction(()=>document.readyState==="complete"&&!("__publicDocument" in window));
+  await page.waitForLoadState("load");
   await page.waitForLoadState("networkidle");
   await expect(page.locator("#awaed-gtm")).toHaveCount(0);
   expect(await page.evaluate(()=>("__publicDocument" in window)||("dataLayer" in window))).toBe(false);
