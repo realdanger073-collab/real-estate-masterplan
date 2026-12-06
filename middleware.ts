@@ -1,21 +1,41 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { defaultLocale, locales } from "@/lib/i18n";
+import { documentPolicy, nonceHeader } from "@/lib/content-security-policy";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  const nonce = btoa(crypto.randomUUID());
+  const policy = documentPolicy(nonce);
+  const policyHeader = process.env.AWAED_CSP_MODE === "enforce"
+    ? "Content-Security-Policy"
+    : "Content-Security-Policy-Report-Only";
+
+  function documentResponse(destination?: URL) {
+    const headers = new Headers(req.headers);
+    headers.set(nonceHeader, nonce);
+    // Next reads the request policy to nonce its own scripts in either response mode.
+    headers.set("Content-Security-Policy", policy);
+    headers.delete("Content-Security-Policy-Report-Only");
+    const options = { request: { headers } };
+    const document = destination ? NextResponse.rewrite(destination, options) : NextResponse.next(options);
+    document.headers.set(policyHeader, policy);
+    document.headers.set("Cache-Control", "private, no-store, max-age=0");
+    return document;
+  }
+
   // Supabase may return the recovery code to the configured Site URL.
   if (pathname === "/" && req.nextUrl.searchParams.has("code")) {
     const callback = req.nextUrl.clone();
     callback.pathname = "/admin/auth/recovery";
-    return NextResponse.rewrite(callback);
+    return documentResponse(callback);
   }
   const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/");
   const hasLocale = locales.some(
     (locale) => pathname === "/" + locale || pathname.startsWith("/" + locale + "/"),
   );
 
-  let response = NextResponse.next({ request: req });
+  let response = documentResponse();
 
   // Public pages do not need an auth refresh. Keep Supabase middleware work
   // limited to the admin area so an auth/network issue cannot take down the site.
@@ -35,7 +55,7 @@ export async function middleware(req: NextRequest) {
               }[],
             ) {
               cookiesToSet.forEach(({ name, value }) => req.cookies.set(name, value));
-              response = NextResponse.next({ request: req });
+              response = documentResponse();
               cookiesToSet.forEach(({ name, value, options }) => {
                 if (options) response.cookies.set(name, value, options);
                 else response.cookies.set(name, value);
@@ -44,9 +64,9 @@ export async function middleware(req: NextRequest) {
           },
         });
         await supabase.auth.getUser();
-      } catch (error) {
+      } catch {
         // Auth refresh failures must not turn every page into a 500 response.
-        console.error("Supabase middleware auth refresh failed", error);
+        console.error("Supabase middleware auth refresh failed");
       }
     }
   }
@@ -55,7 +75,7 @@ export async function middleware(req: NextRequest) {
   if (riwaRoute) {
     const destination = req.nextUrl.clone();
     destination.pathname = `/${riwaRoute[1] ?? defaultLocale}/upcoming/riwa-${riwaRoute[2]}`;
-    return NextResponse.rewrite(destination);
+    return documentResponse(destination);
   }
 
   // Admin URLs are deliberately not locale-prefixed.

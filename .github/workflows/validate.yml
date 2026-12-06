@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: validation-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/maintenance/security-crm-hardening' }}
 
 jobs:
   validate:
@@ -27,6 +27,7 @@ jobs:
       NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
       NEXT_PUBLIC_SITE_URL: https://example.com
+      AWAED_CSP_MODE: "${{ github.ref == 'refs/heads/maintenance/security-crm-hardening' && 'enforce' || '' }}"
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -69,6 +70,12 @@ jobs:
       - name: Test the admin workspace with a local Supabase fixture
         run: npm run test:e2e:admin
 
+      - name: Exercise required admin MFA with synthetic TOTP sessions
+        if: github.ref == 'refs/heads/maintenance/security-crm-hardening'
+        env:
+          AWAED_REQUIRE_ADMIN_MFA: "1"
+        run: npm run test:e2e:admin -- tests/admin/admin-mfa.spec.ts
+
       - name: Production build
         run: npm run build
 
@@ -104,3 +111,15 @@ jobs:
           name: next-production-server-log
           path: /tmp/masterplan-next.log
           if-no-files-found: ignore
+
+  postgrest:
+    name: Disposable PostgreSQL and PostgREST contract
+    if: github.ref == 'refs/heads/maintenance/security-crm-hardening'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: node tests/postgrest/contract.mjs

@@ -42,3 +42,10 @@ Base: 63ef0da. No merge, deploy, database changes, secret changes, or paid upgra
 
 ## Files
 `01-review-only.sql` intentionally outside supabase/migrations; it is a review draft, never auto-applied. This branch is not deployment-ready until tests and approvals above are complete.
+
+## Staged CSP, administrator MFA and API checks
+
+- HTML receives a per-request nonce in the middleware policy and in Next's rendered scripts. The policy uses report-only mode by default. Set `AWAED_CSP_MODE=enforce` for an isolated enforcement run. Nonced pages render on request and use private, no-store responses. Inline styles remain allowed for the existing UI and print layouts. The development policy allows the development runtime and hot reload. Production script policy allows self, the nonce, and the existing consent-gated Tag Manager origin.
+- Visit `/admin/mfa` after normal sign-in to enroll a TOTP factor. With `AWAED_REQUIRE_ADMIN_MFA=1`, admin routes, actions, exports and admin access to sales require verified AAL2 claims. Active sales employees retain their scoped access. Signed password-recovery sessions can change the password and must sign in again before using MFA.
+- `02-admin-mfa-review-only.sql` adds the AAL2 check to database policies that use `public.is_admin()`. Stage enrollment first and verify at least two administrator accounts and the recovery process before authorizing either enforcement switch. To reverse database enforcement, restore the previous `public.is_admin()` definition and grants from the approved schema state. Roll back the app requirement independently through its server-side setting.
+- The maintenance workflow runs `node tests/postgrest/contract.mjs` on a Docker runner. It provisions a fresh PostgreSQL database on a private network and exposes only its PostgREST container on loopback, then removes both containers and their network. It exercises the real API with synthetic JWTs and records, both SQL review drafts, literal search, counts, pagination, public pricing visibility, inquiry permissions and admin AAL2.

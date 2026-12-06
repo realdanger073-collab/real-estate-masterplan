@@ -11,6 +11,8 @@ import { CompanyServices, ProjectLocation } from "@/components/CompanyServices";
 import { HomeHighlights } from "@/components/HomeHighlights";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
+import { headers } from "next/headers";
+import { nonceHeader } from "@/lib/content-security-policy";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -18,6 +20,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const dict = getDictionary(locale);
   const t = dict.home;
   const ar = locale === "ar";
+  const nonce = (await headers()).get(nonceHeader) ?? undefined;
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -28,7 +31,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main id="main-content" tabIndex={-1} className="awaed-home-flow">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <LuxuryHero locale={locale} primary={t.ctaPrimary} secondary={t.ctaSecondary} />
       <section id="projects" className="awaed-intro-band">
         <div className="awaed-reveal awaed-shell grid items-center gap-6 lg:grid-cols-[1fr_1.1fr]">

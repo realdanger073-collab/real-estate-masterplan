@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Alexandria } from "next/font/google";
+import { connection } from "next/server";
 import "./globals.css";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
 
@@ -24,7 +25,8 @@ export const viewport: Viewport = {
   themeColor: "#042A46",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  await connection();
   return (
     <html lang="ar" dir="rtl" className={plex.variable}>
       <body className="min-h-screen antialiased">{children}<WebsiteAnalytics /></body>
