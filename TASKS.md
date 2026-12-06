@@ -111,4 +111,7 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - [x] Verify Project validation and Cloudflare compatibility on the branch baseline `2d89075`.
 - [x] Rehearse the review SQL with synthetic records in local PostgreSQL. Correct the assignment audit flag and literal search for customers and quotes.
 - [x] Verify the fixes locally. The Next.js build, 35 route checks and 14 focused desktop/mobile browser tests passed. See the maintenance README for local limits.
-- [ ] Approve fee caps and retention rules, stage MFA enrollment and enforcement, and resolve report-only CSP violations before enforcing the policy. Leaked-password protection requires an authorized Supabase configuration change.
+- [x] Prepare per-request CSP nonces and staged TOTP enrollment, verification and AAL2 guards. Rehearse the AAL2 SQL review draft against synthetic PostgreSQL records.
+- [x] Add a disposable PostgREST contract to the maintenance validation workflow. It provisions synthetic data and verifies the real API and both SQL review drafts.
+- [ ] Confirm sequential baseline validation on `5727d42`, branch-head CSP/MFA browser checks, PostgREST, and Cloudflare compatibility.
+- [ ] Approve fee caps and retention rules and verify real administrator enrollment and recovery before enabling MFA. Leaked-password protection and live CSP enforcement require approved activation.

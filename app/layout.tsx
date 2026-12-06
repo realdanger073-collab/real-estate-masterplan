@@ -1,15 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Alexandria } from "next/font/google";
 import { connection } from "next/server";
+import "./alexandria.css";
 import "./globals.css";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
-
-const plex = Alexandria({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plex",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: { default: "عوايد العقارية | Awaed Real Estate", template: "%s | عوايد العقارية" },
@@ -28,7 +21,11 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await connection();
   return (
-    <html lang="ar" dir="rtl" className={plex.variable}>
+    <html lang="ar" dir="rtl">
+      <head>
+        <link rel="preload" href="/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/alexandria-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-screen antialiased">{children}<WebsiteAnalytics /></body>
     </html>
   );
