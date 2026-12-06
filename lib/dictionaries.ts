@@ -7,7 +7,7 @@ import type { Locale } from "./i18n";
 const en = {
   meta: {
     title: "Awaed Real Estate | Projects and Services",
-    description: "Explore Awaed Real Estate projects and services, with a focus on property development and investment.",
+    description: "Explore Awaed Real Estate projects in Jeddah, land development opportunities, purchase interest and commercial property enquiries.",
   },
   brand: { name: "Awaed Real Estate", tagline: "Real Estate Development" },
   nav: { home: "Home", properties: "Properties", project: "Projects", about: "About us", masterplan: "Masterplan", services: "Services", offers: "Offers", contact: "Contact", label: "Main navigation" },
@@ -40,8 +40,8 @@ const en = {
     plotsSuffix: "plots",
     contactTitle: "Talk to the sales team",
     contactText:
-      "Use the inquiry form below to contact the project team. Official contact details will be added when available.",
-    contactCta: "Contact details coming soon",
+      "Send your enquiry using the form below, or save it and continue to WhatsApp to contact the sales team.",
+    contactCta: "Contact the sales team",
     inquiryForm: {
       title: "Send an inquiry",
       name: "Full name",
@@ -59,7 +59,7 @@ const en = {
     title: "Doha Hills | Awaed Real Estate",
     intro: "Explore Doha Hills, a land development project presented by Awaed Real Estate.",
     aboutTitle: "About the project",
-    aboutText: "The project overview will be completed with approved details about its vision, location and features.",
+    aboutText: "Doha Hills is a land development project in North Jeddah. Explore the plan and contact the sales team for confirmed plot details and availability.",
     factsTitle: "Key information",
     contactTitle: "Want to know more?",
     contactText: "Send an inquiry and the project team can follow up with you.",
@@ -106,7 +106,7 @@ export type Dictionary = typeof en;
 const ar: Dictionary = {
   meta: {
     title: "عوايد العقارية | المشاريع والخدمات",
-    description: "تعرّف على مشاريع عوايد العقارية وخدماتها في الاستثمار والتطوير العقاري.",
+    description: "استكشف مشاريع عوايد العقارية في جدة، وفرص تطوير الأراضي وتسجيل رغبات الشراء والاستفسار عن العقارات التجارية.",
   },
   brand: { name: "عوايد العقارية", tagline: "للتطوير العقاري" },
   nav: { home: "الرئيسية", properties: "العقارات", project: "المشاريع", about: "من نحن", masterplan: "المخطط العام", services: "الخدمات", offers: "العروض", contact: "التواصل", label: "التنقل الرئيسي" },
@@ -125,7 +125,7 @@ const ar: Dictionary = {
     ctaProject: "تعرّف على المشروع",
     mapCaption: "الصورة الجوية الأصلية للمخطط المرفق بالمشروع.",
     overviewTitle: "عن المشروع",
-    overviewText: "يقع مشروع الدوحة هيلز في شمال مدينة جدة وفق الإعلان المرفق، ويظهر المخطط قطع الأراضي والطرق الداخلية والمرافق الخدمية.",
+    overviewText: "يقع مشروع الدوحة هيلز في شمال جدة، ويُظهر المخطط قطع الأراضي والطرق الداخلية والمرافق الخدمية. تُؤكد تفاصيل الطرح والتوفر من فريق المبيعات.",
     factsTitle: "معلومات المشروع",
     facts: [
       { label: "الموقع", value: "جدة، المملكة العربية السعودية" },
@@ -138,8 +138,8 @@ const ar: Dictionary = {
     plotsSuffix: "قطعة",
     contactTitle: "تحدث مع فريق المبيعات",
     contactText:
-      "يمكنك استخدام نموذج الاستفسار أدناه للتواصل مع فريق المشروع. ستُضاف بيانات التواصل الرسمية عند توفرها.",
-    contactCta: "بيانات التواصل قريبًا",
+      "أرسل استفسارك من خلال النموذج أدناه، أو احفظه وتابع التواصل مع فريق المبيعات عبر واتساب.",
+    contactCta: "تواصل مع فريق المبيعات",
     inquiryForm: {
       title: "أرسل استفسارك",
       name: "الاسم الكامل",
@@ -157,9 +157,9 @@ const ar: Dictionary = {
     title: "الدوحة هيلز | عوايد العقارية",
     intro: "اكتشف مشروع الدوحة هيلز، وتعرّف على المخطط ومكوناته ومعلوماته الأساسية.",
     aboutTitle: "نبذة عن المشروع",
-    aboutText: "سيُستكمل تعريف المشروع بالمعلومات المعتمدة عن رؤيته وموقعه ومميزاته.",
+    aboutText: "الدوحة هيلز مشروع لتطوير الأراضي في شمال جدة. استعرض المخطط وتواصل مع فريق المبيعات للتحقق من تفاصيل القطع ومدى توفرها.",
     factsTitle: "معلومات أساسية",
-    contactTitle: "تحتاج معلومات إضافية؟",
+    contactTitle: "هل ترغب في معرفة المزيد؟",
     contactText: "أرسل استفسارك وسيتواصل معك فريق المشروع.",
     contactCta: "إرسال استفسار",
   },
@@ -180,7 +180,7 @@ const ar: Dictionary = {
     emptyText: "اختر قطعة على الخريطة، أو استخدم مفتاح Tab للتنقل بين القطع.",
     detailsTitle: "تفاصيل القطعة",
     plotNumber: "رقم القطعة",
-    block: "المجموعة",
+    block: "البلوك",
     area: "المساحة",
     areaUnit: "م²",
     price: "السعر",

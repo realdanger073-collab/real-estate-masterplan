@@ -1,0 +1,44 @@
+name: Isolated content and release readiness
+on:
+  push:
+    branches: [maintenance/content-release-readiness]
+    paths:
+      - "lib/dictionaries.ts"
+      - "lib/portfolio.ts"
+      - "lib/station-projects.ts"
+      - "app/**/about/page.tsx"
+      - ".github/workflows/deploy-cloudflare.yml"
+      - ".github/workflows/content-release-validation.yml"
+      - "tests/data/content-release-readiness.test.mjs"
+      - "tests/e2e/content-release-readiness.spec.ts"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: content-release-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/maintenance/content-release-readiness'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: npm install --global npm@10.8.2
+      - run: npm ci --no-audit --no-fund
+      - run: node --test tests/data/content-release-readiness.test.mjs
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - name: Isolated bilingual contact journey
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ""
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
+          AWAED_GA4_ENABLED: "0"
+          AWAED_MARKETING_ENABLED: "0"
+          AWAED_INDEXING_ENABLED: "0"
+        run: npx playwright test tests/e2e/content-release-readiness.spec.ts --workers=1
