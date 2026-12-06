@@ -9,6 +9,15 @@
     "completion_date": null
   },
   "approval_status": "pending_final_review",
+  "rate_approval": {
+    "status": "approved",
+    "date": "2026-12-06",
+    "source": "User instruction in Awaed project",
+    "scope": "Residential price per square metre and tier assignment only; reported totals remain estimates pending final area and sale review",
+    "tier_rates_sar_per_m2": [2800, 3000, 3200, 3500],
+    "tier_plot_counts": [11, 8, 9, 43],
+    "tier_plot_ranges": [[[18, 25], [69, 71]], [[10, 17]], [[38, 46]], [[1, 9], [26, 37], [47, 68]]]
+  },
   "reported_summary": {
     "plot_count": 71,
     "net_residential_area_m2": 54693.902,

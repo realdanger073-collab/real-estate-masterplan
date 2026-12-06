@@ -121,3 +121,32 @@ test("map copy removes technical source explanations but does not certify approx
   assert.match(local,/plan\.notice\[lang\]/);
   assert.match(await source("data/local-project-plans.ts"),/القرار المساحي المرفق بعرض محطة ذهبان/);
 });
+
+test("Doha Hills approved rates cover exactly 71 residential plots without changing reported estimates", async()=>{
+  const record=JSON.parse(await source("docs/data/doha-hills-preliminary-pricing.json"));
+  const rows=JSON.parse(await source("data/doha-residential-plan.json"));
+  const gis=JSON.parse(await source("data/doha-gis-722.json"));
+  const approval=record.rate_approval;
+  assert.equal(approval.status,"approved");
+  assert.equal(record.approval_status,"pending_final_review");
+  assert.deepEqual(approval.tier_rates_sar_per_m2,[2800,3000,3200,3500]);
+  const expected=new Map();
+  for(const [tier,ranges] of [[[18,25],[69,71]],[[10,17]],[[38,46]],[[1,9],[26,37],[47,68]]].entries()){
+    for(const [start,end] of ranges)for(let n=start;n<=end;n++){assert.ok(!expected.has(n));expected.set(n,{tier:tier+1,rate:[2800,3000,3200,3500][tier]});}
+  }
+  assert.equal(expected.size,71);
+  assert.equal(rows.length,71);
+  assert.equal(record.plots.length,71);
+  for(const row of rows){const e=expected.get(Number(row.number));assert.equal(row.rate,e.rate);assert.equal(row.tier,e.tier);}
+  for(const row of record.plots){const e=expected.get(Number(row.plot_number));assert.equal(row.price_per_m2_sar,e.rate);assert.equal(row.pricing_tier,e.tier);}
+  assert.equal(new Set(rows.map(row=>Number(row.number))).size,71);
+  assert.equal(new Set(record.plots.map(row=>Number(row.plot_number))).size,71);
+  assert.deepEqual(record.reported_summary.tier_totals_sar,[30856644,17460000,18955488,111755298]);
+  assert.equal(record.reported_summary.estimated_total_sar,179027430);
+  assert.equal(record.reported_summary.discounted_tiers_target_sar,67272132);
+  assert.equal(record.reported_summary.net_residential_area_m2,54693.902);
+  const residential=gis.features.filter(f=>f.properties.land_use==="residential");
+  assert.equal(residential.length,71);
+  assert.ok(residential.every(f=>expected.has(Number(f.properties.plot_number))));
+  assert.equal(rows.reduce((sum,p)=>sum+Math.round(p.area*100)*p.rate,0)/100,179027412);
+});

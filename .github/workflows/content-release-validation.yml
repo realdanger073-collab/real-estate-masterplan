@@ -3,6 +3,9 @@ on:
   push:
     branches: [maintenance/content-release-readiness]
     paths:
+      - "docs/data/doha-hills-preliminary-pricing.json"
+      - "data/doha-residential-plan.json"
+      - "data/doha-gis-722.json"
       - "lib/dictionaries.ts"
       - "lib/public-service-copy.ts"
       - "components/CompanyServices.tsx"
