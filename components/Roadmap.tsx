@@ -201,7 +201,7 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, activeParce
           toggleFullscreen={() => void toggleFullscreen()} />
         {satellite && <SatelliteCredit image={image} />}
         <div ref={host} role="region" aria-label={overview ? (ar ? "خريطة مشاريع عوايد" : "Awaed projects map") : (ar ? "خريطة طرق المشروع" : "Project road map")}
-          className={fullscreen ? "h-[calc(100dvh-3rem)] w-full" : "h-[clamp(22rem,62svh,64rem)] w-full"} />
+          className={fullscreen ? "h-[calc(100dvh-3rem)] w-full" : "h-[26rem] w-full md:h-[34rem]"} />
         {(!map || error) && <div dir={ar ? "rtl" : "ltr"} className="absolute start-3 bottom-10 max-w-[75%] rounded-lg bg-white px-3 py-2 text-sm text-ink shadow">
           <p role={error ? "alert" : "status"}>{error
             ? (ar ? "تعذّر تحميل بعض عناصر الخريطة." : "Some map resources could not load.")

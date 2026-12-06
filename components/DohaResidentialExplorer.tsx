@@ -25,7 +25,7 @@ import { residentialTotals, tierColors, type DohaPlot } from "@/lib/doha-residen
 
 const DohaGeoPlan = dynamic(() => import("./DohaGeoPlan").then((module) => module.DohaGeoPlan), {
   ssr: false,
-  loading: () => <div className="h-[55svh] rounded-xl bg-stone" aria-busy="true" />,
+  loading: () => <div className="h-[calc(100dvh-5rem)] min-h-96 bg-[#F7F3E9]" aria-busy="true" />,
 });
 
 export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = [], whatsapp = null, plots, inquiryLabels, origin }: { locale: "ar" | "en"; initialPlot?: string; inventory?: Parcel[]; whatsapp?: string | null; plots: DohaPlot[]; origin: string; inquiryLabels: ReturnType<typeof getDictionary>["home"]["inquiryForm"] }) {
@@ -93,9 +93,9 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   }
 
   return <section aria-label={t("المخطط السكني", "Residential plan")} ref={container} className={`awaed-map-workspace ${geo ? "space-y-2 bg-white" : "space-y-4 rounded-2xl border border-stone bg-white p-4"} ${fullscreenClass}`}>
-    <p className={`${geo?"hidden":""} rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950`}>{t("حدود GIS مسقطة على المخطط المرسوم. بانتظار الاعتماد المساحي. الألوان للفئات السعرية الأولية. الشوارع باقية على الرسم السابق.", "GIS plot boundaries projected into the schematic frame. This preview is not a survey. Pending survey approval. Colors indicate preliminary pricing tiers. Roads retain their previous schematic alignment.")}</p>
+    <p className={`${geo?"hidden":""} rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950`}>{t("المخطط غير معتمد مساحيًا. الألوان للفئات السعرية الأولية.", "Subject to survey approval. Colors indicate preliminary pricing tiers.")}</p>
     {!geo && mode === "sale" && <div className="flex flex-wrap gap-3 text-sm">{Object.entries(parcelStatuses).map(([key,value])=><span key={key} className="flex items-center gap-1"><i className="size-3 rounded" style={{ backgroundColor:value.color }} />{key==="not_offered" ? t("غير مطروحة أو غير معتمدة", "Not offered or unverified") : value[locale]}</span>)}</div>}
-    {mode === "facilities" && <p className="text-sm">{t("حدود المرافق واستخداماتها من ملفات GIS المرسلة. عروض الطرق والاعتماد المساحي لم يُتحقق منهما.", "Facility boundaries and uses follow the supplied GIS files. Road widths and survey approval remain unverified.")}</p>}
+    {mode === "facilities" && <p className="text-sm">{t("عروض الطرق غير مؤكدة.", "Road widths are unconfirmed.")}</p>}
     {mode === "tier" && <div className="flex flex-wrap gap-3 text-sm">{tierColors.map((color, i) => <div className="flex items-center gap-1" key={color}><span className="size-4 rounded border border-slate-600" style={{ background: color }} />{t("الفئة", "Tier")} {i+1}</div>)}</div>}
     <div className={`${geo?"hidden":"flex"} flex-wrap items-center gap-2 [&_button]:rounded-lg [&_button]:bg-[#042A46] [&_button]:px-3 [&_button]:py-2 [&_button]:text-white [&_button:disabled]:opacity-50`}>
       <button type="button" disabled={zoom >= 8} onClick={() => adjustZoom(1.5)}>{t("تكبير", "Zoom in")}</button>
@@ -104,11 +104,12 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       <button type="button" aria-pressed={fullscreen} onClick={() => void toggleFullscreen()}>{fullscreen ? t("إنهاء ملء الشاشة", "Exit full screen") : t("ملء الشاشة", "Full screen")}</button>
     </div>
     <div>
-    {demo && <p className="bg-amber-100 px-3 py-2 text-sm font-bold text-amber-950">{t("معاينة تجريبية — حالات البيع افتراضية وغير حقيقية", "Demo preview — simulated sale statuses")}</p>}
-    {geo ? <DeferredPlanMap><DohaGeoPlan ar={ar} onSelect={select}
+    {demo && <p className="bg-amber-100 px-3 py-2 text-sm font-bold text-amber-950">{t("بيانات تجريبية — حالات البيع افتراضية", "Demo data — simulated sale statuses")}</p>}
+    {geo ? <><DeferredPlanMap><DohaGeoPlan ar={ar} onSelect={select}
       fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} onUnavailable={() => setGeo(false)}
       items={plots.map(plot => ({ plot, enabled: visible.has(plot.number), picked: selected.includes(plot.number),
-        color: mode === "tier" ? tierColors[plot.tier - 1] : parcelStatuses[statusFor(plot)].color }))} /></DeferredPlanMap> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-none"}`}
+        color: mode === "tier" ? tierColors[plot.tier - 1] : parcelStatuses[statusFor(plot)].color }))} /></DeferredPlanMap>
+      <p className="px-2 py-1 text-xs text-ink-soft">{t("إسناد الشوارع والأبعاد تقريبي.", "Road and dimension alignment is approximate.")}</p></> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-none"}`}
       {...svgProps}>
       {referenceMode ? <><image href="/doha-residential-reference.webp" width="1600" height="1558" /><DohaFacilityLayout ar={ar} /></> : <DohaRoadLayout ar={ar} />}
       {plots.map((row) => {

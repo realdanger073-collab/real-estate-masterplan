@@ -8,7 +8,7 @@ import type { Locale } from "@/lib/i18n";
 import type { LocalPlan, PlanDrawing, PlanRegion } from "@/data/local-project-plans";
 
 const GeographicDrawing = dynamic(() => import("./GeographicDrawing").then(m => m.GeographicDrawing), {
-  ssr: false, loading: () => <div className="h-[65svh] rounded-2xl bg-stone" aria-busy="true" />,
+  ssr: false, loading: () => <div className="h-full rounded-xl bg-stone" aria-busy="true" />,
 });
 
 const styles = {
@@ -98,7 +98,6 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
   const [kind, setKind] = useState<PlanRegion["kind"] | "all">("all");
   const [active, setActive] = useState<PlanRegion>();
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const [showSource, setShowSource] = useState(false);
   const [interactive, setInteractive] = useState(false);
   const [page, setPage] = useState(0);
   const [pixels, setPixels] = useState(0);
@@ -119,6 +118,8 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
   const kinds = Array.from(new Set(plan.regions.map(region => region.kind)));
   const matching = new Set(plan.regions.filter(region => (kind === "all" || region.kind === kind)
     && [region.label[lang], region.number ?? ""].some(value => normalize(value).includes(term))));
+  const frameView = plan.frameView ?? plan.view;
+  const inlineFrame = { aspectRatio: frameView.join("/"), maxWidth: `${76 * frameView[0] / frameView[1]}dvh` };
   const [width, height] = plan.view.map(n => n / zoom);
   const view = [(plan.view[0] - width) / 2 + offset.x, (plan.view[1] - height) / 2 + offset.y, width, height];
   const displayScale = Math.min(1.4, Math.max(1, pixels * Math.max(...plan.view) / 1050));
@@ -146,7 +147,7 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
     if (detailsOpen && active && dialog.current && !dialog.current.open) dialog.current.showModal();
   }, [active, detailsOpen]);
 
-  return <section ref={container} aria-label={ar ? "المخطط التفاعلي المرجعي" : "Interactive reference plan"}
+  return <section ref={container} aria-label={ar ? "المخطط التفاعلي" : "Interactive plan"}
     className={`awaed-map-workspace min-w-0 space-y-4 rounded-2xl border border-stone bg-white p-3 sm:p-4 ${fullscreenClass}`}>
     <p className="rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950">{plan.notice[lang]}</p>
     {!geographic && <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-center gap-2">
@@ -156,11 +157,8 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
       <button type="button" className={button} aria-pressed={fullscreen} onClick={() => void toggleFullscreen()}>
         {fullscreen ? (ar ? "إنهاء ملء الشاشة" : "Exit full screen") : (ar ? "ملء الشاشة" : "Full screen")}
       </button>
-      {plan.referenceImage && <button type="button" className={button} aria-pressed={showSource} onClick={() => { setShowSource(value => !value); reset(); }}>
-        {showSource ? (ar ? "الرسم التفاعلي" : "Interactive drawing") : (ar ? "اللوحة الأصلية" : "Source sheet")}
-      </button>}
     </fieldset>}
-    <fieldset disabled={!interactive} className={showSource ? "hidden" : "flex min-w-0 flex-wrap items-end gap-2 text-sm"}>
+    <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-end gap-2 text-sm">
       <label className="grid min-w-0 grow gap-1 sm:max-w-xs">
         {ar ? "بحث في المخطط" : "Search the plan"}
         <input type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} className="min-h-11 min-w-0 rounded-lg border border-stone bg-white px-3" />
@@ -173,17 +171,19 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
         </select>
       </label>
     </fieldset>
-    {geographic ? <GeographicDrawing
+    {geographic ? <div className={fullscreen ? "h-[calc(100dvh-3rem)] w-full" : "mx-auto max-h-[76dvh] w-full"}
+      style={fullscreen ? undefined : inlineFrame}>
+      <GeographicDrawing
       plan={geographic} locale={locale}
       matching={plan.regions.flatMap((region, index) => matching.has(region) ? [index] : [])}
       active={active ? plan.regions.indexOf(active) : -1}
       onSelect={index => select(plan.regions[index])}
       onUnavailable={() => setMapUnavailable(true)}
       fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} />
+    </div>
     : <svg {...svgProps} ref={svg} aria-label={ar ? "حدود المخطط المرجعي" : "Reference plan outlines"}
       className={`mx-auto block h-auto max-h-[76dvh] w-full rounded-xl border border-stone bg-[#F5F0E4] ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
-      style={{ ...svgProps.style, aspectRatio: plan.view.join("/"), maxWidth: `${76 * plan.view[0] / plan.view[1]}dvh` }}>
-      {showSource && plan.referenceImage ? <image href={plan.referenceImage} width={plan.view[0]} height={plan.view[1]} /> : <>
+      style={{ ...svgProps.style, ...inlineFrame }}>
       {plan.regions.map(region => {
         const matches = matching.has(region);
         const visible = interactive && matches;
@@ -228,29 +228,27 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
           {position.lines.slice(1).map(line => <tspan key={line} x={region.anchor[0]} dy={14 * units} fontSize={10 * units}>{line}</tspan>)}
         </text>)}
       </g>
-      </>}
     </svg>}
-    <ul className={showSource ? "hidden" : "flex flex-wrap gap-2"}>
+    <ul className="flex flex-wrap gap-2">
       {Array.from(matching).slice(page * pageSize, (page + 1) * pageSize).map(region => <li key={region.id ?? region.label[1]}><button type="button" disabled={!interactive}
         aria-pressed={region === active} onClick={() => select(region)}
         className="min-h-11 rounded-lg border border-stone px-3 text-sm font-semibold hover:border-ink aria-pressed:border-[#A17D19] aria-pressed:bg-[#FFF7D9]">{region.label[lang]}</button></li>)}
     </ul>
-    {!showSource && matching.size > pageSize && <nav aria-label={ar ? "صفحات العناصر" : "Feature pages"} className="flex flex-wrap items-center gap-2 text-sm">
+    {matching.size > pageSize && <nav aria-label={ar ? "صفحات العناصر" : "Feature pages"} className="flex flex-wrap items-center gap-2 text-sm">
       <button type="button" disabled={page === 0} className={button} onClick={() => setPage(page - 1)}>{ar ? "السابق" : "Previous"}</button>
       <span aria-live="polite">{page + 1} / {Math.ceil(matching.size / pageSize)}</span>
       <button type="button" disabled={(page + 1) * pageSize >= matching.size} className={button} onClick={() => setPage(page + 1)}>{ar ? "التالي" : "Next"}</button>
     </nav>}
-    {!showSource && !matching.size && <p role="status">{ar ? "لا توجد نتائج مطابقة." : "No matching features."}</p>}
+    {!matching.size && <p role="status">{ar ? "لا توجد نتائج مطابقة." : "No matching features."}</p>}
     <dialog ref={dialog} onClose={() => setDetailsOpen(false)} aria-labelledby={detailHeading}
       className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-[34rem] overflow-y-auto overscroll-contain rounded-xl bg-white p-4 text-ink backdrop:bg-ink/60 sm:p-6">
       {active && <>
         <h3 id={detailHeading} className="text-xl font-bold">{active.label[lang]}</h3>
         <dl className="my-4 grid gap-2 text-sm">
           <div><dt className="font-semibold">{ar ? "نوع العنصر" : "Feature type"}</dt><dd>{terminology[active.kind][lang]}</dd></div>
-          <div><dt className="font-semibold">{ar ? "المرجع" : "Source"}</dt><dd>{active.source?.[lang] ?? plan.source[lang]}</dd></div>
-          {active.areaM2 !== undefined && <div><dt className="font-semibold">{ar ? "مساحة الرسم المرجعي" : "Reference area"}</dt>
+          {active.areaM2 !== undefined && <div><dt className="font-semibold">{ar ? "المساحة التقديرية" : "Estimated area"}</dt>
             <dd>{new Intl.NumberFormat(locale, { maximumFractionDigits: 4 }).format(active.areaM2)} {ar ? "م²" : "m²"}</dd></div>}
-          {active.dimensions && <div><dt className="font-semibold">{ar ? "الأبعاد الموثقة" : "Documented dimensions"}</dt><dd>{active.dimensions[lang]}</dd></div>}
+          {active.dimensions && <div><dt className="font-semibold">{ar ? "الأبعاد" : "Dimensions"}</dt><dd>{active.dimensions[lang]}</dd></div>}
           {active.description && <div><dt className="font-semibold">{ar ? "التفاصيل" : "Details"}</dt><dd>{active.description[lang]}</dd></div>}
         </dl>
         <button type="button" className={button} onClick={() => dialog.current?.close()}>{ar ? "إغلاق" : "Close"}</button>

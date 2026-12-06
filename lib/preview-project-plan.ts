@@ -113,7 +113,7 @@ export async function isPrivatePlanReview() {
 }
 
 export function getPreviewProjectLocation(key: string): [number, number] | undefined {
-  if (!isAwaedPreview()) return;
+  if (!isAwaedPreview() || key === "al-bashayer") return;
   const footprints: Record<string, unknown> = siteFootprints;
   const corners = key === "doha-hills" ? dohaImagery.plan.coordinates : readDrawing(footprints[key])?.geographic?.corners;
   if (corners) return [
@@ -126,10 +126,9 @@ export async function getPreviewProjectPlan(key?: string) {
   if (!isAwaedPreview()) return;
   const schematic = getLocalProjectPlan(key);
   const footprints: Record<string, unknown> = siteFootprints;
-  const footprint = key && readDrawing(footprints[key]);
-  // Release builds contain only the display outlines. Original drawings and inventory stay in local review.
-  const fallback: LocalPlan | undefined = footprint && key === "dhahban" ? footprint
-    : footprint && key === "al-bashayer" && schematic ? { ...schematic, survey: footprint } : schematic;
+  const footprint = key === "dhahban" ? readDrawing(footprints.dhahban) : undefined;
+  // Keep the approved frame when using a display outline drawn at a different aspect ratio.
+  const fallback: LocalPlan | undefined = footprint ? { ...footprint, notice: schematic?.notice ?? footprint.notice, frameView: schematic?.view } : schematic;
   const filename = process.env.AWAED_PRIVATE_PLAN_FILE;
   if (!key || !projects.has(key) || !filename || !isAbsolute(filename) || !await isPrivatePlanReview()) return fallback;
   try {
@@ -140,10 +139,14 @@ export async function getPreviewProjectPlan(key?: string) {
       const dataset: unknown = JSON.parse(await file.readFile("utf8"));
       const plan = record(dataset) ? readPlan(dataset[key]) : undefined;
       if (!plan) return fallback;
-      if (schematic && plan.view.every((n, i) => n === schematic.view[i])) {
-        return { ...plan, referenceImage: schematic.referenceImage, roads: schematic.roads };
+      if (key === "al-bashayer") {
+        // The architectural geometry is usable in local coordinates while survey control is pending.
+        return { ...plan, notice: schematic?.notice ?? plan.notice, geographic: undefined, reviewPosition: undefined, survey: undefined };
       }
-      return plan;
+      if (schematic && plan.view.every((n, i) => n === schematic.view[i])) {
+        return { ...plan, notice: schematic.notice, roads: schematic.roads };
+      }
+      return { ...plan, notice: schematic?.notice ?? plan.notice };
     } finally {
       await file.close();
     }

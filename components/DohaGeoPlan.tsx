@@ -80,9 +80,9 @@ export function DohaGeoPlan({ items, onSelect, ar, fullscreen, toggleFullscreen,
    current.setPaintProperty("doha-fill", "fill-opacity", ["*", ["get", "opacity"], satellite ? .52 : .92]);
  }, [ready, satellite]);
 
- return <div className="awaed-plan-frame relative isolate overflow-hidden rounded-2xl border border-[#042A46]/15 bg-[#F7F3E9]" data-plan-mode={satellite ? "satellite" : "engineering"}>
+ return <div className="awaed-plan-frame relative isolate overflow-hidden bg-[#F7F3E9]" data-plan-mode={satellite ? "satellite" : "engineering"}>
    <div ref={host} role="region" aria-label={ar ? "خريطة القطع الجغرافية" : "Geographic plot map"} dir="ltr"
-     className={fullscreen ? "h-[calc(100dvh-3rem)] w-full" : "h-[clamp(22rem,67svh,68rem)] w-full"} />
+     className={fullscreen ? "h-[calc(100dvh-3rem)] w-full" : "h-[calc(100dvh-5rem)] min-h-96 w-full"} />
    <PlanMapControls arabic={ar} satellite={satellite} toggleSatellite={() => setSatellite(value => !value)} ready={ready}
      fullscreen={fullscreen} toggleFullscreen={toggleFullscreen} />
    {satellite && <SatelliteCredit image={satelliteImage} />}

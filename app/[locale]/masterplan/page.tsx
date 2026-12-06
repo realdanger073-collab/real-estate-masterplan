@@ -89,11 +89,9 @@ export default async function MasterplanPage({ params, searchParams }: {
             </Link>)}
           </aside>
           <div className="min-w-0 space-y-3">
-            {dohaPreview ? <DohaPreviewPlan locale={locale} />
-              : localPlan && !plan.parcels.length ? <LocalProjectPlan key={selected?.key} locale={locale} plan={localPlan} />
-              : <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp}
-                  origin={getSiteUrl()} projectOnly={selected?.key} overviewProjects={markers} />}
-            {!selected && !markers.length && <p className="text-sm text-ink-soft">{ar ? "تظهر مؤشرات المشاريع عند اعتماد إحداثياتها الجغرافية." : "Project pins appear when their geographic coordinates are verified."}</p>}
+            <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp}
+              origin={getSiteUrl()} projectOnly={selected?.key} overviewProjects={markers} />
+            {!markers.length && !plan.parcels.some(parcel => parcel.geometry) && <p className="text-sm text-ink-soft">{ar ? "الموقع الجغرافي غير متاح حاليًا." : "Geographic location is currently unavailable."}</p>}
           </div>
         </div>
         {selected && <div className="flex flex-wrap gap-3">
@@ -102,6 +100,9 @@ export default async function MasterplanPage({ params, searchParams }: {
           <Link href={`${selected.page}#${selected.contact}`} className="awaed-button">{ar ? "تواصل بشأن المشروع" : "Contact about this project"}</Link>
           <Link href={filterHref} className="awaed-button">{ar ? "العودة إلى عرض المشاريع" : "Return to project overview"}</Link>
         </div>}
+        {dohaPreview && <DohaPreviewPlan locale={locale} />}
+        {selected && !plan.parcels.length && localPlan
+          && <LocalProjectPlan key={selected.key} locale={locale} plan={localPlan} />}
       </section>
     </main>
   );

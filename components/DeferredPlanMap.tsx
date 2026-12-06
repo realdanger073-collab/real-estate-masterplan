@@ -20,5 +20,5 @@ export function DeferredPlanMap({ children }: { children: ReactNode }) {
     return () => observer.disconnect();
   }, []);
 
-  return <div ref={frame}>{visible ? children : <div aria-hidden="true" className="h-[clamp(22rem,67svh,68rem)] rounded-2xl bg-[#F7F3E9]" />}</div>;
+  return <div ref={frame}>{visible ? children : <div aria-hidden="true" className="h-[calc(100dvh-5rem)] min-h-96 bg-[#F7F3E9]" />}</div>;
 }
