@@ -68,7 +68,9 @@ for(const locale of ["ar","en"] as const){
       await expect(main.locator("#company-fields h3")).toHaveCount(6);
       await expect(main).toContainText(ar?"نُسوّق الفرص ونصنع القيمة":"We market opportunities and create value");
       await expect(main.locator('a[href*="al-bashayer"]')).toHaveCount(0);
-      await expect(page.locator("html")).toHaveAttribute("dir", ar ? "rtl" : "ltr");
+      const localizedContent = page.locator(".awaed-public");
+      await expect(localizedContent).toHaveAttribute("lang", locale);
+      await expect(localizedContent).toHaveAttribute("dir", ar ? "rtl" : "ltr");
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
     }
     await page.goto("/"+locale+"/projects");

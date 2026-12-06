@@ -1,17 +1,25 @@
 import { expect, test, type Page } from "@playwright/test";
 
-type Reveal = { duration: number; delay: number; shift: string; insideProtected: boolean };
+type Reveal = { elementId: number; duration: number; delay: number; shift: string; insideProtected: boolean };
 type RevealWindow = Window & { revealEvents?: Reveal[] };
 
 async function trackReveals(page: Page) {
   await page.addInitScript(() => {
     const animate = Element.prototype.animate;
     const events: Reveal[] = [];
+    const elementIds = new WeakMap<Element, number>();
+    let nextId = 1;
     (window as RevealWindow).revealEvents = events;
     Element.prototype.animate = function (frames, options) {
       const first = Array.isArray(frames) ? frames[0] : undefined;
       if (first?.translate === "0 24px" && typeof options === "object") {
+        let elementId = elementIds.get(this);
+        if (elementId === undefined) {
+          elementId = nextId++;
+          elementIds.set(this, elementId);
+        }
         events.push({
+          elementId,
           duration: Number(options.duration),
           delay: options.delay ?? 0,
           shift: String(first.translate),
@@ -41,10 +49,13 @@ test("Arabic and English project content reveals once while maps and forms stay 
   await expect(page.locator("#interest input[name=name]")).toBeVisible();
   await expect.poll(async () => (await events(page)).length).toBeGreaterThan(revealed.length);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  const count = (await events(page)).length;
   await heading.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "start" }));
-  await expect.poll(async () => (await events(page)).length).toBe(count);
-  expect((await events(page)).some(event => event.insideProtected)).toBe(false);
+  await page.evaluate(() => new Promise<void>(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+  ));
+  const finalEvents = await events(page);
+  expect(new Set(finalEvents.map(event => event.elementId)).size).toBe(finalEvents.length);
+  expect(finalEvents.some(event => event.insideProtected)).toBe(false);
 });
 
 test("nearby homepage cards stagger within the same viewport", async ({ page }, info) => {
