@@ -25,11 +25,19 @@ test("admin can enroll, retry an invalid code and complete a later TOTP challeng
   }
   await page.getByRole("button", { name: "إعداد تطبيق المصادقة" }).click();
   await expect(page.getByRole("img", { name: "رمز إضافة الحساب في تطبيق المصادقة" })).toBeVisible();
-  await page.getByLabel("رمز التحقق").fill("000000");
-  await page.getByRole("button", { name: "تحقّق", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("تعذر التحقق من الرمز");
-  await page.getByLabel("رمز التحقق").fill("١٢٣٤٥٦");
-  await page.getByRole("button", { name: "تحقّق", exact: true }).click();
+  const code = page.getByLabel("رمز التحقق");
+  const verify = page.getByRole("button", { name: "تحقّق", exact: true });
+  await code.fill("000000");
+  const [rejected] = await Promise.all([
+    page.waitForResponse((response) =>
+      new URL(response.url()).pathname === "/admin/mfa" && response.request().method() === "POST"),
+    verify.click(),
+  ]);
+  expect(rejected.ok()).toBeTruthy();
+  await expect(code).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByRole("alert").filter({ hasText: "تعذر التحقق من الرمز" })).toBeVisible();
+  await code.fill("١٢٣٤٥٦");
+  await verify.click();
   await expect(page).toHaveURL(/\/admin$/);
   await page.goto("/admin/mfa");
   await expect(page.getByRole("status")).toContainText("تم التحقق من هذه الجلسة");
@@ -38,8 +46,8 @@ test("admin can enroll, retry an invalid code and complete a later TOTP challeng
 
   await signIn();
   if (!enforcement) await page.getByRole("link", { name: "التحقق بخطوتين" }).click();
-  await page.getByLabel("رمز التحقق").fill("123456");
-  await page.getByRole("button", { name: "تحقّق", exact: true }).click();
+  await code.fill("123456");
+  await verify.click();
   await expect(page).toHaveURL(/\/admin$/);
   await page.goto("/admin/sales");
   await expect(page).toHaveURL(/\/admin\/sales$/);

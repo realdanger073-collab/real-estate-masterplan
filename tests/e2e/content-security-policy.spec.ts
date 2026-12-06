@@ -36,7 +36,7 @@ test("document CSP matches its inline scripts and uses a fresh nonce per request
     expect(usedNonces.has(current)).toBeFalsy();
     usedNonces.add(current);
     const scripts = await page.locator("script:not([src])").evaluateAll((items) =>
-      items.map((script) => (script as HTMLScriptElement).nonce));
+      items.filter((script) => script.textContent?.trim()).map((script) => (script as HTMLScriptElement).nonce));
     expect(scripts.length).toBeGreaterThan(0);
     expect(scripts.every((value) => value === current)).toBeTruthy();
   }

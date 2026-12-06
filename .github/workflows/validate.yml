@@ -103,6 +103,9 @@ jobs:
           fi
 
           SMOKE_BASE_URL=http://127.0.0.1:3000 npm run smoke:routes
+          if [ "$GITHUB_REF" = "refs/heads/maintenance/security-crm-hardening" ]; then
+            PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 npm run test:e2e -- tests/e2e/content-security-policy.spec.ts
+          fi
 
       - name: Upload server log on failure
         if: failure()
