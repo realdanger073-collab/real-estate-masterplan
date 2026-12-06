@@ -8,7 +8,7 @@ import type { Locale } from "@/lib/i18n";
 import type { LocalPlan, PlanDrawing, PlanRegion } from "@/data/local-project-plans";
 
 const GeographicDrawing = dynamic(() => import("./GeographicDrawing").then(m => m.GeographicDrawing), {
-  ssr: false, loading: () => <div className="h-full rounded-xl bg-stone" aria-busy="true" />,
+  ssr: false, loading: () => <div className="absolute inset-0 rounded-xl bg-stone" aria-busy="true" />,
 });
 
 const styles = {
@@ -171,15 +171,15 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
         </select>
       </label>
     </fieldset>
-    {geographic ? <div className={fullscreen ? "h-[calc(100dvh-3rem)] w-full" : "mx-auto max-h-[76dvh] w-full"}
+    {geographic ? <div className={fullscreen ? "relative h-[calc(100dvh-3rem)] w-full" : "relative mx-auto max-h-[76dvh] w-full"}
       style={fullscreen ? undefined : inlineFrame}>
       <GeographicDrawing
-      plan={geographic} locale={locale}
-      matching={plan.regions.flatMap((region, index) => matching.has(region) ? [index] : [])}
-      active={active ? plan.regions.indexOf(active) : -1}
-      onSelect={index => select(plan.regions[index])}
-      onUnavailable={() => setMapUnavailable(true)}
-      fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} />
+        plan={geographic} locale={locale}
+        matching={plan.regions.flatMap((region, index) => matching.has(region) ? [index] : [])}
+        active={active ? plan.regions.indexOf(active) : -1}
+        onSelect={index => select(plan.regions[index])}
+        onUnavailable={() => setMapUnavailable(true)}
+        fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} />
     </div>
     : <svg {...svgProps} ref={svg} aria-label={ar ? "حدود المخطط المرجعي" : "Reference plan outlines"}
       className={`mx-auto block h-auto max-h-[76dvh] w-full rounded-xl border border-stone bg-[#F5F0E4] ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}

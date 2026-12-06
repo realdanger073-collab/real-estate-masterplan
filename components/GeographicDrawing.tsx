@@ -96,9 +96,9 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
     map.setPaintProperty("features", "fill-opacity", ["case", ["boolean", ["feature-state", "dim"], false], .15, satellite ? .43 : .87]);
   }, [map, image, satellite]);
 
-  return <div className="awaed-plan-frame relative isolate h-full overflow-hidden rounded-xl border border-stone bg-[#F6F2E8]" data-plan-mode={satellite ? "satellite" : "engineering"}>
+  return <div className="awaed-plan-frame absolute inset-0 isolate overflow-hidden rounded-xl border border-stone bg-[#F6F2E8]" data-plan-mode={satellite ? "satellite" : "engineering"}>
     <div ref={host} role="region" aria-label={arabic ? "المخطط المسند جغرافيًا" : "Georeferenced plan"}
-      className="absolute inset-0" dir="ltr" />
+      className="h-full w-full" dir="ltr" />
     <PlanMapControls arabic={arabic} satellite={satellite} toggleSatellite={() => setSatellite(value => !value)}
       ready={!!map} fullscreen={fullscreen} toggleFullscreen={toggleFullscreen} />
     {satellite && <SatelliteCredit image={image} />}
