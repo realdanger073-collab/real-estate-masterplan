@@ -6,13 +6,13 @@ import { DohaResidentialExplorer } from "@/components/DohaResidentialExplorer";
 import { DohaResidentialAudit } from "@/components/DohaResidentialAudit";
 import { getDohaPreviewEstimates } from "@/lib/doha-preview-estimates";
 
-export async function DohaPreviewPlan({ locale, initialPlot }: { locale: "ar" | "en"; initialPlot?: string }) {
+export async function DohaPreviewPlan({ locale, initialPlot, deferGeographic = false }: { locale: "ar" | "en"; initialPlot?: string; deferGeographic?: boolean }) {
   const [{ parcels }, whatsapp, plots] = await Promise.all([getPublicPlan(DOHA_PROJECT), getSalesWhatsapp(), getDohaPreviewEstimates()]);
 
   return <section aria-label={locale === "ar" ? "المخطط الهندسي" : "Engineering plan"} className="space-y-5">
 
     {plots ? <>
-      <DohaResidentialExplorer initialPlot={initialPlot} locale={locale} inventory={parcels} whatsapp={whatsapp} plots={plots} origin={getSiteUrl()} inquiryLabels={getDictionary(locale).home.inquiryForm} />
+      <DohaResidentialExplorer deferGeographic={deferGeographic} initialPlot={initialPlot} locale={locale} inventory={parcels} whatsapp={whatsapp} plots={plots} origin={getSiteUrl()} inquiryLabels={getDictionary(locale).home.inquiryForm} />
       <DohaResidentialAudit locale={locale} plots={plots} />
     </> : <p role="alert">{locale === "ar" ? "تعذّر تحميل تقديرات القطع. حاول مرة أخرى لاحقًا." : "Plot estimates could not be loaded. Try again later."}</p>}
   </section>;

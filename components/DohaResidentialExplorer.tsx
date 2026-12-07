@@ -28,7 +28,7 @@ const DohaGeoPlan = dynamic(() => import("./DohaGeoPlan").then((module) => modul
   loading: () => <div className="h-[calc(100dvh-5rem)] min-h-96 bg-[#F7F3E9]" aria-busy="true" />,
 });
 
-export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = [], whatsapp = null, plots, inquiryLabels, origin }: { locale: "ar" | "en"; initialPlot?: string; inventory?: Parcel[]; whatsapp?: string | null; plots: DohaPlot[]; origin: string; inquiryLabels: ReturnType<typeof getDictionary>["home"]["inquiryForm"] }) {
+export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = [], whatsapp = null, plots, inquiryLabels, origin, deferGeographic = false }: { deferGeographic?: boolean; locale: "ar" | "en"; initialPlot?: string; inventory?: Parcel[]; whatsapp?: string | null; plots: DohaPlot[]; origin: string; inquiryLabels: ReturnType<typeof getDictionary>["home"]["inquiryForm"] }) {
   const ar = locale === "ar";
   const t = (a: string, b: string) => ar ? a : b;
   const [search, setSearch] = useState(initialPlot);
@@ -39,7 +39,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const [detailsOpen, setDetailsOpen] = useState(Boolean(initialPlot));
   const details = useRef<HTMLDialogElement>(null);
   const [statusFilter, setStatusFilter] = useState("all");
-  const [geo, setGeo] = useState(true);
+  const [geo, setGeo] = useState(!deferGeographic);
   const { zoom, adjustZoom, reset, svgProps, ignoreClick } = usePlanViewport(1600, 1558);
   const [mode, setMode] = useState<"tier" | "sale" | "engineering" | "facilities">("sale");
   const container = useRef<HTMLElement>(null);
@@ -104,6 +104,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       <a href="/doha-residential-reference.webp" className="inline-flex min-h-11 items-center px-2 underline" target="_blank" rel="noreferrer">{t("صورة المخطط الهندسي", "Masterplan image")}</a>
       <button type="button" aria-pressed={fullscreen} onClick={() => void toggleFullscreen()}>{fullscreen ? t("إنهاء ملء الشاشة", "Exit full screen") : t("ملء الشاشة", "Full screen")}</button>
     </div>
+    {deferGeographic && <button type="button" aria-pressed={geo} className="inline-flex min-h-11 items-center rounded-lg border border-stone bg-white px-4 py-2 text-sm font-semibold text-ink" onClick={() => setGeo(v => !v)}>{geo ? t("عرض المخطط الهندسي المحلي", "Show local engineering plan") : t("عرض الخريطة الجغرافية", "Show geographic map")}</button>}
     <div>
     {demo && <p className="bg-amber-100 px-3 py-2 text-sm font-bold text-amber-950">{t("بيانات تجريبية — حالات البيع افتراضية", "Demo data — simulated sale statuses")}</p>}
     {geo ? <><DeferredPlanMap><DohaGeoPlan ar={ar} onSelect={select}

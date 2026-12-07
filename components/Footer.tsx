@@ -64,7 +64,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
         </div>
         <nav aria-label={ar ? "روابط الموقع" : "Site links"}>
           <h2 className="font-semibold text-[#F7CE1C]">{ar ? "استكشف عوايد العقارية" : "Explore Awaed Real Estate"}</h2>
-          <div className="mt-4 grid gap-3 text-base text-white/80">{[["",dict.nav.home],["projects",dict.nav.project],["masterplan",dict.nav.masterplan],["properties",dict.nav.properties],["about",dict.nav.about],["services",dict.nav.services],["gallery",ar ? "المعرض" : "Gallery"],["offers",dict.nav.offers]].map(([path,label]) => <Link key={path} href={path ? `/${locale}/${path}` : `/${locale}`} className="hover:text-[#F7CE1C]">{label}</Link>)}</div>
+          <div className="mt-4 grid gap-3 text-base text-white/80">{[["",dict.nav.home],["projects",dict.nav.project],["masterplan",dict.nav.masterplan],["properties",dict.nav.properties],["about",dict.nav.about],["services",dict.nav.services],["gallery",ar ? "المعرض" : "Gallery"],["offers",dict.nav.offers]].map(([path,label]) => <Link key={path} prefetch={false} href={path ? `/${locale}/${path}` : `/${locale}`} className="hover:text-[#F7CE1C]">{label}</Link>)}</div>
         </nav>
         {socials.length > 0 && (
           <div>

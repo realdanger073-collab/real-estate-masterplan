@@ -5,7 +5,7 @@ import "./globals.css";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
 
 const plex = localFont({
-  src: [{ path: "./fonts/Alexandria-Variable.ttf", weight: "100 900", style: "normal" }],
+  src: [{ path: "./fonts/Alexandria-Variable.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-plex",
   display: "swap",
 });
