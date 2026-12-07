@@ -133,8 +133,8 @@ export async function getPreviewProjectPlan(key?: string) {
     const features = riwa.regions.map(row => readRegion(row, schematic.view));
     if (features.every((region): region is PlanRegion => Boolean(region))) {
       const notice: PlanDrawing["notice"] = [
-        "مخطط تفاعلي مرجعي من لوحات رواء. الحدود وأرقام القطع والمساحات الفردية قيد التحقق. التسجيل رغبة شراء فقط.",
-        "Reference interactive plan from the Riwa posters. Official parcel boundaries, numbers and individual areas are pending verification. Purchase-interest registration only.",
+        "مخطط تفاعلي مرجعي؛ أرقام القطع ومساحاتها من اللوحة الأصلية. الحدود قيد الاعتماد المساحي. التسجيل رغبة شراء فقط.",
+        "Reference interactive plan; plot numbers and areas are transcribed from the original poster. Boundaries are subject to survey approval. Purchase-interest registration only.",
       ];
       const roads = riwa.roads.filter(row => bilingual(row.label)).map(row => ({ path: row.path, width: row.width, label: [row.label[0], row.label[1]] as const }));
       const totalArea = key === "riwa-1" ? 514174.45 : 552651.24;

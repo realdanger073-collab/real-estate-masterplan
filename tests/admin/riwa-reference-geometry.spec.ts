@@ -34,4 +34,5 @@ test("Riwa 2 masterplan shows source plot selection and illustrated layer", asyn
   await plan.getByRole("button",{name:"Commercial plot 1",exact:true}).last().click();
   await expect(plan.getByRole("dialog").getByRole("heading",{name:"Commercial plot 1",exact:true})).toBeVisible();
   await expect(plan.getByRole("dialog").getByText(/5,763.63/)).toBeVisible();
+  await expect(plan.getByRole("dialog").getByText("Area on source plan")).toBeVisible();
 });
