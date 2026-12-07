@@ -13,3 +13,7 @@
 ## التنفيذ والاختبار
 
 أضيفت حدود ومكونات يمكن استكشافها ومواقف ومساحة الأرض المرجعية ومسارا الشارع بأعراضهما كما في الرسم. نموذج الشراء يخص المشروع بالكامل. اختبار Playwright المعزول يغطي البحث عن مظلة الوقود واختيارها وإظهار تفاصيلها وملء الشاشة. يتطلب التراكب الجغرافي للمضلعات اعتماد حدود مساحية رقمية والمداخل الفعلية. [طلب ذهبان](owner-requests.md)
+
+## AR-01 architectural reference (December 2026)
+
+The new preview-only local drawing is a manual trace of the supplied AR-01 architectural site plan. Coordinates are sheet-relative pixels, not survey coordinates. Land and fuel-canopy areas come from the schedule, not polygon measurement. Drive-through labels are display identifiers, not official unit numbers. The previous reference location remains available in the portfolio locations map only. Individual room allocations and georeferencing need detailed drawing/survey confirmation.

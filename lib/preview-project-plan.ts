@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { getLocalProjectPlan, type LocalPlan, type PlanDrawing, type PlanRegion } from "@/data/local-project-plans";
 import { isAwaedPreview } from "./preview-site";
 import siteFootprints from "@/data/preview-site-footprints.json";
+import dhahbanArchitecturalPlan from "@/data/dhahban-architectural-plan.json";
 import dohaImagery from "@/data/doha-map-imagery.json";
 
 const projects = new Set(["dhahban", "al-bashayer", "riwa-1", "riwa-2"]);
@@ -125,10 +126,9 @@ export function getPreviewProjectLocation(key: string): [number, number] | undef
 export async function getPreviewProjectPlan(key?: string) {
   if (!isAwaedPreview()) return;
   const schematic = getLocalProjectPlan(key);
-  const footprints: Record<string, unknown> = siteFootprints;
-  const footprint = key === "dhahban" ? readDrawing(footprints.dhahban) : undefined;
-  // Keep the approved frame when using a display outline drawn at a different aspect ratio.
-  const fallback: LocalPlan | undefined = footprint ? { ...footprint, notice: schematic?.notice ?? footprint.notice, frameView: schematic?.view } : schematic;
+  const footprint = key === "dhahban" ? readDrawing(dhahbanArchitecturalPlan) : undefined;
+  // The supplied architectural sheet is not georeferenced; keep the local coordinates.
+  const fallback: LocalPlan | undefined = footprint ?? schematic;
   const filename = process.env.AWAED_PRIVATE_PLAN_FILE;
   if (!key || !projects.has(key) || !filename || !isAbsolute(filename) || !await isPrivatePlanReview()) return fallback;
   try {

@@ -15,27 +15,20 @@ for (const project of projects) {
     await page.goto(project.route);
     const plan = page.getByRole("region", { name: ar ? "المخطط التفاعلي" : "Interactive plan" });
     const svg = plan.locator("svg[aria-label]");
-    const geographic = project.route.endsWith("/dhahban");
     await expect(plan).toBeVisible();
     await expect(plan.getByRole("button", { name: ar ? "ملء الشاشة" : "Full screen", exact: true }))
       .toHaveAttribute("aria-pressed", "false");
     if (project.route.endsWith("/al-bashayer")) {
       await expect(plan.getByRole("button", { name: "القمر الصناعي" })).toHaveCount(0);
     }
-    if (geographic) {
-      await expect(plan.locator("canvas")).toBeVisible({ timeout: 30000 });
-      await plan.getByRole("button", { name: "Zoom in", exact: true }).click();
-      await plan.getByRole("button", { name: "Satellite", exact: true }).click();
-      await expect(plan.locator("[data-plan-mode]")).toHaveAttribute("data-plan-mode", "satellite");
-    } else {
-      const initial = await svg.getAttribute("viewBox");
-      await plan.getByRole("button", { name: ar ? "تكبير" : "Zoom in", exact: true }).click();
-      await expect(svg).not.toHaveAttribute("viewBox", initial!);
-    }
+    await expect(plan.locator("canvas")).toHaveCount(0);
+    const initial = await svg.getAttribute("viewBox");
+    await plan.getByRole("button", { name: ar ? "تكبير" : "Zoom in", exact: true }).click();
+    await expect(svg).not.toHaveAttribute("viewBox", initial!);
 
     await plan.getByRole("searchbox").fill(project.search);
     const feature = plan.getByRole("button", { name: project.feature, exact: true });
-    await expect(feature).toHaveCount(geographic ? 1 : 2);
+    await expect(feature).toHaveCount(2);
     await feature.last().click();
     const dialog = plan.getByRole("dialog");
     await expect(dialog.getByRole("heading", { name: project.feature, exact: true })).toBeVisible();
@@ -52,11 +45,6 @@ for (const project of projects) {
     await expect(plan.getByRole("button", { name: ar ? "اللوحة الأصلية" : "Source sheet" })).toHaveCount(0);
     await expect(plan.getByRole("searchbox")).toBeVisible();
     await expect(feature.last()).toHaveAttribute("aria-pressed", "true");
-    if (geographic) {
-      await plan.getByRole("button", { name: "Engineering plan", exact: true }).click();
-      await expect(plan.locator("[data-plan-mode]")).toHaveAttribute("data-plan-mode", "engineering");
-      await expect(feature.last()).toHaveAttribute("aria-pressed", "true");
-      await expect(plan.getByRole("searchbox")).toHaveValue(project.search);
-    }
+
   });
 }

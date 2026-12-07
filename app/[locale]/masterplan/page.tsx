@@ -91,7 +91,7 @@ export default async function MasterplanPage({ params, searchParams }: {
             </Link>)}
           </aside>
           <div className="min-w-0 space-y-3">
-            {dohaPreview ? <DohaPreviewPlan locale={locale} /> : localPlan && !plan.parcels.length ? <LocalProjectPlan key={selected?.key} locale={locale} plan={localPlan} /> : <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} projectOnly={selected?.key} />}
+            {dohaPreview ? <DohaPreviewPlan locale={locale} /> : localPlan && (selected?.key === "dhahban" || !plan.parcels.length) ? <LocalProjectPlan key={selected?.key} locale={locale} plan={localPlan} /> : <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} projectOnly={selected?.key} />}
             <details className="rounded-xl border bg-white p-4"><summary className="cursor-pointer font-semibold">{ar ? "خريطة مواقع المشاريع" : "Project locations map"}</summary><div className="mt-4"><ParcelExplorer parcels={[]} unavailable={false} locale={locale} whatsapp={null} origin={getSiteUrl()} overviewProjects={markers} /></div></details>
           </div>
         </div>

@@ -40,7 +40,7 @@ for(const locale of ["ar","en"] as const){
     const main=page.locator("main");
     await expect(main.getByRole("heading",{name:locale==="ar"?"شراكات التطوير العقاري":"Real estate development partnerships",exact:true})).toBeVisible();
     await expect(main).not.toContainText(/المخطط المرفق|وفق الإعلان|supplied flyer|source plan|مرفق للعبادة|Place of worship/i);
-    await expect(main.getByRole("heading",{name:locale==="ar"?"مسجد":"Mosque",exact:true})).toBeVisible();
+    await expect(main.getByRole("heading",{name:locale==="ar"?"مسجد":"Mosque",exact:true})).toHaveCount(0);
   });
 }
 

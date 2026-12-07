@@ -1,0 +1,1000 @@
+{
+  "view": [
+    1476,
+    1198
+  ],
+  "source": [
+    "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+    "Architectural sheet AR-01 – site plan and area schedule"
+  ],
+  "notice": [
+    "رسم تفاعلي مرجعي من المخطط المعماري AR-01. المحطة للبيع بالكامل؛ مطابقة الحدود الجغرافية قيد التحقق.",
+    "Interactive reference digitization of AR-01. Entire property for sale; geographic boundary alignment pending verification."
+  ],
+  "regions": [
+    {
+      "id": "station-outline",
+      "label": [
+        "مخطط المحطة",
+        "Station outline"
+      ],
+      "kind": "boundary",
+      "vertices": [
+        [
+          425,
+          62
+        ],
+        [
+          1392,
+          660
+        ],
+        [
+          1150,
+          1020
+        ],
+        [
+          1114,
+          1068
+        ],
+        [
+          830,
+          1098
+        ],
+        [
+          610,
+          1122
+        ],
+        [
+          470,
+          1116
+        ],
+        [
+          355,
+          1076
+        ],
+        [
+          250,
+          1009
+        ],
+        [
+          171,
+          925
+        ],
+        [
+          114,
+          819
+        ],
+        [
+          90,
+          731
+        ],
+        [
+          91,
+          606
+        ],
+        [
+          134,
+          528
+        ],
+        [
+          224,
+          384
+        ],
+        [
+          315,
+          238
+        ]
+      ],
+      "anchor": [
+        215,
+        770
+      ],
+      "areaM2": 20420.14,
+      "description": [
+        "مساحة الدور الأرضي دون المظلات 4,911.38 م²؛ نسبة البناء 24.1%؛ دوران؛ 97 موقفاً. المحطة للبيع بالكامل.",
+        "Ground floor excluding canopies: 4,911.38 m2; building coverage 24.1%; two floors; 97 parking spaces. Entire station offered for sale."
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "fuel-canopy",
+      "label": [
+        "مظلة الوقود",
+        "Fuel canopy"
+      ],
+      "kind": "component",
+      "vertices": [
+        [
+          487,
+          404
+        ],
+        [
+          812,
+          603
+        ],
+        [
+          697,
+          782
+        ],
+        [
+          379,
+          587
+        ]
+      ],
+      "anchor": [
+        598,
+        590
+      ],
+      "areaM2": 1828.7,
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "retail-west",
+      "label": [
+        "صف المحلات التجارية الأول",
+        "Retail row 1"
+      ],
+      "kind": "shop",
+      "vertices": [
+        [
+          621,
+          200
+        ],
+        [
+          841,
+          332
+        ],
+        [
+          788,
+          425
+        ],
+        [
+          561,
+          292
+        ]
+      ],
+      "anchor": [
+        697,
+        312
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "retail-east",
+      "label": [
+        "صف المحلات التجارية الثاني",
+        "Retail row 2"
+      ],
+      "kind": "shop",
+      "vertices": [
+        [
+          1129,
+          516
+        ],
+        [
+          1345,
+          653
+        ],
+        [
+          1289,
+          739
+        ],
+        [
+          1068,
+          602
+        ]
+      ],
+      "anchor": [
+        1204,
+        626
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "service-northwest",
+      "label": [
+        "مبنى المرافق",
+        "Amenities building"
+      ],
+      "kind": "facility",
+      "vertices": [
+        [
+          437,
+          93
+        ],
+        [
+          544,
+          157
+        ],
+        [
+          493,
+          244
+        ],
+        [
+          383,
+          175
+        ]
+      ],
+      "anchor": [
+        462,
+        167
+      ],
+      "description": [
+        "مبنى ظاهر في الموقع العام؛ توزيع الغرف الداخلي يحتاج مطابقة اللوحات التفصيلية.",
+        "Building shown on the site plan; individual rooms require detailed sheet matching."
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "service-west",
+      "label": [
+        "مبنى الخدمات",
+        "Service building"
+      ],
+      "kind": "component",
+      "vertices": [
+        [
+          233,
+          430
+        ],
+        [
+          323,
+          485
+        ],
+        [
+          264,
+          570
+        ],
+        [
+          183,
+          520
+        ]
+      ],
+      "anchor": [
+        252,
+        499
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "service-southwest",
+      "label": [
+        "مبنى خدمات إضافي",
+        "Additional service building"
+      ],
+      "kind": "component",
+      "vertices": [
+        [
+          208,
+          655
+        ],
+        [
+          342,
+          731
+        ],
+        [
+          286,
+          830
+        ],
+        [
+          152,
+          755
+        ]
+      ],
+      "anchor": [
+        245,
+        740
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "garden",
+      "label": [
+        "المسطحات الخضراء",
+        "Landscaping"
+      ],
+      "kind": "facility",
+      "vertices": [
+        [
+          881,
+          359
+        ],
+        [
+          1067,
+          473
+        ],
+        [
+          1004,
+          567
+        ],
+        [
+          827,
+          457
+        ]
+      ],
+      "anchor": [
+        950,
+        462
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "forecourt",
+      "label": [
+        "ساحة الحركة",
+        "Central circulation island"
+      ],
+      "kind": "access",
+      "vertices": [
+        [
+          859,
+          646
+        ],
+        [
+          1043,
+          758
+        ],
+        [
+          1047,
+          771
+        ],
+        [
+          1029,
+          785
+        ],
+        [
+          771,
+          803
+        ],
+        [
+          764,
+          791
+        ]
+      ],
+      "anchor": [
+        895,
+        759
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "drive-thru-1",
+      "label": [
+        "وحدة درايف ثرو 1",
+        "Drive-thru unit 1"
+      ],
+      "kind": "shop",
+      "vertices": [
+        [
+          510,
+          857
+        ],
+        [
+          585,
+          850
+        ],
+        [
+          605,
+          1022
+        ],
+        [
+          527,
+          1030
+        ]
+      ],
+      "anchor": [
+        555,
+        945
+      ],
+      "description": [
+        "ترقيم للعرض حسب ترتيب المباني في اللوحة؛ يتضمن التصميم أربع وحدات درايف ثرو ووحدة مع مطعم.",
+        "Display numbering by sheet position; design includes four drive-thru units and one drive-thru with restaurant."
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "drive-thru-2",
+      "label": [
+        "وحدة درايف ثرو 2",
+        "Drive-thru unit 2"
+      ],
+      "kind": "shop",
+      "vertices": [
+        [
+          640,
+          884
+        ],
+        [
+          718,
+          876
+        ],
+        [
+          734,
+          1035
+        ],
+        [
+          652,
+          1043
+        ]
+      ],
+      "anchor": [
+        685,
+        960
+      ],
+      "description": [
+        "ترقيم للعرض حسب ترتيب المباني في اللوحة؛ يتضمن التصميم أربع وحدات درايف ثرو ووحدة مع مطعم.",
+        "Display numbering by sheet position; design includes four drive-thru units and one drive-thru with restaurant."
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "drive-thru-3",
+      "label": [
+        "وحدة درايف ثرو 3",
+        "Drive-thru unit 3"
+      ],
+      "kind": "shop",
+      "vertices": [
+        [
+          760,
+          871
+        ],
+        [
+          838,
+          863
+        ],
+        [
+          853,
+          1024
+        ],
+        [
+          772,
+          1032
+        ]
+      ],
+      "anchor": [
+        804,
+        948
+      ],
+      "description": [
+        "ترقيم للعرض حسب ترتيب المباني في اللوحة؛ يتضمن التصميم أربع وحدات درايف ثرو ووحدة مع مطعم.",
+        "Display numbering by sheet position; design includes four drive-thru units and one drive-thru with restaurant."
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "drive-thru-4",
+      "label": [
+        "وحدة درايف ثرو 4",
+        "Drive-thru unit 4"
+      ],
+      "kind": "shop",
+      "vertices": [
+        [
+          883,
+          859
+        ],
+        [
+          958,
+          851
+        ],
+        [
+          975,
+          1012
+        ],
+        [
+          894,
+          1021
+        ]
+      ],
+      "anchor": [
+        927,
+        935
+      ],
+      "description": [
+        "ترقيم للعرض حسب ترتيب المباني في اللوحة؛ يتضمن التصميم أربع وحدات درايف ثرو ووحدة مع مطعم.",
+        "Display numbering by sheet position; design includes four drive-thru units and one drive-thru with restaurant."
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "drive-thru-5",
+      "label": [
+        "وحدة درايف ثرو 5",
+        "Drive-thru unit 5"
+      ],
+      "kind": "shop",
+      "vertices": [
+        [
+          1005,
+          845
+        ],
+        [
+          1085,
+          837
+        ],
+        [
+          1101,
+          999
+        ],
+        [
+          1021,
+          1008
+        ]
+      ],
+      "anchor": [
+        1052,
+        927
+      ],
+      "description": [
+        "ترقيم للعرض حسب ترتيب المباني في اللوحة؛ يتضمن التصميم أربع وحدات درايف ثرو ووحدة مع مطعم.",
+        "Display numbering by sheet position; design includes four drive-thru units and one drive-thru with restaurant."
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "parking-north",
+      "label": [
+        "مواقف أمام المحلات",
+        "Retail frontage parking"
+      ],
+      "kind": "parking",
+      "vertices": [
+        [
+          559,
+          335
+        ],
+        [
+          1189,
+          727
+        ],
+        [
+          1170,
+          758
+        ],
+        [
+          539,
+          367
+        ]
+      ],
+      "anchor": [
+        868,
+        547
+      ],
+      "description": [
+        "إجمالي المواقف في التصميم 97؛ المطلوب 93.",
+        "Design provides 97 parking spaces; 93 required."
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "parking-west",
+      "label": [
+        "المواقف الجانبية",
+        "West-side parking"
+      ],
+      "kind": "parking",
+      "vertices": [
+        [
+          402,
+          275
+        ],
+        [
+          433,
+          294
+        ],
+        [
+          331,
+          450
+        ],
+        [
+          299,
+          430
+        ]
+      ],
+      "anchor": [
+        367,
+        363
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "parking-west-end",
+      "label": [
+        "مواقف المرافق",
+        "Amenities parking"
+      ],
+      "kind": "parking",
+      "vertices": [
+        [
+          472,
+          236
+        ],
+        [
+          538,
+          277
+        ],
+        [
+          524,
+          310
+        ],
+        [
+          451,
+          266
+        ]
+      ],
+      "anchor": [
+        493,
+        274
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "parking-southwest",
+      "label": [
+        "مواقف الخدمات",
+        "Service parking"
+      ],
+      "kind": "parking",
+      "vertices": [
+        [
+          257,
+          624
+        ],
+        [
+          361,
+          691
+        ],
+        [
+          346,
+          713
+        ],
+        [
+          240,
+          648
+        ]
+      ],
+      "anchor": [
+        301,
+        668
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "parking-drive",
+      "label": [
+        "مواقف قرب الدرايف ثرو",
+        "Drive-thru side parking"
+      ],
+      "kind": "parking",
+      "vertices": [
+        [
+          508,
+          801
+        ],
+        [
+          541,
+          822
+        ],
+        [
+          431,
+          997
+        ],
+        [
+          397,
+          977
+        ]
+      ],
+      "anchor": [
+        468,
+        904
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "entry",
+      "label": [
+        "مدخل المحطة",
+        "Station entry"
+      ],
+      "kind": "access",
+      "vertices": [
+        [
+          268,
+          1020
+        ],
+        [
+          325,
+          983
+        ],
+        [
+          359,
+          1010
+        ],
+        [
+          306,
+          1052
+        ]
+      ],
+      "anchor": [
+        313,
+        1016
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    },
+    {
+      "id": "exit",
+      "label": [
+        "مخرج المحطة",
+        "Station exit"
+      ],
+      "kind": "access",
+      "vertices": [
+        [
+          142,
+          880
+        ],
+        [
+          187,
+          860
+        ],
+        [
+          211,
+          900
+        ],
+        [
+          162,
+          928
+        ]
+      ],
+      "anchor": [
+        175,
+        893
+      ],
+      "source": [
+        "المخطط المعماري AR-01 – الموقع العام وجدول المساحات",
+        "Architectural sheet AR-01 – site plan and area schedule"
+      ]
+    }
+  ],
+  "linework": [
+    [
+      [
+        487,
+        479
+      ],
+      [
+        459,
+        526
+      ]
+    ],
+    [
+      [
+        514,
+        488
+      ],
+      [
+        465,
+        566
+      ]
+    ],
+    [
+      [
+        611,
+        552
+      ],
+      [
+        564,
+        632
+      ]
+    ],
+    [
+      [
+        715,
+        618
+      ],
+      [
+        668,
+        698
+      ]
+    ],
+    [
+      [
+        383,
+        587
+      ],
+      [
+        487,
+        404
+      ]
+    ],
+    [
+      [
+        90,
+        606
+      ],
+      [
+        116,
+        550
+      ],
+      [
+        425,
+        62
+      ]
+    ],
+    [
+      [
+        160,
+        761
+      ],
+      [
+        207,
+        845
+      ],
+      [
+        256,
+        863
+      ],
+      [
+        288,
+        843
+      ],
+      [
+        376,
+        687
+      ],
+      [
+        409,
+        663
+      ]
+    ],
+    [
+      [
+        335,
+        1009
+      ],
+      [
+        383,
+        1044
+      ],
+      [
+        484,
+        1075
+      ],
+      [
+        613,
+        1084
+      ],
+      [
+        1103,
+        1034
+      ],
+      [
+        1148,
+        1005
+      ],
+      [
+        1130,
+        840
+      ],
+      [
+        1200,
+        730
+      ]
+    ],
+    [
+      [
+        511,
+        795
+      ],
+      [
+        457,
+        878
+      ],
+      [
+        380,
+        996
+      ]
+    ],
+    [
+      [
+        548,
+        383
+      ],
+      [
+        1180,
+        773
+      ]
+    ],
+    [
+      [
+        363,
+        618
+      ],
+      [
+        697,
+        815
+      ],
+      [
+        750,
+        840
+      ],
+      [
+        1039,
+        811
+      ],
+      [
+        1084,
+        778
+      ],
+      [
+        1085,
+        745
+      ],
+      [
+        1063,
+        720
+      ]
+    ]
+  ]
+}
