@@ -10,7 +10,8 @@ async function choose(code:string,form:FormData){
    try{
      const limit=await checkMarketingRateLimit();
      if(limit.allowed&&limit.configured)await recordCampaignConsent(campaign);
-   }catch{ /* Visiting and submitting requests must remain possible without attribution. */ }
+     else await clearCampaignConsent();
+   }catch{ await clearCampaignConsent(); /* Never silently credit an older campaign on failed consent. */ }
  }else{await clearCampaignConsent();}
  redirect(campaign.destination);
 }

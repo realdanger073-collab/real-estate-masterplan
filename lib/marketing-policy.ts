@@ -11,7 +11,7 @@ export function marketingEnabled(site:string|undefined,db:string|undefined) {
 }
 export function validDestination(value:string):value is keyof typeof destinations {return Object.hasOwn(destinations,value);}
 function mac(secret:string,value:string){return createHmac("sha256",secret).update("awaed-marketing-v1\0"+value).digest("hex");}
-export function createAttribution(secret:string,visit:string,browser=randomUUID(),now=Date.now()){
+export function createAttribution(secret:string,visit:string,browser:string=randomUUID(),now=Date.now()){
  if(secret.length<32||!uuid.test(visit)||!uuid.test(browser))throw new Error("Invalid attribution");
  const payload=[browser,visit,Math.floor(now/1000)+attributionSeconds].join(".");
  return payload+"."+mac(secret,payload);
