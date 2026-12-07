@@ -12,6 +12,7 @@ import Link from "next/link";
 import type { Position } from "@/lib/parcel-plan";
 import { getPreviewProjectLocation, getPreviewProjectPlan } from "@/lib/preview-project-plan";
 import { LocalProjectPlan } from "@/components/LocalProjectPlan";
+import { MasterplanLocations } from "@/components/MasterplanLocations";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
 
@@ -53,7 +54,8 @@ export default async function MasterplanPage({ params, searchParams }: {
       position: row.map_position, cover: row.image_url, page: `/${locale}/projects/${row.key}`, contact: "project-plan" });
   }
   const selected = entries.find(item => item.key === query.project) ?? entries[0];
-  const dohaPreview = selected?.key === "doha-hills" && isAwaedPreview();
+  const preview = isAwaedPreview();
+  const dohaPreview = selected?.key === "doha-hills" && preview;
   const localPlan = await getPreviewProjectPlan(selected?.key);
   const [plan, whatsapp] = selected && configured
     ? await Promise.all([getPublicPlan(selected.key), getSalesWhatsapp()])
@@ -82,7 +84,7 @@ export default async function MasterplanPage({ params, searchParams }: {
       <section className="awaed-shell awaed-map-workspace space-y-5 py-8">
         <nav aria-label={ar ? "تصفية المشاريع" : "Filter projects"} className="flex flex-wrap gap-2">
           {Object.entries(filters).map(([value, label]) => <Link key={value} href={value === "all" ? path : `${path}?kind=${value}`}
-            aria-current={kind === value ? "true" : undefined} className="rounded-full border px-4 py-2 text-sm font-semibold aria-[current=true]:bg-ink aria-[current=true]:text-white">{label}</Link>)}
+            aria-current={kind === value ? "true" : undefined} className="inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold aria-[current=true]:bg-ink aria-[current=true]:text-white">{label}</Link>)}
         </nav>
         <div className="grid items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <aside aria-label={ar ? "المشاريع" : "Projects"} className="grid gap-2 sm:grid-cols-2 lg:max-h-[40rem] lg:grid-cols-1 lg:overflow-auto">
@@ -93,9 +95,9 @@ export default async function MasterplanPage({ params, searchParams }: {
             </Link>)}
           </aside>
           <div className="min-w-0 space-y-3">
-            {dohaPreview && !hasApprovedDohaGeometry ? <DohaPreviewPlan locale={locale} /> : localPlan && (selected?.key === "dhahban" || riwaProject || !plan.parcels.length) ? <LocalProjectPlan key={selected?.key} locale={locale} plan={localPlan} interestProject={riwaProject} /> : <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} projectOnly={selected?.key} initialMapOpen />}
+            {!selected ? <div role="status" className="space-y-3 rounded-2xl border bg-white p-6 text-ink-soft"><p>{ar ? "لا توجد مشاريع متاحة ضمن هذا التصنيف حاليًا." : "No projects are currently available in this category."}</p><Link href={path} className="awaed-button awaed-button-navy">{filters.all}</Link></div> : dohaPreview && !hasApprovedDohaGeometry ? <DohaPreviewPlan locale={locale} /> : localPlan && (selected?.key === "dhahban" || riwaProject || !plan.parcels.length) ? <LocalProjectPlan key={selected?.key} locale={locale} plan={localPlan} interestProject={riwaProject} /> : <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} projectOnly={selected?.key} initialMapOpen />}
             {hasApprovedDohaGeometry && <details className="rounded-xl border bg-white p-4"><summary className="cursor-pointer font-semibold">{ar ? "المخطط الهندسي" : "Engineering plan"}</summary><div className="mt-4"><DohaPreviewPlan locale={locale} /></div></details>}
-            <details className="rounded-xl border bg-white p-4"><summary className="cursor-pointer font-semibold">{ar ? "خريطة مواقع المشاريع" : "Project locations map"}</summary><div className="mt-4"><ParcelExplorer parcels={[]} unavailable={false} locale={locale} whatsapp={null} origin={getSiteUrl()} overviewProjects={markers} /></div></details>
+            {selected && <MasterplanLocations key={kind} locale={locale} origin={getSiteUrl()} markers={markers} />}
           </div>
         </div>
         {selected && <div className="flex flex-wrap gap-3">
