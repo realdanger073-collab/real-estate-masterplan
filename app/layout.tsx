@@ -1,12 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Alexandria } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
 
-const plex = Alexandria({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+const plex = localFont({
+  src: [{ path: "./fonts/Alexandria-Variable.ttf", weight: "100 900", style: "normal" }],
   variable: "--font-plex",
   display: "swap",
 });
