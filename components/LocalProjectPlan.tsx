@@ -107,8 +107,11 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
   const [page, setPage] = useState(0);
   const [pixels, setPixels] = useState(0);
   const [mapUnavailable, setMapUnavailable] = useState(false);
-  const geographic = useMemo(() => !mapUnavailable && plan.geographic ? { ...plan, geographic: plan.geographic } : undefined,
-    [mapUnavailable, plan]);
+  const [candidateMap, setCandidateMap] = useState(false);
+  const geographic = useMemo(() => {
+    const placement = candidateMap ? plan.candidateGeographic : plan.geographic;
+    return !mapUnavailable && placement ? { ...plan, geographic: placement } : undefined;
+  }, [mapUnavailable, plan, candidateMap]);
   const container = useRef<HTMLElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -156,6 +159,10 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
   return <section ref={container} aria-label={ar ? "المخطط التفاعلي" : "Interactive plan"}
     className={`awaed-map-workspace min-w-0 space-y-4 rounded-2xl border border-stone bg-white p-3 sm:p-4 ${fullscreenClass}`}>
     <p className="rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950">{plan.notice[lang]}</p>
+    {plan.candidateGeographic && <div className="space-y-2">
+      <button type="button" className="min-h-11 rounded-lg border border-stone bg-white px-4 py-2 text-sm font-semibold" aria-pressed={candidateMap && !mapUnavailable} onClick={() => { setMapUnavailable(false); setCandidateMap(v => mapUnavailable || !v); }}>{candidateMap && !mapUnavailable ? (ar ? "العودة إلى مخطط الأوتوكاد" : "Return to CAD drawing") : (ar ? "عرض الموقع الجغرافي التقديري" : "Show estimated geographic location")}</button>
+      {candidateMap && !mapUnavailable && <p className="text-sm font-medium text-amber-900">{ar ? "إسقاط تجريبي WGS84 / UTM 37N؛ الموضع الجغرافي غير معتمد ولا يستخدم لتحديد الملكيات." : "Trial WGS84 / UTM 37N projection; geographic placement is unverified and must not be used to determine property boundaries."}</p>}
+    </div>}
     {!geographic && <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-center gap-2">
       <button type="button" className={button} onClick={() => adjustZoom(1.5)} disabled={zoom >= 8}>{ar ? "تكبير" : "Zoom in"}</button>
       <button type="button" className={button} onClick={() => adjustZoom(1 / 1.5)} disabled={zoom <= 1}>{ar ? "تصغير" : "Zoom out"}</button>

@@ -11,3 +11,7 @@ Source archive: Rewa CSV+Kml.rar, SHA-256 4a619bca08288370b146346ac448db8908acd7
 - Preview-only guard: isAwaedPreview(). Production is not deployed.
 
 Regeneration: extract the original RAR and run the build script with the source folder and output folder. Python 3 and Shapely 2.x required. Inspect the report and rerun unit/browser tests before changing the preview release.
+
+## Trial geographic placement
+
+WGS84 / UTM zone 37N (EPSG:32637) is a candidate, not an established source CRS. XML metadata has no datum or EPSG definition. Zone 38N would place the projects outside Jeddah; older datums can shift location. Riwa 1 candidate center 39.105754972, 21.839893341; Riwa 2 candidate center 39.097416158, 21.839128694 (longitude, latitude). Bilinear placement vs direct PyProj transformation at every parcel vertex and label anchor: maximum differences 0.00905 m and 0.00484 m respectively; numeric round-trip < 0.00001 m. These quantify computational precision only. The SVG CAD view remains default. Optional MapLibre reference view and overview pins are marked estimated; no production or cadastral data is altered.

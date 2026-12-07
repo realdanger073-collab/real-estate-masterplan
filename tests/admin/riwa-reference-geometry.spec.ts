@@ -28,3 +28,17 @@ for (const [project,count] of [[1,278],[2,404]] as const) {
   expect(state.customer_requests).toEqual(expect.arrayContaining([expect.objectContaining({project:"riwa-"+project,category:"interest",plot_id:null,notes:expect.stringMatching(new RegExp("plot "+count+".*Block","i"))})]));
  });
 }
+
+for (const project of [1,2]) test("Trial map is optional and marked estimated for Riwa "+project,async({page})=>{
+ await page.route("https://tiles.openfreemap.org/styles/liberty", route => route.fulfill({json:{version:8,glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",sources:{},layers:[{id:"background",type:"background"}]}}));
+ await page.route("https://tiles.openfreemap.org/fonts/**",route=>route.fulfill({body:""}));
+ await page.goto("/en/riwa"+project);
+ const plan=page.getByRole("region",{name:"Interactive plan",exact:true});
+ await expect(plan.locator("svg[aria-label]")).toBeVisible();
+ await plan.getByRole("button",{name:"Show estimated geographic location"}).click();
+ await expect(plan.getByText(/geographic placement is unverified/)).toBeVisible();
+ await expect(plan.getByRole("region",{name:"Estimated geographic plan"}).locator("canvas.maplibregl-canvas")).toBeVisible();
+ await plan.getByRole("button",{name:"Return to CAD drawing"}).click();
+ await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
+ await expect(plan.locator("svg g[role=button]")).toHaveCount(project===1?278:404);
+});

@@ -11,7 +11,7 @@ import { PlanMapControls, SatelliteCredit, showSatellite, type SatelliteImage } 
 
 type Drawing = PlanDrawing & { geographic: NonNullable<PlanDrawing["geographic"]> };
 const palette: ExpressionSpecification = ["match", ["get", "kind"], "boundary", "#f5eed9", "facility", "#a6bc98", "shop", "#bad0da",
-  "parking", "#e3ebef", "access", "#f1dfb4", "#dfebe8"];
+  "parking", "#e3ebef", "access", "#f1dfb4", "plot", "#f4e8cd", "#dfebe8"];
 
 export function GeographicDrawing({ plan, locale, matching, active, onSelect, onUnavailable, fullscreen, toggleFullscreen }: {
   plan: Drawing; locale: Locale; matching: number[]; active: number;
@@ -24,7 +24,8 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
   latest.current = { matching, active, onSelect, onUnavailable };
   const [map, setMap] = useState<MapInstance>();
   const [satellite, setSatellite] = useState(false);
-  const image = images[plan.geographic.imagery] as SatelliteImage;
+  const candidate = plan.geographic.imagery === "riwa-candidate";
+  const image = plan.geographic.imagery === "riwa-candidate" ? undefined : images[plan.geographic.imagery] as SatelliteImage;
   const drawing = useMemo(() => projectDrawing(plan, arabic ? 0 : 1), [plan, arabic]);
 
   useEffect(() => {
@@ -40,7 +41,7 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
         bounds: drawing.bounds,
         fitBoundsOptions: { padding: { top: 65, bottom: 28, left: 20, right: 40 }, maxZoom: 18.5 },
         maxZoom: 22, renderWorldCopies: false, pitchWithRotate: false, dragRotate: false,
-        style: {
+        style: candidate ? "https://tiles.openfreemap.org/styles/liberty" : {
           version: 8,
           glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
           sources: {},
@@ -81,7 +82,7 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
       });
     }).catch(() => { if (!disposed) latest.current.onUnavailable(); });
     return () => { disposed = true; instance?.remove(); };
-  }, [drawing, arabic]);
+  }, [drawing, arabic, candidate]);
 
   useEffect(() => {
     if (!map) return;
@@ -92,15 +93,15 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
 
   useEffect(() => {
     if (!map) return;
-    showSatellite(map, image, satellite, "features");
+    if (image) showSatellite(map, image, satellite, "features");
     map.setPaintProperty("features", "fill-opacity", ["case", ["boolean", ["feature-state", "dim"], false], .15, satellite ? .43 : .87]);
   }, [map, image, satellite]);
 
   return <div className="awaed-plan-frame absolute inset-0 isolate overflow-hidden rounded-xl border border-stone bg-[#F6F2E8]" data-plan-mode={satellite ? "satellite" : "engineering"}>
-    <div ref={host} role="region" aria-label={arabic ? "المخطط المسند جغرافيًا" : "Georeferenced plan"}
+    <div ref={host} role="region" aria-label={candidate ? (arabic ? "المخطط الجغرافي التقديري" : "Estimated geographic plan") : (arabic ? "المخطط المسند جغرافيًا" : "Georeferenced plan")}
       className="h-full w-full" dir="ltr" />
-    <PlanMapControls arabic={arabic} satellite={satellite} toggleSatellite={() => setSatellite(value => !value)}
+    <PlanMapControls arabic={arabic} satellite={satellite} toggleSatellite={image ? () => setSatellite(value => !value) : undefined}
       ready={!!map} fullscreen={fullscreen} toggleFullscreen={toggleFullscreen} />
-    {satellite && <SatelliteCredit image={image} />}
+    {satellite && image && <SatelliteCredit image={image} />}
   </div>;
 }

@@ -6,6 +6,7 @@ import { isAwaedPreview } from "./preview-site";
 import siteFootprints from "@/data/preview-site-footprints.json";
 import dhahbanArchitecturalPlan from "@/data/dhahban-architectural-plan.json";
 import riwaCadDrawings from "@/data/riwa-cad-drawings.json";
+import riwaLocations from "@/data/riwa-cad-location-candidate.json";
 import dohaImagery from "@/data/doha-map-imagery.json";
 
 const projects = new Set(["dhahban", "al-bashayer", "riwa-1", "riwa-2"]);
@@ -117,6 +118,7 @@ export async function isPrivatePlanReview() {
 
 export function getPreviewProjectLocation(key: string): [number, number] | undefined {
   if (!isAwaedPreview() || key === "al-bashayer") return;
+  if (key === "riwa-1" || key === "riwa-2") return riwaLocations[key].center as [number, number];
   const footprints: Record<string, unknown> = siteFootprints;
   const corners = key === "doha-hills" ? dohaImagery.plan.coordinates : readDrawing(footprints[key])?.geographic?.corners;
   if (corners) return [
@@ -132,7 +134,9 @@ export async function getPreviewProjectPlan(key?: string) {
   if (key === "riwa-1" || key === "riwa-2") {
     const cad = readDrawing(riwaCadDrawings[key]);
     if (!cad || cad.regions.filter(r => r.kind === "plot").length !== (key === "riwa-1" ? 278 : 404)) throw new Error("Invalid Riwa CAD source drawing");
-    return { ...cad, cadSource: true, survey: schematic };
+    const location = riwaLocations[key];
+    return { ...cad, cadSource: true, survey: schematic, reviewPosition: location.center as [number, number],
+      candidateGeographic: { imagery: "riwa-candidate" as const, corners: location.corners as NonNullable<PlanDrawing["geographic"]>["corners"] } };
   }
   // The supplied architectural sheet is not georeferenced; keep the local coordinates.
   const fallback: LocalPlan | undefined = footprint ?? schematic;

@@ -14,3 +14,6 @@ for(const [key,count,blocks] of [["riwa-1",278,29],["riwa-2",404,37]])test(key+"
  assert.ok(p.every(x=>!Object.keys(x).some(k=>/price|valuation|availability/i.test(k))));
  if(key==="riwa-2")assert.ok(r.overlaps.some(x=>x[0]===339&&x[1]===340&&x[2]>.87));
 });
+
+const locations=JSON.parse(await readFile(new URL("../../data/riwa-cad-location-candidate.json",import.meta.url),"utf8"));
+for(const key of ["riwa-1","riwa-2"])test(key+" trial geographic projection stays reference-only",()=>{const g=locations[key];assert.equal(g.status,"unconfirmed-reference");assert.equal(g.assumedEpsg,32637);assert.equal(g.corners.length,4);assert.ok(g.corners.every(([x,y])=>x>39&&x<40&&y>21&&y<22));assert.ok(g.maxInterpolationErrorM<0.01&&g.roundtripErrorM<0.00001);assert.ok(!drawings[key].geographic);});

@@ -65,10 +65,10 @@ export default async function MasterplanPage({ params, searchParams }: {
     const reference = (item.key === selected?.key ? localPlan?.reviewPosition : undefined) ?? getPreviewProjectLocation(item.key);
     const position = item.position ?? reference;
     const name = reference && !item.position
-      ? item.name + (ar ? " · موقع مرجعي" : " · Reference location") : item.name;
+      ? item.name + ((item.key === "riwa-1" || item.key === "riwa-2") ? (ar ? " · موقع تقديري" : " · Estimated location") : (ar ? " · موقع مرجعي" : " · Reference location")) : item.name;
     return position ? [{ key: item.key, name, position, href: selectionHref(item.key) }] : [];
   });
-  const intro = ar ? "استكشف مواقع المشاريع المعتمدة ومخططاتها من مكان واحد." : "Explore verified project locations and their plans in one place.";
+  const intro = ar ? "استكشف مواقع المشاريع ومخططاتها من مكان واحد." : "Explore project locations and their plans in one place.";
   return (
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F6F8FA]">
       <section className="awaed-editorial-banner bg-[#042A46] px-5 py-9 text-white sm:px-8 lg:px-12">
