@@ -6,7 +6,7 @@ type LandUse = "residential" | "garden" | "mosque" | "kindergarten" | "commercia
 type GISFeature = {
   type: "Feature";
   id: string;
-  properties: { land_use: LandUse; plot_number?: number; source_area_m2: number; label: GISPosition; source_crs: string; approval_status: string };
+  properties: { land_use: LandUse; plot_number?: number; source_area_m2: number; label: GISPosition; source_crs: string; approval_status: string; source_block_number?: number; source_street_width_m?: number; source_frontage_length_m?: number };
   geometry: { type: "Polygon"; coordinates: GISPosition[][] };
 };
 const features = source.features as GISFeature[];

@@ -1,0 +1,251 @@
+{
+  "riwa-1": {
+    "counts": {
+      "base map/LWPOLYLINE": 106,
+      "base map/LINE": 5,
+      "base map/POLYLINE_3D": 3,
+      "div/ARC": 112,
+      "phasing boundaries/ARC": 24,
+      "div/LINE": 120,
+      "div/LWPOLYLINE": 390,
+      "phasing boundaries/LWPOLYLINE": 6,
+      "phasing boundaries/LINE": 17,
+      "sdw/LWPOLYLINE": 29,
+      "AX/LINE": 6,
+      "saak/LWPOLYLINE": 1,
+      "sdw/LINE": 1,
+      "Sidewalk/LWPOLYLINE": 21,
+      "Neighboring/LINE": 1,
+      "Pedestrian Corridors/LWPOLYLINE": 1,
+      "Deed/LWPOLYLINE": 1,
+      "Tanzeem/LWPOLYLINE": 2,
+      "Sidewalks/LWPOLYLINE": 2
+    },
+    "total": 848,
+    "fit": {
+      "matched_numbers": 278,
+      "transform": [
+        1.0000289930756192,
+        1.3270452088716904e-05,
+        -1.3270452088716904e-05,
+        1.0000289930756192,
+        -46.825909038074315,
+        6870.555690705776
+      ],
+      "scale": 1.0000289931636692,
+      "rotation_degrees": -0.0007603188528874193,
+      "centroid_within_half_m": 268,
+      "centroid_m_quantiles": [
+        0.0031707616176356347,
+        0.01545351122197543,
+        0.026468776999478347,
+        0.03444493751157799,
+        0.10854717372159706,
+        8.47720896664398
+      ],
+      "hausdorff_m_quantiles": [
+        0.011106127813468472,
+        0.026839336185619345,
+        0.03620887062683294,
+        0.06503222523368084,
+        0.5789343044760988,
+        20.136974770551717
+      ],
+      "within_half_m_boundary": 262,
+      "outliers": [
+        [
+          116,
+          0.142,
+          0.533
+        ],
+        [
+          6,
+          2.203,
+          6.088
+        ],
+        [
+          5,
+          2.211,
+          6.104
+        ],
+        [
+          13,
+          0.286,
+          1.223
+        ],
+        [
+          135,
+          8.477,
+          20.137
+        ],
+        [
+          134,
+          0.099,
+          0.579
+        ],
+        [
+          129,
+          0.103,
+          0.58
+        ],
+        [
+          31,
+          2.323,
+          7.143
+        ],
+        [
+          14,
+          0.193,
+          1.499
+        ],
+        [
+          50,
+          1.253,
+          4.554
+        ],
+        [
+          162,
+          2.297,
+          7.027
+        ],
+        [
+          148,
+          1.644,
+          5.294
+        ],
+        [
+          80,
+          2.459,
+          7.565
+        ],
+        [
+          104,
+          0.23,
+          1.014
+        ],
+        [
+          190,
+          1.415,
+          5.146
+        ],
+        [
+          165,
+          2.011,
+          6.489
+        ]
+      ]
+    },
+    "source_has_geodata": false,
+    "native_file_sha256": "5a58a1e8b413129c41ef261bcc35d69b0d5da3d8e57802e7c48a93a1ba03ecc2",
+    "native_export": "riwa-1-native-cad-layers.json"
+  },
+  "riwa-2": {
+    "counts": {
+      "base map/LWPOLYLINE": 95,
+      "phasing boundaries/LWPOLYLINE": 8,
+      "div/ARC": 41,
+      "div/LINE": 175,
+      "phasing boundaries/ARC": 9,
+      "div/LWPOLYLINE": 413,
+      "sdw/LWPOLYLINE": 20,
+      "Sidewalk/LWPOLYLINE": 31,
+      "Neighboring/LINE": 1,
+      "Pedestrian Corridors/LWPOLYLINE": 1,
+      "Deed/LWPOLYLINE": 1,
+      "Tanzeem/LWPOLYLINE": 2,
+      "Sidewalks/LWPOLYLINE": 2,
+      "base map/POLYLINE_3D": 8,
+      "AX/LINE": 7,
+      "saak/LWPOLYLINE": 1,
+      "Sidewalk/LINE": 4,
+      "Sidewalk/ARC": 2
+    },
+    "total": 821,
+    "fit": {
+      "matched_numbers": 404,
+      "transform": [
+        0.9999951877066441,
+        2.1177774233593696e-06,
+        -2.1177774233593696e-06,
+        0.9999951877066441,
+        -2.6802097702166066,
+        6946.26683303155
+      ],
+      "scale": 0.9999951877088865,
+      "rotation_degrees": -0.00012134029223148275,
+      "centroid_within_half_m": 395,
+      "centroid_m_quantiles": [
+        0.0033875102538532755,
+        0.004654621218730527,
+        0.005427531106912686,
+        0.006485753047703849,
+        0.041695686650588,
+        6.898158086434858
+      ],
+      "hausdorff_m_quantiles": [
+        0.003614599940808662,
+        0.004760272132385069,
+        0.005528770298823343,
+        0.006613865483724249,
+        0.0897980978896346,
+        12.781192763335138
+      ],
+      "within_half_m_boundary": 394,
+      "outliers": [
+        [
+          48,
+          1.725,
+          5.931
+        ],
+        [
+          350,
+          1.421,
+          4.932
+        ],
+        [
+          334,
+          1.865,
+          6.147
+        ],
+        [
+          162,
+          1.406,
+          4.686
+        ],
+        [
+          142,
+          0.586,
+          2.902
+        ],
+        [
+          396,
+          0.219,
+          0.97
+        ],
+        [
+          404,
+          6.898,
+          12.781
+        ],
+        [
+          16,
+          2.45,
+          6.055
+        ],
+        [
+          2,
+          5.278,
+          9.502
+        ],
+        [
+          15,
+          2.524,
+          6.048
+        ]
+      ]
+    },
+    "source_has_geodata": false,
+    "native_file_sha256": "fbb5298518a1d1aae6e2ee352a3b5ccfe56bdedbb1a5d0723761c3000d66adcb",
+    "native_export": "riwa-2-native-cad-layers.json"
+  }
+}

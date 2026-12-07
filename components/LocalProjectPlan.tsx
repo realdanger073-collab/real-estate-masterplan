@@ -265,9 +265,10 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
         <h3 id={detailHeading} className="text-xl font-bold">{active.label[lang]}</h3>
         <dl className="my-4 grid gap-2 text-sm">
           <div><dt className="font-semibold">{ar ? "نوع العنصر" : "Feature type"}</dt><dd>{terminology[active.kind][lang]}</dd></div>
-          {active.areaM2 !== undefined && <div><dt className="font-semibold">{interestProject && (active.kind === "plot" || active.kind === "block") ? (ar ? "المساحة حسب المخطط" : "Area on source plan") : (ar ? "المساحة التقديرية" : "Estimated area")}</dt>
+          {active.areaM2 !== undefined && <div><dt className="font-semibold">{interestProject && (active.kind === "plot" || active.kind === "block" || (plan.cadSource && active.kind === "facility")) ? (ar ? "المساحة حسب المخطط" : "Area on source plan") : (ar ? "المساحة التقديرية" : "Estimated area")}</dt>
             <dd>{new Intl.NumberFormat(locale, { maximumFractionDigits: 4 }).format(active.areaM2)} {ar ? "م²" : "m²"}</dd></div>}
           {active.dimensions && <div><dt className="font-semibold">{ar ? "الأبعاد" : "Dimensions"}</dt><dd>{active.dimensions[lang]}</dd></div>}
+          {active.source && <div><dt className="font-semibold">{ar ? "المصدر" : "Source"}</dt><dd>{active.source[lang]}</dd></div>}
           {active.description && <div><dt className="font-semibold">{ar ? "التفاصيل" : "Details"}</dt><dd>{active.description[lang]}</dd></div>}
         </dl>
         {interestProject && (active.kind === "block" || active.kind === "plot") && <div className="mb-5">

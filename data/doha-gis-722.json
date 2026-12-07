@@ -13,7 +13,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 1
+        "plot_number": 1,
+        "source_block_number": 1,
+        "source_street_width_m": 50.0,
+        "source_frontage_length_m": 24.000001984025392
       },
       "geometry": {
         "type": "Polygon",
@@ -59,7 +62,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 2
+        "plot_number": 2,
+        "source_block_number": 1,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 23.999926551957888
       },
       "geometry": {
         "type": "Polygon",
@@ -101,7 +107,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 3
+        "plot_number": 3,
+        "source_block_number": 1,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.00000198443696
       },
       "geometry": {
         "type": "Polygon",
@@ -143,7 +152,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 4
+        "plot_number": 4,
+        "source_block_number": 1,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000001984025392
       },
       "geometry": {
         "type": "Polygon",
@@ -185,7 +197,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 5
+        "plot_number": 5,
+        "source_block_number": 1,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000024080429096
       },
       "geometry": {
         "type": "Polygon",
@@ -227,7 +242,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 6
+        "plot_number": 6,
+        "source_block_number": 1,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000001984025392
       },
       "geometry": {
         "type": "Polygon",
@@ -269,7 +287,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 7
+        "plot_number": 7,
+        "source_block_number": 1,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000001984025392
       },
       "geometry": {
         "type": "Polygon",
@@ -311,7 +332,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 8
+        "plot_number": 8,
+        "source_block_number": 1,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000001984025392
       },
       "geometry": {
         "type": "Polygon",
@@ -353,7 +377,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 9
+        "plot_number": 9,
+        "source_block_number": 1,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000001984025392
       },
       "geometry": {
         "type": "Polygon",
@@ -403,7 +430,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 10
+        "plot_number": 10,
+        "source_block_number": 6,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000070828509248
       },
       "geometry": {
         "type": "Polygon",
@@ -445,7 +475,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 11
+        "plot_number": 11,
+        "source_block_number": 6,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 23.99994194325826
       },
       "geometry": {
         "type": "Polygon",
@@ -487,7 +520,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 12
+        "plot_number": 12,
+        "source_block_number": 6,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000035489196748
       },
       "geometry": {
         "type": "Polygon",
@@ -529,7 +565,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 13
+        "plot_number": 13,
+        "source_block_number": 6,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 23.99994194292915
       },
       "geometry": {
         "type": "Polygon",
@@ -571,7 +610,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 14
+        "plot_number": 14,
+        "source_block_number": 6,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000035491268324
       },
       "geometry": {
         "type": "Polygon",
@@ -613,7 +655,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 15
+        "plot_number": 15,
+        "source_block_number": 6,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 23.99997728063692
       },
       "geometry": {
         "type": "Polygon",
@@ -655,7 +700,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 16
+        "plot_number": 16,
+        "source_block_number": 6,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 77.99994591660388
       },
       "geometry": {
         "type": "Polygon",
@@ -697,7 +745,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 17
+        "plot_number": 17,
+        "source_block_number": 6,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 77.99994591660388
       },
       "geometry": {
         "type": "Polygon",
@@ -739,7 +790,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 18
+        "plot_number": 18,
+        "source_block_number": 7,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000035491268324
       },
       "geometry": {
         "type": "Polygon",
@@ -781,7 +835,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 19
+        "plot_number": 19,
+        "source_block_number": 7,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 23.99994194292915
       },
       "geometry": {
         "type": "Polygon",
@@ -823,7 +880,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 20
+        "plot_number": 20,
+        "source_block_number": 7,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.00003549093922
       },
       "geometry": {
         "type": "Polygon",
@@ -865,7 +925,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 21
+        "plot_number": 21,
+        "source_block_number": 7,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 23.999977280966032
       },
       "geometry": {
         "type": "Polygon",
@@ -907,7 +970,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 22
+        "plot_number": 22,
+        "source_block_number": 7,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.00003549093922
       },
       "geometry": {
         "type": "Polygon",
@@ -949,7 +1015,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 23
+        "plot_number": 23,
+        "source_block_number": 7,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 19.999967209913194
       },
       "geometry": {
         "type": "Polygon",
@@ -991,7 +1060,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 24
+        "plot_number": 24,
+        "source_block_number": 7,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 91.75351991782495
       },
       "geometry": {
         "type": "Polygon",
@@ -1033,7 +1105,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 25
+        "plot_number": 25,
+        "source_block_number": 7,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 91.75351991782495
       },
       "geometry": {
         "type": "Polygon",
@@ -1075,7 +1150,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 26
+        "plot_number": 26,
+        "source_block_number": 2,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.0000381155839
       },
       "geometry": {
         "type": "Polygon",
@@ -1121,7 +1199,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 27
+        "plot_number": 27,
+        "source_block_number": 2,
+        "source_street_width_m": 50.0,
+        "source_frontage_length_m": 24.0000381155839
       },
       "geometry": {
         "type": "Polygon",
@@ -1167,7 +1248,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 28
+        "plot_number": 28,
+        "source_block_number": 2,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 23.999940438414516
       },
       "geometry": {
         "type": "Polygon",
@@ -1209,7 +1293,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 29
+        "plot_number": 29,
+        "source_block_number": 2,
+        "source_street_width_m": 50.0,
+        "source_frontage_length_m": 23.999940436794695
       },
       "geometry": {
         "type": "Polygon",
@@ -1251,7 +1338,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 30
+        "plot_number": 30,
+        "source_block_number": 2,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000038113964077
       },
       "geometry": {
         "type": "Polygon",
@@ -1293,7 +1383,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 31
+        "plot_number": 31,
+        "source_block_number": 2,
+        "source_street_width_m": 50.0,
+        "source_frontage_length_m": 24.0000381155839
       },
       "geometry": {
         "type": "Polygon",
@@ -1335,7 +1428,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 32
+        "plot_number": 32,
+        "source_block_number": 2,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.0000381155839
       },
       "geometry": {
         "type": "Polygon",
@@ -1377,7 +1473,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 33
+        "plot_number": 33,
+        "source_block_number": 2,
+        "source_street_width_m": 50.0,
+        "source_frontage_length_m": 24.0000381155839
       },
       "geometry": {
         "type": "Polygon",
@@ -1419,7 +1518,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 34
+        "plot_number": 34,
+        "source_block_number": 2,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 54.23711730285992
       },
       "geometry": {
         "type": "Polygon",
@@ -1461,7 +1563,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 35
+        "plot_number": 35,
+        "source_block_number": 2,
+        "source_street_width_m": 50.0,
+        "source_frontage_length_m": 56.31085758448884
       },
       "geometry": {
         "type": "Polygon",
@@ -1503,7 +1608,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 36
+        "plot_number": 36,
+        "source_block_number": 2,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 54.23711730285992
       },
       "geometry": {
         "type": "Polygon",
@@ -1549,7 +1657,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 37
+        "plot_number": 37,
+        "source_block_number": 2,
+        "source_street_width_m": 50.0,
+        "source_frontage_length_m": 54.23711730285992
       },
       "geometry": {
         "type": "Polygon",
@@ -1595,7 +1706,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 38
+        "plot_number": 38,
+        "source_block_number": 5,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 62.769485715500515
       },
       "geometry": {
         "type": "Polygon",
@@ -1641,7 +1755,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 39
+        "plot_number": 39,
+        "source_block_number": 5,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 21.50007436470173
       },
       "geometry": {
         "type": "Polygon",
@@ -1687,7 +1804,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 40
+        "plot_number": 40,
+        "source_block_number": 5,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 21.50007436470173
       },
       "geometry": {
         "type": "Polygon",
@@ -1729,7 +1849,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 41
+        "plot_number": 41,
+        "source_block_number": 5,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 50.5704842530527
       },
       "geometry": {
         "type": "Polygon",
@@ -1771,7 +1894,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 42
+        "plot_number": 42,
+        "source_block_number": 5,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 21.50007436470173
       },
       "geometry": {
         "type": "Polygon",
@@ -1813,7 +1939,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 43
+        "plot_number": 43,
+        "source_block_number": 5,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 21.500056581311473
       },
       "geometry": {
         "type": "Polygon",
@@ -1855,7 +1984,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 44
+        "plot_number": 44,
+        "source_block_number": 5,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 21.499958173985636
       },
       "geometry": {
         "type": "Polygon",
@@ -1897,7 +2029,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 45
+        "plot_number": 45,
+        "source_block_number": 5,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 51.50010109313192
       },
       "geometry": {
         "type": "Polygon",
@@ -1939,7 +2074,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 46
+        "plot_number": 46,
+        "source_block_number": 5,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 21.49997595778851
       },
       "geometry": {
         "type": "Polygon",
@@ -1981,7 +2119,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 47
+        "plot_number": 47,
+        "source_block_number": 4,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 51.49998490369353
       },
       "geometry": {
         "type": "Polygon",
@@ -2023,7 +2164,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 48
+        "plot_number": 48,
+        "source_block_number": 4,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 21.49997595778851
       },
       "geometry": {
         "type": "Polygon",
@@ -2065,7 +2209,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 49
+        "plot_number": 49,
+        "source_block_number": 4,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 51.50000268597169
       },
       "geometry": {
         "type": "Polygon",
@@ -2107,7 +2254,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 50
+        "plot_number": 50,
+        "source_block_number": 4,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 21.49997595778851
       },
       "geometry": {
         "type": "Polygon",
@@ -2149,7 +2299,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 51
+        "plot_number": 51,
+        "source_block_number": 4,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 21.500074363785252
       },
       "geometry": {
         "type": "Polygon",
@@ -2191,7 +2344,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 52
+        "plot_number": 52,
+        "source_block_number": 4,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 21.49997595778851
       },
       "geometry": {
         "type": "Polygon",
@@ -2233,7 +2389,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 53
+        "plot_number": 53,
+        "source_block_number": 4,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 51.070744030275264
       },
       "geometry": {
         "type": "Polygon",
@@ -2279,7 +2438,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 54
+        "plot_number": 54,
+        "source_block_number": 4,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 21.499958174902115
       },
       "geometry": {
         "type": "Polygon",
@@ -2325,7 +2487,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 55
+        "plot_number": 55,
+        "source_block_number": 3,
+        "source_street_width_m": 50.0,
+        "source_frontage_length_m": 23.999928190700548
       },
       "geometry": {
         "type": "Polygon",
@@ -2371,7 +2536,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 56
+        "plot_number": 56,
+        "source_block_number": 3,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000008814025712
       },
       "geometry": {
         "type": "Polygon",
@@ -2413,7 +2581,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 57
+        "plot_number": 57,
+        "source_block_number": 3,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000008814002733
       },
       "geometry": {
         "type": "Polygon",
@@ -2459,7 +2630,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 58
+        "plot_number": 58,
+        "source_block_number": 3,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.00000881525044
       },
       "geometry": {
         "type": "Polygon",
@@ -2501,7 +2675,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 59
+        "plot_number": 59,
+        "source_block_number": 3,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000008814002733
       },
       "geometry": {
         "type": "Polygon",
@@ -2543,7 +2720,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 60
+        "plot_number": 60,
+        "source_block_number": 3,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000008814002733
       },
       "geometry": {
         "type": "Polygon",
@@ -2585,7 +2765,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 61
+        "plot_number": 61,
+        "source_block_number": 3,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000008814002733
       },
       "geometry": {
         "type": "Polygon",
@@ -2627,7 +2810,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 62
+        "plot_number": 62,
+        "source_block_number": 8,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000008814002733
       },
       "geometry": {
         "type": "Polygon",
@@ -2669,7 +2855,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 63
+        "plot_number": 63,
+        "source_block_number": 8,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.000008814919212
       },
       "geometry": {
         "type": "Polygon",
@@ -2711,7 +2900,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 64
+        "plot_number": 64,
+        "source_block_number": 8,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 24.00002659666774
       },
       "geometry": {
         "type": "Polygon",
@@ -2753,7 +2945,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 65
+        "plot_number": 65,
+        "source_block_number": 8,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 12.67704592881811
       },
       "geometry": {
         "type": "Polygon",
@@ -2795,7 +2990,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 66
+        "plot_number": 66,
+        "source_block_number": 8,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 25.753449243497784
       },
       "geometry": {
         "type": "Polygon",
@@ -2845,7 +3043,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 67
+        "plot_number": 67,
+        "source_block_number": 8,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 25.753548539933842
       },
       "geometry": {
         "type": "Polygon",
@@ -2887,7 +3088,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 68
+        "plot_number": 68,
+        "source_block_number": 8,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 25.753548539933842
       },
       "geometry": {
         "type": "Polygon",
@@ -2929,7 +3133,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 69
+        "plot_number": 69,
+        "source_block_number": 8,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 29.874123669900747
       },
       "geometry": {
         "type": "Polygon",
@@ -2971,7 +3178,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 70
+        "plot_number": 70,
+        "source_block_number": 8,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 137.2862958820919
       },
       "geometry": {
         "type": "Polygon",
@@ -3013,7 +3223,10 @@
         ],
         "source_crs": "EPSG:32637",
         "approval_status": "pending_review",
-        "plot_number": 71
+        "plot_number": 71,
+        "source_block_number": 8,
+        "source_street_width_m": 20.0,
+        "source_frontage_length_m": 137.2862958820919
       },
       "geometry": {
         "type": "Polygon",

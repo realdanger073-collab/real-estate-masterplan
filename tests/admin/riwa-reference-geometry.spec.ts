@@ -42,3 +42,5 @@ for (const project of [1,2]) test("Trial map is optional and marked estimated fo
  await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
  await expect(plan.locator("svg g[role=button]")).toHaveCount(project===1?278:404);
 });
+
+for(const [project,count] of [[1,9],[2,6]] as const)test("Named KML facilities for Riwa "+project,async({page})=>{await page.goto("/en/riwa"+project);const plan=page.getByRole("region",{name:"Interactive plan",exact:true});await plan.getByRole("combobox",{name:"Feature type"}).selectOption("facility");await expect(plan.locator("svg g[role=button]")).toHaveCount(count);await plan.getByRole("button",{name:"Mosque",exact:true}).first().click();await expect(plan.getByRole("dialog").getByText("Area on source plan")).toBeVisible();await expect(plan.getByRole("dialog").getByText("Source KML facility layer")).toBeVisible();});
