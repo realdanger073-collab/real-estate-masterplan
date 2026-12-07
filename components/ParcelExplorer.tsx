@@ -8,10 +8,11 @@ import { Roadmap, type ProjectMarker } from "./Roadmap";
 
 const input = "w-full rounded-lg border border-stone bg-white px-3 py-2 text-sm text-ink";
 
-export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable, projectOnly, locationReference, overviewProjects }: {
+export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable, projectOnly, locationReference, overviewProjects, initialMapOpen = false }: {
   parcels: Parcel[]; locale: "ar" | "en"; whatsapp: string | null; origin: string;
   unavailable: boolean; projectOnly?: string; locationReference?: { id: number; lng: number; lat: number }[];
   overviewProjects?: ProjectMarker[];
+  initialMapOpen?: boolean;
 }) {
   const ar = locale === "ar";
   const projects = new Map(parcels.map(parcel => [parcel.project_key, projectName(parcel, locale)]));
@@ -25,7 +26,7 @@ export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable,
   const [maxPrice, setMaxPrice] = useState("");
   const [active, setActive] = useState<Parcel | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const [mapRequested, setMapRequested] = useState(false);
+  const [mapRequested, setMapRequested] = useState(initialMapOpen);
   const dialog = useRef<HTMLDialogElement>(null);
   const filtered = useMemo(() => {
     const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);

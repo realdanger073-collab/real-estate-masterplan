@@ -6,7 +6,7 @@ for (const locale of ["ar", "en"] as const) {
     await request.post("http://127.0.0.1:13912/__fixture/reset");
     expect((await request.post("http://127.0.0.1:13912/rest/v1/project_content", {data: {key:"project:al-bashayer",value:{name_ar:"محطة أرامكو – البشاير",name_en:"Aramco Station – Al Bashayer",published:true,portfolio_visible:true,masterplan_visible:true}}})).ok()).toBeTruthy();
     await page.goto(`/${locale}/masterplan`);
-    await page.locator("main details > summary").first().click();
+    await page.locator("main details > summary").filter({ hasText: ar ? "خريطة مواقع المشاريع" : "Project locations map" }).click();
     await expect(page.getByRole("region", { name: ar ? "خريطة مشاريع عوايد" : "Awaed projects map" })).toBeVisible();
     await page.getByRole("link", { name: ar ? "التأجير" : "Lease", exact: true }).click();
     const projects = page.getByRole("complementary", { name: ar ? "المشاريع" : "Projects", exact: true });
