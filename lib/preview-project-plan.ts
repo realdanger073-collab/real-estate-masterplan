@@ -5,7 +5,7 @@ import { getLocalProjectPlan, type LocalPlan, type PlanDrawing, type PlanRegion 
 import { isAwaedPreview } from "./preview-site";
 import siteFootprints from "@/data/preview-site-footprints.json";
 import dhahbanArchitecturalPlan from "@/data/dhahban-architectural-plan.json";
-import riwaReferenceGeometry from "@/data/riwa-reference-geometry.json";
+import riwaCadDrawings from "@/data/riwa-cad-drawings.json";
 import dohaImagery from "@/data/doha-map-imagery.json";
 
 const projects = new Set(["dhahban", "al-bashayer", "riwa-1", "riwa-2"]);
@@ -51,6 +51,7 @@ function readRegion(row: unknown, view: LocalPlan["view"]): PlanRegion | undefin
     ...(bilingual(row.source) && { source: row.source }),
     ...(bilingual(row.description) && { description: row.description }),
     ...(text(row.number) && { number: row.number }),
+    ...(text(row.blockNumber) && { blockNumber: row.blockNumber }),
     ...(bilingual(row.dimensions) && { dimensions: row.dimensions }),
     ...(typeof row.areaM2 === "number" && Number.isFinite(row.areaM2) && row.areaM2 > 0 && { areaM2: row.areaM2 }),
     ...(typeof row.symbol === "string" && symbols.has(row.symbol) && { symbol: row.symbol as PlanRegion["symbol"] }),
@@ -128,19 +129,10 @@ export async function getPreviewProjectPlan(key?: string) {
   if (!isAwaedPreview()) return;
   const schematic = getLocalProjectPlan(key);
   const footprint = key === "dhahban" ? readDrawing(dhahbanArchitecturalPlan) : undefined;
-  const riwa = key === "riwa-1" || key === "riwa-2" ? riwaReferenceGeometry[key] : undefined;
-  if (riwa && schematic && riwa.view.every((n, i) => n === schematic.view[i])) {
-    const features = riwa.regions.map(row => readRegion(row, schematic.view));
-    if (features.every((region): region is PlanRegion => Boolean(region))) {
-      const notice: PlanDrawing["notice"] = [
-        "مخطط تفاعلي مرجعي؛ أرقام القطع ومساحاتها من اللوحة الأصلية. الحدود قيد الاعتماد المساحي. التسجيل رغبة شراء فقط.",
-        "Reference interactive plan; plot numbers and areas are transcribed from the original poster. Boundaries are subject to survey approval. Purchase-interest registration only.",
-      ];
-      const roads = riwa.roads.filter(row => bilingual(row.label)).map(row => ({ path: row.path, width: row.width, label: [row.label[0], row.label[1]] as const }));
-      const totalArea = key === "riwa-1" ? 514174.45 : 552651.24;
-      const base = schematic.regions.map(region => region.kind === "boundary" ? { ...region, areaM2: totalArea } : region);
-      return { ...schematic, notice, regions: [...base.filter(r => r.kind === "boundary"), ...features.filter(r => r.kind === "block"), ...features.filter(r => r.kind === "plot"), ...base.filter(r => r.kind !== "boundary")], roads: [...(schematic.roads ?? []).filter(road => road.label?.[1] !== "20 m road"), ...roads.filter(road => road.label[1] === "20 m road")] };
-    }
+  if (key === "riwa-1" || key === "riwa-2") {
+    const cad = readDrawing(riwaCadDrawings[key]);
+    if (!cad || cad.regions.filter(r => r.kind === "plot").length !== (key === "riwa-1" ? 278 : 404)) throw new Error("Invalid Riwa CAD source drawing");
+    return { ...cad, cadSource: true, survey: schematic };
   }
   // The supplied architectural sheet is not georeferenced; keep the local coordinates.
   const fallback: LocalPlan | undefined = footprint ?? schematic;

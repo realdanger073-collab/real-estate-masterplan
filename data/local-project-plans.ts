@@ -10,11 +10,13 @@ export type PlanRegion = {
   symbol?: "mosque" | "school" | "health";
   description?: Bilingual;
   number?: string;
+  blockNumber?: string;
   areaM2?: number;
   dimensions?: Bilingual;
 };
 
 export type PlanDrawing = {
+  cadSource?: boolean;
   view: [number, number];
   frameView?: [number, number];
   source: Bilingual;

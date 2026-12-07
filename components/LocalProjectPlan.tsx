@@ -83,14 +83,14 @@ export function LocalProjectPlan({ locale, plan, interestProject }: { locale: Lo
     {plan.survey && <div className="flex flex-wrap gap-2" role="group" aria-label={locale === "ar" ? "مصدر الرسم" : "Drawing source"}>
       <button type="button" aria-pressed={!survey} onClick={() => setSurvey(false)}
         className="min-h-11 rounded-lg border bg-white px-3 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
-        {locale === "ar" ? "التصميم المعماري" : "Architectural drawing"}
+        {plan.cadSource ? (locale === "ar" ? "مخطط الأوتوكاد" : "CAD parcel drawing") : (locale === "ar" ? "التصميم المعماري" : "Architectural drawing")}
       </button>
       <button type="button" aria-pressed={survey} onClick={() => setSurvey(true)}
         className="min-h-11 rounded-lg border bg-white px-3 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
-        {locale === "ar" ? "حدود القرار المساحي" : "Survey decision outline"}
+        {plan.cadSource ? (locale === "ar" ? "البروشور المرجعي" : "Reference brochure") : (locale === "ar" ? "حدود القرار المساحي" : "Survey decision outline")}
       </button>
     </div>}
-    <PlanDrawingView key={String(survey)} locale={locale} plan={drawing} interestProject={interestProject} />
+    <PlanDrawingView key={String(survey)} locale={locale} plan={drawing} interestProject={plan.cadSource && survey ? undefined : interestProject} />
   </>;
 }
 
@@ -122,7 +122,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
   const term = normalize(query.trim());
   const kinds = Array.from(new Set(plan.regions.map(region => region.kind)));
   const matching = new Set(plan.regions.filter(region => (kind === "all" || region.kind === kind)
-    && [region.label[lang], region.number ?? ""].some(value => normalize(value).includes(term))));
+    && [region.label[lang], region.number ?? "", ...(region.blockNumber ? ["Block " + region.blockNumber, "بلوك " + region.blockNumber] : [])].some(value => normalize(value).includes(term))));
   const frameView = plan.frameView ?? plan.view;
   const inlineFrame = { aspectRatio: frameView.join("/"), maxWidth: `${76 * frameView[0] / frameView[1]}dvh` };
   const [width, height] = plan.view.map(n => n / zoom);
@@ -164,7 +164,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
         {fullscreen ? (ar ? "إنهاء ملء الشاشة" : "Exit full screen") : (ar ? "ملء الشاشة" : "Full screen")}
       </button>
     </fieldset>}
-    {interestProject && <button type="button" className="rounded-lg border border-stone px-4 py-2 text-sm font-semibold" aria-pressed={sourceVisible} onClick={() => setSourceVisible(v => !v)}>
+    {interestProject && !plan.cadSource && <button type="button" className="rounded-lg border border-stone px-4 py-2 text-sm font-semibold" aria-pressed={sourceVisible} onClick={() => setSourceVisible(v => !v)}>
       {ar ? "\u0637\u0628\u0642\u0629 \u0627\u0644\u0645\u062e\u0637\u0637 \u0627\u0644\u0645\u0635\u0648\u0631" : "Illustrated plan layer"}
     </button>}
     <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-end gap-2 text-sm">
@@ -265,7 +265,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
         </dl>
         {interestProject && (active.kind === "block" || active.kind === "plot") && <div className="mb-5">
           {!interestOpen ? <button type="button" className={button} onClick={() => setInterestOpen(true)}>{ar ? "\u0633\u062c\u0644 \u0631\u063a\u0628\u0629 \u0627\u0644\u0634\u0631\u0627\u0621" : "Register interest in this feature"}</button>
-            : <CustomerRequestForm key={active.id ?? active.label[1]} locale={locale} project={interestProject} featureLabel={active.label[lang]} />}
+            : <CustomerRequestForm key={active.id ?? active.label[1]} locale={locale} project={interestProject} featureLabel={active.blockNumber && active.kind === "plot" ? active.label[lang] + " · " + (ar ? "بلوك " : "Block ") + active.blockNumber : active.label[lang]} />}
         </div>}
         <button type="button" className={button} onClick={() => dialog.current?.close()}>{ar ? "إغلاق" : "Close"}</button>
       </>}

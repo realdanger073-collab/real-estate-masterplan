@@ -22,6 +22,7 @@ for (const locale of ["ar", "en"] as const) {
 
     for (const number of [1, 2]) {
       await page.goto(`/${locale}/riwa${number}`);
+      await page.getByRole("button", { name: ar ? "البروشور المرجعي" : "Reference brochure", exact: true }).click();
       const outline = ar ? `نطاق رِواء ${number}` : `Riwa ${number} outline`;
       const other = ar ? `نطاق رِواء ${3 - number}` : `Riwa ${3 - number} outline`;
       await expect(page.getByRole("button", { name: outline, exact: true }).last()).toBeVisible();

@@ -13,6 +13,7 @@ for (const project of projects) {
     expect((await request.post("http://127.0.0.1:13912/rest/v1/project_content", {data: {key:"project:al-bashayer",value:{name_ar:"محطة أرامكو – البشاير",name_en:"Aramco Station – Al Bashayer",published:true,portfolio_visible:true,masterplan_visible:true}}})).ok()).toBeTruthy();
     const ar = project.language === "ar";
     await page.goto(project.route);
+    if (project.route.includes("riwa")) await page.getByRole("button", { name: project.language === "ar" ? "البروشور المرجعي" : "Reference brochure", exact: true }).click();
     const plan = page.getByRole("region", { name: ar ? "المخطط التفاعلي" : "Interactive plan" });
     const svg = plan.locator("svg[aria-label]");
     await expect(plan).toBeVisible();
