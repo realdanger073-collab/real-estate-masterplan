@@ -3,9 +3,10 @@ import { cookies } from "next/headers";
 import { randomUUID } from "node:crypto";
 import { salesService } from "@/lib/supabase/sales-service";
 import { attributionSeconds,campaignCookie,campaignConsentMarker,campaignCode,createAttribution,readAttribution,visitorKey,validDestination,marketingEnabled } from "@/lib/marketing-policy";
-export function campaignPreviewEnabled(){return marketingEnabled(process.env.NEXT_PUBLIC_SITE_URL,process.env.NEXT_PUBLIC_SUPABASE_URL);}
+export function isCampaignFixture(){return process.env.NODE_ENV==="development"&&process.env.AWAED_CAMPAIGN_FIXTURE==="1"&&process.env.NEXT_PUBLIC_SITE_URL==="http://127.0.0.1:13100"&&process.env.NEXT_PUBLIC_SUPABASE_URL==="http://127.0.0.1:13912";}
+export function campaignPreviewEnabled(){return isCampaignFixture()||marketingEnabled(process.env.NEXT_PUBLIC_SITE_URL,process.env.NEXT_PUBLIC_SUPABASE_URL);}
 function secret(){return process.env.AWAED_RECOVERY_SIGNING_KEY??"";}
-const cookieOptions={path:"/",secure:true,sameSite:"lax" as const,maxAge:attributionSeconds};
+const cookieOptions={path:"/",secure:!isCampaignFixture(),sameSite:"lax" as const,maxAge:attributionSeconds};
 export async function clearCampaignConsent(){
  const jar=await cookies();
  jar.set(campaignCookie,"",{...cookieOptions,httpOnly:true,maxAge:0});

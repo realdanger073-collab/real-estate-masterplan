@@ -21,6 +21,7 @@ function reset() {
     })),
     profiles: [{ id: userId, role: "admin" }],
     services: [], offers: [], sales_members: [], guest_invitations: [], customer_requests: [], project_content: [], plot_geometry_versions: [],
+    marketing_campaigns: [], marketing_visits: [],
     recovery: null, passwordUpdated: false,
     admin_audit_logs: [{ id: 1, table_name: "plots", record_id: plotId, changed_fields: { status: { old: "reserved", new: "available" } }, created_at: now }],
   };
@@ -85,6 +86,9 @@ const server = createServer(async (request, response) => {
     response.end(method === "HEAD" ? undefined : JSON.stringify(value));
   };
   if (pathname === "/__fixture/reset") { reset(); return json(200, {}); }
+  if (pathname === "/__fixture/campaign") {
+    db.marketing_campaigns.push({id:"11111111-1111-4111-8111-111111111111",code:"abcdef0123456789",influencer:"Synthetic influencer",platform:"snapchat",destination:"/riwa2",cost_sar:1500,active:true,scheduled_on:null,created_at:now});return json(200,{});
+  }
   if (pathname === "/__fixture/fail") { failingTable = searchParams.get("table"); return json(200, {}); }
   if (pathname === "/__fixture/state") return json(200, { ...db, files: [...storage.keys()] });
   if (pathname === "/__fixture/doha-published") {
@@ -148,6 +152,10 @@ const server = createServer(async (request, response) => {
       !row.revoked_at && Date.parse(row.expires_at) > Date.now());
     return json(200, invitations.map(({ guest_name, message, expires_at }) => ({ guest_name, message, expires_at })));
   }
+  if (pathname === "/rest/v1/rpc/marketing_campaign_report") {
+    if(request.headers.authorization!=="Bearer mock-admin")return json(403,{});
+    return json(200,db.marketing_campaigns.map(c=>{const visits=db.marketing_visits.filter(v=>v.campaign_id===c.id);const i=db.inquiries.filter(r=>visits.some(v=>v.id===r.marketing_visit_id));const r=db.customer_requests.filter(r=>visits.some(v=>v.id===r.marketing_visit_id));return {...c,visitors:visits.length,whatsapp:visits.filter(v=>v.whatsapp_at).length,phone:visits.filter(v=>v.phone_at).length,inquiries:i.length,requests:r.length,converted:new Set([...i,...r].map(x=>x.marketing_visit_id)).size};}));
+  }
   if (pathname === "/rest/v1/rpc/doha_preview_estimates") {
     return json(200, dohaReference.map((plot) => {
       const draft = db.plots.find((row) => row.id === "da722001-0510-4000-8000-" + String(plot.number).padStart(12, "0"));
@@ -189,6 +197,8 @@ const server = createServer(async (request, response) => {
   if (!(table in db)) return json(404, {});
   if (table === failingTable) return json(500, { code: "fixture-unavailable", message: "Test outage" });
   const asAdmin = request.headers.authorization === "Bearer mock-admin";
+  const asService=request.headers.authorization==="Bearer local-sales-service-key";
+  if (["marketing_campaigns","marketing_visits"].includes(table)&&!asAdmin&&!asService)return json(403,{});
   if (table === "customer_requests" && (method === "POST" ? request.headers.authorization !== "Bearer local-sales-service-key" : !asAdmin)) return json(403, {});
   if (table === "inquiries" && method !== "POST" && !asAdmin) return json(403, {});
   const rows = table === "profiles" && isViewer ? [{ ...db.profiles[0], role: "viewer" }] :
@@ -202,6 +212,8 @@ const server = createServer(async (request, response) => {
     return json(200, results, matching.length);
   }
   if (method === "POST") {
+    if (table==="marketing_visits") {if(!asService)return json(403,{});if(!rows.some(r=>r.campaign_id===body.campaign_id&&r.visitor_key===body.visitor_key))rows.push({id:randomUUID(),created_at:now,...body});return json(201,[]);}
+    if (table==="marketing_campaigns") {const row={id:randomUUID(),created_at:now,...body};rows.push(row);return json(201,row);}
     if (table === "inquiries") {
       const phone = String(body.phone ?? "").replace(/[().\-\s]/g, "");
       if (String(body.name ?? "").trim().length < 2 || !/^\+?\d{8,15}$/.test(phone) || String(body.message ?? "").length < 5) return json(400, {code:"fixture-invalid-inquiry"});
@@ -240,7 +252,7 @@ const server = createServer(async (request, response) => {
       Object.assign(row, body);
       if (table === "plots" || table === "project_content") row.updated_at = new Date().toISOString();
     }
-    return json(200, matching);
+    return json(200,request.headers.accept?.includes("vnd.pgrst.object")?matching[0]??null:matching);
   }
   return json(405, {});
 });

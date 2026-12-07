@@ -1,5 +1,5 @@
 import { notFound,redirect } from "next/navigation";
-import { findCampaign,recordCampaignConsent,clearCampaignConsent } from "@/lib/marketing-server";
+import { findCampaign,recordCampaignConsent,clearCampaignConsent,isCampaignFixture } from "@/lib/marketing-server";
 import { checkMarketingRateLimit } from "@/lib/rate-limit";
 export const dynamic="force-dynamic";
 export const metadata={title:"عوايد العقارية",robots:{index:false,follow:false},referrer:"no-referrer" as const};
@@ -9,7 +9,7 @@ async function choose(code:string,form:FormData){
  if(form.get("consent")==="yes"){
    try{
      const limit=await checkMarketingRateLimit();
-     if(limit.allowed&&limit.configured)await recordCampaignConsent(campaign);
+     if(limit.allowed&&(limit.configured||isCampaignFixture()))await recordCampaignConsent(campaign);
      else await clearCampaignConsent();
    }catch{ await clearCampaignConsent(); /* Never silently credit an older campaign on failed consent. */ }
  }else{await clearCampaignConsent();}

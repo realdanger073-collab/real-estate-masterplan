@@ -19,7 +19,7 @@ function Editor({row}:{row?:CampaignReport}){
  <label>صفحة الوصول<select name="destination" defaultValue={row?.destination??"/doha"} className={field}>{Object.entries(destinations).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>
  <label>التكلفة (ريال)<input type="number" min="0" max="9999999999.99" step="0.01" required name="cost" defaultValue={row?.cost_sar??0} className={field}/></label>
  <label>موعد الإعلان<input type="date" name="date" defaultValue={row?.scheduled_on??""} className={field}/></label>
- <label className="flex items-center gap-2"><input type="checkbox" name="active" defaultChecked={row?.active??true}/> الرابط نشط</label>
+ <label className="flex items-center gap-2"><input type="checkbox" name="active" defaultChecked={row?.active??false}/> الرابط نشط</label>
  <button className="rounded-lg bg-ink px-4 py-2 font-bold text-white">{row?"حفظ التعديلات":"إنشاء رابط وQR"}</button>
  </form>;
 }
