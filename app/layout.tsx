@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
+import { isIndexingEnabled } from "@/lib/website-analytics";
 
 const plex = localFont({
   src: [{ path: "./fonts/Alexandria-Variable.woff2", weight: "100 900", style: "normal" }],
@@ -13,7 +14,7 @@ const plex = localFont({
 export const metadata: Metadata = {
   title: { default: "عوايد العقارية | Awaed Real Estate", template: "%s | عوايد العقارية" },
   description: "منصة عوايد العقارية",
-  ...(process.env.NEXT_PUBLIC_SITE_URL?.trim() === "https://awaed-real-estate-preview.realdanger073.workers.dev" ? { robots: { index: false, follow: false } } : {}),
+  ...(!isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED) ? { robots: { index: false, follow: false } } : {}),
   icons: { apple: "/awaed-icon-192.png", icon: { url: "/awaed-logo.webp", type: "image/webp" } },
 };
 

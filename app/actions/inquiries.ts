@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { createClient, createPublicClient } from "@/lib/supabase/server";
 import { checkInquiryRateLimit } from "@/lib/rate-limit";
+import { salesService } from "@/lib/supabase/sales-service";
+import { inquiryWriterMode } from "@/lib/inquiry-write-policy";
 
 export type InquiryActionState = {
   status: "idle" | "success" | "error";
@@ -58,8 +60,13 @@ export async function submitInquiry(
   }
   if (!rateLimit.allowed) return { status: "error" };
 
+  const mode = inquiryWriterMode(process.env.NEXT_PUBLIC_SITE_URL, process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NODE_ENV, process.env.AWAED_LOCAL_CAD_PREVIEW);
+  if (mode === "blocked" || (mode === "private" && process.env.NODE_ENV === "production" && !rateLimit.configured)) return { status: "error" };
+
   try {
-    const supabase = await createClient();
+    // No anonymous write fallback on the isolated hosted Preview. The same server-only
+    // writer already handles customer_requests. Keep existing production behavior unchanged.
+    const supabase = mode === "private" ? salesService() : await createClient();
     let verifiedPlotId: string | null = null;
     if (plotId) {
       const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

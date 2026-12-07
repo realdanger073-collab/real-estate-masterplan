@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+import { isIndexingEnabled } from "./lib/website-analytics";
 
-const isPreview = process.env.NEXT_PUBLIC_SITE_URL === "https://awaed-real-estate-preview.realdanger073.workers.dev";
+const isPreview = process.env.NEXT_PUBLIC_SITE_URL?.trim() === "https://awaed-real-estate-preview.realdanger073.workers.dev";
+const index = isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED);
+// Stage safe directives in enforcement; evaluate the stricter resource policy in report-only mode first.
+const previewCsp = "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
+const previewReportCsp = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; media-src 'self' https: blob:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -27,7 +32,12 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-          ...(isPreview ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+          ...(!index ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+          ...(isPreview ? [
+            { key: "Content-Security-Policy", value: previewCsp },
+            { key: "Content-Security-Policy-Report-Only", value: previewReportCsp },
+            { key: "Strict-Transport-Security", value: "max-age=86400" },
+          ] : []),
         ],
       },
       {

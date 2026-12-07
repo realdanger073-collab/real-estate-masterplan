@@ -1,6 +1,7 @@
 const base = (process.env.SMOKE_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 
-const expectNoIndex = process.env.SMOKE_EXPECT_NOINDEX === "1" || new URL(base).hostname === "awaed-real-estate-preview.realdanger073.workers.dev";
+const isHostedPreview = new URL(base).hostname === "awaed-real-estate-preview.realdanger073.workers.dev";
+const expectNoIndex = isHostedPreview || process.env.SMOKE_EXPECT_NOINDEX !== "0";
 const requirePublishedProject = process.env.SMOKE_REQUIRE_PROJECT_REDIRECT === "1"
   || new URL(base).hostname === "awaed-real-estate-preview.realdanger073.workers.dev";
 
@@ -135,6 +136,11 @@ for (const route of routes) {
       continue;
     }
 
+    if (isHostedPreview && ["/ar", "/en", "/admin/login", "/doha"].includes(route.path)) {
+      const csp = response.headers.get("content-security-policy") || "";
+      const report = response.headers.get("content-security-policy-report-only") || "";
+      if (!csp.includes("object-src 'none'") || !csp.includes("frame-ancestors 'none'") || !report.includes("default-src 'self'") || !/max-age=86400/i.test(response.headers.get("strict-transport-security") || "")) throw new Error("Preview security headers missing");
+    }
     console.log(`PASS ${route.path} — HTTP ${response.status} (${route.label})`);
   } catch (error) {
     failed = true;

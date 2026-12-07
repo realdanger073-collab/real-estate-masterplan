@@ -7,6 +7,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { getDictionary } from "@/lib/dictionaries";
 import { dirOf, isLocale, locales } from "@/lib/i18n";
 import { getSiteUrl } from "@/lib/site-url";
+import { isIndexingEnabled } from "@/lib/website-analytics";
 
 // The shared footer reads the current site profile through the Supabase SSR client.
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { meta } = getDictionary(locale);
-  const index = getSiteUrl() !== "https://awaed-real-estate-preview.realdanger073.workers.dev";
+  const index = isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED);
   const canonicalPath = `/${locale}`;
   const languages = { ar: "/ar", en: "/en" };
   const brandName = locale === "ar" ? "عوايد العقارية" : "Awaed Real Estate";
