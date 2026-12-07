@@ -5,6 +5,7 @@ import { createClient, createPublicClient } from "@/lib/supabase/server";
 import { checkInquiryRateLimit } from "@/lib/rate-limit";
 import { salesService } from "@/lib/supabase/sales-service";
 import { inquiryWriterMode } from "@/lib/inquiry-write-policy";
+import { marketingLeadFields,markCampaignContact } from "@/lib/marketing-server";
 
 export type InquiryActionState = {
   status: "idle" | "success" | "error";
@@ -82,6 +83,7 @@ export async function submitInquiry(
       phone: phone || null,
       message,
       plot_id: verifiedPlotId,
+      ...(mode === "private" ? await marketingLeadFields() : {}),
     });
 
     if (error) {
@@ -89,6 +91,7 @@ export async function submitInquiry(
       console.error("Inquiry submission failed", { code: error.code ?? "unknown" });
       return { status: "error" };
     }
+    if (whatsapp) await markCampaignContact("whatsapp").catch(()=>{});
     revalidatePath("/admin");
     revalidatePath("/admin/clients");
     return { status: "success", saved: true, whatsappReady: whatsapp, ...(whatsapp ? { savedMessage: message } : {}) };

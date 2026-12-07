@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
+import { MarketingContactTracker } from "@/components/MarketingContactTracker";
+import { campaignPreviewEnabled } from "@/lib/marketing-server";
 import { isIndexingEnabled } from "@/lib/website-analytics";
 
 const plex = localFont({
@@ -28,7 +30,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" className={plex.variable}>
-      <body className="min-h-screen antialiased">{children}<Suspense fallback={null}><WebsiteAnalytics enabled={process.env.AWAED_GA4_ENABLED === "1"} /></Suspense></body>
+      <body className="min-h-screen antialiased">{children}<MarketingContactTracker enabled={campaignPreviewEnabled()} /><Suspense fallback={null}><WebsiteAnalytics enabled={process.env.AWAED_GA4_ENABLED === "1"} /></Suspense></body>
     </html>
   );
 }

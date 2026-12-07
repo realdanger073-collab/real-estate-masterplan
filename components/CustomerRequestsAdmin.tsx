@@ -6,6 +6,8 @@ import { demandProjects, partnershipTypes, type DemandProject, type PartnershipT
 import { uuidPattern } from "@/lib/customer-records";
 import { revalidatePath } from "next/cache";
 import { signOut } from "@/app/admin/actions";
+import {marketingSourceNames} from "@/lib/marketing-report";
+import {campaignPreviewEnabled} from "@/lib/marketing-server";
 
 const statuses = { new: "جديد", contacted: "تم التواصل", closed: "مغلق" };
 
@@ -61,6 +63,8 @@ export async function CustomerRequestsAdmin({ category, project, id, q, status, 
     supabase.from("sales_members").select("user_id,name,active").order("name"),
   ]);
 
+  const showMarketing=campaignPreviewEnabled();
+  const attribution=showMarketing?await marketingSourceNames(supabase,"customer_requests",(data??[]).map(x=>x.id)).catch(()=>null):new Map<string,string>();
   return (
     <AdminWorkspace section={interest ? "purchaseInterest" : "partnerships"} email={user.email} signOut={signOut}>
       <form className="mb-5 flex flex-wrap items-end gap-3">
@@ -88,6 +92,7 @@ export async function CustomerRequestsAdmin({ category, project, id, q, status, 
         {data?.map((item) => (
           <article key={item.id} className="min-w-0 space-y-3 rounded border bg-white p-5">
             <h2 className="text-lg font-bold">{item.name}</h2>
+            {showMarketing&&<p className="text-sm">المؤثر / الحملة: {attribution===null?"تعذر التحقق":attribution.get(item.id)??"غير منسوب"}</p>}
             <div className="flex flex-wrap gap-3 text-sm">
               <a href={`tel:${item.phone}`} dir="ltr" className="underline">{item.phone}</a>
               {item.email && <a href={`mailto:${item.email}`} dir="ltr" className="break-all underline">{item.email}</a>}

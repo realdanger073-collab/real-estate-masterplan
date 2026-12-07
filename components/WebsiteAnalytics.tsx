@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { trackCampaignContact } from "@/components/MarketingContactTracker";
 import { isOfficialAnalyticsHost, isWebsiteAnalyticsPath, safeAnalyticsLocation, safeAnalyticsReferrer } from "@/lib/website-analytics";
 
 const ID = "GTM-M92HQPB5";
@@ -20,6 +21,8 @@ function analyticsPayload(raw:string,referrer:string){
   return page?{awaed_page_location:page,awaed_page_referrer:safeAnalyticsReferrer(referrer)}:null;
 }
 export function trackAwaedEvent(event: AnalyticsEvent) {
+  if(event==="awaed_whatsapp_click")trackCampaignContact("whatsapp");
+  else if(event==="awaed_phone_click")trackCampaignContact("phone");
   if(!enabledForSession || !consentGranted() || !document.getElementById("awaed-gtm"))return;
   const payload=analyticsPayload(location.href,document.referrer);
   if(payload)(window as AnalyticsWindow).dataLayer?.push({event,...payload});

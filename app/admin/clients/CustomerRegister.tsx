@@ -2,6 +2,8 @@ import type { requireAdmin } from "@/lib/supabase/admin";
 import { demandProjects, type DemandProject } from "@/lib/lead-options";
 import { clientStages, type Customer } from "@/lib/customer-records";
 import { ADMIN_PAGE_SIZE, adminPage, adminSearch, adminSearchFilter } from "@/lib/admin-pagination";
+import {marketingSourceNames} from "@/lib/marketing-report";
+import {campaignPreviewEnabled} from "@/lib/marketing-server";
 
 const sources = {requests:"طلبات العملاء", inquiries:"الاستفسارات", manual:"سجل العملاء اليدوي"} as const;
 
@@ -34,6 +36,8 @@ export async function CustomerRegister({ supabase, pageParam, queryParam, source
     failed=!!result.error; count=result.count??0;
     rows=(result.data??[]).map(({key,value})=>{const c=value as Customer;return {id:key,name:c.name,phone:c.phone,project:demandProjects[c.project as DemandProject]?.ar??c.project,plot:c.plots,status:clientStages[c.stage]??"غير محددة"};});
   }
+  const showMarketing=campaignPreviewEnabled();
+  const attribution=showMarketing&&source!=="manual"?await marketingSourceNames(supabase,source==="requests"?"customer_requests":"inquiries",rows.map(r=>r.id)).catch(()=>null):new Map<string,string>();
   const reference = (id: string) => source === "manual" ? id : `${source === "requests" ? "request" : "inquiry"}:${id}`;
   const preserved=Object.entries(preserve??{}).filter((entry):entry is [string,string]=>typeof entry[1]==="string"&&!!entry[1]);
   const link=(next:number)=>{const params=new URLSearchParams(preserved); params.set("registerSource",source); if(q)params.set("registerQ",q);params.set("registerPage",String(next));return "/admin/clients?"+params.toString();};
@@ -47,6 +51,6 @@ export async function CustomerRegister({ supabase, pageParam, queryParam, source
     </form>
     {failed ? <p role="alert">تعذر تحميل المصدر.</p> : <><nav aria-label="صفحات سجل العملاء" className="flex flex-wrap items-center gap-4 my-3">{page>1&&<a href={link(page-1)}>السابق</a>}<span>صفحة {page} · {count} سجل</span>{last+1<count&&<a href={link(page+1)}>التالي</a>}</nav>
     {!rows.length&&<p>لا توجد سجلات مطابقة.</p>}
-    <div className="overflow-x-auto"><table className="w-full min-w-[36rem] text-sm"><thead><tr>{["الاسم","الجوال","المشروع","العقار","الحالة","عروض الأسعار"].map(h=><th key={h} className="p-2 text-start">{h}</th>)}</tr></thead><tbody>{rows.map(c=><tr key={c.id} className="border-t">{[c.name,c.phone,c.project,c.plot,c.status].map((v,j)=><td key={j} className="p-2">{v||"غير محدد"}</td>)}<td className="p-2"><a className="underline" href={"/admin/sales?customer=" + encodeURIComponent(reference(c.id))}>عروض أسعار العميل</a></td></tr>)}</tbody></table></div></>}
+    <div className="overflow-x-auto"><table className="w-full min-w-[36rem] text-sm"><thead><tr>{["الاسم","الجوال","المشروع","العقار","الحالة",...(showMarketing?["المؤثر / الحملة"]:[]),"عروض الأسعار"].map(h=><th key={h} className="p-2 text-start">{h}</th>)}</tr></thead><tbody>{rows.map(c=><tr key={c.id} className="border-t">{[c.name,c.phone,c.project,c.plot,c.status,...(showMarketing?[attribution===null?"تعذر التحقق":attribution.get(c.id)??"غير منسوب"]:[])].map((v,j)=><td key={j} className="p-2">{v||"غير محدد"}</td>)}<td className="p-2"><a className="underline" href={"/admin/sales?customer=" + encodeURIComponent(reference(c.id))}>عروض أسعار العميل</a></td></tr>)}</tbody></table></div></>}
   </section>;
 }

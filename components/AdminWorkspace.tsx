@@ -8,6 +8,7 @@ import { adminSections, type AdminSection } from "@/lib/admin-navigation";
 const icons: Record<AdminSection, string> = {
   projects: "▤",
   interest: "◉",
+  marketing: "↗",
   purchaseInterest: "◇",
   clients: "◎",
   resale: "↻",
@@ -21,6 +22,7 @@ const icons: Record<AdminSection, string> = {
 
 const sectionPaths: Partial<Record<AdminSection, string>> = {
   overview: "/admin",
+  marketing: "/admin/campaigns",
   invitations: "/admin/invitations",
   guestInvitations: "/admin/guest-invitations",
   openingInvitations: "/admin/invitations/opening",
@@ -83,7 +85,7 @@ export function AdminWorkspace({ section, email, signOut, children }: {
           </button>
         </div>
         <nav id="admin-navigation" aria-label="أقسام لوحة الإدارة" className={`${mobileOpen ? "block" : "hidden"} space-y-1 px-3 pb-4 lg:block lg:flex-1 lg:overflow-y-auto`}>
-          {Object.entries(adminSections).map(([id, title]) => (
+          {Object.entries(adminSections).filter(([id])=>id!=="marketing"||process.env.NEXT_PUBLIC_SITE_URL==="https://awaed-real-estate-preview.realdanger073.workers.dev").map(([id, title]) => (
             <Link key={id} href={sectionPaths[id as AdminSection] ?? `/admin?section=${id}`}
               onClick={() => setMobileOpen(false)} aria-current={section === id ? "page" : undefined}
               title={collapsed ? title : undefined}
