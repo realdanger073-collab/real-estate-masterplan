@@ -58,6 +58,7 @@ export default async function MasterplanPage({ params, searchParams }: {
   const [plan, whatsapp] = selected && configured
     ? await Promise.all([getPublicPlan(selected.key), getSalesWhatsapp()])
     : [{ parcels: [], unavailable: false }, null];
+  const riwaProject = selected?.key === "riwa-1" || selected?.key === "riwa-2" ? selected.key : undefined;
   const hasApprovedDohaGeometry = dohaPreview && plan.parcels.some(parcel => parcel.geometry);
   const selectionHref = (key: string) => `${filterHref}${kind === "all" ? "?" : "&"}project=${key}`;
   const markers = entries.flatMap(item => {
@@ -92,7 +93,7 @@ export default async function MasterplanPage({ params, searchParams }: {
             </Link>)}
           </aside>
           <div className="min-w-0 space-y-3">
-            {dohaPreview && !hasApprovedDohaGeometry ? <DohaPreviewPlan locale={locale} /> : localPlan && (selected?.key === "dhahban" || !plan.parcels.length) ? <LocalProjectPlan key={selected?.key} locale={locale} plan={localPlan} /> : <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} projectOnly={selected?.key} initialMapOpen />}
+            {dohaPreview && !hasApprovedDohaGeometry ? <DohaPreviewPlan locale={locale} /> : localPlan && (selected?.key === "dhahban" || riwaProject || !plan.parcels.length) ? <LocalProjectPlan key={selected?.key} locale={locale} plan={localPlan} interestProject={riwaProject} /> : <ParcelExplorer key={selected?.key ?? "overview"} {...plan} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} projectOnly={selected?.key} initialMapOpen />}
             {hasApprovedDohaGeometry && <details className="rounded-xl border bg-white p-4"><summary className="cursor-pointer font-semibold">{ar ? "المخطط الهندسي" : "Engineering plan"}</summary><div className="mt-4"><DohaPreviewPlan locale={locale} /></div></details>}
             <details className="rounded-xl border bg-white p-4"><summary className="cursor-pointer font-semibold">{ar ? "خريطة مواقع المشاريع" : "Project locations map"}</summary><div className="mt-4"><ParcelExplorer parcels={[]} unavailable={false} locale={locale} whatsapp={null} origin={getSiteUrl()} overviewProjects={markers} /></div></details>
           </div>

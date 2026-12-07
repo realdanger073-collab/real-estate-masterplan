@@ -11,10 +11,10 @@ import { primarySalesPhone, salesWhatsAppUrl } from "@/lib/sales-contacts";
 
 const input = "mt-1 block w-full rounded border border-ink/25 bg-white px-3 py-2 text-ink";
 
-export function CustomerRequestForm({ locale, project, plotId, plotNumber }: { locale: Locale; project?: DemandProject; plotId?: string; plotNumber?: number }) {
+export function CustomerRequestForm({ locale, project, plotId, plotNumber, featureLabel }: { locale: Locale; project?: DemandProject; plotId?: string; plotNumber?: number; featureLabel?: string }) {
   const ar = locale === "ar";
   const subject = project ? demandProjects[project][locale] : "";
-  const target = subject + (plotNumber ? (ar ? " — القطعة رقم " : " — plot ") + plotNumber : "");
+  const target = subject + (plotNumber ? (ar ? " — القطعة رقم " : " — plot ") + plotNumber : "") + (featureLabel ? " - " + featureLabel : "");
   const preparedMessage = project
     ? (ar ? "السلام عليكم، أرغب في تسجيل رغبة شراء في مشروع " + target + "، وأود معرفة تفاصيل الطرح والتوفر والأسعار. شكرًا لكم." : "Hello, I would like to register purchase interest in " + target + " and learn about availability and pricing. Thank you.")
     : (ar ? "السلام عليكم، أرغب في الاستفسار عن إمكانية الشراكة مع عوايد العقارية لتطوير أو تسويق أرض. أرجو التواصل معي لمعرفة التفاصيل." : "Hello, I would like to discuss a land development or marketing partnership with Awaed Real Estate. Please contact me with further details.");
@@ -28,7 +28,8 @@ export function CustomerRequestForm({ locale, project, plotId, plotNumber }: { l
   const [phoneMissing, setPhoneMissing] = useState(false);
   const [result, action, pending] = useActionState(async (previous: Parameters<typeof createCustomerRequest>[0], form: FormData) => {
     const notes = String(form.get("notes") ?? "").trim() || lead.initial;
-    form.set("notes", notes);
+    const savedNotes = featureLabel && !notes.includes(featureLabel) ? (featureLabel + "\n" + notes).slice(0, 1000) : notes;
+    form.set("notes", savedNotes);
     const type = String(form.get("type") ?? "") as keyof typeof partnershipTypes;
     const context = project ? (ar ? "رغبة شراء — " : "Purchase interest — ") + target
       : [ar ? "طلب شراكة عقارية" : "Real estate partnership request",
@@ -36,7 +37,7 @@ export function CustomerRequestForm({ locale, project, plotId, plotNumber }: { l
           (ar ? "المساحة: " : "Area: ") + String(form.get("area") ?? "") + " m²",
           (ar ? "نوع الشراكة: " : "Partnership type: ") + (partnershipTypes[type]?.[locale] ?? "")].join("\n");
     const next = await createCustomerRequest(previous, form);
-    if (next === "success" || next === "success_whatsapp") setSavedMessage(context + "\n\n" + notes);
+    if (next === "success" || next === "success_whatsapp") setSavedMessage(context + "\n\n" + savedNotes);
     return next;
   }, "idle");
   const tracked = useRef(false);

@@ -5,6 +5,7 @@ import { getLocalProjectPlan, type LocalPlan, type PlanDrawing, type PlanRegion 
 import { isAwaedPreview } from "./preview-site";
 import siteFootprints from "@/data/preview-site-footprints.json";
 import dhahbanArchitecturalPlan from "@/data/dhahban-architectural-plan.json";
+import riwaReferenceGeometry from "@/data/riwa-reference-geometry.json";
 import dohaImagery from "@/data/doha-map-imagery.json";
 
 const projects = new Set(["dhahban", "al-bashayer", "riwa-1", "riwa-2"]);
@@ -127,6 +128,20 @@ export async function getPreviewProjectPlan(key?: string) {
   if (!isAwaedPreview()) return;
   const schematic = getLocalProjectPlan(key);
   const footprint = key === "dhahban" ? readDrawing(dhahbanArchitecturalPlan) : undefined;
+  const riwa = key === "riwa-1" || key === "riwa-2" ? riwaReferenceGeometry[key] : undefined;
+  if (riwa && schematic && riwa.view.every((n, i) => n === schematic.view[i])) {
+    const features = riwa.regions.map(row => readRegion(row, schematic.view));
+    if (features.every((region): region is PlanRegion => Boolean(region))) {
+      const notice: PlanDrawing["notice"] = [
+        "مخطط تفاعلي مرجعي من لوحات رواء. الحدود وأرقام القطع والمساحات الفردية قيد التحقق. التسجيل رغبة شراء فقط.",
+        "Reference interactive plan from the Riwa posters. Official parcel boundaries, numbers and individual areas are pending verification. Purchase-interest registration only.",
+      ];
+      const roads = riwa.roads.filter(row => bilingual(row.label)).map(row => ({ path: row.path, width: row.width, label: [row.label[0], row.label[1]] as const }));
+      const totalArea = key === "riwa-1" ? 514174.45 : 552651.24;
+      const base = schematic.regions.map(region => region.kind === "boundary" ? { ...region, areaM2: totalArea } : region);
+      return { ...schematic, notice, regions: [...base.filter(r => r.kind === "boundary"), ...features.filter(r => r.kind === "block"), ...features.filter(r => r.kind === "plot"), ...base.filter(r => r.kind !== "boundary")], roads: [...(schematic.roads ?? []).filter(road => road.label?.[1] !== "20 m road"), ...roads.filter(road => road.label[1] === "20 m road")] };
+    }
+  }
   // The supplied architectural sheet is not georeferenced; keep the local coordinates.
   const fallback: LocalPlan | undefined = footprint ?? schematic;
   const filename = process.env.AWAED_PRIVATE_PLAN_FILE;

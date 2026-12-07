@@ -13,3 +13,8 @@
 ## التنفيذ والاختبار
 
 عُرضت الحدود المرجعية والممر والمرافق القابلة للاختيار، مع تصفية بالأنواع ولوحة مرجعية قابلة للتكبير. يغطي اختبار Playwright المعزول البحث عن مسجد الممر وعرض تفاصيله وملء الشاشة وتبديل الرسم. يستمر نموذج رغبة الشراء بمفتاح رِواء 2، وتظهر استعمالات الرسم بصفتها مرجعًا هندسيًا. [طلب رِواء](owner-requests.md)
+
+
+## December 2026 poster digitization
+
+Preview-only reference geometry: 37 numbered blocks and 404 visible land-cell outlines, plus existing facilities and additional road centerlines. Poster SHA-256 matched the uploaded file. SIFT/RANSAC aligned poster raster to the existing reference sheet; manual block extents and conservative color/contour extraction preserve visible geometry. Block schedule areas/counts are transcribed, not polygon-derived. Manual correction separated the remaining cells; selected plot numbers were read directly on the source, and other labels are explicitly display references. Individual area verification and cadastral georeferencing remain pending. No valuations, sale prices, availability or synthetic plot IDs are exposed. Interest form stores only the project and descriptive reference in notes.

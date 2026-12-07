@@ -10,7 +10,8 @@ export async function PublicPlan({ locale, project }: { locale: "ar" | "en"; pro
     ? await Promise.all([getPublicPlan(project), getSalesWhatsapp()])
     : [{ parcels: [], unavailable: false }, null] as [{ parcels: []; unavailable: false }, null];
   const localPlan = await getPreviewProjectPlan(project);
-  if (localPlan && (project === "dhahban" || !data.parcels.length)) return <LocalProjectPlan locale={locale} plan={localPlan} />;
+  const riwaProject = project === "riwa-1" || project === "riwa-2" ? project : undefined;
+  if (localPlan && (project === "dhahban" || riwaProject || !data.parcels.length)) return <LocalProjectPlan locale={locale} plan={localPlan} interestProject={riwaProject} />;
   return <ParcelExplorer {...data} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()}
     projectOnly={project} />;
 }

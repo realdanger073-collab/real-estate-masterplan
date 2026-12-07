@@ -4,8 +4,10 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePlanFullscreen } from "./usePlanFullscreen";
 import { usePlanViewport } from "./usePlanViewport";
+import { CustomerRequestForm } from "./CustomerRequestForm";
 import type { Locale } from "@/lib/i18n";
 import type { LocalPlan, PlanDrawing, PlanRegion } from "@/data/local-project-plans";
+type RiwaProject = "riwa-1" | "riwa-2";
 
 const GeographicDrawing = dynamic(() => import("./GeographicDrawing").then(m => m.GeographicDrawing), {
   ssr: false, loading: () => <div className="absolute inset-0 rounded-xl bg-stone" aria-busy="true" />,
@@ -58,7 +60,8 @@ function readableLabels(regions: PlanRegion[], language: 0 | 1, units: number, z
     if (region.kind === "plot" && zoom < 1.5) continue;
     const [x, y] = region.anchor;
     const centerY = y + (region.symbol || !region.points ? 20 * units : 0);
-    const lines = [region.number ?? region.label[language]];
+    const reference = region.kind === "plot" ? region.label[1].match(/ - reference (\d+-\d+)$/)?.[1] : undefined;
+    const lines = [region.number ?? (reference ? "R" + reference : region.label[language])];
     if (zoom >= 2.25 && region.areaM2 !== undefined) lines.push(`${area.format(region.areaM2)} ${language === 0 ? "م²" : "m²"}`);
     const dimensions = region.dimensions?.[language];
     if (zoom >= 3.375 && dimensions && dimensions.length <= 28) lines.push(dimensions);
@@ -73,7 +76,7 @@ function readableLabels(regions: PlanRegion[], language: 0 | 1, units: number, z
   return labels;
 }
 
-export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: LocalPlan }) {
+export function LocalProjectPlan({ locale, plan, interestProject }: { locale: Locale; plan: LocalPlan; interestProject?: RiwaProject }) {
   const [survey, setSurvey] = useState(false);
   const drawing = survey && plan.survey ? plan.survey : plan;
   return <>
@@ -87,17 +90,19 @@ export function LocalProjectPlan({ locale, plan }: { locale: Locale; plan: Local
         {locale === "ar" ? "حدود القرار المساحي" : "Survey decision outline"}
       </button>
     </div>}
-    <PlanDrawingView key={String(survey)} locale={locale} plan={drawing} />
+    <PlanDrawingView key={String(survey)} locale={locale} plan={drawing} interestProject={interestProject} />
   </>;
 }
 
-function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }) {
+function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; plan: PlanDrawing; interestProject?: RiwaProject }) {
   const ar = locale === "ar";
   const lang = ar ? 0 : 1;
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<PlanRegion["kind"] | "all">("all");
   const [active, setActive] = useState<PlanRegion>();
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [interestOpen, setInterestOpen] = useState(false);
+  const [sourceVisible, setSourceVisible] = useState(false);
   const [interactive, setInteractive] = useState(false);
   const [page, setPage] = useState(0);
   const [pixels, setPixels] = useState(0);
@@ -140,6 +145,7 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
 
   function select(region: PlanRegion) {
     setActive(region);
+    setInterestOpen(false);
     setDetailsOpen(true);
   }
 
@@ -158,6 +164,9 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
         {fullscreen ? (ar ? "إنهاء ملء الشاشة" : "Exit full screen") : (ar ? "ملء الشاشة" : "Full screen")}
       </button>
     </fieldset>}
+    {interestProject && <button type="button" className="rounded-lg border border-stone px-4 py-2 text-sm font-semibold" aria-pressed={sourceVisible} onClick={() => setSourceVisible(v => !v)}>
+      {ar ? "\u0637\u0628\u0642\u0629 \u0627\u0644\u0645\u062e\u0637\u0637 \u0627\u0644\u0645\u0635\u0648\u0631" : "Illustrated plan layer"}
+    </button>}
     <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-end gap-2 text-sm">
       <label className="grid min-w-0 grow gap-1 sm:max-w-xs">
         {ar ? "بحث في المخطط" : "Search the plan"}
@@ -184,16 +193,19 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
     : <svg {...svgProps} ref={svg} aria-label={ar ? "حدود المخطط المرجعي" : "Reference plan outlines"}
       className={`mx-auto block h-auto max-h-[76dvh] w-full rounded-xl border border-stone bg-[#F5F0E4] ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
       style={{ ...svgProps.style, ...inlineFrame }}>
+      {interestProject && sourceVisible && <image href={"/project-plans/" + interestProject + ".webp"} width={plan.view[0]} height={plan.view[1]} pointerEvents="none" />}
       {plan.regions.map(region => {
         const matches = matching.has(region);
         const visible = interactive && matches;
-        const style = styles[region.kind];
+        const style = interestProject && region.kind === "plot"
+          ? { fill: region.label[1].startsWith("Commercial") ? "#D5E0EC" : "#E9E4CB", stroke: "#92784B" }
+          : styles[region.kind];
         const [x, y] = region.anchor;
         const symbolKey = region.symbol ?? region.kind;
         const symbol = symbolKey in symbols ? symbols[symbolKey as keyof typeof symbols] : undefined;
         const showIcon = labels.has(region) || (region.symbol && zoom >= 1.5);
         return <g key={region.id ?? region.label[1]} role={visible ? "button" : undefined} tabIndex={visible && region.kind !== "plot" ? 0 : undefined}
-          aria-label={visible ? region.label[lang] : undefined} aria-pressed={visible ? region === active : undefined} opacity={matches ? 1 : 0.5}
+          aria-label={visible ? region.label[lang] : undefined} aria-pressed={visible ? region === active : undefined} opacity={matches ? 1 : 0.25} pointerEvents={matches ? undefined : "none"}
           onClick={() => { if (visible && !ignoreClick.current) select(region); }}
           onKeyDown={event => {
             if (!visible || (event.key !== "Enter" && event.key !== " ")) return;
@@ -203,8 +215,8 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
           className={visible ? "cursor-pointer hover:[&_polygon]:stroke-ink focus-visible:outline-2 focus-visible:outline-ink focus-visible:[&_polygon]:stroke-ink focus-visible:[&_polygon]:stroke-3" : undefined}>
           {region.points && <polygon points={region.points} stroke={region === active ? "#A17D19" : style.stroke}
             strokeWidth={region === active ? "2.5" : region.kind === "plot" ? ".8" : "1.5"} vectorEffect="non-scaling-stroke"
-            strokeLinejoin="round" fill={style.fill} />}
-          {(region.symbol || !region.points || (symbol && zoom >= 1.5)) && units > 0 && <g transform={`translate(${x} ${y}) scale(${units})`}>
+            strokeLinejoin="round" fill={sourceVisible ? "transparent" : style.fill} />}
+          {!sourceVisible && (region.symbol || !region.points || (symbol && zoom >= 1.5)) && units > 0 && <g transform={`translate(${x} ${y}) scale(${units})`}>
             <circle r={showIcon ? 10 : 5} fill="#fffdfa" stroke={style.stroke} strokeWidth="1.5" />
             {showIcon && <path d={symbol ?? symbols.component} stroke="#042A46" fill="none" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />}
           </g>}
@@ -213,14 +225,14 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
       {Boolean(plan.linework?.length) && <g fill="none" stroke="#527082" strokeOpacity=".76" aria-hidden="true" pointerEvents="none">
         {plan.linework?.map((points, index) => <polyline key={index} points={points} vectorEffect="non-scaling-stroke" strokeWidth="1" />)}
       </g>}
-      {plan.roads?.map((road, index) => <g key={road.path} aria-hidden="true" pointerEvents="none">
+      {!sourceVisible && plan.roads?.map((road, index) => <g key={road.path} aria-hidden="true" pointerEvents="none">
         <path id={roadLabel + index} d={road.path} fill="none" stroke="#B49B62" strokeWidth={road.width} strokeLinecap="round" strokeLinejoin="round" />
         <path d={road.path} fill="none" stroke="#FFFDF7" strokeWidth={road.width * 0.77} strokeLinecap="round" strokeLinejoin="round" />
         {road.label && zoom >= 1.5 && <text fontSize={Math.max(5, 13 / zoom)} textAnchor="middle" fill="#432F17">
           <textPath href={"#" + roadLabel + index} startOffset="50%">{road.label[lang]}</textPath>
         </text>}
       </g>)}
-      <g pointerEvents="none" aria-hidden="true" fill="#042A46" stroke="#fffdfa" strokeWidth={2.7 * units}
+      <g visibility={sourceVisible ? "hidden" : "visible"} pointerEvents="none" aria-hidden="true" fill="#042A46" stroke="#fffdfa" strokeWidth={2.7 * units}
         paintOrder="stroke" fontWeight="700" textAnchor="middle" dominantBaseline="central">
         {Array.from(labels, ([region, position]) => <text key={region.id ?? region.label[1]} x={region.anchor[0]} y={position.y}
           fontSize={12 * units}>
@@ -251,6 +263,10 @@ function PlanDrawingView({ locale, plan }: { locale: Locale; plan: PlanDrawing }
           {active.dimensions && <div><dt className="font-semibold">{ar ? "الأبعاد" : "Dimensions"}</dt><dd>{active.dimensions[lang]}</dd></div>}
           {active.description && <div><dt className="font-semibold">{ar ? "التفاصيل" : "Details"}</dt><dd>{active.description[lang]}</dd></div>}
         </dl>
+        {interestProject && (active.kind === "block" || active.kind === "plot") && <div className="mb-5">
+          {!interestOpen ? <button type="button" className={button} onClick={() => setInterestOpen(true)}>{ar ? "\u0633\u062c\u0644 \u0631\u063a\u0628\u0629 \u0627\u0644\u0634\u0631\u0627\u0621" : "Register interest in this feature"}</button>
+            : <CustomerRequestForm key={active.id ?? active.label[1]} locale={locale} project={interestProject} featureLabel={active.label[lang]} />}
+        </div>}
         <button type="button" className={button} onClick={() => dialog.current?.close()}>{ar ? "إغلاق" : "Close"}</button>
       </>}
     </dialog>
