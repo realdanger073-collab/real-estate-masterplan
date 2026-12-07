@@ -91,6 +91,9 @@ export function ScrollReveal() {
           pending.delete(element);
           initiallyObserved.delete(element);
         }
+        for (const [element, animation] of running) {
+          if (!scope.contains(element)) { animation.cancel(); running.delete(element); }
+        }
         for (const record of records) {
           for (const node of record.addedNodes) {
             if (node instanceof Element && scope.contains(node)) scan(node, false);
