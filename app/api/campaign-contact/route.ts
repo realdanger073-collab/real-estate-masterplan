@@ -1,8 +1,9 @@
 import { campaignPreviewEnabled,clearCampaignConsent,markCampaignContact,marketingVisitId,isCampaignFixture } from "@/lib/marketing-server";
 import { checkMarketingRateLimit } from "@/lib/rate-limit";
 export async function POST(request:Request){
+ // Compare against the explicitly configured public origin, not the URL reconstructed by a reverse proxy.
  const ack=()=>new Response(null,{status:204,headers:{"Cache-Control":"no-store"}});
- if(!campaignPreviewEnabled()||request.headers.get("origin")!==new URL(request.url).origin||request.headers.get("sec-fetch-site")!=="same-origin")return ack();
+ if(!campaignPreviewEnabled()||request.headers.get("origin")!==process.env.NEXT_PUBLIC_SITE_URL?.trim()||request.headers.get("sec-fetch-site")!=="same-origin")return ack();
  try{
   const reader=request.body?.getReader();if(!reader)return ack();
   const chunks:Uint8Array[]=[];let length=0;
