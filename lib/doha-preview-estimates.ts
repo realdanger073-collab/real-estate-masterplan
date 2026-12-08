@@ -1,10 +1,10 @@
 import "server-only";
 import { createPublicClient } from "@/lib/supabase/server";
 import { residentialPlots, type DohaPlot } from "@/lib/doha-residential";
-import { isAwaedPreview } from "@/lib/preview-site";
+import { isAwaedPublicPlanEnabled } from "@/lib/preview-site";
 
 export async function getDohaPreviewEstimates(allowReferenceFallback = false): Promise<DohaPlot[] | null> {
-  if (!isAwaedPreview()) return null;
+  if (!isAwaedPublicPlanEnabled()) return null;
   try {
     const { data, error } = await createPublicClient().from("plots").select("plot_number,block_number,area_m2,price").eq("project_key", "doha-hills").eq("is_published", true).eq("is_demo", false);
     if (error || !Array.isArray(data) || data.length !== residentialPlots.length) return allowReferenceFallback ? residentialPlots : null;

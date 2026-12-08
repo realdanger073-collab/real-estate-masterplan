@@ -2,7 +2,7 @@ import { open } from "node:fs/promises";
 import { isAbsolute } from "node:path";
 import { headers } from "next/headers";
 import { getLocalProjectPlan, type LocalPlan, type PlanDrawing, type PlanRegion } from "@/data/local-project-plans";
-import { isAwaedPreview } from "./preview-site";
+import { isAwaedPublicPlanEnabled } from "./preview-site";
 import siteFootprints from "@/data/preview-site-footprints.json";
 import dhahbanArchitecturalPlan from "@/data/dhahban-architectural-plan.json";
 import riwaCadDrawings from "@/data/riwa-cad-drawings.json";
@@ -128,7 +128,7 @@ function readStaticDrawing(value: unknown): PlanDrawing | undefined {
 const cachedSidewalks = new Map<string, string[]>();
 
 export function getPreviewProjectLocation(key: string): [number, number] | undefined {
-  if (!isAwaedPreview() || key === "al-bashayer") return;
+  if (!isAwaedPublicPlanEnabled() || key === "al-bashayer") return;
   if (key === "riwa-1" || key === "riwa-2") return riwaLocations[key].center as [number, number];
   const footprints: Record<string, unknown> = siteFootprints;
   const corners = key === "doha-hills" ? dohaImagery.plan.coordinates : readStaticDrawing(footprints[key])?.geographic?.corners;
@@ -139,7 +139,7 @@ export function getPreviewProjectLocation(key: string): [number, number] | undef
 }
 
 export async function getPreviewProjectPlan(key?: string) {
-  if (!isAwaedPreview()) return;
+  if (!isAwaedPublicPlanEnabled()) return;
   const schematic = getLocalProjectPlan(key);
   const footprint = key === "dhahban" ? readStaticDrawing(dhahbanArchitecturalPlan) : undefined;
   if (key === "riwa-1" || key === "riwa-2") {

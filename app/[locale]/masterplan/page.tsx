@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { isAwaedPreview } from "@/lib/preview-site";
+import { isAwaedPublicPlanEnabled } from "@/lib/preview-site";
 import { DohaPreviewPlan } from "@/components/DohaPreviewPlan";
 import { ParcelExplorer } from "@/components/ParcelExplorer";
 import { getPublicPlan, getSalesWhatsapp } from "@/lib/public-plan";
@@ -54,7 +54,7 @@ export default async function MasterplanPage({ params, searchParams }: {
       position: row.map_position, cover: row.image_url, page: `/${locale}/projects/${row.key}`, contact: "project-plan" });
   }
   const selected = entries.find(item => item.key === query.project) ?? entries[0];
-  const preview = isAwaedPreview();
+  const preview = isAwaedPublicPlanEnabled();
   const dohaPreview = selected?.key === "doha-hills" && preview;
   const localPlan = await getPreviewProjectPlan(selected?.key);
   const [plan, whatsapp] = selected && configured
