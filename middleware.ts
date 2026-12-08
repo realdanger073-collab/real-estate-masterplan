@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { defaultLocale, locales } from "@/lib/i18n";
+import { resolveCampaignAlias } from "@/lib/campaign-short-links";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -52,6 +53,14 @@ export async function middleware(req: NextRequest) {
         console.error("Supabase middleware auth refresh failed", error);
       }
     }
+  }
+
+  const alias = /^\/([a-z]{2}[0-9])$/.exec(pathname)?.[1];
+  const campaign = alias && resolveCampaignAlias(alias);
+  if (campaign) {
+    const destination = req.nextUrl.clone();
+    destination.pathname = "/r/" + campaign;
+    return NextResponse.rewrite(destination, { request: { headers: requestHeaders } });
   }
 
   const riwaRoute = pathname.match(/^\/(?:(ar|en)\/)?riwa([12])$/);

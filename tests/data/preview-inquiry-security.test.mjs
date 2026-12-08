@@ -13,7 +13,8 @@ test("hosted preview requires isolated database and never falls back", () => {
 test("local fixture private writer cannot be enabled on other origins", () => {
   assert.equal(mode("http://127.0.0.1:13100", "http://127.0.0.1:13912", "development", "1"), "private");
   assert.equal(mode("http://127.0.0.1:13100", db, "development", "1"), "blocked");
-  assert.equal(mode("https://awaedreal.sa", db, "production", "1"), "legacy");
+  assert.equal(mode("https://awaedreal.sa", db, "production", "1"), "blocked");
+  assert.equal(mode("https://awaedreal.sa", "https://vactyvjgpemngcjnzadr.supabase.co", "production", undefined), "private");
 });
 test("private inquiry write occurs after rate limiter and validation", async () => {
   const action = await readFile(new URL("../../app/actions/inquiries.ts", import.meta.url), "utf8");
