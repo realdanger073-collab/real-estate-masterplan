@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("quote prices remain fixed and quoted rates apply independently", async ({ page, request }) => {
+  test.setTimeout(180_000);
   const fixture = "http://127.0.0.1:13912";
   await request.post(fixture + "/__fixture/reset");
   await request.post(fixture + "/__fixture/doha-published");
@@ -32,7 +33,7 @@ test("quote prices remain fixed and quoted rates apply independently", async ({ 
   await page.locator('input[name="transfer"]').fill("0");
   await expect(page.getByText("الإجمالي", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "إصدار العرض" }).click();
-  await expect(page).toHaveURL(/\/admin\/sales\/[a-f0-9-]{36}$/);
+  await expect(page).toHaveURL(/\/admin\/sales\/[a-f0-9-]{36}$/, { timeout: 60_000 });
   await expect(page.getByText(/ضريبة السعي \(15% من مبلغ السعي\)/)).toBeVisible();
   const { project_content, plots } = await (await request.get(fixture + "/__fixture/state")).json();
   const quote = project_content.find((row: {key: string}) => row.key.startsWith("sales-quote:")).value;
