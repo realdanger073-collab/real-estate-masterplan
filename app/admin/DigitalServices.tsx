@@ -46,6 +46,12 @@ const services = [
     "قاعدة البيانات مرتبطة",
     "استكمال النسخ الاحتياطي واختبار الاستعادة",
     "https://supabase.com/dashboard"
+  ],
+  [
+    "Snapchat Ads (Windsor.ai)",
+    "حساب «مسوق عقاري Self Service» معتمد للتقارير فقط",
+    "استبعاد الحسابات الأخرى دون تشغيل حملات إعلانية",
+    "https://ads.snapchat.com/"
   ]
 ];
 export function DigitalServices() {

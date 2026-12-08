@@ -1,3 +1,4 @@
+import { companyIdentity } from "@/lib/company-identity";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import Image from "next/image";
@@ -44,7 +45,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       </PublicHero>
       <ProjectNavigation locale="ar" />
       <section className="awaed-shell awaed-section grid gap-8 sm:grid-cols-2">
-        <div><h2 className="text-3xl font-bold">عوايد العقارية</h2><p className="mt-4 leading-8">شركة متخصصة في الاستثمار والتطوير العقاري.</p></div>
+        <div><h2 className="text-3xl font-bold">عوايد العقارية</h2><p className="mt-4 leading-8">{companyIdentity.ar.about}</p></div>
         <div><h2 className="text-3xl font-bold">عن الدوحة هيلز</h2><p className="mt-4 whitespace-pre-line leading-8">{project?.description_ar || dictionary.home.overviewText}</p></div>
       </section>
       <DohaMediaGallery locale="ar" />
@@ -60,10 +61,10 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
         </ul>
       </section>
       <ProjectLocation locale="ar" />
-      <section className="mx-auto max-w-[1600px] px-4 py-10 sm:px-6">
+      <section className="mx-auto max-w-[1600px] px-4 py-10 sm:px-6 [content-visibility:auto] [contain-intrinsic-block-size:auto_760px]">
         <h2 className="mb-5 text-3xl font-bold">معالم شمال جدة</h2>
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#071c32] text-white">
-          <Image src="/doha-hills/site-overview.webp" alt="" fill unoptimized className="-z-20 object-cover opacity-35" />
+          <Image src="/doha-hills/site-overview.webp" alt="" fill unoptimized loading="lazy" decoding="async" className="-z-20 object-cover opacity-35" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#071c32]/95 via-[#071c32]/40 to-[#071c32]" />
           <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-12 sm:py-16">
             <div className="relative grid grid-cols-2 gap-x-4 gap-y-8 pb-16 text-center sm:grid-cols-5 sm:gap-x-3">
@@ -72,13 +73,13 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
               </svg>
               {[{name:"كورنيش أبحر",minutes:21},{name:"مجمع الملك عبدالله الطبي",minutes:24},{name:"برج جدة",minutes:25},{name:"مطار الملك عبدالعزيز الدولي",minutes:25},{name:"ملعب الإنماء",minutes:10}].map((landmark, index) => (
                 <div key={landmark.name} data-scroll-reveal className="relative z-10 flex flex-col items-center gap-2">
-                  <div className="relative h-32 w-full overflow-hidden sm:h-40" style={{maskImage:"linear-gradient(black 65%, transparent)"}}>{<Image src={"/doha-hills/landmarks/"+["obhur","hospital","tower","airport","stadium"][index]+".webp"} alt={landmark.name} fill unoptimized className="object-cover" />}</div>
-                  <span className="px-1 py-1 text-sm font-semibold leading-6 sm:text-lg">{landmark.name}<span className="block text-[#e6c77e]">{landmark.minutes} دقيقة</span></span>
+                  <div className="relative h-32 w-full overflow-hidden sm:h-40" style={{maskImage:"linear-gradient(black 65%, transparent)"}}>{<Image src={"/doha-hills/landmarks/"+["obhur","hospital","tower","airport","stadium"][index]+".webp"} alt={landmark.name} fill unoptimized loading="lazy" decoding="async" className="object-cover" />}</div>
+                  <span className="px-1 py-1 text-sm font-semibold leading-6 sm:text-lg">{landmark.name}<span className="block tabular-nums text-[#e6c77e]">{landmark.minutes} دقيقة</span></span>
                 </div>
               ))}
             </div>
             <div className="relative mx-auto max-w-3xl overflow-hidden rounded-xl border border-[#d7b66d]/60 shadow-2xl">
-              <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt="تصور مستقبلي للدوحة هيلز" width={1200} height={675} unoptimized className="h-auto w-full" /></picture>
+              <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt="تصور مستقبلي للدوحة هيلز" width={1200} height={675} unoptimized loading="lazy" decoding="async" className="h-auto w-full" /></picture>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071c32] to-transparent px-4 pb-4 pt-12 text-center"><p className="text-xl font-bold sm:text-3xl">الدوحة هيلز</p></div>
             </div>
           </div>

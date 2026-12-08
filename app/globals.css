@@ -36,6 +36,7 @@ html {
   max-width: 100%;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -107,7 +108,12 @@ body > div[lang] main :is(.grid, .flex) > * { min-width: 0; }
 /* Larger, accessible public form controls without altering map controls. */
 .awaed-public main select { min-height: 44px; font-size: 16px; border-radius: 6px; padding-inline: 12px; }
 .awaed-public main select:focus-visible { outline-offset: 2px; }
-.awaed-public main input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]) { font-size: 16px; }
+.awaed-public main :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea) { font-size: 16px; }
+@media (pointer: coarse) {
+  input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select {
+    font-size: max(16px, 1em);
+  }
+}
 
 /* Fluid public layout: bounded content on ultrawide and 4K viewports. */
 @media (min-width: 1600px) {
@@ -383,7 +389,10 @@ body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; over
 .awaed-gallery-dialog::backdrop { background: var(--awaed-navy-deep); }
 .awaed-site-header { background: rgb(255 255 255 / 98%); backdrop-filter: none; }
 .awaed-public :is(button:not(:disabled), summary, .awaed-button) { cursor: pointer; }
-.awaed-public main :is(a, button) { transition: background-color var(--awaed-motion) var(--awaed-ease), color var(--awaed-motion) var(--awaed-ease), border-color var(--awaed-motion) var(--awaed-ease); }
+.awaed-public main :is(a, button) { transition: background-color var(--awaed-motion) var(--awaed-ease), color var(--awaed-motion) var(--awaed-ease), border-color var(--awaed-motion) var(--awaed-ease), transform 140ms var(--awaed-ease); }
+@media (prefers-reduced-motion: no-preference) {
+  .awaed-public :is(.awaed-button, .awaed-gallery-filter):not(:disabled):active { transform: scale(0.985); }
+}
 .awaed-public :is(.awaed-photo-hero, .awaed-site-footer) :focus-visible { outline: 2px solid white; outline-offset: 4px; }
 @media (min-width: 768px) {
   .awaed-portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -414,3 +423,30 @@ body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; over
 .awaed-gallery-dialog .awaed-button { min-height: 44px; }
 .awaed-gallery-filter:focus-visible, .awaed-gallery-thumb:focus-visible { outline: 2px solid var(--awaed-navy); outline-offset: 3px; }
 .awaed-public main :is(h2,h3,h4)[id] { scroll-margin-top: 6rem; }
+
+/* 4K and 75-inch display scaling: preserve architectural proportions and across-room legibility. */
+@media (min-width: 2200px) {
+  .awaed-shell,
+  .awaed-site-header > div,
+  .awaed-site-footer > div > div,
+  .awaed-public main > :is(.max-w-7xl, .max-w-\[1600px\], .max-w-\[1800px\], .max-w-\[1920px\]),
+  .awaed-public main > section > :is(.max-w-7xl, .max-w-\[1600px\]) {
+    max-width: min(90vw, 2560px);
+  }
+  .awaed-site-header img { height: 74px; }
+  .awaed-site-header nav { font-size: 19px; gap: 2.75rem; }
+  .awaed-photo-hero { min-height: clamp(48rem, 80svh, 102rem); }
+  .awaed-photo-hero__content { width: min(100% - 4rem, 92rem); }
+  .awaed-photo-hero__content h1 { font-size: clamp(4rem, 5.2vw, 8.25rem); }
+  .awaed-photo-hero__lead { max-width: 56rem; font-size: clamp(1.25rem, 1.35vw, 1.85rem); }
+  .awaed-button { min-height: 3.5rem; padding: .75rem 1.5rem; font-size: 1.05rem; }
+  .awaed-corner-actions .awaed-photo-hero__actions--corner .awaed-button {
+    min-height: 3.35rem;
+    padding: .7rem 1.35rem;
+    font-size: 1rem;
+  }
+  .awaed-corner-actions .awaed-photo-hero__footer h2 { font-size: 1.15rem; }
+  .awaed-portfolio-feature .awaed-photo-story, .awaed-home-feature { min-height: clamp(36rem, 42vw, 84rem); }
+  .awaed-photo-story { min-height: clamp(28rem, 32vw, 62rem); }
+  .awaed-intro-band p { max-width: 56rem; font-size: clamp(1.15rem, 1.1vw, 1.45rem); line-height: 1.85; }
+}

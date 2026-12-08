@@ -117,11 +117,21 @@ export async function isPrivatePlanReview() {
     || (host === "localhost:13100" && request.get("x-forwarded-host") === "127.0.0.1:13100");
 }
 
+const cachedDrawings = new WeakMap<object, PlanDrawing | null>();
+function readStaticDrawing(value: unknown): PlanDrawing | undefined {
+  if (!record(value)) return undefined;
+  if (cachedDrawings.has(value)) return cachedDrawings.get(value) ?? undefined;
+  const parsed = readDrawing(value);
+  cachedDrawings.set(value, parsed ?? null);
+  return parsed;
+}
+const cachedSidewalks = new Map<string, string[]>();
+
 export function getPreviewProjectLocation(key: string): [number, number] | undefined {
   if (!isAwaedPreview() || key === "al-bashayer") return;
   if (key === "riwa-1" || key === "riwa-2") return riwaLocations[key].center as [number, number];
   const footprints: Record<string, unknown> = siteFootprints;
-  const corners = key === "doha-hills" ? dohaImagery.plan.coordinates : readDrawing(footprints[key])?.geographic?.corners;
+  const corners = key === "doha-hills" ? dohaImagery.plan.coordinates : readStaticDrawing(footprints[key])?.geographic?.corners;
   if (corners) return [
     corners.reduce((sum, [x]) => sum + x, 0) / corners.length,
     corners.reduce((sum, [, y]) => sum + y, 0) / corners.length,
@@ -131,22 +141,26 @@ export function getPreviewProjectLocation(key: string): [number, number] | undef
 export async function getPreviewProjectPlan(key?: string) {
   if (!isAwaedPreview()) return;
   const schematic = getLocalProjectPlan(key);
-  const footprint = key === "dhahban" ? readDrawing(dhahbanArchitecturalPlan) : undefined;
+  const footprint = key === "dhahban" ? readStaticDrawing(dhahbanArchitecturalPlan) : undefined;
   if (key === "riwa-1" || key === "riwa-2") {
-    const cad = readDrawing(riwaCadDrawings[key]);
+    const cad = readStaticDrawing(riwaCadDrawings[key]);
     if (!cad || cad.regions.filter(r => r.kind === "plot").length !== (key === "riwa-1" ? 278 : 404)) throw new Error("Invalid Riwa CAD source drawing");
     const location = riwaLocations[key];
-    const reference = riwaSidewalks[key];
-    const sidewalkReference = reference.status === "reference-only" ? reference.lines.flatMap(line => {
-      const points = line.layer === "Sidewalk" ? vertices(line.vertices, cad.view, 2) : undefined;
-      return points ? [points] : [];
-    }) : [];
+    let sidewalkReference = cachedSidewalks.get(key);
+    if (!sidewalkReference) {
+      const reference = riwaSidewalks[key];
+      sidewalkReference = reference.status === "reference-only" ? reference.lines.flatMap(line => {
+        const points = line.layer === "Sidewalk" ? vertices(line.vertices, cad.view, 2) : undefined;
+        return points ? [points] : [];
+      }) : [];
+      cachedSidewalks.set(key, sidewalkReference);
+    }
     return { ...cad, sidewalkReference, cadSource: true, survey: schematic, reviewPosition: location.center as [number, number],
       notice: ["مخطط القطع من الأوتوكاد. تسجيل رغبة شراء فقط؛ الألوان تميّز الاستخدام ولا تعبّر عن حالة البيع.", "CAD parcel drawing. Purchase interest only; colors distinguish land use, not availability."] as const,
       geographic: { imagery: "riwa" as const, corners: location.corners as NonNullable<PlanDrawing["geographic"]>["corners"] } };
   }
   // The supplied architectural sheet is not georeferenced; keep the local coordinates.
-  const siteOutline = key === "dhahban" ? readDrawing(siteFootprints.dhahban) : undefined;
+  const siteOutline = key === "dhahban" ? readStaticDrawing(siteFootprints.dhahban) : undefined;
   const fallback: LocalPlan | undefined = footprint ? { ...footprint, localMap: true, survey: siteOutline,
     notice: ["المحطة للبيع بالكامل. التصميم المعماري معروض بإحداثيات الرسم؛ الموقع الجغرافي في طبقة مستقلة.", "Entire station for sale. Architectural design uses drawing coordinates; geographic site is a separate layer."] } : schematic;
   const filename = process.env.AWAED_PRIVATE_PLAN_FILE;

@@ -2,6 +2,7 @@ import {expect,test} from "@playwright/test";
 
 for (const locale of ["ar","en"] as const) {
   test(`Dhahban architectural plan is selectable on both routes (${locale})`, async ({page,request}) => {
+    await page.route("https://tiles.openfreemap.org/fonts/**", route => route.fulfill({ body: "" }));
     await request.post("http://127.0.0.1:13912/__fixture/reset");
     for (const route of [`/${locale}/stations/dhahban`, `/${locale}/masterplan?project=dhahban`]) {
       await page.goto(route);

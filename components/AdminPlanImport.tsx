@@ -76,7 +76,7 @@ export function AdminPlanImport() {
           <p role="status" className="font-semibold">تم التحقق من تطابق {state.matches?.length} قطعة.</p>
           <BoundaryPreview source={geojson} />
           <ul className="max-h-52 overflow-y-auto rounded-lg bg-[#F6F8FA] p-3 text-sm">
-            {state.matches?.map(match => <li key={JSON.stringify([match.block, match.number])}>بلك {match.block} · قطعة {match.number}{match.replaces ? " · استبدال حدود مسجلة" : ""}</li>)}
+            {state.matches?.map(match => <li key={JSON.stringify([match.block, match.number])}>بلوك {match.block} · قطعة {match.number}{match.replaces ? " · استبدال حدود مسجلة" : ""}</li>)}
           </ul>
           <label className="flex gap-2 text-sm"><input type="checkbox" name="survey_confirmation" /> أؤكد اعتماد الإحداثيات ونظام WGS84 من المصدر المساحي.</label>
           {state.matches?.some(match => match.replaces) && <label className="flex gap-2 text-sm"><input type="checkbox" name="replace_confirmation" /> أوافق على استبدال الحدود الموضحة أعلاه مع حفظ الإصدارات السابقة.</label>}

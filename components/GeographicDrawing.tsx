@@ -43,7 +43,9 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
   // Server-action revalidation can send a fresh object with identical geometry.
   // Keep the map instance alive across lead submissions and guard stale effects.
   const geometryKey = useMemo(() => JSON.stringify(plan), [plan]);
-  const drawing = useMemo(() => projectDrawing(JSON.parse(geometryKey) as Drawing, arabic ? 0 : 1), [geometryKey, arabic]);
+  const stablePlan = useRef<{ key: string; value: Drawing }>({ key: geometryKey, value: plan });
+  if (stablePlan.current.key !== geometryKey) stablePlan.current = { key: geometryKey, value: plan };
+  const drawing = useMemo(() => projectDrawing(stablePlan.current.value, arabic ? 0 : 1), [geometryKey, arabic]);
 
   useEffect(() => {
     let disposed = false;

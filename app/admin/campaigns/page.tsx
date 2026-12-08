@@ -5,7 +5,7 @@ import {CopyValueButton} from "@/components/AdminActionButtons";
 import {requireAdmin} from "@/lib/supabase/admin";
 import {signOut} from "../actions";
 import {campaignPreviewEnabled} from "@/lib/marketing-server";
-import {destinations,platforms,campaignMetrics} from "@/lib/marketing-policy";
+import {approvedSnapchatAdAccount,destinations,platforms,campaignMetrics} from "@/lib/marketing-policy";
 import {getCampaignReport,type CampaignReport} from "@/lib/marketing-report";
 import {getSiteUrl} from "@/lib/site-url";
 import {saveCampaign} from "./actions";
@@ -34,11 +34,11 @@ export default async function CampaignsPage({searchParams}:{searchParams:Promise
  const total=rows.reduce((s,r)=>({visitors:s.visitors+Number(r.visitors),converted:s.converted+Number(r.converted),cost:s.cost+Number(r.cost_sar)}),{visitors:0,converted:0,cost:0});
  const fmt=(n:number|null)=>n===null?"—":Number(n).toLocaleString("ar-SA",{maximumFractionDigits:2});
  return <AdminWorkspace section="marketing" email={user.email} signOut={signOut}>
- <div className="space-y-5"><p className="text-sm">إحصاءات تراكمية للمتصفحات التي وافقت على القياس. الزائر الفريد تقديري لكل حملة خلال صلاحية الكوكي، وليس شخصًا مؤكدًا. التحويل هو متصفح أرسل طلبًا واحدًا على الأقل، وليس عملية بيع. موعد الإعلان للتخطيط وليس مؤقت تشغيل تلقائي.</p>
+ <div className="space-y-5"><p className="text-sm">إحصاءات تراكمية للمتصفحات التي وافقت على القياس. الزائر الفريد تقديري لكل حملة خلال صلاحية الكوكي، وليس شخصًا مؤكدًا. التحويل هو متصفح أرسل طلبًا واحدًا على الأقل، وليس عملية بيع. موعد الإعلان للتخطيط وليس مؤقت تشغيل تلقائي. الحساب الإعلاني المعتمد لتقارير سناب شات هو «{approvedSnapchatAdAccount.name}» فقط (منفصل عن حساب التواصل العام @awaedreal ودون تشغيل حملات تلقائيًا).</p>
  {result&&<p role="status" className="rounded border bg-white p-3">{result==="saved"?"تم حفظ الحملة":result==="invalid"?"راجع البيانات المدخلة":"تعذر حفظ الحملة"}</p>}
  <section className="rounded-xl border bg-white p-4"><h2 className="mb-4 text-lg font-bold">إضافة مؤثر</h2><Editor/></section>
  {failed?<p role="alert">تعذر تحميل التقارير. لم تُحتسب بيانات ناقصة.</p>:<>
- <div className="grid gap-3 sm:grid-cols-4">{[["متصفحات الحملات",fmt(total.visitors)],["متصفحات أرسلت طلبًا",fmt(total.converted)],["التكاليف المدخلة",fmt(total.cost)+" ر.س"],["تكلفة العميل المحتمل",fmt(campaignMetrics(total.cost,total.visitors,total.converted).costPerLead)]].map(([label,value])=><div key={label} className="rounded-xl border bg-white p-4"><p className="text-sm text-ink-soft">{label}</p><strong className="text-2xl">{value}</strong></div>)}</div>
+ <div className="grid gap-3 sm:grid-cols-4">{[["متصفحات الحملات",fmt(total.visitors)],["متصفحات أرسلت طلبًا",fmt(total.converted)],["التكاليف المدخلة",fmt(total.cost)+" ر.س"],["تكلفة العميل المحتمل",fmt(campaignMetrics(total.cost,total.visitors,total.converted).costPerLead)]].map(([label,value])=><div key={label} className="rounded-xl border bg-white p-4"><p className="text-sm text-ink-soft">{label}</p><strong className="text-2xl tabular-nums">{value}</strong></div>)}</div>
  <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-bold text-xl">مقارنة المؤثرين</h2><form method="get" className="flex gap-2"><select name="sort" defaultValue={sort??""} className="rounded border p-2"><option value="">الأحدث</option><option value="visitors">الأكثر زيارة</option><option value="converted">الأكثر تحويلًا</option><option value="cost">أقل تكلفة للعميل</option></select><button className="rounded border bg-white px-3">ترتيب</button></form><a href="/admin/campaigns/export" className="rounded-lg bg-ink px-4 py-2 text-white">تصدير Excel</a></div>
  {!rows.length&&<p className="rounded border bg-white p-5">لا توجد حملات. أضف أول مؤثر.</p>}
  {rows.map(row=>{const url=getSiteUrl()+"/r/"+row.code;const qr=qrcode(0,"M");qr.addData(url);qr.make();const image=qr.createDataURL(4,16);const m=campaignMetrics(row.cost_sar,row.visitors,row.converted);return <article key={row.id} className="space-y-3 rounded-xl border bg-white p-4">

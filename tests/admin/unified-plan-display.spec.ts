@@ -20,6 +20,7 @@ for(const [route,count,label] of [["/en/riwa1",287,"Georeferenced plan"],["/en/r
  });
 }
 test("Dhahban satellite belongs only to its georeferenced site outline",async({page})=>{
+ await page.route("https://tiles.openfreemap.org/fonts/**",r=>r.fulfill({body:""}));
  await page.goto("/en/stations/dhahban");
  const plan=page.getByRole("region",{name:"Interactive plan",exact:true});
  await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-map-ready","true",{timeout:30000});
