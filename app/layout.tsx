@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = (await headers()).get("x-awaed-locale") === "en" ? "en" : "ar";
   return (
     <html lang={locale} dir={locale === "en" ? "ltr" : "rtl"} className={plex.variable}>
-      <body className="min-h-screen antialiased">{children}<MarketingContactTracker enabled={campaignPreviewEnabled()} /><Suspense fallback={null}><WebsiteAnalytics enabled={process.env.AWAED_GA4_ENABLED === "1"} /></Suspense></body>
+      <body className="min-h-screen antialiased">{children}<Suspense fallback={null}><MarketingContactTracker enabled={campaignPreviewEnabled()} /></Suspense><Suspense fallback={null}><WebsiteAnalytics enabled={process.env.AWAED_GA4_ENABLED === "1"} /></Suspense></body>
     </html>
   );
 }
