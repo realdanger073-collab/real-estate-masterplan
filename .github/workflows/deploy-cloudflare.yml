@@ -111,6 +111,8 @@ jobs:
         run: npm run test:e2e:admin
 
       - name: Build Cloudflare Worker
+        env:
+          AWAED_PREVIEW_PIXEL_CSP: "1"
         run: npm run build:cloudflare
 
       - name: Deploy isolated preview Worker
