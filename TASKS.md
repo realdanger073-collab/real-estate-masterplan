@@ -150,3 +150,13 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - [x] Share locally rendered black parcel-number labels across Doha and Riwa; show areas separately at closer zoom; preserve source geometry, inventory and pricing.
 - [x] Local targeted checks: 6/6 final number-label tests (desktop/mobile), 18 existing map tests, 64 data/Worker tests and TypeScript passed. Real OpenFreeMap style requests returned HTTP 200; local Riwa screenshots reviewed.
 - [ ] Complete approved Preview deployment and verify live visual output; no production changes.
+
+
+## 2026-12-08 - Preview map visual polish
+
+- [x] Preserve Doha number style; reduce label collisions in dense Riwa layouts without changing parcel coordinates or approved inventory.
+- [x] Use zoom-responsive screened sidewalk strokes and a shared engineering basemap palette. Keep unapproved reference sidewalks optional.
+- [x] Improve Dhahban architectural labels, use only five source-numbered drive-through units, preserve local-only geometry.
+- [x] Separate project overview label rectangles while keeping exact anchor positions and attribution visible.
+- [x] TypeScript, 64 data/Worker tests, initial 14 browser checks and final 12 desktop/mobile targeted checks passed. Local Arabic screenshots inspected; desktop overview passed DOM collision checks but independent screenshot capture timed out.
+- [ ] Verify official Preview deployment and live screenshots. No production change.

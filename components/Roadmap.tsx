@@ -4,15 +4,12 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MapInstance, StyleSpecification } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import images from "@/data/plan-satellite.json";
-import { PlanMapControls, SatelliteCredit, showSatellite, type SatelliteImage } from "./PlanMapControls";
+import { PlanMapControls, SatelliteCredit, showSatellite, styleEngineeringBasemap, engineeringPaper, type SatelliteImage } from "./PlanMapControls";
 import { usePlanFullscreen } from "./usePlanFullscreen";
 import { parcelStatuses, type Parcel, type Position } from "@/lib/parcel-plan";
 
 const style = "https://tiles.openfreemap.org/styles/liberty";
-const fallbackStyle: StyleSpecification = {
-  version: 8, sources: {},
-  layers: [{ id: "awaed-background", type: "background", paint: { "background-color": "#EDF2F5" } }],
-};
+const fallbackStyle: StyleSpecification = engineeringPaper();
 const parcelSource = "awaed-parcels";
 const fillLayer = "awaed-parcel-fill";
 const image = images.jeddah as SatelliteImage;
@@ -76,6 +73,7 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, activeParce
       current.addControl(new AttributionControl({ compact: false }), "bottom-right");
       current.on("error", () => setError(true));
       current.on("load", () => {
+        styleEngineeringBasemap(current);
         current.addSource(parcelSource, { type: "geojson", data: { type: "FeatureCollection", features: [] } });
         current.addLayer({
           id: fillLayer, source: parcelSource, type: "fill",
@@ -110,19 +108,62 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, activeParce
     if (!map || !overview) return;
     let disposed = false;
     let markers: import("maplibre-gl").Marker[] = [];
+    const entries: { project: ProjectMarker; link: HTMLAnchorElement; leader: HTMLDivElement }[] = [];
+    // Preserve exact geographic anchors; move only their screen-space labels.
+    const layout = () => {
+      const width = map.getContainer().clientWidth, height = map.getContainer().clientHeight;
+      const placed: { left: number; top: number; right: number; bottom: number }[] = [];
+      for (const { project, link, leader } of entries) {
+        const p = map.project(project.position);
+        const visible = p.x >= 0 && p.y >= 0 && p.x <= width && p.y <= height;
+        link.style.visibility = leader.style.visibility = visible ? "visible" : "hidden";
+        if (!visible) continue;
+        const w = link.offsetWidth, h = link.offsetHeight;
+        const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
+        let best: { x: number; y: number; score: number } | undefined;
+        for (const dy of [-32, 32, -76, 76, -120, 120, -164, 164, 0])
+          for (const dx of [0, -48, 48, -96, 96, -144, 144]) {
+            const x = clamp(p.x + dx, w / 2 + 6, width - w / 2 - 6);
+            const y = clamp(p.y + dy, h / 2 + 60, height - h / 2 - (width < 480 ? 65 : 36));
+            const box = { left: x - w / 2, right: x + w / 2, top: y - h / 2, bottom: y + h / 2 };
+            if (placed.some(b => box.left < b.right + 5 && box.right + 5 > b.left && box.top < b.bottom + 5 && box.bottom + 5 > b.top)) continue;
+            const score = Math.hypot(x - p.x, y - p.y);
+            if (!best || score < best.score) best = { x, y, score };
+          }
+        if (!best) { link.style.visibility = leader.style.visibility = "hidden"; continue; }
+        const dx = best.x - p.x, dy = best.y - p.y;
+        placed.push({ left: best.x - w / 2, right: best.x + w / 2, top: best.y - h / 2, bottom: best.y + h / 2 });
+        link.style.transform = "translate(" + (dx - w / 2) + "px," + (dy - h / 2) + "px)";
+        leader.style.width = Math.hypot(dx, dy) + "px";
+        leader.style.transform = "rotate(" + Math.atan2(dy, dx) + "rad)";
+      }
+    };
     import("maplibre-gl").then(({ Marker }) => {
       if (disposed) return;
       markers = projects.filter(project => !(project.key === selectedProject && projectParcels.length)).map(project => {
+        const root = document.createElement("div");
+        root.className = "relative h-0 w-0";
+        const dot = document.createElement("span");
+        dot.className = "absolute -left-1.5 -top-1.5 size-3 rounded-full border-2 border-[#042A46] bg-[#F7CE1C]";
+        dot.setAttribute("aria-hidden", "true");
+        const leader = document.createElement("div");
+        leader.className = "pointer-events-none absolute left-0 top-0 h-px origin-left bg-[#042A46]";
+        leader.setAttribute("aria-hidden", "true");
         const link = document.createElement("a");
         link.href = project.href;
         link.textContent = project.name;
-        // Keep link semantics and the project name when MapLibre adds marker defaults.
-        link.setAttribute("role", "link");
         link.setAttribute("aria-label", project.name);
-        link.className = "inline-flex min-h-11 items-center rounded-full border border-[#042A46] bg-[#F7CE1C] px-3 py-2 text-sm font-bold text-[#042A46] shadow";
+        link.setAttribute("data-project-map-label", project.key);
+        link.dir = ar ? "rtl" : "ltr";
+        link.className = "absolute left-0 top-0 inline-flex min-h-11 max-w-[190px] w-max items-center rounded-xl border border-[#042A46] bg-[#FFFDF7] px-2.5 py-1.5 text-xs font-bold text-[#042A46] shadow-sm";
         if (project.key === selectedProject) link.setAttribute("aria-current", "true");
-        return new Marker({ element: link }).setLngLat(project.position).addTo(map);
+        root.append(leader, dot, link);
+        entries.push({ project, link, leader });
+        return new Marker({ element: root, anchor: "center" }).setLngLat(project.position).addTo(map);
       });
+      map.on("move", layout);
+      map.on("resize", layout);
+      layout();
       if (selectedProject && projectParcels.length) return;
       const selected = projects.find(project => project.key === selectedProject);
       if (selected) map.flyTo({ center: selected.position, zoom: Math.max(map.getZoom(), 15) });
@@ -134,6 +175,8 @@ export function Roadmap({ locale, parcels, projectParcels, onSelect, activeParce
     });
     return () => {
       disposed = true;
+      map.off("move", layout);
+      map.off("resize", layout);
       markers.forEach(marker => marker.remove());
     };
   }, [map, overview, projects, selectedProject, projectParcels]);

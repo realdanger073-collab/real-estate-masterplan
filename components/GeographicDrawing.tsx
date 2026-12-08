@@ -7,7 +7,7 @@ import type { Locale } from "@/lib/i18n";
 import type { PlanDrawing } from "@/data/local-project-plans";
 import { projectDrawing } from "@/lib/project-drawing";
 import images from "@/data/plan-satellite.json";
-import { PlanMapControls, SatelliteCredit, showSatellite, addPlotNumberImages, plotNumberLayout, engineeringBasemap, engineeringPaper, styleEngineeringBasemap, type SatelliteImage } from "./PlanMapControls";
+import { PlanMapControls, SatelliteCredit, showSatellite, addPlotNumberImages, plotNumberLayout, densePlotNumberLayout, engineeringBasemap, engineeringPaper, styleEngineeringBasemap, type SatelliteImage } from "./PlanMapControls";
 
 type Drawing = PlanDrawing & { geographic: NonNullable<PlanDrawing["geographic"]> };
 const palette: ExpressionSpecification = ["match", ["get", "kind"],
@@ -64,7 +64,7 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
       const current = new Map({
         container: host.current,
         bounds: drawing.bounds,
-        fitBoundsOptions: { padding: { top: 65, bottom: 28, left: 20, right: 40 }, maxZoom: 18.5 },
+        fitBoundsOptions: { padding: { top: 60, bottom: 30, left: local ? 26 : 12, right: local ? 26 : 12 }, maxZoom: 18.5 },
         maxZoom: 22, renderWorldCopies: false, pitchWithRotate: false, dragRotate: false,
         attributionControl: local ? false : undefined,
         style: baseStyle,
@@ -91,11 +91,11 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
           paint: { "fill-color": palette, "fill-opacity": ["case", ["boolean", ["feature-state", "dim"], false], .18, .87] } });
         current.addLayer({ id: "survey-lines", type: "line", source: "linework",
           layout: { "line-join": "round", "line-cap": "round" },
-          paint: { "line-color": "#39576A", "line-opacity": .75, "line-width": ["interpolate", ["linear"], ["zoom"], 16, .65, 20, 1.1] } });
+          paint: { "line-color": local ? "#A68B48" : "#BAA47B", "line-opacity": .8, "line-width": ["interpolate", ["linear"], ["zoom"], 16, .7, 20, 1.4] } });
         current.addLayer({ id: "sidewalk-casing", type: "line", source: "sidewalks", layout: {visibility:"none", "line-join":"round", "line-cap":"round"},
-          paint: {"line-color":"#BAA47B","line-width":3} });
+          paint: {"line-color":"#BAA47B","line-width":["interpolate",["linear"],["zoom"],15,2,19,5,22,8]} });
         current.addLayer({ id: "sidewalk-bed", type: "line", source: "sidewalks", layout: {visibility:"none", "line-join":"round", "line-cap":"round"},
-          paint: {"line-color":"#FFFDF7","line-width":1.5} });
+          paint: {"line-color":"#FFFDF7","line-width":["interpolate",["linear"],["zoom"],15,1,19,3,22,5]} });
         current.addLayer({ id: "feature-lines", type: "line", source: "drawing", filter: ["==", ["geometry-type"], "Polygon"],
           layout: { "line-join": "round" }, paint: { "line-color": ["case", ["boolean", ["feature-state", "active"], false], "#042A46", "#A68B48"],
             "line-width": ["case", ["boolean", ["feature-state", "active"], false], 3, 1.25] } });
@@ -106,14 +106,14 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
           filter: ["all", ["==", ["geometry-type"], "Point"], ["==", ["get","kind"], "facility"]],
           layout: {"icon-image":["concat","facility-",["get","facility"]],"icon-size":["interpolate",["linear"],["zoom"],14,.5,17,.7,20,.9],"icon-allow-overlap":false},
         });
-        current.addLayer({ id: "names", type: "symbol", source: "drawing", filter: ["all", ["==", ["geometry-type"], "Point"], ["any", ["!=", ["get", "kind"], "plot"], ["==", ["get", "number"], ""]]],
+        current.addLayer({ id: "names", type: "symbol", source: "drawing", filter: ["all", ["==", ["geometry-type"], "Point"], ["==", ["get", "number"], ""]],
           layout: { "text-field": ["step", ["zoom"], ["get", "label"], 17.5, ["case", ["==", ["get", "area"], ""], ["get", "label"], ["concat", ["get", "label"], "\n", ["get", "area"]]]],
             "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 13, 10, 17, 12, 21, 16],
-            "text-padding": 4, "text-allow-overlap": false, "text-max-width": 10 },
+            "text-padding": 2, "text-allow-overlap": false, "text-max-width": local ? 7 : 10, "text-variable-anchor": ["center","top","bottom","left","right"], "text-radial-offset": 0.3 },
           paint: { "text-color": "#000000", "text-halo-color": "#fffdfa", "text-halo-width": 1.25 } });
-        addPlotNumberImages(current, plan.regions.filter(r => r.kind === "plot" && r.number).map(r => r.number!));
+        addPlotNumberImages(current, drawing.features.features.map(f => String(f.properties?.number ?? "")));
         current.addLayer({ id: "plot-areas", type: "symbol", source: "drawing", minzoom: 19, filter: ["all", ["==", ["geometry-type"], "Point"], ["==", ["get", "kind"], "plot"], ["!=", ["get", "area"], ""]], layout: { "text-field": ["get", "area"], "text-font": ["Noto Sans Bold"], "text-size": 10, "text-anchor": "top", "text-offset": [0, 1.1], "text-padding": 1 }, paint: { "text-color": "#000000", "text-halo-color": "#FFFDF7", "text-halo-width": 1 } });
-        current.addLayer({ id: "plot-numbers", type: "symbol", source: "drawing", filter: ["all", ["==", ["geometry-type"], "Point"], ["==", ["get", "kind"], "plot"], ["!=", ["get", "number"], ""]], layout: plotNumberLayout });
+        current.addLayer({ id: "plot-numbers", type: "symbol", source: "drawing", filter: ["all", ["==", ["geometry-type"], "Point"], ["!=", ["get", "number"], ""]], layout: plan.regions.length > 100 ? densePlotNumberLayout : plotNumberLayout });
         current.on("click", ["features", "pins", "names", "facility-icons", "plot-numbers"], event => {
           const row = event.features?.find(f => f.properties.kind !== "boundary") ?? event.features?.[0];
           const index = row?.properties.index;
@@ -133,13 +133,13 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
     const visible = new Set(matching);
     plan.regions.forEach((_, index) => map.setFeatureState({ source: "drawing", id: index }, { dim: !visible.has(index), active: index === active }));
     map.setFilter("names", ["all", ["==", ["geometry-type"], "Point"], ["in", ["get", "index"], ["literal", matching]],
-      ["!=", ["get","kind"], "facility"], ["any", ["!=", ["get","kind"], "plot"], ["==", ["get","number"], ""]], (showBlocks ? true : ["!=", ["get","kind"], "block"]) ] as ExpressionSpecification);
-    const plotFilter = ["all", ["==", ["geometry-type"], "Point"], ["==", ["get", "kind"], "plot"], ["!=", ["get", "number"], ""], ["in", ["get", "index"], ["literal", matching]]] as ExpressionSpecification;
+      (local ? ["!=", ["get","kind"], "boundary"] : ["!=", ["get","kind"], "facility"]), ["==", ["get","number"], ""], (showBlocks ? true : ["!=", ["get","kind"], "block"]) ] as ExpressionSpecification);
+    const plotFilter = ["all", ["==", ["geometry-type"], "Point"], ["!=", ["get", "number"], ""], ["in", ["get", "index"], ["literal", matching]]] as ExpressionSpecification;
     map.setFilter("plot-numbers", plotFilter);
-    map.setFilter("plot-areas", ["all", plotFilter, ["!=", ["get", "area"], ""]]);
+    map.setFilter("plot-areas", ["all", plotFilter, ["==", ["get", "kind"], "plot"], ["!=", ["get", "area"], ""]]);
     map.setFilter("pins", ["all", ["==", ["geometry-type"], "Point"], ["==", ["get","pointOnly"], true], ["in", ["get","index"], ["literal",matching]], (showBlocks ? true : ["!=", ["get","kind"], "block"])] as ExpressionSpecification);
     map.setFilter("facility-icons", ["all", ["==", ["geometry-type"], "Point"], ["==", ["get","kind"], "facility"], ["in", ["get","index"], ["literal",matching]]]);
-  }, [map, matching, active, plan.regions, showBlocks]);
+  }, [map, matching, active, plan.regions, showBlocks, local]);
 
   useEffect(() => {
     if (!map || currentMap.current !== map || !map.getSource("drawing")) return;

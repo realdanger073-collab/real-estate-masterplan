@@ -14,14 +14,14 @@ export function addPlotNumberImages(map: Map, numbers: readonly (string | number
   for (const number of new Set(numbers.map(String))) {
     if (!/^[0-9]{1,6}$/.test(number) || map.hasImage("plot-number-" + number)) continue;
     const canvas = document.createElement("canvas");
-    const width = Math.ceil(number.length * 7.3 + 4);
+    const width = Math.ceil(number.length * 7.3 + 3);
     canvas.width = width * 2; canvas.height = 15 * 2;
     const ctx = canvas.getContext("2d");
     if (!ctx) continue;
     ctx.scale(2, 2);
     ctx.font = "700 13px Arial, sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.lineJoin = "round"; ctx.lineWidth = 2.5; ctx.strokeStyle = "#FFFDF7";
+    ctx.lineJoin = "round"; ctx.lineWidth = 1.8; ctx.strokeStyle = "#FFFDF7";
     ctx.strokeText(number, width / 2, 7.5);
     ctx.fillStyle = "#000000"; ctx.fillText(number, width / 2, 7.5);
     map.addImage("plot-number-" + number, ctx.getImageData(0, 0, canvas.width, canvas.height), { pixelRatio: 2 });
@@ -35,6 +35,8 @@ export const plotNumberLayout = {
   "icon-padding": 0,
   "icon-allow-overlap": false,
 } satisfies NonNullable<import("maplibre-gl").SymbolLayerSpecification["layout"]>;
+
+export const densePlotNumberLayout = { ...plotNumberLayout, "icon-size": ["interpolate", ["linear"], ["zoom"], 13, .68, 16, .72, 18, .88, 19, 1, 20, 1.2, 22, 1.4] } satisfies NonNullable<import("maplibre-gl").SymbolLayerSpecification["layout"]>;
 
 export const engineeringBasemap = "https://tiles.openfreemap.org/styles/liberty";
 export function engineeringPaper(): import("maplibre-gl").StyleSpecification {
