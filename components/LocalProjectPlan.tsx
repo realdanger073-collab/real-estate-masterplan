@@ -51,6 +51,10 @@ const priority: Record<PlanRegion["kind"], number> = {
   boundary: 0, facility: 1, block: 2, access: 3, shop: 4, component: 5, parking: 6, plot: 7,
 };
 
+function normalizePlanSearch(value: string) {
+  return value.toLowerCase().replace(/[\u064B-\u065F\u0670]/g, "").replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+}
+
 function readableLabels(regions: PlanRegion[], language: 0 | 1, units: number, zoom: number, view: number[]) {
   const labels = new Map<PlanRegion, { width: number; height: number; y: number; lines: string[] }>();
   if (!units) return labels;
@@ -103,6 +107,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [interestOpen, setInterestOpen] = useState(false);
   const [sourceVisible, setSourceVisible] = useState(false);
+  const [sidewalkVisible, setSidewalkVisible] = useState(false);
   const [interactive, setInteractive] = useState(false);
   const [page, setPage] = useState(0);
   const [pixels, setPixels] = useState(0);
@@ -120,19 +125,16 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
   const { fullscreen, toggleFullscreen, fullscreenClass } = usePlanFullscreen(container);
   const { zoom, offset, adjustZoom, reset, svgProps, ignoreClick } = usePlanViewport(...plan.view);
 
-  const normalize = (value: string) => value.toLowerCase().replace(/[\u064B-\u065F\u0670]/g, "")
-    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
-  const term = normalize(query.trim());
-  const kinds = Array.from(new Set(plan.regions.map(region => region.kind)));
-  const matching = new Set(plan.regions.filter(region => (kind === "all" || region.kind === kind)
-    && [region.label[lang], region.number ?? "", ...(region.blockNumber ? ["Block " + region.blockNumber, "بلوك " + region.blockNumber] : [])].some(value => normalize(value).includes(term))));
+  const term = normalizePlanSearch(query.trim());
+  const kinds = useMemo(() => Array.from(new Set(plan.regions.map(region => region.kind))), [plan.regions]);
+  const matching = useMemo(() => new Set(plan.regions.filter(region => (kind === "all" || region.kind === kind)
+    && [region.label[lang], region.number ?? "", ...(region.blockNumber ? ["Block " + region.blockNumber, "بلوك " + region.blockNumber] : [])].some(value => normalizePlanSearch(value).includes(term)))), [plan.regions, kind, lang, term]);
   const frameView = plan.frameView ?? plan.view;
   const inlineFrame = { aspectRatio: frameView.join("/"), maxWidth: `${76 * frameView[0] / frameView[1]}dvh` };
   const [width, height] = plan.view.map(n => n / zoom);
-  const view = [(plan.view[0] - width) / 2 + offset.x, (plan.view[1] - height) / 2 + offset.y, width, height];
   const displayScale = Math.min(1.4, Math.max(1, pixels * Math.max(...plan.view) / 1050));
   const units = pixels ? displayScale / (pixels * zoom) : 0;
-  const labels = readableLabels(Array.from(matching), lang, units, zoom, view);
+  const labels = useMemo(() => readableLabels(Array.from(matching), lang, units, zoom, [(plan.view[0] - width) / 2 + offset.x, (plan.view[1] - height) / 2 + offset.y, width, height]), [matching, lang, units, zoom, plan.view, width, height, offset.x, offset.y]);
   const button = "min-h-11 rounded-lg bg-ink px-3 text-sm font-semibold text-white disabled:opacity-50";
 
   useEffect(() => setInteractive(true), []);
@@ -162,6 +164,12 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
     {plan.candidateGeographic && <div className="space-y-2">
       <button type="button" className="min-h-11 rounded-lg border border-stone bg-white px-4 py-2 text-sm font-semibold" aria-pressed={candidateMap && !mapUnavailable} onClick={() => { setMapUnavailable(false); setCandidateMap(v => mapUnavailable || !v); }}>{candidateMap && !mapUnavailable ? (ar ? "العودة إلى مخطط الأوتوكاد" : "Return to CAD drawing") : (ar ? "عرض الموقع الجغرافي التقديري" : "Show estimated geographic location")}</button>
       {candidateMap && !mapUnavailable && <p className="text-sm font-medium text-amber-900">{ar ? "إسقاط تجريبي WGS84 / UTM 37N؛ الموضع الجغرافي غير معتمد ولا يستخدم لتحديد الملكيات." : "Trial WGS84 / UTM 37N projection; geographic placement is unverified and must not be used to determine property boundaries."}</p>}
+    </div>}
+    {!geographic && Boolean(plan.sidewalkReference?.length) && <div className="space-y-2">
+      <button type="button" aria-pressed={sidewalkVisible} onClick={() => setSidewalkVisible(v => !v)} className="min-h-11 rounded-lg border border-stone bg-white px-4 py-2 text-sm font-semibold aria-pressed:bg-ink aria-pressed:text-white">
+        {ar ? "طبقة الأرصفة المرجعية" : "Reference sidewalk layer"}
+      </button>
+      {sidewalkVisible && <p className="text-sm text-amber-900">{ar ? "خطوط الأرصفة من الأوتوكاد بعد المطابقة الأولية؛ ليست حدودًا أو مسارات طرق معتمدة." : "CAD sidewalk lines after preliminary alignment; not approved boundaries or road routes."}</p>}
     </div>}
     {!geographic && <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-center gap-2">
       <button type="button" className={button} onClick={() => adjustZoom(1.5)} disabled={zoom >= 8}>{ar ? "تكبير" : "Zoom in"}</button>
@@ -231,6 +239,9 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
       })}
       {Boolean(plan.linework?.length) && <g fill="none" stroke="#527082" strokeOpacity=".76" aria-hidden="true" pointerEvents="none">
         {plan.linework?.map((points, index) => <polyline key={index} points={points} vectorEffect="non-scaling-stroke" strokeWidth="1" />)}
+      </g>}
+      {sidewalkVisible && !sourceVisible && <g data-testid="riwa-sidewalk-reference" fill="none" stroke="#197C88" strokeOpacity=".9" strokeDasharray="4 3" pointerEvents="none" aria-hidden="true">
+        {plan.sidewalkReference?.map((points, index) => <polyline key={index} points={points} vectorEffect="non-scaling-stroke" strokeWidth="1.7" />)}
       </g>}
       {!sourceVisible && plan.roads?.map((road, index) => <g key={road.path} aria-hidden="true" pointerEvents="none">
         <path id={roadLabel + index} d={road.path} fill="none" stroke="#B49B62" strokeWidth={road.width} strokeLinecap="round" strokeLinejoin="round" />

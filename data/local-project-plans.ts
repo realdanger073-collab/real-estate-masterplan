@@ -24,6 +24,7 @@ export type PlanDrawing = {
   notice: Bilingual;
   regions: PlanRegion[];
   linework?: string[];
+  sidewalkReference?: string[];
   roads?: { path: string; width: number; label?: Bilingual }[];
   geographic?: {
     corners: [[number, number], [number, number], [number, number], [number, number]];

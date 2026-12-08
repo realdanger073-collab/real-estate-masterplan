@@ -44,3 +44,17 @@ for (const project of [1,2]) test("Trial map is optional and marked estimated fo
 });
 
 for(const [project,count] of [[1,9],[2,6]] as const)test("Named KML facilities for Riwa "+project,async({page})=>{await page.goto("/en/riwa"+project);const plan=page.getByRole("region",{name:"Interactive plan",exact:true});await plan.getByRole("combobox",{name:"Feature type"}).selectOption("facility");await expect(plan.locator("svg g[role=button]")).toHaveCount(count);await plan.getByRole("button",{name:"Mosque",exact:true}).first().click();await expect(plan.getByRole("dialog").getByText("Area on source plan")).toBeVisible();await expect(plan.getByRole("dialog").getByText("Source KML facility layer")).toBeVisible();});
+
+for(const [project,count,plots] of [[1,19,278],[2,36,404]] as const)test("Optional screened sidewalk layer for Riwa "+project,async({page})=>{
+ await page.goto("/en/riwa"+project);
+ const plan=page.getByRole("region",{name:"Interactive plan",exact:true});
+ const toggle=plan.getByRole("button",{name:"Reference sidewalk layer"});
+ await expect(toggle).toHaveAttribute("aria-pressed","false");
+ await expect(plan.getByTestId("riwa-sidewalk-reference")).toHaveCount(0);
+ await toggle.click();
+ await expect(plan.getByTestId("riwa-sidewalk-reference").locator("polyline")).toHaveCount(count);
+ await expect(plan.getByText(/not approved boundaries or road routes/)).toBeVisible();
+ await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
+ await expect(plan.locator("svg g[role=button]")).toHaveCount(plots);
+ await toggle.click();await expect(plan.getByTestId("riwa-sidewalk-reference")).toHaveCount(0);
+});

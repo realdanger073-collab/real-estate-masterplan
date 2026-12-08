@@ -1,0 +1,1885 @@
+{
+  "riwa-1": {
+    "source_sha256": "a87a6290170a9f603b9dfaccb6c10cfe02ebfafd30b83271a8acceabceefe9ff",
+    "method": "Native lines/arcs/bulges; 5mm arc sagitta; existing similarity fit; convex hull +15m; plot interior eroded 0.25m; >=95% near, <=1% intruding. Proximity is not legal or road classification approval.",
+    "counts": {
+      "phasing boundaries": {
+        "entities": 47,
+        "near_nonintruding": 44,
+        "outside_or_intruding": 3
+      },
+      "sdw": {
+        "entities": 30,
+        "outside_or_intruding": 30
+      },
+      "AX": {
+        "entities": 6,
+        "outside_or_intruding": 6
+      },
+      "saak": {
+        "entities": 1,
+        "outside_or_intruding": 1
+      },
+      "Sidewalk": {
+        "entities": 21,
+        "outside_or_intruding": 2,
+        "near_nonintruding": 19
+      },
+      "Pedestrian Corridors": {
+        "entities": 1,
+        "outside_or_intruding": 1
+      },
+      "Deed": {
+        "entities": 1,
+        "outside_or_intruding": 1
+      },
+      "Tanzeem": {
+        "entities": 2,
+        "outside_or_intruding": 2
+      },
+      "Sidewalks": {
+        "entities": 2,
+        "outside_or_intruding": 2
+      }
+    },
+    "entities": [
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716394,
+        "kind": "ARC",
+        "length_m": 23.643,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716395,
+        "kind": "ARC",
+        "length_m": 23.643,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716396,
+        "kind": "ARC",
+        "length_m": 93.332,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716397,
+        "kind": "ARC",
+        "length_m": 52.475,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716405,
+        "kind": "ARC",
+        "length_m": 210.205,
+        "within_hull_buffer_fraction": 0.95274,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716414,
+        "kind": "ARC",
+        "length_m": 389.939,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716421,
+        "kind": "ARC",
+        "length_m": 175.065,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716422,
+        "kind": "ARC",
+        "length_m": 45.157,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716423,
+        "kind": "ARC",
+        "length_m": 151.134,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716424,
+        "kind": "ARC",
+        "length_m": 45.157,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716494,
+        "kind": "LWPOLYLINE",
+        "length_m": 358.639,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716495,
+        "kind": "LINE",
+        "length_m": 290.501,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716496,
+        "kind": "LINE",
+        "length_m": 134.953,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716520,
+        "kind": "LWPOLYLINE",
+        "length_m": 254.773,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716522,
+        "kind": "LINE",
+        "length_m": 211.459,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716529,
+        "kind": "ARC",
+        "length_m": 220.895,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716530,
+        "kind": "ARC",
+        "length_m": 44.12,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716535,
+        "kind": "ARC",
+        "length_m": 143.173,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716539,
+        "kind": "ARC",
+        "length_m": 133.249,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716541,
+        "kind": "ARC",
+        "length_m": 170.52,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716542,
+        "kind": "ARC",
+        "length_m": 52.021,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716543,
+        "kind": "ARC",
+        "length_m": 44.813,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716544,
+        "kind": "LINE",
+        "length_m": 108.359,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716545,
+        "kind": "ARC",
+        "length_m": 235.3,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716546,
+        "kind": "ARC",
+        "length_m": 49.686,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716550,
+        "kind": "ARC",
+        "length_m": 213.554,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716559,
+        "kind": "LINE",
+        "length_m": 192.986,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716562,
+        "kind": "LINE",
+        "length_m": 25.68,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716564,
+        "kind": "LINE",
+        "length_m": 99.788,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716569,
+        "kind": "LINE",
+        "length_m": 357.55,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716570,
+        "kind": "LINE",
+        "length_m": 231.889,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716571,
+        "kind": "LINE",
+        "length_m": 119.636,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716597,
+        "kind": "LINE",
+        "length_m": 207.252,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716598,
+        "kind": "ARC",
+        "length_m": 60.464,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716599,
+        "kind": "ARC",
+        "length_m": 41.177,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716600,
+        "kind": "LINE",
+        "length_m": 109.941,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716606,
+        "kind": "LINE",
+        "length_m": 221.173,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716607,
+        "kind": "ARC",
+        "length_m": 25.092,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716608,
+        "kind": "ARC",
+        "length_m": 54.102,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716681,
+        "kind": "LINE",
+        "length_m": 0.023,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716705,
+        "kind": "LINE",
+        "length_m": 187.265,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716710,
+        "kind": "LINE",
+        "length_m": 164.334,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716722,
+        "kind": "LWPOLYLINE",
+        "length_m": 755.169,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17716724,
+        "kind": "LWPOLYLINE",
+        "length_m": 1745.101,
+        "within_hull_buffer_fraction": 0.44093,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716940,
+        "kind": "LWPOLYLINE",
+        "length_m": 1569.81,
+        "within_hull_buffer_fraction": 0.59559,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17716941,
+        "kind": "LWPOLYLINE",
+        "length_m": 3286.399,
+        "within_hull_buffer_fraction": 0.30184,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17718622,
+        "kind": "LINE",
+        "length_m": 1230.785,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17718623,
+        "kind": "LINE",
+        "length_m": 2136.467,
+        "within_hull_buffer_fraction": 0.13376,
+        "inside_plot_interior_fraction": 0.08091,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17718624,
+        "kind": "LINE",
+        "length_m": 2136.467,
+        "within_hull_buffer_fraction": 0.29406,
+        "inside_plot_interior_fraction": 0.19043,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17718626,
+        "kind": "LINE",
+        "length_m": 1230.785,
+        "within_hull_buffer_fraction": 0.38301,
+        "inside_plot_interior_fraction": 0.05933,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17718627,
+        "kind": "LINE",
+        "length_m": 1230.785,
+        "within_hull_buffer_fraction": 0.57763,
+        "inside_plot_interior_fraction": 0.32722,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17718628,
+        "kind": "LINE",
+        "length_m": 1230.785,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "saak",
+        "handle": 17729083,
+        "kind": "LWPOLYLINE",
+        "length_m": 3464.384,
+        "within_hull_buffer_fraction": 0.77761,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17791930,
+        "kind": "LINE",
+        "length_m": 40.002,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17792862,
+        "kind": "LWPOLYLINE",
+        "length_m": 59.139,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792945,
+        "kind": "LWPOLYLINE",
+        "length_m": 161.24,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792946,
+        "kind": "LWPOLYLINE",
+        "length_m": 161.24,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792947,
+        "kind": "LWPOLYLINE",
+        "length_m": 161.24,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792948,
+        "kind": "LWPOLYLINE",
+        "length_m": 181.722,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792949,
+        "kind": "LWPOLYLINE",
+        "length_m": 178.005,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792950,
+        "kind": "LWPOLYLINE",
+        "length_m": 161.24,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792951,
+        "kind": "LWPOLYLINE",
+        "length_m": 297.87,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792952,
+        "kind": "LWPOLYLINE",
+        "length_m": 161.24,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792953,
+        "kind": "LWPOLYLINE",
+        "length_m": 160.005,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792954,
+        "kind": "LWPOLYLINE",
+        "length_m": 160.005,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792955,
+        "kind": "LWPOLYLINE",
+        "length_m": 211.443,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792956,
+        "kind": "LWPOLYLINE",
+        "length_m": 60.002,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792957,
+        "kind": "LWPOLYLINE",
+        "length_m": 156.289,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792958,
+        "kind": "LWPOLYLINE",
+        "length_m": 155.318,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792959,
+        "kind": "LINE",
+        "length_m": 60.004,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792960,
+        "kind": "LWPOLYLINE",
+        "length_m": 206.105,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792961,
+        "kind": "LWPOLYLINE",
+        "length_m": 157.386,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17792962,
+        "kind": "LWPOLYLINE",
+        "length_m": 156.554,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17793006,
+        "kind": "LWPOLYLINE",
+        "length_m": 160.005,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17793240,
+        "kind": "LWPOLYLINE",
+        "length_m": 143.668,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17793241,
+        "kind": "LWPOLYLINE",
+        "length_m": 112.003,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17793352,
+        "kind": "LWPOLYLINE",
+        "length_m": 104.334,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17793398,
+        "kind": "LWPOLYLINE",
+        "length_m": 50.002,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17793399,
+        "kind": "LWPOLYLINE",
+        "length_m": 45.263,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17793400,
+        "kind": "LWPOLYLINE",
+        "length_m": 7.248,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17793416,
+        "kind": "LWPOLYLINE",
+        "length_m": 8.345,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17793417,
+        "kind": "LWPOLYLINE",
+        "length_m": 5.849,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17793418,
+        "kind": "LWPOLYLINE",
+        "length_m": 50.002,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17793419,
+        "kind": "LWPOLYLINE",
+        "length_m": 75.571,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17802059,
+        "kind": "LWPOLYLINE",
+        "length_m": 33.743,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Pedestrian Corridors",
+        "handle": 17802283,
+        "kind": "LWPOLYLINE",
+        "length_m": 46.533,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Deed",
+        "handle": 17802284,
+        "kind": "LWPOLYLINE",
+        "length_m": 33.743,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Tanzeem",
+        "handle": 17802285,
+        "kind": "LWPOLYLINE",
+        "length_m": 33.743,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Sidewalks",
+        "handle": 17802327,
+        "kind": "LWPOLYLINE",
+        "length_m": 10.767,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Sidewalks",
+        "handle": 17802328,
+        "kind": "LWPOLYLINE",
+        "length_m": 2.156,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Tanzeem",
+        "handle": 17802343,
+        "kind": "LWPOLYLINE",
+        "length_m": 57.729,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17803879,
+        "kind": "LWPOLYLINE",
+        "length_m": 780.285,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17803881,
+        "kind": "LWPOLYLINE",
+        "length_m": 771.194,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17803894,
+        "kind": "LWPOLYLINE",
+        "length_m": 104.731,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17803897,
+        "kind": "LWPOLYLINE",
+        "length_m": 782.312,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17803899,
+        "kind": "LWPOLYLINE",
+        "length_m": 988.981,
+        "within_hull_buffer_fraction": 0.15261,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17803901,
+        "kind": "LWPOLYLINE",
+        "length_m": 3693.492,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17803903,
+        "kind": "LWPOLYLINE",
+        "length_m": 529.522,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17803905,
+        "kind": "LWPOLYLINE",
+        "length_m": 372.845,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17803907,
+        "kind": "LWPOLYLINE",
+        "length_m": 435.101,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17803909,
+        "kind": "LWPOLYLINE",
+        "length_m": 480.399,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17805065,
+        "kind": "LWPOLYLINE",
+        "length_m": 379.84,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17805066,
+        "kind": "LWPOLYLINE",
+        "length_m": 340.175,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17805067,
+        "kind": "LWPOLYLINE",
+        "length_m": 417.471,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17805083,
+        "kind": "LWPOLYLINE",
+        "length_m": 684.748,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17805085,
+        "kind": "LWPOLYLINE",
+        "length_m": 444.836,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17805087,
+        "kind": "LWPOLYLINE",
+        "length_m": 526.709,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17805089,
+        "kind": "LWPOLYLINE",
+        "length_m": 713.351,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17805092,
+        "kind": "LWPOLYLINE",
+        "length_m": 599.075,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17805094,
+        "kind": "LWPOLYLINE",
+        "length_m": 578.363,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17805096,
+        "kind": "LWPOLYLINE",
+        "length_m": 747.7,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      }
+    ]
+  },
+  "riwa-2": {
+    "source_sha256": "326a862a71327fb99d1050a205b95d4b0a69d7f4e6e197a57c7c8b0e4a3ed958",
+    "method": "Native lines/arcs/bulges; 5mm arc sagitta; existing similarity fit; convex hull +15m; plot interior eroded 0.25m; >=95% near, <=1% intruding. Proximity is not legal or road classification approval.",
+    "counts": {
+      "phasing boundaries": {
+        "entities": 17,
+        "near_nonintruding": 16,
+        "outside_or_intruding": 1
+      },
+      "sdw": {
+        "entities": 20,
+        "outside_or_intruding": 20
+      },
+      "Sidewalk": {
+        "entities": 37,
+        "near_nonintruding": 36,
+        "outside_or_intruding": 1
+      },
+      "Pedestrian Corridors": {
+        "entities": 1,
+        "outside_or_intruding": 1
+      },
+      "Deed": {
+        "entities": 1,
+        "outside_or_intruding": 1
+      },
+      "Tanzeem": {
+        "entities": 2,
+        "outside_or_intruding": 2
+      },
+      "Sidewalks": {
+        "entities": 2,
+        "outside_or_intruding": 2
+      },
+      "AX": {
+        "entities": 7,
+        "outside_or_intruding": 7
+      },
+      "saak": {
+        "entities": 1,
+        "near_nonintruding": 1
+      }
+    },
+    "entities": [
+      {
+        "layer": "phasing boundaries",
+        "handle": 17529844,
+        "kind": "LWPOLYLINE",
+        "length_m": 836.492,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17530752,
+        "kind": "ARC",
+        "length_m": 180.35,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17530764,
+        "kind": "ARC",
+        "length_m": 111.528,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17530782,
+        "kind": "ARC",
+        "length_m": 43.023,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17530805,
+        "kind": "ARC",
+        "length_m": 257.741,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17530808,
+        "kind": "ARC",
+        "length_m": 193.013,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17530828,
+        "kind": "ARC",
+        "length_m": 308.417,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17530851,
+        "kind": "LWPOLYLINE",
+        "length_m": 266.386,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17530865,
+        "kind": "ARC",
+        "length_m": 161.488,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17530882,
+        "kind": "LWPOLYLINE",
+        "length_m": 74.0,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17531058,
+        "kind": "LWPOLYLINE",
+        "length_m": 463.343,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17531469,
+        "kind": "LWPOLYLINE",
+        "length_m": 755.143,
+        "within_hull_buffer_fraction": 0.77551,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17531470,
+        "kind": "LWPOLYLINE",
+        "length_m": 1745.042,
+        "within_hull_buffer_fraction": 0.76423,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17531659,
+        "kind": "ARC",
+        "length_m": 41.901,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17531660,
+        "kind": "ARC",
+        "length_m": 48.319,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17531691,
+        "kind": "LWPOLYLINE",
+        "length_m": 74.0,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17538767,
+        "kind": "LWPOLYLINE",
+        "length_m": 27.0,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17668422,
+        "kind": "LWPOLYLINE",
+        "length_m": 33.742,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Pedestrian Corridors",
+        "handle": 17668649,
+        "kind": "LWPOLYLINE",
+        "length_m": 46.532,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Deed",
+        "handle": 17668650,
+        "kind": "LWPOLYLINE",
+        "length_m": 33.742,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Tanzeem",
+        "handle": 17668651,
+        "kind": "LWPOLYLINE",
+        "length_m": 33.742,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Sidewalks",
+        "handle": 17669228,
+        "kind": "LWPOLYLINE",
+        "length_m": 10.766,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Sidewalks",
+        "handle": 17669229,
+        "kind": "LWPOLYLINE",
+        "length_m": 2.156,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Tanzeem",
+        "handle": 17669244,
+        "kind": "LWPOLYLINE",
+        "length_m": 57.727,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17669451,
+        "kind": "LINE",
+        "length_m": 2136.395,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17669452,
+        "kind": "LINE",
+        "length_m": 1230.743,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17669453,
+        "kind": "LINE",
+        "length_m": 1230.743,
+        "within_hull_buffer_fraction": 0.80544,
+        "inside_plot_interior_fraction": 0.40083,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17669454,
+        "kind": "LINE",
+        "length_m": 1230.743,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17669455,
+        "kind": "LINE",
+        "length_m": 1230.743,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17669456,
+        "kind": "LINE",
+        "length_m": 2136.395,
+        "within_hull_buffer_fraction": 0.31396,
+        "inside_plot_interior_fraction": 0.23713,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "AX",
+        "handle": 17669457,
+        "kind": "LINE",
+        "length_m": 2136.395,
+        "within_hull_buffer_fraction": 0.27826,
+        "inside_plot_interior_fraction": 0.18462,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "saak",
+        "handle": 17677743,
+        "kind": "LWPOLYLINE",
+        "length_m": 3096.551,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17684054,
+        "kind": "LWPOLYLINE",
+        "length_m": 60.0,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "phasing boundaries",
+        "handle": 17686313,
+        "kind": "LWPOLYLINE",
+        "length_m": 59.873,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17754272,
+        "kind": "LWPOLYLINE",
+        "length_m": 42.0,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17754291,
+        "kind": "LWPOLYLINE",
+        "length_m": 24.28,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17754415,
+        "kind": "LINE",
+        "length_m": 5.0,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17754418,
+        "kind": "LWPOLYLINE",
+        "length_m": 13.068,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17754419,
+        "kind": "LWPOLYLINE",
+        "length_m": 13.068,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17754425,
+        "kind": "LINE",
+        "length_m": 5.0,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17754434,
+        "kind": "ARC",
+        "length_m": 1.568,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17754435,
+        "kind": "ARC",
+        "length_m": 1.568,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17754436,
+        "kind": "LWPOLYLINE",
+        "length_m": 27.0,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17756162,
+        "kind": "LWPOLYLINE",
+        "length_m": 946.792,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17757758,
+        "kind": "LWPOLYLINE",
+        "length_m": 42.0,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17759252,
+        "kind": "LWPOLYLINE",
+        "length_m": 45.0,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17759271,
+        "kind": "LINE",
+        "length_m": 11.265,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17759279,
+        "kind": "LWPOLYLINE",
+        "length_m": 11.6,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17759283,
+        "kind": "LWPOLYLINE",
+        "length_m": 13.546,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17759286,
+        "kind": "LINE",
+        "length_m": 9.0,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773411,
+        "kind": "LWPOLYLINE",
+        "length_m": 1745.042,
+        "within_hull_buffer_fraction": 0.76423,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773412,
+        "kind": "LWPOLYLINE",
+        "length_m": 159.999,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773413,
+        "kind": "LWPOLYLINE",
+        "length_m": 159.999,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773414,
+        "kind": "LWPOLYLINE",
+        "length_m": 221.238,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773415,
+        "kind": "LWPOLYLINE",
+        "length_m": 221.238,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773416,
+        "kind": "LWPOLYLINE",
+        "length_m": 166.908,
+        "within_hull_buffer_fraction": 0.35406,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773417,
+        "kind": "LWPOLYLINE",
+        "length_m": 161.324,
+        "within_hull_buffer_fraction": 0.33777,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773418,
+        "kind": "LWPOLYLINE",
+        "length_m": 161.324,
+        "within_hull_buffer_fraction": 0.29889,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773419,
+        "kind": "LWPOLYLINE",
+        "length_m": 292.171,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773420,
+        "kind": "LWPOLYLINE",
+        "length_m": 163.856,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773421,
+        "kind": "LWPOLYLINE",
+        "length_m": 161.324,
+        "within_hull_buffer_fraction": 0.33377,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773422,
+        "kind": "LWPOLYLINE",
+        "length_m": 161.324,
+        "within_hull_buffer_fraction": 0.36352,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773423,
+        "kind": "LWPOLYLINE",
+        "length_m": 163.992,
+        "within_hull_buffer_fraction": 0.37679,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773424,
+        "kind": "LWPOLYLINE",
+        "length_m": 137.964,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773425,
+        "kind": "LWPOLYLINE",
+        "length_m": 153.598,
+        "within_hull_buffer_fraction": 0.12589,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773426,
+        "kind": "LWPOLYLINE",
+        "length_m": 158.052,
+        "within_hull_buffer_fraction": 0.28837,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773427,
+        "kind": "LWPOLYLINE",
+        "length_m": 155.182,
+        "within_hull_buffer_fraction": 0.23512,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773428,
+        "kind": "LWPOLYLINE",
+        "length_m": 154.141,
+        "within_hull_buffer_fraction": 0.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "sdw",
+        "handle": 17773429,
+        "kind": "LWPOLYLINE",
+        "length_m": 265.037,
+        "within_hull_buffer_fraction": 0.39357,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "outside_or_intruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774338,
+        "kind": "LWPOLYLINE",
+        "length_m": 1945.948,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774340,
+        "kind": "LWPOLYLINE",
+        "length_m": 595.657,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774342,
+        "kind": "LWPOLYLINE",
+        "length_m": 977.8,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774345,
+        "kind": "LWPOLYLINE",
+        "length_m": 466.565,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774347,
+        "kind": "LWPOLYLINE",
+        "length_m": 701.006,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774349,
+        "kind": "LWPOLYLINE",
+        "length_m": 614.844,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774351,
+        "kind": "LWPOLYLINE",
+        "length_m": 863.221,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774354,
+        "kind": "LWPOLYLINE",
+        "length_m": 674.148,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774357,
+        "kind": "LWPOLYLINE",
+        "length_m": 394.147,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774359,
+        "kind": "LWPOLYLINE",
+        "length_m": 459.83,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774361,
+        "kind": "LWPOLYLINE",
+        "length_m": 822.218,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774364,
+        "kind": "LWPOLYLINE",
+        "length_m": 576.18,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774366,
+        "kind": "LWPOLYLINE",
+        "length_m": 441.469,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774369,
+        "kind": "LWPOLYLINE",
+        "length_m": 672.017,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774373,
+        "kind": "LWPOLYLINE",
+        "length_m": 680.855,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774376,
+        "kind": "LWPOLYLINE",
+        "length_m": 663.908,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774378,
+        "kind": "LWPOLYLINE",
+        "length_m": 550.607,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774712,
+        "kind": "LWPOLYLINE",
+        "length_m": 1608.703,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      },
+      {
+        "layer": "Sidewalk",
+        "handle": 17774714,
+        "kind": "LWPOLYLINE",
+        "length_m": 534.803,
+        "within_hull_buffer_fraction": 1.0,
+        "inside_plot_interior_fraction": 0.0,
+        "status": "near_nonintruding"
+      }
+    ]
+  }
+}

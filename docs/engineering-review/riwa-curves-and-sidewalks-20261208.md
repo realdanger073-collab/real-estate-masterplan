@@ -1,0 +1,9 @@
+# Riwa native CAD curve and sidewalk review
+
+The published CSV/KML-derived parcel geometry remains unchanged. Native DWG candidate parcel vertices and bulges were evaluated with ezdxf bulge_to_arc, tessellated at 2 mm sagitta, using the previously fitted project-specific similarity transforms. All 278 Riwa 1 and 404 Riwa 2 plot identities meet the 0.5 m boundary Hausdorff screening threshold; all 26 earlier chord-based mismatches resolve. This is source alignment, not legal surveying or confirmed geographic CRS.
+
+Native layer audit reconstructs LINE, ARC and LWPOLYLINE segments (5 mm sagitta). A preliminary sidewalk candidate must have >=95% of its length within the parcel convex hull buffered 15 m and <=1% inside the parcel union eroded 0.25 m. Only the exact Sidewalk layer is selected. 19 Riwa 1 and 36 Riwa 2 entities passed; exported vertices are simplified at 2 cm and rounded in the existing drawing coordinate system. All fit the existing drawing view. No candidate street centerline or legal boundary is inferred from AX, sdw, Sidewalks, Deed, Tanzeem, saak or phasing boundaries. The optional overlay is off by default, non-interactive and explicitly reference-only. Parcel, facility, area, price, status and geographic projection data are unchanged.
+
+Reports: riwa-curve-audit.json and riwa-road-layer-audit.json record screening results and source hashes. No source DWG or financial values are copied to the public repository. Before release, verify the overlay against the engineer's approved street and sidewalk drawing. Existing Preview-only gate is retained.
+
+Live viewport screening of 017d2e0: home, Riwa 1, Riwa 2 and masterplan passed at 390x844, 768x1024, 1440x900, 1920x1080 and 3840x2160 (20/20 HTTP 200, no document overflow). Not a physical TV test or Lighthouse score.
