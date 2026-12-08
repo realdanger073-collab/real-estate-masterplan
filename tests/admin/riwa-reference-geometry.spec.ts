@@ -37,7 +37,15 @@ for (const project of [1,2]) test("Georeferenced engineering map is default for 
  await expect(map).toHaveAttribute("data-map-ready","true",{timeout:30000});
  await expect(map).toHaveAttribute("data-plan-mode","engineering");
  await expect(plan.getByRole("region",{name:"Georeferenced plan"}).locator("canvas.maplibregl-canvas")).toBeVisible();
- await expect(plan.getByRole("button",{name:"Satellite",exact:true})).toHaveCount(0);
+ const satellite=map.getByRole("button",{name:"Satellite",exact:true});
+ await expect(satellite).toBeVisible();
+ const loaded=page.waitForResponse(res=>res.url().endsWith("/plan-sentinel-riwa.webp")&&res.ok());
+ await satellite.click();
+ await loaded;
+ await expect(map).toHaveAttribute("data-plan-mode","satellite");
+ await expect(map.getByText(/Copernicus Sentinel/)).toBeVisible();
+ await map.getByRole("button",{name:"Engineering plan",exact:true}).click();
+ await expect(map).toHaveAttribute("data-plan-mode","engineering");
  await expect(map.getByRole("button",{name:"Zoom in",exact:true})).toBeVisible();
  await expect(map.getByRole("button",{name:"Full screen",exact:true})).toBeVisible();
  await expect(plan.getByRole("button",{name:"Browse plan features"})).toBeVisible();

@@ -1,0 +1,40 @@
+{
+  "scene_id": "S2B_37QEE_20261126_1_L2A",
+  "date": "2026-11-26",
+  "bbox": [
+    39.091,
+    21.832,
+    39.114,
+    21.846
+  ],
+  "coordinates": [
+    [
+      39.091,
+      21.846
+    ],
+    [
+      39.114,
+      21.846
+    ],
+    [
+      39.114,
+      21.832
+    ],
+    [
+      39.091,
+      21.832
+    ]
+  ],
+  "asset": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/37/Q/EE/2026/11/S2B_37QEE_20261126_1_L2A/TCI.tif",
+  "source_resolution_m": [
+    10.0,
+    10.0
+  ],
+  "output_pixels": [
+    240,
+    156
+  ],
+  "tile_cloud_cover_percent": 0.0107,
+  "valid_pixel_fraction": 1.0,
+  "sha256": "263d2fd0fb227b0d229140cdee3c5c1cfd4ff5a04aeb19e46498b340dff6a85e"
+}

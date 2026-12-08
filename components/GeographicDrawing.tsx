@@ -37,9 +37,8 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
   const [satellite, setSatellite] = useState(false);
   const candidate = plan.geographic.imagery === "riwa-candidate";
   const local = plan.geographic.imagery === "local-engineering";
-  // A site image is usable only if it covers the entire drawing. The Jeddah
-  // raster stops east of Riwa 2 and clips Riwa 1; never show it as a full layer.
-  const image = plan.geographic.imagery === "dhahban" || plan.geographic.imagery === "al-bashayer"
+  // Only use project-specific images with verified full coverage.
+  const image = plan.geographic.imagery === "dhahban" || plan.geographic.imagery === "al-bashayer" || plan.geographic.imagery === "riwa"
     ? images[plan.geographic.imagery] as SatelliteImage : undefined;
   // Server-action revalidation can send a fresh object with identical geometry.
   // Keep the map instance alive across lead submissions and guard stale effects.
