@@ -1,0 +1,9 @@
+# Preview performance review — 2026-12-08
+
+Live Chromium baseline (fresh context, unthrottled connection, mobile iPhone 13 emulation and desktop Chromium, one sample each). LCP ms mobile/desktop: home 3788/4012, Doha 976/684, Riwa 1 620/600, Riwa 2 752/636, masterplan 1548/660, admin login 576/528. All 12 HTTP 200; zero uncaught page errors and no horizontal overflow. Home TTFB 3331/2806 ms; high variance needs repeated measurement. Not Lighthouse or production field data.
+
+Observed all three hero images loaded during initial page visits. Candidate renders only the initial slide server-side, warms the next slide after three seconds when cycling is allowed, keeps the last successfully loaded image until the requested image loads, and handles images already cached before hydration. Preserves touch, keyboard, reduced motion and automatic cycling. No new dependency. Local typecheck passed; targeted browser retest 15 passed, 1 skipped (duplicate no-JS viewport). Live remeasurement must follow deployment.
+
+Preview security checks: 14/14 public tables have RLS, direct inquiry INSERT denied to anon/authenticated and retained by service_role. Five unauthenticated admin routes checked; three page routes resolve to login form with no private controls, two export routes redirect to login. No known advertising/analytics requests seen during the sampled preview journey. All 8 campaign drafts remain disabled. No production writes or ad activation.
+
+Release order: the earlier sidewalk deployment is pinned to 3d8f53e. The hero change is a separate reviewed commit and should deploy through the exact-SHA Preview workflow only. Verify both sidewalk counts (19/36), hero image loading and compare repeated LCP/bytes after release. Road classifications and geographic CRS still need engineer approval; no price or status changes.

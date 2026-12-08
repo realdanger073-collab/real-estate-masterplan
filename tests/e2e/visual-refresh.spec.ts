@@ -143,3 +143,27 @@ test("compact home actions preserve the photo and native touch swipes", async ({
     await client.detach();
   }
 });
+
+test("hero defers hidden photos and retains the visible slide until the next image loads", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  let release: () => void = () => {};
+  const hold = new Promise<void>(resolve => { release=resolve; });
+  await page.route("**/gallery/riwa/002.webp", async route => { await hold; await route.continue(); });
+  try {
+    await page.goto("/riwa1");
+    const hero=page.locator("main > header.awaed-swipe-hero");
+    await expect(hero.locator("img")).toHaveCount(1);
+    await expect.poll(()=>hero.locator("img").first().evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
+    await hero.focus();
+    await hero.press("ArrowLeft");
+    await expect(hero.locator("img")).toHaveCount(2);
+    await expect(hero).toHaveAttribute("data-slide","0");
+    await expect(hero.locator('img[data-active="true"]')).toHaveAttribute("src","/gallery/riwa/071.webp");
+    release();
+    await expect(hero).toHaveAttribute("data-slide","1");
+    await expect.poll(()=>hero.locator('img[data-active="true"]').evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
+    await expect(hero.locator('img[src="/gallery/riwa/072.webp"]')).toHaveCount(0);
+    await hero.press("ArrowRight");
+    await expect(hero).toHaveAttribute("data-slide","0");
+  } finally { release(); }
+});
