@@ -8,6 +8,11 @@ on:
         required: true
         type: boolean
         default: false
+      confirm_production_deployment:
+        description: Confirm owner-approved official .sa release
+        required: false
+        type: boolean
+        default: false
       approved_commit_sha:
         description: Full 40-character SHA of the reviewed preview release candidate
         required: true
@@ -137,4 +142,61 @@ jobs:
       - name: Verify public preview routes
         env:
           SMOKE_BASE_URL: https://awaed-real-estate-preview.realdanger073.workers.dev
+        run: npm run smoke:routes
+
+  deploy_production:
+    if: github.ref == 'refs/heads/release/awaed-sa-preflight' && inputs.confirm_production_deployment == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_ACCOUNT_ID: 0de214bb0357418d072daff6f039a74f
+      NEXT_PUBLIC_SUPABASE_URL: https://vactyvjgpemngcjnzadr.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      NEXT_PUBLIC_SITE_URL: https://awaedreal.sa
+      AWAED_INDEXING_ENABLED: '1'
+      AWAED_REQUIRE_ADMIN_MFA: '1'
+      AWAED_GA4_ENABLED: '0'
+    steps:
+      - name: Verify approved SHA
+        env:
+          APPROVED_SHA: ${{ inputs.approved_commit_sha }}
+        run: test "$APPROVED_SHA" = "$GITHUB_SHA"
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install --global npm@10.8.2
+      - run: npm ci --no-audit --no-fund
+      - name: Verify production inventory
+        run: |
+          node --input-type=module <<'JS'
+          const response = await fetch(process.env.NEXT_PUBLIC_SUPABASE_URL + '/rest/v1/plots?select=plot_number,price,area_m2&project_key=eq.doha-hills&is_published=eq.true&is_demo=eq.false',{headers:{apikey:process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}});
+          if (!response.ok) throw Error('Production inventory HTTP '+response.status);
+          const rows=await response.json();
+          if(rows.length!==71 || new Set(rows.map(r=>r.plot_number)).size!==71 || rows.some(r=>{const n=Number(r.plot_number),rate=(n>=18&&n<=25)||n>=69?2800:n>=10&&n<=17?3000:n>=38&&n<=46?3200:3500;return Math.abs(Number(r.price)-Number(r.area_m2)*rate)>.011;}))throw Error('Inventory mismatch');
+          JS
+      - run: npm run typecheck
+      - run: node --test tests/data/*.test.mjs tests/workers/*.test.mjs
+      - run: npm run build:cloudflare
+      - name: Deploy official application Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          secrets_file="$(mktemp)"
+          trap 'rm -f "$secrets_file"' EXIT
+          node --input-type=module - "$secrets_file" <<'JS'
+          import { writeFileSync } from 'node:fs';
+          writeFileSync(process.argv[2], JSON.stringify(Object.fromEntries(['NEXT_PUBLIC_SITE_URL','NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_ANON_KEY'].map(k=>[k,process.env[k]]))));
+          JS
+          npx wrangler deploy --config wrangler.jsonc --secrets-file "$secrets_file" --keep-vars --var AWAED_INDEXING_ENABLED:1 --var AWAED_REQUIRE_ADMIN_MFA:1 --var AWAED_GA4_ENABLED:0
+      - name: Smoke test production application before domain cutover
+        env:
+          SMOKE_BASE_URL: https://awaed-real-estate.realdanger073.workers.dev
+          SMOKE_EXPECT_NOINDEX: '0'
+          SMOKE_REQUIRE_PROJECT_REDIRECT: '1'
         run: npm run smoke:routes
