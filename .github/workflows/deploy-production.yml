@@ -150,7 +150,7 @@ jobs:
       NEXT_PUBLIC_SITE_URL: https://awaedreal.sa
       AWAED_INDEXING_ENABLED: '1'
       AWAED_REQUIRE_ADMIN_MFA: '1'
-      AWAED_GA4_ENABLED: '0'
+      AWAED_GA4_ENABLED: '1'
     steps:
       - name: Verify approved SHA
         env:
@@ -188,7 +188,7 @@ jobs:
           import { writeFileSync } from 'node:fs';
           writeFileSync(process.argv[2], JSON.stringify(Object.fromEntries(['NEXT_PUBLIC_SITE_URL','NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_ANON_KEY'].map(k=>[k,process.env[k]]))));
           JS
-          npx wrangler deploy --config wrangler.jsonc --secrets-file "$secrets_file" --keep-vars --var AWAED_INDEXING_ENABLED:1 --var AWAED_REQUIRE_ADMIN_MFA:1 --var AWAED_GA4_ENABLED:0
+          npx wrangler deploy --config wrangler.jsonc --secrets-file "$secrets_file" --keep-vars --var AWAED_INDEXING_ENABLED:1 --var AWAED_REQUIRE_ADMIN_MFA:1 --var AWAED_GA4_ENABLED:1
       - name: Smoke test production application before domain cutover
         env:
           SMOKE_BASE_URL: https://awaed-real-estate.realdanger073.workers.dev

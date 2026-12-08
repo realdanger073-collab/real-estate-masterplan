@@ -35,7 +35,7 @@ export default async function AboutPage({params}:{params:Promise<{locale:string}
    <article className="awaed-info-panel"><h2 className="text-xl font-bold text-[#174D70]">{ar?"بيانات التواصل":"Contact details"}</h2><div className="mt-5 space-y-4 text-sm text-[#456074]">
     <p>{ar?"الهاتف":"Phone"}: <a dir="ltr" href={`tel:${phone}`} className="font-semibold text-[#174D70]">{phone}</a></p>
     {profile.email&&<p>{ar?"البريد الإلكتروني":"Email"}: <a href={`mailto:${profile.email}`} className="font-semibold text-[#174D70]">{profile.email}</a></p>}
-    <p><SalesWhatsApp locale={locale} phone={profile.whatsapp?.trim() || primarySalesPhone} /></p>
+    <div><SalesWhatsApp locale={locale} phone={profile.whatsapp?.trim() || primarySalesPhone} /></div>
     {address&&<p>{ar?"العنوان":"Address"}: {address}</p>}
     <p><Link href={`/${locale}#contact`} className="font-semibold text-[#174D70] underline">{ar?"أرسل استفسارك إلى فريق المبيعات":"Send an enquiry to the sales team"}</Link></p>
    </div></article>

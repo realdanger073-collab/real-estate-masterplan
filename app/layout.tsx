@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -27,9 +28,10 @@ export const viewport: Viewport = {
   themeColor: "#042A46",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = (await headers()).get("x-awaed-locale") === "en" ? "en" : "ar";
   return (
-    <html lang="ar" dir="rtl" className={plex.variable}>
+    <html lang={locale} dir={locale === "en" ? "ltr" : "rtl"} className={plex.variable}>
       <body className="min-h-screen antialiased">{children}<MarketingContactTracker enabled={campaignPreviewEnabled()} /><Suspense fallback={null}><WebsiteAnalytics enabled={process.env.AWAED_GA4_ENABLED === "1"} /></Suspense></body>
     </html>
   );

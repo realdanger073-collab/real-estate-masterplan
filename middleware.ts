@@ -15,7 +15,10 @@ export async function middleware(req: NextRequest) {
     (locale) => pathname === "/" + locale || pathname.startsWith("/" + locale + "/"),
   );
 
-  let response = NextResponse.next({ request: req });
+  const requestHeaders = new Headers(req.headers);
+  // Derive from the actual route, never trust a caller-supplied locale header.
+  requestHeaders.set("x-awaed-locale", /^\/en(?:\/|$)/.test(pathname) ? "en" : "ar");
+  let response = NextResponse.next({ request: { headers: requestHeaders } });
 
   // Public pages do not need an auth refresh. Keep Supabase middleware work
   // limited to the admin area so an auth/network issue cannot take down the site.
@@ -55,7 +58,7 @@ export async function middleware(req: NextRequest) {
   if (riwaRoute) {
     const destination = req.nextUrl.clone();
     destination.pathname = `/${riwaRoute[1] ?? defaultLocale}/upcoming/riwa-${riwaRoute[2]}`;
-    return NextResponse.rewrite(destination);
+    return NextResponse.rewrite(destination, { request: { headers: requestHeaders } });
   }
 
   // Admin URLs are deliberately not locale-prefixed.

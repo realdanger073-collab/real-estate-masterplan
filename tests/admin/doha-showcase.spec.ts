@@ -38,7 +38,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   const plotDetails = page.getByRole("dialog", { name: "Plot details" });
   await expect(plotDetails).toBeVisible();
   const preliminaryPrice = plotDetails.getByRole("paragraph").filter({
-    has: page.getByText("Preliminary price", { exact: true }),
+    has: page.getByText("Price", { exact: true }),
   });
   await expect(preliminaryPrice.getByText("3,145,030 SAR", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Enquire about this plot" }).click();
@@ -46,7 +46,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.keyboard.press("Escape");
   await expect(plotDetails).toBeHidden();
   await page.getByRole("button", { name: "Plot 2 · Block 1", exact: true }).click();
-  await expect(plotDetails.getByText(/Combined area and preliminary price/)).toBeVisible();
+  await expect(plotDetails.getByText(/Combined area and price/)).toBeVisible();
   await plotDetails.getByRole("button", { name: "Close plot details" }).click();
   await expect(page.getByLabel("Property search")).toBeHidden();
   await page.getByText("Search and display options", { exact: true }).click();

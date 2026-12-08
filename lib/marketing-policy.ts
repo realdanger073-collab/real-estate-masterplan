@@ -11,7 +11,7 @@ export const platforms = {snapchat:"سناب شات",tiktok:"تيك توك",inst
 export const approvedSnapchatAdAccount = {name:"مسوق عقاري Self Service",id:"50c0445c-4017-4829-a2ea-9a8e2d14b8ad"} as const;
 export function isApprovedSnapchatAdAccount(id:unknown){return id===approvedSnapchatAdAccount.id;}
 export function marketingEnabled(site:string|undefined,db:string|undefined) {
-  return site?.trim()==="https://awaed-real-estate-preview.realdanger073.workers.dev" && db?.trim()==="https://kjajmbhuntdouhockaao.supabase.co";
+  return (site?.trim()==="https://awaed-real-estate-preview.realdanger073.workers.dev" && db?.trim()==="https://kjajmbhuntdouhockaao.supabase.co") || (site?.trim()==="https://awaedreal.sa" && db?.trim()==="https://vactyvjgpemngcjnzadr.supabase.co");
 }
 export function validDestination(value:string):value is keyof typeof destinations {return Object.hasOwn(destinations,value);}
 function mac(secret:string,value:string){return createHmac("sha256",secret).update("awaed-marketing-v1\0"+value).digest("hex");}

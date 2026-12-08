@@ -165,7 +165,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
 
   return <section ref={container} aria-label={ar ? "المخطط التفاعلي" : "Interactive plan"}
     className={`awaed-map-workspace min-w-0 space-y-4 rounded-xl bg-white ${fullscreenClass}`}>
-    {geographic ? <div className={fullscreen ? "relative h-[calc(100dvh-3rem)] w-full" : "relative h-[calc(100dvh-5rem)] min-h-96 w-full"}>
+    {geographic ? <div className={fullscreen ? "relative h-[calc(100dvh-3rem)] w-full" : plan.localMap ? "relative h-[440px] w-full sm:h-[calc(100dvh-5rem)] sm:min-h-96" : "relative h-[calc(100dvh-5rem)] min-h-96 w-full"}>
       <GeographicDrawing
         plan={geographic} locale={locale}
         matching={plan.regions.flatMap((region, index) => matching.has(region) ? [index] : [])}
