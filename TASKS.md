@@ -142,3 +142,11 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - [x] استكمال المراجعة التحريرية وتوحيد الهوية المعتمدة في صفحة الدوحة (`/doha`) وشاشات الإدارة وبوابة عروض الأسعار واستيراد GeoJSON والتكاملات الرقمية، مع الحفاظ الكامل على الأسعار المعتمدة (71 قطعة في الدوحة هيلز) والبيانات الهندسية (رِواء 1: 278 قطعة، رِواء 2: 404 قطع، ذهبان: بيع كامل المشروع) وإبقاء محطة البشاير مخفية افتراضيًا قابلة للإظهار من الإدارة، وفصل الموقع عن حفل الافتتاح.
 - [x] معالجة أبعاد العرض والتناسب البصري على شاشات 4K / 75 بوصة (`3840×2160`) ومنع التكبير التلقائي لحقول الإدخال على الجوال، وتحسين الأداء عبر التخزين المؤقت للرسوم الهندسية الساكنة وتأجيل رسم الأقسام السفلية وعزل خطوط الخرائط الخارجية في اختبارات المتصفح.
 - [ ] بوابات الاعتماد البشري قبل الإطلاق الرسمي: اعتماد المهندس النهائي لنقاط التحكم/CRS ومحاور الطرق، مطابقة الصكوك قبل البيع النهائي، اختبار العرض الفعلي على شاشة تلفزيون 75 بوصة، تسجيل عاملي MFA لحسابي الإدارة قبل تفعيل الإلزام، واعتماد وليد الصريح لنشر المعاينة ثم الإطلاق على `awaedreal.sa`.
+
+
+## 2026-12-08 - Preview map legibility
+
+- [x] Restore OpenFreeMap engineering context for both Riwa plans and other georeferenced drawings; preserve local-only architectural drawings.
+- [x] Share locally rendered black parcel-number labels across Doha and Riwa; show areas separately at closer zoom; preserve source geometry, inventory and pricing.
+- [x] Local targeted checks: 6/6 final number-label tests (desktop/mobile), 18 existing map tests, 64 data/Worker tests and TypeScript passed. Real OpenFreeMap style requests returned HTTP 200; local Riwa screenshots reviewed.
+- [ ] Complete approved Preview deployment and verify live visual output; no production changes.

@@ -31,7 +31,7 @@ export function projectDrawing(plan: PlanDrawing & { geographic: NonNullable<Pla
     features: plan.regions.flatMap((region, index) => {
       const area = region.areaM2 === undefined ? "" : supplied.format(region.areaM2) + (language === 0 ? " م²" : " m²");
       const facility = region.kind !== "facility" ? "" : region.symbol ?? (/garden|park/i.test(region.label[1]) ? "garden" : "service");
-      const properties = { index, kind: region.kind, area, label: region.number ?? region.label[language], pointOnly: !region.points,
+      const properties = { index, kind: region.kind, area, label: region.number ?? region.label[language], number: region.kind === "plot" ? region.number ?? "" : "", pointOnly: !region.points,
         facility, commercial: region.kind === "plot" && /^Commercial/i.test(region.label[1]) };
       const label = { type: "Feature" as const, properties, geometry: { type: "Point" as const, coordinates: point(region.anchor) } };
       if (!region.points) return [label];

@@ -48,7 +48,7 @@ const symbols = {
 
 const pageSize = 18;
 const priority: Record<PlanRegion["kind"], number> = {
-  boundary: 0, facility: 1, block: 2, access: 3, shop: 4, component: 5, parking: 6, plot: 7,
+  boundary: 0, facility: 1, block: 2, access: 3, shop: 4, component: 5, parking: 6, plot: 0,
 };
 
 function normalizePlanSearch(value: string) {
@@ -61,7 +61,6 @@ function readableLabels(regions: PlanRegion[], language: 0 | 1, units: number, z
   const [left, top, width, height] = view;
   const area = new Intl.NumberFormat(language === 0 ? "ar" : "en", { maximumFractionDigits: 2 });
   for (const region of regions.toSorted((a, b) => priority[a.kind] - priority[b.kind])) {
-    if (region.kind === "plot" && zoom < 1.5) continue;
     const [x, y] = region.anchor;
     const centerY = y + (region.symbol || !region.points ? 20 * units : 0);
     const reference = region.kind === "plot" ? region.label[1].match(/ - reference (\d+-\d+)$/)?.[1] : undefined;
@@ -223,7 +222,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
       <g visibility={sourceVisible ? "hidden" : "visible"} pointerEvents="none" aria-hidden="true" fill="#042A46" stroke="#fffdfa" strokeWidth={2.7 * units}
         paintOrder="stroke" fontWeight="700" textAnchor="middle" dominantBaseline="central">
         {Array.from(labels, ([region, position]) => <text key={region.id ?? region.label[1]} x={region.anchor[0]} y={position.y}
-          fontSize={12 * units}>
+          fontSize={13 * units}>
           {position.lines[0]}
           {position.lines.slice(1).map(line => <tspan key={line} x={region.anchor[0]} dy={14 * units} fontSize={10 * units}>{line}</tspan>)}
         </text>)}

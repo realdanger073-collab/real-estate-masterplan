@@ -9,6 +9,46 @@ export type SatelliteImage = {
   date: string;
 };
 
+// Rasterized local number glyphs stay readable even if remote font tiles fail.
+export function addPlotNumberImages(map: Map, numbers: readonly (string | number)[]) {
+  for (const number of new Set(numbers.map(String))) {
+    if (!/^[0-9]{1,6}$/.test(number) || map.hasImage("plot-number-" + number)) continue;
+    const canvas = document.createElement("canvas");
+    const width = Math.ceil(number.length * 7.3 + 4);
+    canvas.width = width * 2; canvas.height = 15 * 2;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) continue;
+    ctx.scale(2, 2);
+    ctx.font = "700 13px Arial, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.lineJoin = "round"; ctx.lineWidth = 2.5; ctx.strokeStyle = "#FFFDF7";
+    ctx.strokeText(number, width / 2, 7.5);
+    ctx.fillStyle = "#000000"; ctx.fillText(number, width / 2, 7.5);
+    map.addImage("plot-number-" + number, ctx.getImageData(0, 0, canvas.width, canvas.height), { pixelRatio: 2 });
+  }
+}
+
+export const plotNumberLayout = {
+  "icon-image": ["concat", "plot-number-", ["to-string", ["get", "number"]]],
+  "icon-size": ["interpolate", ["linear"], ["zoom"], 13, .75, 16, .85, 18, 1, 20, 1.25, 22, 1.4],
+  "icon-anchor": "center",
+  "icon-padding": 0,
+  "icon-allow-overlap": false,
+} satisfies NonNullable<import("maplibre-gl").SymbolLayerSpecification["layout"]>;
+
+export const engineeringBasemap = "https://tiles.openfreemap.org/styles/liberty";
+export function engineeringPaper(): import("maplibre-gl").StyleSpecification {
+  return { version: 8, glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf", sources: {},
+    layers: [{ id: "paper", type: "background", paint: { "background-color": "#F7F3E9" } }] };
+}
+export function styleEngineeringBasemap(map: Map) {
+  for (const layer of map.getStyle().layers) {
+    if (layer.type === "background") map.setPaintProperty(layer.id, "background-color", "#F7F3E9");
+    if (layer.type === "line" && /road|street|highway/i.test(layer.id) && !/rail|bridge|tunnel/i.test(layer.id))
+      map.setPaintProperty(layer.id, "line-color", /casing|outline/i.test(layer.id) ? "#B49B62" : "#FFFFFF");
+  }
+}
+
 const source = "engineering-satellite";
 
 export function showSatellite(map: Map, image: SatelliteImage, visible: boolean, below?: string) {

@@ -7,7 +7,7 @@ import type { Locale } from "@/lib/i18n";
 import type { PlanDrawing } from "@/data/local-project-plans";
 import { projectDrawing } from "@/lib/project-drawing";
 import images from "@/data/plan-satellite.json";
-import { PlanMapControls, SatelliteCredit, showSatellite, type SatelliteImage } from "./PlanMapControls";
+import { PlanMapControls, SatelliteCredit, showSatellite, addPlotNumberImages, plotNumberLayout, engineeringBasemap, engineeringPaper, styleEngineeringBasemap, type SatelliteImage } from "./PlanMapControls";
 
 type Drawing = PlanDrawing & { geographic: NonNullable<PlanDrawing["geographic"]> };
 const palette: ExpressionSpecification = ["match", ["get", "kind"],
@@ -35,6 +35,7 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
   const [map, setMap] = useState<MapInstance>();
   const currentMap = useRef<MapInstance | undefined>(undefined);
   const [satellite, setSatellite] = useState(false);
+  const [basemap, setBasemap] = useState("loading");
   const candidate = plan.geographic.imagery === "riwa-candidate";
   const local = plan.geographic.imagery === "local-engineering";
   // Only use project-specific images with verified full coverage.
@@ -51,7 +52,11 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
     let disposed = false;
     let instance: MapInstance | undefined;
     const timeout = window.setTimeout(() => { if (!disposed && !instance?.loaded()) latest.current.onUnavailable(); }, 15000);
-    import("maplibre-gl").then(({ Map, NavigationControl, getRTLTextPluginStatus, setRTLTextPlugin }) => {
+    const controller = new AbortController();
+    const style = local ? Promise.resolve(engineeringPaper()) : fetch(engineeringBasemap, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(4500)]) })
+      .then(async response => { if (!response.ok) throw new Error("Base map unavailable"); return response.json(); })
+      .catch(() => engineeringPaper());
+    Promise.all([import("maplibre-gl"), style]).then(([{ Map, NavigationControl, getRTLTextPluginStatus, setRTLTextPlugin }, baseStyle]) => {
       if (disposed || !host.current) return;
       if (arabic && getRTLTextPluginStatus() === "unavailable") {
         void setRTLTextPlugin("/vendor/mapbox-gl-rtl-text.js", true).catch(() => {});
@@ -62,12 +67,7 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
         fitBoundsOptions: { padding: { top: 65, bottom: 28, left: 20, right: 40 }, maxZoom: 18.5 },
         maxZoom: 22, renderWorldCopies: false, pitchWithRotate: false, dragRotate: false,
         attributionControl: local ? false : undefined,
-        style: candidate ? "https://tiles.openfreemap.org/styles/liberty" : {
-          version: 8,
-          glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-          sources: {},
-          layers: [{ id: "paper", type: "background", paint: { "background-color": "#F6F2E8" } }],
-        },
+        style: baseStyle,
         locale: arabic ? { "NavigationControl.ZoomIn": "تكبير", "NavigationControl.ZoomOut": "تصغير", "Map.Title": "المخطط الهندسي" } : { "Map.Title": "Engineering plan" },
       });
       instance = current;
@@ -77,6 +77,8 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
       current.once("load", () => {
         if (disposed) return;
         window.clearTimeout(timeout);
+        styleEngineeringBasemap(current);
+        setBasemap(local ? "local" : Object.keys(current.getStyle().sources).length ? "openfreemap" : "paper-fallback");
         current.addSource("linework", { type: "geojson", data: drawing.linework });
         current.addSource("sidewalks", { type: "geojson", data: drawing.sidewalks });
         for (const [name, path] of Object.entries(facilityIcons)) {
@@ -104,22 +106,26 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
           filter: ["all", ["==", ["geometry-type"], "Point"], ["==", ["get","kind"], "facility"]],
           layout: {"icon-image":["concat","facility-",["get","facility"]],"icon-size":["interpolate",["linear"],["zoom"],14,.5,17,.7,20,.9],"icon-allow-overlap":false},
         });
-        current.addLayer({ id: "names", type: "symbol", source: "drawing", filter: ["==", ["geometry-type"], "Point"],
+        current.addLayer({ id: "names", type: "symbol", source: "drawing", filter: ["all", ["==", ["geometry-type"], "Point"], ["any", ["!=", ["get", "kind"], "plot"], ["==", ["get", "number"], ""]]],
           layout: { "text-field": ["step", ["zoom"], ["get", "label"], 17.5, ["case", ["==", ["get", "area"], ""], ["get", "label"], ["concat", ["get", "label"], "\n", ["get", "area"]]]],
-            "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 13, 9, 17, 11, 21, 14],
+            "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 13, 10, 17, 12, 21, 16],
             "text-padding": 4, "text-allow-overlap": false, "text-max-width": 10 },
-          paint: { "text-color": "#111827", "text-halo-color": "#fffdfa", "text-halo-width": 1.25 } });
-        current.on("click", ["features", "pins", "names", "facility-icons"], event => {
+          paint: { "text-color": "#000000", "text-halo-color": "#fffdfa", "text-halo-width": 1.25 } });
+        addPlotNumberImages(current, plan.regions.filter(r => r.kind === "plot" && r.number).map(r => r.number!));
+        current.addLayer({ id: "plot-areas", type: "symbol", source: "drawing", minzoom: 19, filter: ["all", ["==", ["geometry-type"], "Point"], ["==", ["get", "kind"], "plot"], ["!=", ["get", "area"], ""]], layout: { "text-field": ["get", "area"], "text-font": ["Noto Sans Bold"], "text-size": 10, "text-anchor": "top", "text-offset": [0, 1.1], "text-padding": 1 }, paint: { "text-color": "#000000", "text-halo-color": "#FFFDF7", "text-halo-width": 1 } });
+        current.addLayer({ id: "plot-numbers", type: "symbol", source: "drawing", filter: ["all", ["==", ["geometry-type"], "Point"], ["==", ["get", "kind"], "plot"], ["!=", ["get", "number"], ""]], layout: plotNumberLayout });
+        current.on("click", ["features", "pins", "names", "facility-icons", "plot-numbers"], event => {
           const row = event.features?.find(f => f.properties.kind !== "boundary") ?? event.features?.[0];
           const index = row?.properties.index;
           if (typeof index === "number" && latest.current.matching.includes(index)) latest.current.onSelect(index);
         });
-        current.on("mouseenter", ["features", "pins", "names", "facility-icons"], () => { current.getCanvas().style.cursor = "pointer"; });
-        current.on("mouseleave", ["features", "pins", "names", "facility-icons"], () => { current.getCanvas().style.cursor = ""; });
+        current.on("mouseenter", ["features", "pins", "names", "facility-icons", "plot-numbers"], () => { current.getCanvas().style.cursor = "pointer"; });
+        current.on("mouseleave", ["features", "pins", "names", "facility-icons", "plot-numbers"], () => { current.getCanvas().style.cursor = ""; });
+        current.on("idle", () => { if (host.current) host.current.dataset.plotNumbersRendered = String(new Set(current.queryRenderedFeatures({ layers: ["plot-numbers"] }).map(f => f.properties.number)).size); });
         setMap(current);
       });
     }).catch(() => { if (!disposed) latest.current.onUnavailable(); });
-    return () => { disposed = true; window.clearTimeout(timeout); if (currentMap.current === instance) currentMap.current = undefined; instance?.remove(); };
+    return () => { disposed = true; controller.abort(); window.clearTimeout(timeout); if (currentMap.current === instance) currentMap.current = undefined; instance?.remove(); };
   }, [drawing, arabic, candidate, local]);
 
   useEffect(() => {
@@ -127,7 +133,10 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
     const visible = new Set(matching);
     plan.regions.forEach((_, index) => map.setFeatureState({ source: "drawing", id: index }, { dim: !visible.has(index), active: index === active }));
     map.setFilter("names", ["all", ["==", ["geometry-type"], "Point"], ["in", ["get", "index"], ["literal", matching]],
-      ["!=", ["get","kind"], "facility"], (showBlocks ? true : ["!=", ["get","kind"], "block"]) ] as ExpressionSpecification);
+      ["!=", ["get","kind"], "facility"], ["any", ["!=", ["get","kind"], "plot"], ["==", ["get","number"], ""]], (showBlocks ? true : ["!=", ["get","kind"], "block"]) ] as ExpressionSpecification);
+    const plotFilter = ["all", ["==", ["geometry-type"], "Point"], ["==", ["get", "kind"], "plot"], ["!=", ["get", "number"], ""], ["in", ["get", "index"], ["literal", matching]]] as ExpressionSpecification;
+    map.setFilter("plot-numbers", plotFilter);
+    map.setFilter("plot-areas", ["all", plotFilter, ["!=", ["get", "area"], ""]]);
     map.setFilter("pins", ["all", ["==", ["geometry-type"], "Point"], ["==", ["get","pointOnly"], true], ["in", ["get","index"], ["literal",matching]], (showBlocks ? true : ["!=", ["get","kind"], "block"])] as ExpressionSpecification);
     map.setFilter("facility-icons", ["all", ["==", ["geometry-type"], "Point"], ["==", ["get","kind"], "facility"], ["in", ["get","index"], ["literal",matching]]]);
   }, [map, matching, active, plan.regions, showBlocks]);
@@ -141,11 +150,11 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
   useEffect(() => {
     if (!map || currentMap.current !== map || !map.getSource("drawing")) return;
     if (image) showSatellite(map, image, satellite, "features");
-    map.setPaintProperty("features", "fill-opacity", ["case", ["boolean", ["feature-state", "dim"], false], .15, satellite ? .43 : .87]);
+    map.setPaintProperty("features", "fill-opacity", ["case", ["boolean", ["feature-state", "dim"], false], .15, ["==", ["get", "kind"], "boundary"], satellite ? .08 : .12, satellite ? .43 : .92]);
   }, [map, image, satellite]);
 
   return <div className="awaed-plan-frame absolute inset-0 isolate overflow-hidden bg-[#F7F3E9]" data-plan-mode={satellite ? "satellite" : "engineering"}
-    data-testid="unified-plan-map" data-map-ready={!!map} data-matched-count={matching.length}
+    data-testid="unified-plan-map" data-basemap={basemap} data-map-ready={!!map} data-matched-count={matching.length}
     data-polygon-count={drawing.features.features.filter(f=>f.geometry.type==="Polygon").length}
     data-sidewalk-count={sidewalkVisible ? drawing.sidewalks.features.length : 0}>
     <div ref={host} role="region" aria-label={local ? (arabic ? "المخطط الهندسي المحلي" : "Local engineering plan") : candidate ? (arabic ? "المخطط الجغرافي التقديري" : "Estimated geographic plan") : (arabic ? "المخطط المسند جغرافيًا" : "Georeferenced plan")}
