@@ -116,5 +116,26 @@ test("a persisted purchase-interest form queues one lead and carries no contact 
   const leads = await events(page, "awaed_generate_lead");
   expect(leads).toHaveLength(1);
   expect(leads[0].awaed_page_location).toBe(fakeOfficial + "/en/riwa2");
+  expect(leads[0].awaed_lead_type).toBe("purchase_interest");
   expect(JSON.stringify(leads)).not.toMatch(/Synthetic lead|0500000000/);
+});
+
+test("partnership conversion follows persistence, without exposing personal data", async ({ context, page, request }) => {
+  await request.post(fixture + "/__fixture/reset");
+  await isolated(context);
+  await context.addInitScript(() => localStorage.setItem("awaed-analytics-consent", "yes"));
+  await page.goto(fakeOfficial + "/en");
+  await expect.poll(() => events(page, "awaed_page_view")).toHaveLength(1);
+  const form = page.locator("form").filter({has:page.locator("input[name=category][value=partnership]")}).first();
+  await form.locator("input[name=name]").fill("Synthetic owner");
+  await form.locator("input[name=phone]").fill("0500000000");
+  await form.locator("input[name=location]").fill("Synthetic land");
+  await form.locator("input[name=area]").fill("100");
+  await form.getByRole("button",{name:"Submit partnership request"}).click();
+  await expect.poll(() => events(page,"awaed_generate_lead")).toHaveLength(1);
+  const state=await (await request.get(fixture+"/__fixture/state")).json();
+  expect(state.customer_requests).toHaveLength(1);
+  const leads=await events(page,"awaed_generate_lead");
+  expect(leads[0].awaed_lead_type).toBe("partnership");
+  expect(JSON.stringify(leads)).not.toMatch(/Synthetic owner|Synthetic land|0500000000/);
 });

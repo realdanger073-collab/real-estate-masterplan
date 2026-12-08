@@ -20,12 +20,13 @@ function analyticsPayload(raw:string,referrer:string){
   const page=safeAnalyticsLocation(raw);
   return page?{awaed_page_location:page,awaed_page_referrer:safeAnalyticsReferrer(referrer)}:null;
 }
-export function trackAwaedEvent(event: AnalyticsEvent) {
+type LeadKind = "purchase_interest" | "partnership" | "inquiry" | "whatsapp_inquiry";
+export function trackAwaedEvent(event: AnalyticsEvent, leadKind?: LeadKind) {
   if(event==="awaed_whatsapp_click")trackCampaignContact("whatsapp");
   else if(event==="awaed_phone_click")trackCampaignContact("phone");
   if(!enabledForSession || !consentGranted() || !document.getElementById("awaed-gtm"))return;
   const payload=analyticsPayload(location.href,document.referrer);
-  if(payload)(window as AnalyticsWindow).dataLayer?.push({event,...payload});
+  if(payload)(window as AnalyticsWindow).dataLayer?.push({event,...payload,...(event==="awaed_generate_lead" && leadKind ? {awaed_lead_type:leadKind}: {})});
 }
 
 export function WebsiteAnalytics({enabled}:{enabled:boolean}) {

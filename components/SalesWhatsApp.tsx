@@ -29,6 +29,7 @@ export function SalesWhatsApp({locale, phone = primarySalesPhone, message, plotI
     if (state.whatsappReady && url && !opened.current) {
       opened.current = true;
       onSaved?.();
+      if (state.saved) trackAwaedEvent("awaed_generate_lead", "whatsapp_inquiry");
       trackAwaedEvent("awaed_whatsapp_click");
       window.location.assign(url);
     }

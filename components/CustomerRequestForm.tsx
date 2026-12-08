@@ -44,9 +44,9 @@ export function CustomerRequestForm({ locale, project, plotId, plotNumber, featu
   const saved = result === "success" || result === "success_whatsapp";
   const whatsappUrl = salesWhatsAppUrl(primarySalesPhone, savedMessage);
   useEffect(() => {
-    if (project && saved && !tracked.current) {
+    if (saved && !tracked.current) {
       tracked.current = true;
-      trackAwaedEvent("awaed_generate_lead");
+      trackAwaedEvent("awaed_generate_lead", project ? "purchase_interest" : "partnership");
     }
   }, [project, saved]);
   useEffect(() => {
