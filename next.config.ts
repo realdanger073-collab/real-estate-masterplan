@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import { isIndexingEnabled } from "./lib/website-analytics";
 
-const isPreview = process.env.NEXT_PUBLIC_SITE_URL?.trim() === "https://awaed-real-estate-preview.realdanger073.workers.dev";
+const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+// Security headers apply to the isolated Preview and the official origin; report-only CSP never blocks.
+const isPreview = siteOrigin === "https://awaed-real-estate-preview.realdanger073.workers.dev" || siteOrigin === "https://awaedreal.sa";
 const index = isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED);
 // Stage safe directives in enforcement; evaluate the stricter resource policy in report-only mode first.
 const previewCsp = "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";

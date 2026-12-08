@@ -24,7 +24,6 @@ export const dohaOpening = {
   hoursLabel: "يوميًا من 5 مساءً إلى 9 مساءً بتوقيت السعودية",
   englishDate: "December 15–17, 2026",
   englishHours: "Daily from 5 PM to 9 PM (Saudi time)",
-  snapchat: "https://www.snapchat.com/add/fahd-amer01",
   site: `https://www.openstreetmap.org/?mlat=${DOHA_REFERENCE.lat}&mlon=${DOHA_REFERENCE.lng}#map=16/${DOHA_REFERENCE.lat}/${DOHA_REFERENCE.lng}`,
 };
 
