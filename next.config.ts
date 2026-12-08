@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import { isIndexingEnabled } from "./lib/website-analytics";
+import { previewPixelOrigin, previewPixelPaths, previewPixelCsp } from "./lib/preview-pixel-csp";
 
 const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 // Full resource CSP and HSTS apply on every HTTPS origin (Preview, awaedreal.sa, www.awaedreal.sa, CI HTTPS smoke);
@@ -43,6 +44,13 @@ const nextConfig: NextConfig = {
           ] : []),
         ],
       },
+      ...(siteOrigin === previewPixelOrigin && process.env.AWAED_PREVIEW_PIXEL_CSP === "1" ? previewPixelPaths.map(source => ({
+        source,
+        headers: [
+          { key: "Content-Security-Policy", value: previewPixelCsp(httpsEnforcedCsp, siteOrigin, "1", source) },
+          { key: "Content-Security-Policy-Report-Only", value: previewPixelCsp(httpsReportOnlyCsp, siteOrigin, "1", source) },
+        ],
+      })) : []),
       {
         source: "/admin/:path*",
         headers: [
