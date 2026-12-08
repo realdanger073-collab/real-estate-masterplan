@@ -160,3 +160,9 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - [x] Separate project overview label rectangles while keeping exact anchor positions and attribution visible.
 - [x] TypeScript, 64 data/Worker tests, initial 14 browser checks and final 12 desktop/mobile targeted checks passed. Local Arabic screenshots inspected; desktop overview passed DOM collision checks but independent screenshot capture timed out.
 - [ ] Verify official Preview deployment and live screenshots. No production change.
+
+## 2026-12-08 - Google brand presentation
+
+- [x] Use existing square brand PNG for favicon and Organization logo; link WebSite and Organization structured data and refine bilingual metadata.
+- [x] TypeScript and targeted static checks passed; preserve preview indexing guard.
+- [ ] Verify rendered Preview routes and deploy only the approved candidate; no production change.

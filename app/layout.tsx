@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { default: "عوايد العقارية | Awaed Real Estate", template: "%s | عوايد العقارية" },
   description: "منصة عوايد العقارية",
   ...(!isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED) ? { robots: { index: false, follow: false } } : {}),
-  icons: { apple: "/awaed-icon-192.png", icon: { url: "/awaed-logo.webp", type: "image/webp" } },
+  icons: { apple: "/awaed-icon-192.png", icon: { url: "/awaed-icon-192.png", type: "image/png", sizes: "192x192" } },
 };
 
 export const viewport: Viewport = {

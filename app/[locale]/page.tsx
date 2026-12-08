@@ -13,6 +13,7 @@ import { CompanyServices, ProjectLocation } from "@/components/CompanyServices";
 import { HomeHighlights } from "@/components/HomeHighlights";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -20,12 +21,38 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const dict = getDictionary(locale);
   const t = dict.home;
   const ar = locale === "ar";
+  const siteUrl = `${getSiteUrl()}/`;
+  const organizationId = `${siteUrl}#organization`;
+  const websiteId = `${siteUrl}#website`;
+  const brandName = getDictionary("ar").brand.name;
+  const alternateName = getDictionary("en").brand.name;
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: dict.brand.name,
-    description: dict.meta.description,
-    inLanguage: locale,
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: siteUrl,
+        name: brandName,
+        alternateName,
+        description: dict.meta.description,
+        inLanguage: ["ar", "en"],
+        publisher: { "@id": organizationId },
+      },
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: brandName,
+        alternateName,
+        url: siteUrl,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteUrl}awaed-icon-512.png`,
+          width: 512,
+          height: 512,
+        },
+      },
+    ],
   };
 
   return (

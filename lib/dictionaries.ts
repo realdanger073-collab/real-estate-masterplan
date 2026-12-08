@@ -5,8 +5,8 @@ import type { Locale } from "./i18n";
  */
 const en = {
   meta: {
-    title: "Awaed Real Estate | Investment and Development",
-    description: "Awaed Real Estate — real estate investment, development and marketing of land and commercial projects.",
+    title: "Awaed Real Estate | We market opportunities and create value",
+    description: "Real estate marketing, raw land development and strategic partnerships with developers and investors in the Saudi market.",
   },
   brand: { name: "Awaed Real Estate", tagline: "We market opportunities and create value" },
   nav: { home: "Home", properties: "Properties", project: "Projects", about: "About us", masterplan: "Masterplan", services: "Services", offers: "Offers", contact: "Contact", label: "Main navigation" },
@@ -102,8 +102,8 @@ export type Dictionary = typeof en;
 
 const ar: Dictionary = {
   meta: {
-    title: "عوايد العقارية | الاستثمار والتطوير العقاري",
-    description: "عوايد العقارية، للاستثمار والتطوير العقاري وتسويق الأراضي والمشاريع التجارية.",
+    title: "عوايد العقارية | نُسوّق الفرص ونصنع القيمة",
+    description: "شركة عقارية متخصصة في تسويق الفرص الاستثمارية وتطوير الأراضي الخام، وبناء علاقات استراتيجية مع المطورين والمستثمرين في السوق السعودي.",
   },
   brand: { name: "عوايد العقارية", tagline: "نُسوّق الفرص ونصنع القيمة" },
   nav: { home: "الرئيسية", properties: "العقارات", project: "المشاريع", about: "من نحن", masterplan: "المخطط العام", services: "الخدمات", offers: "العروض", contact: "التواصل", label: "التنقل الرئيسي" },
