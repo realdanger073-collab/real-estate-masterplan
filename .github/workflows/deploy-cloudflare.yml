@@ -110,9 +110,16 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
         run: npm run test:e2e:admin
 
+      - name: Test isolated advertising consent
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ""
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
+        run: npx --no-install playwright test --config playwright.preview-analytics.config.ts
+
       - name: Build Cloudflare Worker
         env:
           AWAED_PREVIEW_PIXEL_CSP: "1"
+          AWAED_PREVIEW_GTM_QA: "1"
         run: npm run build:cloudflare
 
       - name: Deploy isolated preview Worker

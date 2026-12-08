@@ -23,7 +23,7 @@ test("GIS plot selection, recorded areas and background switching share a single
   const dialog=page.getByRole("dialog",{name:ar?"تفاصيل القطع":"Plot details"});
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText(ar?/المساحة المدونة/:/Recorded area/)).toBeVisible();
-  await expect(dialog.getByText(ar?/السعر المبدئي/:/Preliminary price/)).toBeVisible();
+  await expect(dialog.getByText(ar?/^السعر$/:/^Price$/)).toBeVisible();
   await dialog.getByRole("button",{name:ar?"إغلاق تفاصيل القطع":"Close plot details"}).click();
   await expect(dialog).toBeHidden();
   await plan.getByRole("button", { name: ar ? "القمر الصناعي" : "Satellite", exact: true }).click();

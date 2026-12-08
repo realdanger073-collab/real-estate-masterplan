@@ -93,7 +93,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   }
 
   return <section aria-label={t("المخطط السكني", "Residential plan")} ref={container} className={`awaed-map-workspace ${geo ? "space-y-2 bg-white" : "space-y-4 rounded-2xl border border-stone bg-white p-4"} ${fullscreenClass}`}>
-    <p className={`${geo?"hidden":""} rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950`}>{t("المخطط غير معتمد مساحيًا. الألوان للفئات السعرية الأولية.", "Not a certified survey. Colors indicate preliminary pricing tiers.")}</p>
+    <p className={`${geo?"hidden":""} rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950`}>{t("المخطط غير معتمد مساحيًا. الألوان للفئات السعرية الأولية.", "Not a certified survey. Colors indicate pricing tiers.")}</p>
     {!geo && mode === "sale" && <div className="flex flex-wrap gap-3 text-sm">{Object.entries(parcelStatuses).map(([key,value])=><span key={key} className="flex items-center gap-1"><i className="size-3 rounded" style={{ backgroundColor:value.color }} />{key==="not_offered" ? t("غير مطروحة أو غير معتمدة", "Not offered or unverified") : value[locale]}</span>)}</div>}
     {mode === "facilities" && <p className="text-sm">{t("عروض الطرق غير مؤكدة.", "Road widths are unconfirmed.")}</p>}
     {mode === "tier" && <div className="flex flex-wrap gap-3 text-sm">{tierColors.map((color, i) => <div className="flex items-center gap-1" key={color}><span className="size-4 rounded border border-slate-600" style={{ background: color }} />{t("الفئة", "Tier")} {i+1}</div>)}</div>}
@@ -173,7 +173,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
         <p>{t("المساحة المدونة", "Recorded area")} {fmt(row.area)} {t("م²", "m²")}</p>
         {(() => { const source = gisPlots.get(row.number)?.properties; return source?.source_street_width_m !== undefined && source.source_frontage_length_m !== undefined ? <dl className="grid gap-1 text-sm"><div><dt className="inline font-semibold">{t("عرض الشارع حسب المصدر", "Source street width")}: </dt><dd className="inline">{fmt(source.source_street_width_m)} {t("م", "m")}</dd></div><div><dt className="inline font-semibold">{t("طول الواجهة حسب المصدر", "Source frontage length")}: </dt><dd className="inline">{fmt(source.source_frontage_length_m)} {t("م", "m")}</dd></div><p className="text-xs text-ink-soft">{t("طول الواجهة قيمة المصدر وقد تشمل أكثر من واجهة أو قطعة؛ ليست قياسًا مستقلاً لكل ضلع.", "Frontage is the supplied source value and may cover multiple edges or plots; not an independent edge measurement.")}</p></dl> : null; })()}
         <p>{fmt(row.rate)} {t("ر.س/م²", "SAR/m²")} · {t("الفئة", "Tier")} {row.tier}</p>
-        <p className="font-semibold"><span className="block text-sm text-ink-soft">{t("السعر المبدئي", "Preliminary price")}</span><span className="block break-words text-2xl font-bold tabular-nums text-sea">{fmt(row.priceHalalas / 100)} {t("ر.س", "SAR")}</span></p>
+        <p className="font-semibold"><span className="block text-sm text-ink-soft">{t("السعر", "Price")}</span><span className="block break-words text-2xl font-bold tabular-nums text-sea">{fmt(row.priceHalalas / 100)} {t("ر.س", "SAR")}</span></p>
         <div className="my-3 flex flex-wrap gap-2">
           <button type="button" className="rounded-lg bg-[#042A46] px-3 py-2 text-sm font-semibold text-white" onClick={() => setInquiry(row.number)}>{t("استفسر عن القطعة", "Enquire about this plot")}</button>
           {salesPhone && <SalesWhatsApp locale={locale} phone={salesPhone} message={sharePlots([row])} plotId={listing(row)?.id} label={t("واتساب", "WhatsApp")} className="rounded-lg border border-[#042A46] px-3 py-2 text-sm font-semibold text-[#042A46]" onSaved={() => record(dohaDraftId(row.number), "whatsapp")} />}
@@ -200,7 +200,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
         <details><summary>{t("الحاسبة التقديرية", "Estimate calculator")}</summary><PropertyCostCalculator ar={ar} price={row.priceHalalas / 100} /></details>
         <button type="button" className="mt-2 underline" onClick={() => removePlot(row.number)}>{t("إزالة من المقارنة", "Remove from comparison")}</button>
       </article>)}</div>
-      {selection.length > 1 && <p>{t("مجموع المساحات والأسعار المبدئية", "Combined area and preliminary price")} · {fmt(total.area / 100)} {t("م²", "m²")} · {fmt(total.price / 100)} {t("ر.س", "SAR")}</p>}
+      {selection.length > 1 && <p>{t("مجموع المساحات والأسعار", "Combined area and price")} · {fmt(total.area / 100)} {t("م²", "m²")} · {fmt(total.price / 100)} {t("ر.س", "SAR")}</p>}
       <Link className="inline-block underline" href={"/" + locale + "/properties?project=doha-hills"}>{t("البحث في العقارات المنشورة", "Search published listings")}</Link>
       {salesPhone && <SalesWhatsApp locale={locale} phone={salesPhone} message={sharePlots(selection)} label={t("استفسار عبر واتساب", "Ask via WhatsApp")} className="block underline" onSaved={() => { for (const id of selected) record(dohaDraftId(id), "whatsapp"); }} />}
       </div>

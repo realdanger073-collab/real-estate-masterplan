@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { defaultLocale, locales } from "@/lib/i18n";
+import { resolveCampaignAlias } from "@/lib/campaign-short-links";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -15,7 +16,10 @@ export async function middleware(req: NextRequest) {
     (locale) => pathname === "/" + locale || pathname.startsWith("/" + locale + "/"),
   );
 
-  let response = NextResponse.next({ request: req });
+  const requestHeaders = new Headers(req.headers);
+  // Derive from the actual route, never trust a caller-supplied locale header.
+  requestHeaders.set("x-awaed-locale", /^\/en(?:\/|$)/.test(pathname) ? "en" : "ar");
+  let response = NextResponse.next({ request: { headers: requestHeaders } });
 
   // Public pages do not need an auth refresh. Keep Supabase middleware work
   // limited to the admin area so an auth/network issue cannot take down the site.
@@ -51,11 +55,19 @@ export async function middleware(req: NextRequest) {
     }
   }
 
+  const alias = /^\/([a-z]{2}[0-9])$/.exec(pathname)?.[1];
+  const campaign = alias && resolveCampaignAlias(alias);
+  if (campaign) {
+    const destination = req.nextUrl.clone();
+    destination.pathname = "/r/" + campaign;
+    return NextResponse.rewrite(destination, { request: { headers: requestHeaders } });
+  }
+
   const riwaRoute = pathname.match(/^\/(?:(ar|en)\/)?riwa([12])$/);
   if (riwaRoute) {
     const destination = req.nextUrl.clone();
     destination.pathname = `/${riwaRoute[1] ?? defaultLocale}/upcoming/riwa-${riwaRoute[2]}`;
-    return NextResponse.rewrite(destination);
+    return NextResponse.rewrite(destination, { request: { headers: requestHeaders } });
   }
 
   // Admin URLs are deliberately not locale-prefixed.

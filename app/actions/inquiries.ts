@@ -65,8 +65,7 @@ export async function submitInquiry(
   if (mode === "blocked" || (mode === "private" && process.env.NODE_ENV === "production" && !rateLimit.configured)) return { status: "error" };
 
   try {
-    // No anonymous write fallback on the isolated hosted Preview. The same server-only
-    // writer already handles customer_requests. Keep existing production behavior unchanged.
+    // No anonymous write fallback on the official or isolated Preview sites.
     const supabase = mode === "private" ? salesService() : await createClient();
     let verifiedPlotId: string | null = null;
     if (plotId) {

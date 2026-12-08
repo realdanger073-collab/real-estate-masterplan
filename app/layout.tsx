@@ -1,8 +1,10 @@
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
+import { isPreviewQaBuild } from "@/lib/preview-analytics-qa";
 import { MarketingContactTracker } from "@/components/MarketingContactTracker";
 import { campaignPreviewEnabled } from "@/lib/marketing-server";
 import { isIndexingEnabled } from "@/lib/website-analytics";
@@ -27,10 +29,11 @@ export const viewport: Viewport = {
   themeColor: "#042A46",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = (await headers()).get("x-awaed-locale") === "en" ? "en" : "ar";
   return (
-    <html lang="ar" dir="rtl" className={plex.variable}>
-      <body className="min-h-screen antialiased">{children}<MarketingContactTracker enabled={campaignPreviewEnabled()} /><Suspense fallback={null}><WebsiteAnalytics enabled={process.env.AWAED_GA4_ENABLED === "1"} /></Suspense></body>
+    <html lang={locale} dir={locale === "en" ? "ltr" : "rtl"} className={plex.variable}>
+      <body className="min-h-screen antialiased">{children}<Suspense fallback={null}><MarketingContactTracker enabled={campaignPreviewEnabled()} /></Suspense><Suspense fallback={null}><WebsiteAnalytics enabled={process.env.AWAED_GA4_ENABLED === "1"} previewEnabled={isPreviewQaBuild(process.env.NEXT_PUBLIC_SITE_URL,process.env.AWAED_PREVIEW_GTM_QA)} /></Suspense></body>
     </html>
   );
 }

@@ -55,15 +55,6 @@ export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable,
     <section aria-label={ar ? "استكشاف القطع" : "Parcel explorer"} className="overflow-hidden rounded-3xl border border-stone bg-white">
       {unavailable && <p role="alert" className="px-4 py-3 text-sm text-ink-soft">{ar ? "تعذر تحميل سجلات القطع." : "Parcel records could not load."}</p>}
       {parcels.length > 0 && <>
-        <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
-          {!projectOnly && projects.size > 1 && <label className="text-sm font-semibold">{ar ? "المشروع" : "Project"}<select className={input} value={project} onChange={e => setProject(e.target.value)}>{Array.from(projects, ([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>}
-          <label className="text-sm font-semibold">{ar ? "رقم القطعة أو البلوك" : "Plot or block number"}<input type="search" className={input} value={query} onChange={e => setQuery(e.target.value)} /></label>
-          <label className="text-sm font-semibold">{ar ? "الحالة" : "Status"}<select className={input} value={status} onChange={e => setStatus(e.target.value)}><option value="">{ar ? "كل الحالات" : "All statuses"}</option>{Object.entries(parcelStatuses).map(([value, labels]) => <option key={value} value={value}>{labels[locale]}</option>)}</select></label>
-          <label className="text-sm font-semibold">{ar ? "المساحة من (م²)" : "Minimum area (m²)"}<input type="number" min="0" className={input} value={minArea} onChange={e => setMinArea(e.target.value)} /></label>
-          <label className="text-sm font-semibold">{ar ? "المساحة إلى (م²)" : "Maximum area (m²)"}<input type="number" min="0" className={input} value={maxArea} onChange={e => setMaxArea(e.target.value)} /></label>
-          <label className="text-sm font-semibold">{ar ? "السعر من (ر.س)" : "Minimum price (SAR)"}<input type="number" min="0" className={input} value={minPrice} onChange={e => setMinPrice(e.target.value)} /></label>
-          <label className="text-sm font-semibold">{ar ? "السعر إلى (ر.س)" : "Maximum price (SAR)"}<input type="number" min="0" className={input} value={maxPrice} onChange={e => setMaxPrice(e.target.value)} /></label>
-        </div>
         <ul aria-label={ar ? "مفتاح الحالات" : "Status legend"} className="flex flex-wrap gap-x-5 gap-y-2 border-y border-stone px-4 py-3 text-xs font-semibold">
           {Object.values(parcelStatuses).map(item => <li key={item.en} className="flex items-center gap-2"><span aria-hidden="true" className="size-3 rounded-full" style={{ backgroundColor: item.color }} />{item[locale]}</li>)}
         </ul>
@@ -77,12 +68,21 @@ export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable,
           onSelect={select} activeParcelId={active?.id} /> :
           <div className="bg-[#F6F8FA] p-5"><button type="button" onClick={() => setMapRequested(true)} className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">{ar ? "عرض خريطة الطرق" : "Show road map"}</button></div>
       ) : <p className="bg-[#F6F8FA] p-5 text-sm text-ink-soft">{ar ? "خريطة الطرق غير متاحة لهذه النتائج حاليًا." : "The road map is currently unavailable for these results."}</p>}
-      {parcels.length > 0 && <div className="p-4">
+      {parcels.length > 0 && <><details className="m-3 rounded-lg border border-stone"><summary className="cursor-pointer p-3 text-sm font-semibold">{ar ? "البحث والتصفية" : "Search and filters"}</summary><div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+          {!projectOnly && projects.size > 1 && <label className="text-sm font-semibold">{ar ? "المشروع" : "Project"}<select className={input} value={project} onChange={e => setProject(e.target.value)}>{Array.from(projects, ([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>}
+          <label className="text-sm font-semibold">{ar ? "رقم القطعة أو البلوك" : "Plot or block number"}<input type="search" className={input} value={query} onChange={e => setQuery(e.target.value)} /></label>
+          <label className="text-sm font-semibold">{ar ? "الحالة" : "Status"}<select className={input} value={status} onChange={e => setStatus(e.target.value)}><option value="">{ar ? "كل الحالات" : "All statuses"}</option>{Object.entries(parcelStatuses).map(([value, labels]) => <option key={value} value={value}>{labels[locale]}</option>)}</select></label>
+          <label className="text-sm font-semibold">{ar ? "المساحة من (م²)" : "Minimum area (m²)"}<input type="number" min="0" className={input} value={minArea} onChange={e => setMinArea(e.target.value)} /></label>
+          <label className="text-sm font-semibold">{ar ? "المساحة إلى (م²)" : "Maximum area (m²)"}<input type="number" min="0" className={input} value={maxArea} onChange={e => setMaxArea(e.target.value)} /></label>
+          <label className="text-sm font-semibold">{ar ? "السعر من (ر.س)" : "Minimum price (SAR)"}<input type="number" min="0" className={input} value={minPrice} onChange={e => setMinPrice(e.target.value)} /></label>
+          <label className="text-sm font-semibold">{ar ? "السعر إلى (ر.س)" : "Maximum price (SAR)"}<input type="number" min="0" className={input} value={maxPrice} onChange={e => setMaxPrice(e.target.value)} /></label>
+        </div></details>
+        <div className="p-4">
         <p role="status" className="mb-3 text-sm text-ink-soft">{ar ? `${filtered.length} قطعة` : `${filtered.length} parcels`}</p>
         {filtered.length ? <ul className="grid max-h-[24rem] gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map(parcel => <li key={parcel.id}><button type="button" onClick={() => select(parcel)} aria-pressed={parcel.id === active?.id} className="flex w-full items-center justify-between gap-2 rounded-xl border border-stone px-3 py-3 text-start text-sm hover:bg-stone aria-pressed:border-[#A17D19] aria-pressed:bg-[#FFF7D9]"><span className="font-semibold">{ar ? `قطعة ${parcel.plot_number} · بلك ${parcel.block_number}` : `Plot ${parcel.plot_number} · Block ${parcel.block_number}`}</span><span className="text-xs text-ink-soft">{parcelStatuses[parcel.status]?.[locale]}</span></button></li>)}
         </ul> : <p className="text-sm text-ink-soft">{ar ? "لا توجد قطع تطابق عوامل التصفية." : "No parcels match these filters."}</p>}
-      </div>}
+      </div></>}
       <dialog ref={dialog} aria-labelledby="selected-parcel-title" onClose={() => setDetailsOpen(false)} className="m-auto max-h-[88dvh] w-[min(94vw,40rem)] overflow-y-auto rounded-2xl bg-white p-5 text-ink shadow-2xl backdrop:bg-ink/60 sm:p-7">
         {active && <>
           <header className="mb-4 flex items-center justify-between gap-3">

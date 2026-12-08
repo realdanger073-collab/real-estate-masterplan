@@ -95,6 +95,7 @@ test("admin imports approved boundaries and the road map, filters, details and s
   await lead.getByRole("button", { name: "إغلاق النموذج" }).click();
   const property = await details.getByRole("link", { name: "رابط القطعة" }).getAttribute("href");
   await details.getByRole("button", { name: "إغلاق" }).click();
+  await page.getByRole("region", { name: "استكشاف القطع" }).locator("summary").filter({ hasText: "البحث والتصفية" }).click();
   await page.getByRole("searchbox", { name: "رقم القطعة أو البلوك" }).fill("A 101");
   await expect(page.getByRole("button", { name: /قطعة 101/ })).toBeVisible();
   await page.getByRole("spinbutton", { name: "المساحة من (م²)" }).fill("600");

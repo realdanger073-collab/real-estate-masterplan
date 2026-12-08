@@ -13,6 +13,9 @@ const httpsEnforcedCsp = "default-src 'self'; script-src 'self' 'unsafe-inline' 
 const httpsReportOnlyCsp = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; media-src 'self' https: blob:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
 
 const nextConfig: NextConfig = {
+  // Build-time QA switch; the test container still requires the exact preview
+  // origin and an explicit browser-session opt-in.
+  env: { AWAED_PREVIEW_GTM_QA: siteOrigin === previewPixelOrigin && process.env.AWAED_PREVIEW_GTM_QA === "1" ? "1" : "0" },
   reactStrictMode: true,
   ...(process.env.AWAED_TEST_DIST_DIR ? { distDir: process.env.AWAED_TEST_DIST_DIR } : {}),
   // Isolated E2E builds use memory cache instead of serializing large vendor modules to disk.

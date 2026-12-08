@@ -165,7 +165,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
 
   return <section ref={container} aria-label={ar ? "المخطط التفاعلي" : "Interactive plan"}
     className={`awaed-map-workspace min-w-0 space-y-4 rounded-xl bg-white ${fullscreenClass}`}>
-    {geographic ? <div className={fullscreen ? "relative h-[calc(100dvh-3rem)] w-full" : "relative h-[calc(100dvh-5rem)] min-h-96 w-full"}>
+    {geographic ? <div className={fullscreen ? "relative h-[calc(100dvh-3rem)] w-full" : plan.localMap ? "relative h-[440px] w-full sm:h-[calc(100dvh-5rem)] sm:min-h-96" : "relative h-[calc(100dvh-5rem)] min-h-96 w-full"}>
       <GeographicDrawing
         plan={geographic} locale={locale}
         matching={plan.regions.flatMap((region, index) => matching.has(region) ? [index] : [])}
@@ -250,7 +250,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
     {interestProject && !plan.cadSource && <button type="button" className="rounded-lg border border-stone px-4 py-2 text-sm font-semibold" aria-pressed={sourceVisible} onClick={() => setSourceVisible(v => !v)}>
       {ar ? "\u0637\u0628\u0642\u0629 \u0627\u0644\u0645\u062e\u0637\u0637 \u0627\u0644\u0645\u0635\u0648\u0631" : "Illustrated plan layer"}
     </button>}
-    <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-end gap-2 text-sm">
+    <details className="rounded-lg border border-stone p-3"><summary className="cursor-pointer text-sm font-semibold">{ar ? "البحث والتصفية" : "Search and filters"}</summary><fieldset disabled={!interactive} className="mt-3 flex min-w-0 flex-wrap items-end gap-2 text-sm">
       <label className="grid min-w-0 grow gap-1 sm:max-w-xs">
         {ar ? "بحث في المخطط" : "Search the plan"}
         <input type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} className="min-h-11 min-w-0 rounded-lg border border-stone bg-white px-3" />
@@ -277,7 +277,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
     </nav>}
     </>}
     {!matching.size && <p role="status">{ar ? "لا توجد نتائج مطابقة." : "No matching features."}</p>}
-    <dialog ref={dialog} onClose={() => setDetailsOpen(false)} aria-labelledby={detailHeading}
+    </details><dialog ref={dialog} onClose={() => setDetailsOpen(false)} aria-labelledby={detailHeading}
       className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-[34rem] overflow-y-auto overscroll-contain rounded-xl bg-white p-4 text-ink backdrop:bg-ink/60 sm:p-6">
       {active && <>
         <h3 id={detailHeading} className="text-xl font-bold">{active.label[lang]}</h3>

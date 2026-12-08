@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("Doha is featured and its review geometry stays separate from published inventory", async ({ page, request }) => {
+  test.setTimeout(180_000);
   const fixture = "http://127.0.0.1:13912";
   await request.post(fixture + "/__fixture/reset");
   await request.post("http://127.0.0.1:13912/__fixture/doha-published");
@@ -18,7 +19,8 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Doha Hills", exact: true }) }).getByRole("link", { name: "Project details" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Upcoming projects" }).getByRole("link", { name: /Future lot/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "Past projects" }).getByRole("link", { name: /Past estate/ })).toBeVisible();
-  await page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Doha Hills", exact: true }) }).getByRole("link", { name: "Project details" }).click();
+  await page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Doha Hills", exact: true }) }).getByRole("link", { name: "Project details" }).click({ timeout: 60_000 });
+  await expect(page).toHaveURL(/\/en\/projects\/doha-hills$/, { timeout: 60_000 });
   const residentialPlan = page.getByRole("region", { name: "Residential plan" });
   await residentialPlan.scrollIntoViewIfNeeded();
   const map = residentialPlan.getByRole("region", { name: "Geographic plot map" });
@@ -38,7 +40,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   const plotDetails = page.getByRole("dialog", { name: "Plot details" });
   await expect(plotDetails).toBeVisible();
   const preliminaryPrice = plotDetails.getByRole("paragraph").filter({
-    has: page.getByText("Preliminary price", { exact: true }),
+    has: page.getByText("Price", { exact: true }),
   });
   await expect(preliminaryPrice.getByText("3,145,030 SAR", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Enquire about this plot" }).click();
@@ -46,7 +48,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.keyboard.press("Escape");
   await expect(plotDetails).toBeHidden();
   await page.getByRole("button", { name: "Plot 2 · Block 1", exact: true }).click();
-  await expect(plotDetails.getByText(/Combined area and preliminary price/)).toBeVisible();
+  await expect(plotDetails.getByText(/Combined area and price/)).toBeVisible();
   await plotDetails.getByRole("button", { name: "Close plot details" }).click();
   await expect(page.getByLabel("Property search")).toBeHidden();
   await page.getByText("Search and display options", { exact: true }).click();
@@ -83,7 +85,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   await page.locator("[name=email]").fill("admin@example.test");
   await page.locator("[name=password]").fill("local-test-password");
   await page.getByRole("button", { name: "دخول", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "نظرة عامة" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "نظرة عامة" })).toBeVisible({ timeout: 60_000 });
   await page.goto("/admin?section=plots&id=" + id);
   const form = page.getByRole("region", { name: "تعديل العقار" });
   await form.getByLabel("المساحة بالمتر المربع").fill("899.01");

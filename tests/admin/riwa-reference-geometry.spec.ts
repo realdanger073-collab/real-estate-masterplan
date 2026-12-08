@@ -7,7 +7,7 @@ for (const [project,count] of [[1,278],[2,404]] as const) {
    await page.goto(route);
    const plan=page.getByRole("region",{name:"Interactive plan",exact:true});
    await expect(plan).toBeVisible();
-   await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
+   if(!(await plan.getByRole("combobox",{name:"Feature type"}).isVisible())) await plan.locator("summary").filter({hasText:"Search and filters"}).click(); await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
    await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-matched-count",String(count));
    await plan.getByRole("searchbox").fill("plot "+count);
    await plan.getByRole("button",{name:new RegExp("plot "+count+"$","i")}).last().click();
@@ -48,12 +48,14 @@ for (const project of [1,2]) test("Georeferenced engineering map is default for 
  await expect(map).toHaveAttribute("data-plan-mode","engineering");
  await expect(map.getByRole("button",{name:"Zoom in",exact:true})).toBeVisible();
  await expect(map.getByRole("button",{name:"Full screen",exact:true})).toBeVisible();
+ await expect(plan.getByRole("button",{name:"Browse plan features"})).toBeHidden();
+ await plan.locator("summary").filter({hasText:"Search and filters"}).click();
  await expect(plan.getByRole("button",{name:"Browse plan features"})).toBeVisible();
- await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
+ if(!(await plan.getByRole("combobox",{name:"Feature type"}).isVisible())) await plan.locator("summary").filter({hasText:"Search and filters"}).click(); await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
  await expect(map).toHaveAttribute("data-matched-count",String(project===1?278:404));
 });
 
-for(const [project,count] of [[1,9],[2,6]] as const)test("Named KML facilities for Riwa "+project,async({page})=>{await page.goto("/en/riwa"+project);const plan=page.getByRole("region",{name:"Interactive plan",exact:true});await plan.getByRole("combobox",{name:"Feature type"}).selectOption("facility");await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-matched-count",String(count));await plan.getByRole("button",{name:"Mosque",exact:true}).first().click();await expect(plan.getByRole("dialog").getByText("Area on source plan")).toBeVisible();await expect(plan.getByRole("dialog").getByText("Source KML facility layer")).toBeVisible();});
+for(const [project,count] of [[1,9],[2,6]] as const)test("Named KML facilities for Riwa "+project,async({page})=>{await page.goto("/en/riwa"+project);const plan=page.getByRole("region",{name:"Interactive plan",exact:true});if(!(await plan.getByRole("combobox",{name:"Feature type"}).isVisible())) await plan.locator("summary").filter({hasText:"Search and filters"}).click(); await plan.getByRole("combobox",{name:"Feature type"}).selectOption("facility");await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-matched-count",String(count));await plan.getByRole("button",{name:"Mosque",exact:true}).first().click();await expect(plan.getByRole("dialog").getByText("Area on source plan")).toBeVisible();await expect(plan.getByRole("dialog").getByText("Source KML facility layer")).toBeVisible();});
 
 for(const [project,count,plots] of [[1,19,278],[2,36,404]] as const)test("Optional screened sidewalk layer for Riwa "+project,async({page})=>{
  await page.goto("/en/riwa"+project);
@@ -64,7 +66,7 @@ for(const [project,count,plots] of [[1,19,278],[2,36,404]] as const)test("Option
  await toggle.click();
  await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-sidewalk-count",String(count));
  await expect(plan.getByText(/not approved boundaries or road routes/)).toBeVisible();
- await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
+ if(!(await plan.getByRole("combobox",{name:"Feature type"}).isVisible())) await plan.locator("summary").filter({hasText:"Search and filters"}).click(); await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
  await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-matched-count",String(plots));
  await toggle.click();await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-sidewalk-count","0");
 });

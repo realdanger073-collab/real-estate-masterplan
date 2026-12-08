@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/lib/i18n";
 
@@ -22,7 +21,7 @@ export function LanguageSwitcher({
     : `/${target}${projectPath}`;
 
   return (
-    <Link
+    <a
       href={href}
       hrefLang={target}
       lang={target}
@@ -30,6 +29,6 @@ export function LanguageSwitcher({
       className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-4 text-base font-medium transition-colors hover:bg-ink hover:text-paper"
     >
       {label}
-    </Link>
+    </a>
   );
 }

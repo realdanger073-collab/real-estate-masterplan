@@ -16,7 +16,7 @@ import { ProjectLocation } from "@/components/CompanyServices";
 import { getDictionary } from "@/lib/dictionaries";
 import { getPublishedProjects } from "@/lib/projects";
 import { DOHA_PROJECT } from "@/lib/parcel-plan";
-import { isAwaedPreview } from "@/lib/preview-site";
+import { isAwaedPublicPlanEnabled } from "@/lib/preview-site";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
@@ -51,7 +51,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       <DohaMediaGallery locale="ar" />
       <section id="project-plan" className="mx-auto max-w-[1920px] space-y-5 px-4 py-10 sm:px-6">
         <h2 className="text-3xl font-bold">المخطط التفاعلي</h2>
-        {isAwaedPreview() ? <DohaPreviewPlan locale="ar" initialPlot={initialPlot} /> : <PublicPlan locale="ar" project={DOHA_PROJECT} />}
+        {isAwaedPublicPlanEnabled() ? <DohaPreviewPlan locale="ar" initialPlot={initialPlot} /> : <PublicPlan locale="ar" project={DOHA_PROJECT} />}
       </section>
       <ProjectGallery locale="ar" project="doha" projectName="الدوحة هيلز" />
       <section className="mx-auto max-w-[1600px] px-6 py-10">

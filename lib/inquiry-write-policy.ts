@@ -1,5 +1,8 @@
-// Pure policy: the existing server-side sales credential is reused only in the isolated Preview.
+// Official and isolated Preview origins use the private writer, never a public insert.
 export function inquiryWriterMode(siteUrl: string | undefined, databaseUrl: string | undefined, nodeEnv: string | undefined, localFixture: string | undefined): "private" | "legacy" | "blocked" {
+  if (siteUrl?.trim() === "https://awaedreal.sa") {
+    return databaseUrl?.trim() === "https://vactyvjgpemngcjnzadr.supabase.co" ? "private" : "blocked";
+  }
   if (siteUrl?.trim() === "https://awaed-real-estate-preview.realdanger073.workers.dev") {
     return databaseUrl?.trim() === "https://kjajmbhuntdouhockaao.supabase.co" ? "private" : "blocked";
   }

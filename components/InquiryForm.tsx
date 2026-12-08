@@ -43,7 +43,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
 
   useEffect(() => { setStartedAt(Date.now()); }, []);
   useEffect(() => {
-    if (state.saved) trackAwaedEvent("awaed_generate_lead");
+    if (state.saved) trackAwaedEvent("awaed_generate_lead", "inquiry");
   }, [state]);
   useEffect(() => {
     if (state.whatsappReady) {

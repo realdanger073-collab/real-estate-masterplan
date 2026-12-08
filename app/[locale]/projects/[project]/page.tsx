@@ -13,7 +13,7 @@ import { InquiryForm } from "@/components/InquiryForm";
 import { getDictionary } from "@/lib/dictionaries";
 import { demandProjects, type DemandProject } from "@/lib/lead-options";
 import { DOHA_PROJECT } from "@/lib/parcel-plan";
-import { isAwaedPreview } from "@/lib/preview-site";
+import { isAwaedPublicPlanEnabled } from "@/lib/preview-site";
 import { PublicPlan } from "@/components/PublicPlan";
 import { isLocale } from "@/lib/i18n";
 import { isStationProject, stationProjects } from "@/lib/station-projects";
@@ -47,7 +47,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const contactLabel = key === "al-bashayer" ? (ar ? "استفسر عن التأجير" : "Enquire about leasing")
     : key === "dhahban" ? (ar ? "استفسر عن شراء المشروع" : "Enquire about buying the project")
     : (ar ? "رغبة الشراء" : "Purchase interest");
-  const preview = key === DOHA_PROJECT && isAwaedPreview();
+  const preview = key === DOHA_PROJECT && isAwaedPublicPlanEnabled();
   const { plot } = await searchParams;
   const initialPlot = typeof plot === "string" && /^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? plot : undefined;
   const Preview = preview ? (await import("@/components/DohaPreviewPlan")).DohaPreviewPlan : null;

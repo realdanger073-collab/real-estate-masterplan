@@ -1,9 +1,12 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { trackCampaignContact } from "@/components/MarketingContactTracker";
 import { isOfficialAnalyticsHost, isWebsiteAnalyticsPath, safeAnalyticsLocation, safeAnalyticsReferrer } from "@/lib/website-analytics";
+
+import { isPreviewQaSession, previewQaContainer, previewQaLocation, previewQaSessionKey } from "@/lib/preview-analytics-qa";
 
 const ID = "GTM-M92HQPB5";
 const KEY = "awaed-analytics-consent";
@@ -15,37 +18,46 @@ const adsGranted = {...granted, ad_storage: "granted", ad_user_data: "granted", 
 function analyticsAllowed(value:string|null){return value==="yes"||value==="all";}
 function consentState(value:string){return value==="all"?adsGranted:value==="yes"?granted:denied;}
 let enabledForSession = false;
+let previewForSession = false;
 
 function consentGranted(){
   try { return analyticsAllowed(localStorage.getItem(KEY)); } catch { return false; }
 }
 function analyticsPayload(raw:string,referrer:string){
-  const page=safeAnalyticsLocation(raw);
-  return page?{awaed_page_location:page,awaed_page_referrer:safeAnalyticsReferrer(referrer)}:null;
+  const page=previewForSession?previewQaLocation(raw):safeAnalyticsLocation(raw);
+  return page?{awaed_page_location:page,awaed_page_referrer:previewForSession?"":safeAnalyticsReferrer(referrer)}:null;
 }
-export function trackAwaedEvent(event: AnalyticsEvent) {
-  if(event==="awaed_whatsapp_click")trackCampaignContact("whatsapp");
-  else if(event==="awaed_phone_click")trackCampaignContact("phone");
+type LeadKind = "purchase_interest" | "partnership" | "inquiry" | "whatsapp_inquiry";
+export function trackAwaedEvent(event: AnalyticsEvent, leadKind?: LeadKind, campaignContact=true) {
+  if(campaignContact&&event==="awaed_whatsapp_click")trackCampaignContact("whatsapp");
+  else if(campaignContact&&event==="awaed_phone_click")trackCampaignContact("phone");
   if(!enabledForSession || !consentGranted() || !document.getElementById("awaed-gtm"))return;
   const payload=analyticsPayload(location.href,document.referrer);
-  if(payload)(window as AnalyticsWindow).dataLayer?.push({event,...payload});
+  if(payload)(window as AnalyticsWindow).dataLayer?.push({event,...payload,...(event==="awaed_generate_lead" && leadKind ? {awaed_lead_type:leadKind}: {})});
 }
 
-export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
+export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean;previewEnabled?:boolean}) {
   const path=usePathname();
   const search=useSearchParams().toString();
   const [allowed,setAllowed]=useState(false);
+  const [qa,setQa]=useState(false);
   const [choice,setChoice]=useState<string|null>(null);
   const last=useRef<string|null>(null);
   const adsActive=useRef(false);
   const [editing,setEditing]=useState(false);
-  const publicPage=isWebsiteAnalyticsPath(path??"");
+  const publicPage=isWebsiteAnalyticsPath(path??"")&&(!qa||!search);
   useEffect(()=>{
-    enabledForSession=enabled;
-    setAllowed(enabled&&isOfficialAnalyticsHost(location.hostname));
+    let sessionValue:string|null=null;
+    try{sessionValue=sessionStorage.getItem(previewQaSessionKey);}catch{}
+    const isolated=isPreviewQaSession(location.origin,previewEnabled,sessionValue);
+    const official=enabled&&isOfficialAnalyticsHost(location.hostname);
+    previewForSession=isolated;
+    enabledForSession=official||isolated;
+    setQa(isolated);
+    setAllowed(official||isolated);
     try{setChoice(localStorage.getItem(KEY)??"unset");}catch{setChoice("unset");}
-    return ()=>{enabledForSession=false;};
-  },[enabled]);
+    return ()=>{enabledForSession=false;previewForSession=false;};
+  },[enabled,previewEnabled]);
   useEffect(()=>{
     if(!allowed)return;
     // Local storage consent is origin-wide. Synchronize other open tabs and
@@ -65,13 +77,17 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
     }
     window.addEventListener("storage",onStorage);
     window.addEventListener("pageshow",syncConsent);
+    function onHashChange(){if(qa&&document.getElementById("awaed-gtm")&&!previewQaLocation(location.href))location.reload();}
+    window.addEventListener("hashchange",onHashChange);
     return ()=>{
       window.removeEventListener("storage",onStorage);
       window.removeEventListener("pageshow",syncConsent);
+      window.removeEventListener("hashchange",onHashChange);
     };
-  },[allowed]);
+  },[allowed,qa]);
   useEffect(()=>{
     if(!allowed||!publicPage||!analyticsAllowed(choice)||!consentGranted())return;
+    if(qa&&document.referrer&&!previewQaLocation(document.referrer))return;
     const payload=analyticsPayload(location.href,last.current??document.referrer);
     if(!payload)return;
     const w=window as AnalyticsWindow;
@@ -88,7 +104,7 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
       script.id="awaed-gtm";
       script.async=true;
       script.referrerPolicy="no-referrer";
-      script.src="https://www.googletagmanager.com/gtm.js?id="+ID;
+      script.src="https://www.googletagmanager.com/gtm.js?id="+(qa?previewQaContainer:ID);
       document.head.appendChild(script);
     }
     if(choice==="all"&&!adsActive.current){
@@ -100,7 +116,7 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
       w.dataLayer.push({event:"awaed_page_view",...payload});
       last.current=payload.awaed_page_location;
     }
-  },[allowed,publicPage,choice,path,search]);
+  },[allowed,publicPage,choice,path,search,qa]);
   // A loaded third-party script cannot be removed reliably in-place.
   // Use a new document for ordinary links leaving the public allowlist.
   // The layout-effect reload is a fallback for programmatic/history transitions,
@@ -114,18 +130,19 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
       if(!a||a.hasAttribute("download")||(a.target&&a.target!=="_self"))return;
       let destination:URL;
       try{destination=new URL(a.href,location.href);}catch{return;}
-      if(destination.origin!==location.origin||isWebsiteAnalyticsPath(destination.pathname))return;
+      if(destination.origin!==location.origin)return;
+      if(qa?previewQaLocation(destination.href):isWebsiteAnalyticsPath(destination.pathname))return;
       event.preventDefault();
       location.assign(destination.href);
     }
     document.addEventListener("click",leavePublic,true);
     return ()=>document.removeEventListener("click",leavePublic,true);
-  },[allowed]);
+  },[allowed,qa]);
   useLayoutEffect(()=>{
-    if(publicPage)return;
+    if(publicPage&&(!qa||previewQaLocation(location.href)))return;
     last.current=null;
     if(document.getElementById("awaed-gtm"))location.reload();
-  },[publicPage,path]);
+  },[publicPage,path,search,qa]);
   useEffect(()=>{
     if(!allowed||!publicPage||!analyticsAllowed(choice))return;
     function click(event:MouseEvent){
@@ -133,8 +150,8 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
       if(!anchor)return;
       try{
         const url=new URL(anchor.getAttribute("href")||"",location.origin);
-        if(url.protocol==="tel:")trackAwaedEvent("awaed_phone_click");
-        else if(url.protocol==="https:"&&["wa.me","api.whatsapp.com","web.whatsapp.com"].includes(url.hostname))trackAwaedEvent("awaed_whatsapp_click");
+        if(url.protocol==="tel:")trackAwaedEvent("awaed_phone_click",undefined,false);
+        else if(url.protocol==="https:"&&["wa.me","api.whatsapp.com","web.whatsapp.com"].includes(url.hostname))trackAwaedEvent("awaed_whatsapp_click",undefined,false);
       }catch{}
     }
     document.addEventListener("click",click,true);
@@ -149,8 +166,12 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
       location.reload();
     }
   }
-  if(!allowed||!publicPage||choice===null)return null;
+  if(!allowed||!publicPage||choice===null||new URLSearchParams(search).has("campaign_ref")||(qa&&typeof window!=="undefined"&&!previewQaLocation(location.href)))return null;
   const en=path?.startsWith("/en");
+  if(choice!=="unset"&&!editing){
+    const target=document.getElementById("awaed-privacy-controls");
+    return target?createPortal(<button type="button" className="text-start text-sm underline" onClick={()=>setEditing(true)}>{en?"Privacy preferences":"تفضيلات الخصوصية"}</button>,target):null;
+  }
   return <aside className="fixed bottom-4 left-4 z-50 max-w-xs rounded-lg border bg-white p-3 text-sm text-black shadow" dir={en?"ltr":"rtl"}>
     {choice==="unset"||editing?<><p>{en?"Optional privacy preferences":"تفضيلات الخصوصية الاختيارية"}</p><p className="mt-1 text-xs">{en?"Analytics measures website use. Advertising measures campaign conversions and may personalize ads through Google, Snapchat and TikTok. You can decline or change your choice anytime.":"تساعدنا الإحصاءات على قياس استخدام الموقع، ويساعد التتبع الإعلاني على قياس الحملات وقد يخصص الإعلانات عبر Google وسناب وتيك توك. يمكنك الرفض أو تعديل اختيارك في أي وقت."}</p><div className="mt-2 flex flex-wrap gap-3"><button type="button" onClick={()=>choose("yes")}>{en?"Analytics only":"الإحصاءات فقط"}</button><button type="button" onClick={()=>choose("all")}>{en?"Analytics and advertising":"الإحصاءات والإعلانات"}</button><button type="button" onClick={()=>choose("no")}>{en?"Decline":"رفض الكل"}</button></div></>:<button type="button" onClick={()=>setEditing(true)}>{en?"Privacy preferences":"تفضيلات الخصوصية"}</button>}
   </aside>;
