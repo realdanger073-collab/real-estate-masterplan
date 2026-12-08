@@ -3,12 +3,13 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import { isIndexingEnabled } from "./lib/website-analytics";
 
 const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-// Security headers apply to the isolated Preview and the official origin; report-only CSP never blocks.
-const isPreview = siteOrigin === "https://awaed-real-estate-preview.realdanger073.workers.dev" || siteOrigin === "https://awaedreal.sa";
+// Full resource CSP and HSTS apply on every HTTPS origin (Preview, awaedreal.sa, www.awaedreal.sa, CI HTTPS smoke);
+// HTTP loopback dev/test servers still enforce framing, plugin, base-uri and form-action protections without blocking loopback fixtures.
+const isHttpsSite = siteOrigin?.startsWith("https://") ?? false;
 const index = isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED);
-// Stage safe directives in enforcement; evaluate the stricter resource policy in report-only mode first.
-const previewCsp = "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
-const previewReportCsp = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; media-src 'self' https: blob:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
+const baselineCsp = "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
+const httpsEnforcedCsp = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; media-src 'self' https: blob:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests";
+const httpsReportOnlyCsp = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; media-src 'self' https: blob:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -35,10 +36,10 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           ...(!index ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
-          ...(isPreview ? [
-            { key: "Content-Security-Policy", value: previewCsp },
-            { key: "Content-Security-Policy-Report-Only", value: previewReportCsp },
-            { key: "Strict-Transport-Security", value: "max-age=86400" },
+          { key: "Content-Security-Policy", value: isHttpsSite ? httpsEnforcedCsp : baselineCsp },
+          ...(isHttpsSite ? [
+            { key: "Content-Security-Policy-Report-Only", value: httpsReportOnlyCsp },
+            { key: "Strict-Transport-Security", value: "max-age=86400; includeSubDomains" },
           ] : []),
         ],
       },

@@ -1,8 +1,9 @@
+import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "./server";
-import { requireAdmin } from "./admin";
+import { requireAdminIdentity } from "./admin";
 
 export const recoveryCallbackPath = "/admin/auth/recovery";
 const proofCookie = "awaed-admin-recovery";
@@ -30,14 +31,16 @@ export async function clearRecoveryProof() {
   (await cookies()).set(proofCookie, "", { ...cookieOptions, maxAge: 0 });
 }
 
-export async function requireRecoveryAdmin() {
+export async function hasValidRecoveryProof(client?: Awaited<ReturnType<typeof createClient>>) {
   const proof = (await cookies()).get(proofCookie)?.value?.match(/^(\d{10})\.([0-9a-f]{64})$/);
-  if (!proof || Number(proof[1]) <= Date.now() / 1000) redirect("/admin/forgot-password?error=invalid-link");
+  if (!proof || Number(proof[1]) <= Date.now() / 1000) return false;
 
-  const supabase = await createClient();
+  const supabase = client ?? await createClient();
   const { data: { session } } = await supabase.auth.getSession();
-  if (!session || !timingSafeEqual(signRecoveryProof(session.access_token, proof[1]), Buffer.from(proof[2], "hex"))) {
-    redirect("/admin/forgot-password?error=invalid-link");
-  }
-  return requireAdmin();
+  return Boolean(session && timingSafeEqual(signRecoveryProof(session.access_token, proof[1]), Buffer.from(proof[2], "hex")));
+}
+
+export async function requireRecoveryAdmin() {
+  if (!await hasValidRecoveryProof()) redirect("/admin/forgot-password?error=invalid-link");
+  return requireAdminIdentity();
 }

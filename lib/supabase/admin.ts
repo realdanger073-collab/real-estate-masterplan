@@ -1,8 +1,11 @@
+import "server-only";
 import { isAuthSessionMissingError, type User } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { createClient } from "./server";
 
-export async function requireAdmin() {
+export const adminTotpFactorName = "Awaed admin";
+
+export async function requireAdminIdentity() {
   if (
     !process.env.NEXT_PUBLIC_SUPABASE_URL ||
     !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -48,4 +51,21 @@ export async function requireAdmin() {
   if (role !== "admin") redirect("/admin/login?error=not-authorized");
 
   return { supabase, user };
+}
+
+export async function hasAdminAal2(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
+  const result = await supabase.auth.getClaims().catch(() => null);
+  return result?.data?.claims.sub === userId && result.data.claims.aal === "aal2";
+}
+
+export async function requireAdminMfa(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
+  if (process.env.AWAED_REQUIRE_ADMIN_MFA === "1" && !await hasAdminAal2(supabase, userId)) {
+    redirect("/admin/mfa");
+  }
+}
+
+export async function requireAdmin() {
+  const identity = await requireAdminIdentity();
+  await requireAdminMfa(identity.supabase, identity.user.id);
+  return identity;
 }

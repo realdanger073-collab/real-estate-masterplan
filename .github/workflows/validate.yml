@@ -6,6 +6,7 @@ on:
       - main
       - "maintenance/**"
       - integration/awaed-unified-preview
+      - "antigravity/**"
   pull_request:
     branches:
       - main

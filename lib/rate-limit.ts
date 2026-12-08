@@ -1,3 +1,4 @@
+import "server-only";
 import { createHash, createHmac } from "node:crypto";
 import { headers } from "next/headers";
 import { getCloudflareContext } from "@opennextjs/cloudflare";

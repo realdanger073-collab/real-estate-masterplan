@@ -5,6 +5,7 @@ on:
     branches:
       - maintenance/admin-config-hardening
       - integration/awaed-unified-preview
+      - "antigravity/**"
   pull_request:
     branches:
       - main

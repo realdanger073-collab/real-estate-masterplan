@@ -110,6 +110,7 @@ export function AdminWorkspace({ section, email, signOut, children }: {
             </div>
             <div className="flex min-w-0 flex-wrap items-center gap-3 text-sm">
               {email && <span dir="ltr" className="break-all text-ink-soft">{email}</span>}
+              <Link href="/admin/mfa" className="rounded-lg border border-stone px-3 py-2 font-semibold hover:bg-stone">التحقق بخطوتين</Link>
               <form action={signOut}><button className="rounded-lg border border-stone px-3 py-2 font-semibold hover:bg-stone">تسجيل الخروج</button></form>
             </div>
           </div>

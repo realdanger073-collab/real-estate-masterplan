@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { createHash, randomUUID } from "node:crypto";
+import { createHash, createHmac, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 const dohaReference = JSON.parse(readFileSync(new URL("../../data/doha-residential-plan.json", import.meta.url), "utf8"));
 
@@ -10,6 +10,18 @@ const now = "2026-11-30T00:00:00Z";
 const storage = new Map();
 let db;
 let failingTable;
+let mfaFactors;
+let mfaChallenge;
+const mfaEmail = "mfa-admin@example.test";
+function mfaToken(aal) {
+  const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
+  const unsigned = encode({ alg: "HS256", typ: "JWT" }) + "." + encode({
+    sub: userId, aal, role: "authenticated", exp: Math.floor(Date.now() / 1000) + 3600,
+  });
+  return unsigned + "." + createHmac("sha256", "local fixture signing key").update(unsigned).digest("base64url");
+}
+const aal1Token = mfaToken("aal1");
+const aal2Token = mfaToken("aal2");
 function reset() {
   const basePlot = { project_key: "doha-hills", block_number: "A", status: "available", is_published: true, area_m2: 500, price: 500000, gallery_images: [], geometry: null, geometry_version: 1, updated_at: now };
   db = {
@@ -26,6 +38,8 @@ function reset() {
     admin_audit_logs: [{ id: 1, table_name: "plots", record_id: plotId, changed_fields: { status: { old: "reserved", new: "available" } }, created_at: now }],
   };
   failingTable = null;
+  mfaFactors = [];
+  mfaChallenge = null;
   storage.clear();
 }
 reset();
@@ -107,8 +121,11 @@ const server = createServer(async (request, response) => {
   }
 
   const isViewer = request.headers.authorization === "Bearer mock-viewer";
+  const isMfaAdmin = [aal1Token, aal2Token].some((token) => request.headers.authorization === "Bearer " + token);
   const email = isViewer ? "viewer@example.test" : "admin@example.test";
   const user = { id: userId, email, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: now };
+  const mfaUser = { ...user, email: mfaEmail, factors: mfaFactors };
+  const session = (token, account) => ({ access_token: token, refresh_token: "test-refresh", expires_in: 3600, token_type: "bearer", user: account });
   if (pathname === "/auth/v1/recover" && method === "POST") {
     db.recovery = { email: body.email, redirectTo: searchParams.get("redirect_to"), challenge: body.code_challenge, method: body.code_challenge_method };
     return json(200, {});
@@ -123,7 +140,34 @@ const server = createServer(async (request, response) => {
     return json(200, { access_token: "mock-admin", refresh_token: "test-refresh", expires_in: 3600, token_type: "bearer", user });
   }
   if (pathname === "/auth/v1/token") {
-    return json(200, { access_token: body.email === "viewer@example.test" ? "mock-viewer" : "mock-admin", refresh_token: "test-refresh", expires_in: 3600, token_type: "bearer", user });
+    if (body.email === mfaEmail) return json(200, session(aal1Token, mfaUser));
+    return json(200, session(body.email === "viewer@example.test" ? "mock-viewer" : "mock-admin", user));
+  }
+  if (pathname === "/auth/v1/factors" && method === "POST" && isMfaAdmin) {
+    const id = randomUUID();
+    const friendly_name = body.friendly_name;
+    mfaFactors.push({ id, friendly_name, factor_type: "totp", status: "unverified", created_at: now, updated_at: now });
+    const qr_code = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50"><rect width="50" height="50"/></svg>';
+    return json(200, { id, type: "totp", friendly_name, totp: { qr_code, secret: "SYNTHETICTOTPKEY" } });
+  }
+  const factorRoute = pathname.match(/^\/auth\/v1\/factors\/([^/]+)(?:\/(challenge|verify))?$/);
+  if (factorRoute && isMfaAdmin) {
+    const factor = mfaFactors.find((item) => item.id === factorRoute[1]);
+    if (!factor) return json(404, { code: "mfa_factor_not_found" });
+    if (method === "DELETE" && factor.status === "unverified") {
+      mfaFactors = mfaFactors.filter((item) => item !== factor);
+      return json(200, { id: factor.id });
+    }
+    if (factorRoute[2] === "challenge") {
+      mfaChallenge = randomUUID();
+      return json(200, { id: mfaChallenge, type: "totp", expires_at: Math.floor(Date.now() / 1000) + 300 });
+    }
+    if (factorRoute[2] === "verify" && body.challenge_id === mfaChallenge && body.code === "123456") {
+      mfaChallenge = null;
+      factor.status = "verified";
+      return json(200, session(aal2Token, mfaUser));
+    }
+    return json(400, { code: "mfa_verification_failed", message: "Invalid fixture code" });
   }
   if (pathname === "/auth/v1/invite") {
     if (request.headers.authorization !== "Bearer local-sales-service-key") return json(403, {});
@@ -145,7 +189,7 @@ const server = createServer(async (request, response) => {
     if (request.headers.authorization !== "Bearer mock-sales" || !body.password) return json(403, {});
     return json(200, { ...user, id: db.sales_members[0].user_id, email: db.sales_members[0].email });
   }
-  if (pathname === "/auth/v1/user") return json(200, user);
+  if (pathname === "/auth/v1/user") return json(200, isMfaAdmin ? mfaUser : user);
   if (pathname === "/auth/v1/logout") return json(200, {});
   if (pathname === "/rest/v1/rpc/read_guest_invitation") {
     const invitations = db.guest_invitations.filter(row => row.token === body.invite_token &&
@@ -196,7 +240,7 @@ const server = createServer(async (request, response) => {
   const table = pathname.split("/").at(-1);
   if (!(table in db)) return json(404, {});
   if (table === failingTable) return json(500, { code: "fixture-unavailable", message: "Test outage" });
-  const asAdmin = request.headers.authorization === "Bearer mock-admin";
+  const asAdmin = request.headers.authorization === "Bearer mock-admin" || isMfaAdmin;
   const asService=request.headers.authorization==="Bearer local-sales-service-key";
   if (["marketing_campaigns","marketing_visits"].includes(table)&&!asAdmin&&!asService)return json(403,{});
   if (table === "customer_requests" && (method === "POST" ? request.headers.authorization !== "Bearer local-sales-service-key" : !asAdmin)) return json(403, {});
