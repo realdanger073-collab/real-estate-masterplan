@@ -1,0 +1,11 @@
+# Unified project engineering maps — 2026-12-08
+
+Scope: Preview only. The project owner explicitly confirmed the supplied Riwa geographic coordinates in this conversation. Use the existing four corner transforms from riwa-cad-location-candidate.json for the engineering MapLibre default. No coordinate, source polygon, area, land-use, price, or availability change. This owner confirmation is not an independent legal survey certification; preserve historical source audit metadata.
+
+Riwa 1: 278 plot polygons and 9 facility polygons; Riwa 2: 404 plot polygons and 6 facility polygons. Existing point-only block references remain searchable. Screened native sidewalks (19/36) remain optional and reference-only. Do not infer roads from unapproved layers. Colors distinguish land use, never claim availability. Retain brochure reference, keyboard-accessible search/results, and purchase-interest dialogs.
+
+Dhahban: all 21 architectural polygons and native linework are drawn in MapLibre in a local abstract coordinate canvas without a geographic basemap. The architectural source and the existing georeferenced site footprint are distinct coordinate frames. No four-point registration between them was supplied, so do not stretch architectural features onto the site footprint. The separate station location view preserves its two source polygons and its existing Sentinel image with attribution and date. Do not use the Jeddah image for Riwa: it clips Riwa 1 and does not cover Riwa 2. Enable satellite only once matching complete imagery is supplied.
+
+Shared controls use the Doha pattern: engineering by default, zoom inside the frame, fullscreen in-frame, full-height responsive canvas, gold outlines, centered dark parcel numbers, white facility pictograms, optional search/browse below the map. SVG fallback remains when WebGL is unavailable. Revalidation after saving interest must not destroy the current MapLibre instance or lose form state.
+
+Tests cover source counts, optional sidewalks, both project and masterplan routes, search/details and synthetic interest saves, fullscreen, imagery separation, and CSS viewports from mobile to 4K. No live customer records, advertisements, paid services or production deployment involved.

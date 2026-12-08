@@ -84,6 +84,7 @@ export function LocalProjectPlan({ locale, plan, interestProject }: { locale: Lo
   const [survey, setSurvey] = useState(false);
   const drawing = survey && plan.survey ? plan.survey : plan;
   return <>
+    <PlanDrawingView key={drawing.source[1] + String(survey)} locale={locale} plan={drawing} interestProject={plan.cadSource && survey ? undefined : interestProject} />
     {plan.survey && <div className="flex flex-wrap gap-2" role="group" aria-label={locale === "ar" ? "مصدر الرسم" : "Drawing source"}>
       <button type="button" aria-pressed={!survey} onClick={() => setSurvey(false)}
         className="min-h-11 rounded-lg border bg-white px-3 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
@@ -91,10 +92,9 @@ export function LocalProjectPlan({ locale, plan, interestProject }: { locale: Lo
       </button>
       <button type="button" aria-pressed={survey} onClick={() => setSurvey(true)}
         className="min-h-11 rounded-lg border bg-white px-3 text-sm font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
-        {plan.cadSource ? (locale === "ar" ? "البروشور المرجعي" : "Reference brochure") : (locale === "ar" ? "حدود القرار المساحي" : "Survey decision outline")}
+        {plan.cadSource ? (locale === "ar" ? "البروشور المرجعي" : "Reference brochure") : (locale === "ar" ? "موقع المحطة على الخريطة" : "Station location map")}
       </button>
     </div>}
-    <PlanDrawingView key={String(survey)} locale={locale} plan={drawing} interestProject={plan.cadSource && survey ? undefined : interestProject} />
   </>;
 }
 
@@ -110,11 +110,17 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
   const [sidewalkVisible, setSidewalkVisible] = useState(false);
   const [interactive, setInteractive] = useState(false);
   const [page, setPage] = useState(0);
+  const [browse, setBrowse] = useState(false);
   const [pixels, setPixels] = useState(0);
   const [mapUnavailable, setMapUnavailable] = useState(false);
   const [candidateMap, setCandidateMap] = useState(false);
   const geographic = useMemo(() => {
-    const placement = candidateMap ? plan.candidateGeographic : plan.geographic;
+    // Local-only architectural coordinates are projected into an abstract canvas,
+    // never into the real station footprint. No geographic basemap or satellite.
+    const localPlacement: PlanDrawing["geographic"] = plan.localMap ? {
+      imagery:"local-engineering", corners:[[0,0],[plan.view[0]*.000003,0],[plan.view[0]*.000003,-plan.view[1]*.000003],[0,-plan.view[1]*.000003]],
+    } : undefined;
+    const placement = candidateMap ? plan.candidateGeographic : plan.geographic ?? localPlacement;
     return !mapUnavailable && placement ? { ...plan, geographic: placement } : undefined;
   }, [mapUnavailable, plan, candidateMap]);
   const container = useRef<HTMLElement>(null);
@@ -159,51 +165,15 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
   }, [active, detailsOpen]);
 
   return <section ref={container} aria-label={ar ? "المخطط التفاعلي" : "Interactive plan"}
-    className={`awaed-map-workspace min-w-0 space-y-4 rounded-2xl border border-stone bg-white p-3 sm:p-4 ${fullscreenClass}`}>
-    <p className="rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-950">{plan.notice[lang]}</p>
-    {plan.candidateGeographic && <div className="space-y-2">
-      <button type="button" className="min-h-11 rounded-lg border border-stone bg-white px-4 py-2 text-sm font-semibold" aria-pressed={candidateMap && !mapUnavailable} onClick={() => { setMapUnavailable(false); setCandidateMap(v => mapUnavailable || !v); }}>{candidateMap && !mapUnavailable ? (ar ? "العودة إلى مخطط الأوتوكاد" : "Return to CAD drawing") : (ar ? "عرض الموقع الجغرافي التقديري" : "Show estimated geographic location")}</button>
-      {candidateMap && !mapUnavailable && <p className="text-sm font-medium text-amber-900">{ar ? "إسقاط تجريبي WGS84 / UTM 37N؛ الموضع الجغرافي غير معتمد ولا يستخدم لتحديد الملكيات." : "Trial WGS84 / UTM 37N projection; geographic placement is unverified and must not be used to determine property boundaries."}</p>}
-    </div>}
-    {!geographic && Boolean(plan.sidewalkReference?.length) && <div className="space-y-2">
-      <button type="button" aria-pressed={sidewalkVisible} onClick={() => setSidewalkVisible(v => !v)} className="min-h-11 rounded-lg border border-stone bg-white px-4 py-2 text-sm font-semibold aria-pressed:bg-ink aria-pressed:text-white">
-        {ar ? "طبقة الأرصفة المرجعية" : "Reference sidewalk layer"}
-      </button>
-      {sidewalkVisible && <p className="text-sm text-amber-900">{ar ? "خطوط الأرصفة من الأوتوكاد بعد المطابقة الأولية؛ ليست حدودًا أو مسارات طرق معتمدة." : "CAD sidewalk lines after preliminary alignment; not approved boundaries or road routes."}</p>}
-    </div>}
-    {!geographic && <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-center gap-2">
-      <button type="button" className={button} onClick={() => adjustZoom(1.5)} disabled={zoom >= 8}>{ar ? "تكبير" : "Zoom in"}</button>
-      <button type="button" className={button} onClick={() => adjustZoom(1 / 1.5)} disabled={zoom <= 1}>{ar ? "تصغير" : "Zoom out"}</button>
-      <button type="button" className={button} onClick={reset}>{ar ? "إعادة ضبط" : "Reset view"}</button>
-      <button type="button" className={button} aria-pressed={fullscreen} onClick={() => void toggleFullscreen()}>
-        {fullscreen ? (ar ? "إنهاء ملء الشاشة" : "Exit full screen") : (ar ? "ملء الشاشة" : "Full screen")}
-      </button>
-    </fieldset>}
-    {interestProject && !plan.cadSource && <button type="button" className="rounded-lg border border-stone px-4 py-2 text-sm font-semibold" aria-pressed={sourceVisible} onClick={() => setSourceVisible(v => !v)}>
-      {ar ? "\u0637\u0628\u0642\u0629 \u0627\u0644\u0645\u062e\u0637\u0637 \u0627\u0644\u0645\u0635\u0648\u0631" : "Illustrated plan layer"}
-    </button>}
-    <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-end gap-2 text-sm">
-      <label className="grid min-w-0 grow gap-1 sm:max-w-xs">
-        {ar ? "بحث في المخطط" : "Search the plan"}
-        <input type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} className="min-h-11 min-w-0 rounded-lg border border-stone bg-white px-3" />
-      </label>
-      <label className="grid min-w-0 gap-1">
-        {ar ? "نوع العنصر" : "Feature type"}
-        <select value={kind} onChange={event => { setKind(event.target.value as typeof kind); setPage(0); }} className="min-h-11 rounded-lg border border-stone bg-white px-3">
-          <option value="all">{ar ? "الكل" : "All"}</option>
-          {kinds.map(value => <option key={value} value={value}>{terminology[value][lang]}</option>)}
-        </select>
-      </label>
-    </fieldset>
-    {geographic ? <div className={fullscreen ? "relative h-[calc(100dvh-3rem)] w-full" : "relative mx-auto max-h-[76dvh] w-full"}
-      style={fullscreen ? undefined : inlineFrame}>
+    className={`awaed-map-workspace min-w-0 space-y-4 rounded-xl bg-white ${fullscreenClass}`}>
+    {geographic ? <div className={fullscreen ? "relative h-[calc(100dvh-3rem)] w-full" : "relative h-[calc(100dvh-5rem)] min-h-96 w-full"}>
       <GeographicDrawing
         plan={geographic} locale={locale}
         matching={plan.regions.flatMap((region, index) => matching.has(region) ? [index] : [])}
         active={active ? plan.regions.indexOf(active) : -1}
         onSelect={index => select(plan.regions[index])}
         onUnavailable={() => setMapUnavailable(true)}
-        fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} />
+        fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} sidewalkVisible={sidewalkVisible} showBlocks={kind==="block" || Boolean(term)} />
     </div>
     : <svg {...svgProps} ref={svg} aria-label={ar ? "حدود المخطط المرجعي" : "Reference plan outlines"}
       className={`mx-auto block h-auto max-h-[76dvh] w-full rounded-xl border border-stone bg-[#F5F0E4] ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
@@ -259,6 +229,43 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
         </text>)}
       </g>
     </svg>}
+    <p className="text-xs text-ink-soft">{plan.notice[lang]}</p>
+    {plan.candidateGeographic && <div className="space-y-2">
+      <button type="button" className="min-h-11 rounded-lg border border-stone bg-white px-4 py-2 text-sm font-semibold" aria-pressed={candidateMap && !mapUnavailable} onClick={() => { setMapUnavailable(false); setCandidateMap(v => mapUnavailable || !v); }}>{candidateMap && !mapUnavailable ? (ar ? "العودة إلى مخطط الأوتوكاد" : "Return to CAD drawing") : (ar ? "عرض الموقع الجغرافي التقديري" : "Show estimated geographic location")}</button>
+      {candidateMap && !mapUnavailable && <p className="text-sm font-medium text-amber-900">{ar ? "إسقاط تجريبي WGS84 / UTM 37N؛ الموضع الجغرافي غير معتمد ولا يستخدم لتحديد الملكيات." : "Trial WGS84 / UTM 37N projection; geographic placement is unverified and must not be used to determine property boundaries."}</p>}
+    </div>}
+    {Boolean(plan.sidewalkReference?.length) && <div className="space-y-2">
+      <button type="button" aria-pressed={sidewalkVisible} onClick={() => setSidewalkVisible(v => !v)} className="min-h-10 rounded-lg border border-stone bg-white px-3 py-2 text-xs font-semibold aria-pressed:bg-ink aria-pressed:text-white">
+        {ar ? "طبقة الأرصفة المرجعية" : "Reference sidewalk layer"}
+      </button>
+      {sidewalkVisible && <p className="text-sm text-amber-900">{ar ? "خطوط الأرصفة من الأوتوكاد بعد المطابقة الأولية؛ ليست حدودًا أو مسارات طرق معتمدة." : "CAD sidewalk lines after preliminary alignment; not approved boundaries or road routes."}</p>}
+    </div>}
+    {!geographic && <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-center gap-2">
+      <button type="button" className={button} onClick={() => adjustZoom(1.5)} disabled={zoom >= 8}>{ar ? "تكبير" : "Zoom in"}</button>
+      <button type="button" className={button} onClick={() => adjustZoom(1 / 1.5)} disabled={zoom <= 1}>{ar ? "تصغير" : "Zoom out"}</button>
+      <button type="button" className={button} onClick={reset}>{ar ? "إعادة ضبط" : "Reset view"}</button>
+      <button type="button" className={button} aria-pressed={fullscreen} onClick={() => void toggleFullscreen()}>
+        {fullscreen ? (ar ? "إنهاء ملء الشاشة" : "Exit full screen") : (ar ? "ملء الشاشة" : "Full screen")}
+      </button>
+    </fieldset>}
+    {interestProject && !plan.cadSource && <button type="button" className="rounded-lg border border-stone px-4 py-2 text-sm font-semibold" aria-pressed={sourceVisible} onClick={() => setSourceVisible(v => !v)}>
+      {ar ? "\u0637\u0628\u0642\u0629 \u0627\u0644\u0645\u062e\u0637\u0637 \u0627\u0644\u0645\u0635\u0648\u0631" : "Illustrated plan layer"}
+    </button>}
+    <fieldset disabled={!interactive} className="flex min-w-0 flex-wrap items-end gap-2 text-sm">
+      <label className="grid min-w-0 grow gap-1 sm:max-w-xs">
+        {ar ? "بحث في المخطط" : "Search the plan"}
+        <input type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} className="min-h-11 min-w-0 rounded-lg border border-stone bg-white px-3" />
+      </label>
+      <label className="grid min-w-0 gap-1">
+        {ar ? "نوع العنصر" : "Feature type"}
+        <select value={kind} onChange={event => { setKind(event.target.value as typeof kind); setPage(0); }} className="min-h-11 rounded-lg border border-stone bg-white px-3">
+          <option value="all">{ar ? "الكل" : "All"}</option>
+          {kinds.map(value => <option key={value} value={value}>{terminology[value][lang]}</option>)}
+        </select>
+      </label>
+    </fieldset>
+    {geographic && !term && kind==="all" && <button type="button" className="min-h-11 rounded-lg border border-stone px-3 text-sm font-semibold" aria-expanded={browse} onClick={()=>setBrowse(v=>!v)}>{ar?"استعراض عناصر المخطط":"Browse plan features"}</button>}
+    {(!geographic || browse || Boolean(term) || kind!=="all") && <>
     <ul className="flex flex-wrap gap-2">
       {Array.from(matching).slice(page * pageSize, (page + 1) * pageSize).map(region => <li key={region.id ?? region.label[1]}><button type="button" disabled={!interactive}
         aria-pressed={region === active} onClick={() => select(region)}
@@ -269,6 +276,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
       <span aria-live="polite">{page + 1} / {Math.ceil(matching.size / pageSize)}</span>
       <button type="button" disabled={(page + 1) * pageSize >= matching.size} className={button} onClick={() => setPage(page + 1)}>{ar ? "التالي" : "Next"}</button>
     </nav>}
+    </>}
     {!matching.size && <p role="status">{ar ? "لا توجد نتائج مطابقة." : "No matching features."}</p>}
     <dialog ref={dialog} onClose={() => setDetailsOpen(false)} aria-labelledby={detailHeading}
       className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-[34rem] overflow-y-auto overscroll-contain rounded-xl bg-white p-4 text-ink backdrop:bg-ink/60 sm:p-6">

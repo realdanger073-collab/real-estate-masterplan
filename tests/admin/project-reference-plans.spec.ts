@@ -22,14 +22,19 @@ for (const project of projects) {
     if (project.route.endsWith("/al-bashayer")) {
       await expect(plan.getByRole("button", { name: "القمر الصناعي" })).toHaveCount(0);
     }
-    await expect(plan.locator("canvas")).toHaveCount(0);
-    const initial = await svg.getAttribute("viewBox");
-    await plan.getByRole("button", { name: ar ? "تكبير" : "Zoom in", exact: true }).click();
-    await expect(svg).not.toHaveAttribute("viewBox", initial!);
+    if (project.route.endsWith("/dhahban")) {
+      await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-map-ready","true",{timeout:30000});
+      await plan.getByRole("button", { name: ar ? "تكبير" : "Zoom in", exact: true }).click();
+    } else {
+      await expect(plan.locator("canvas")).toHaveCount(0);
+      const initial = await svg.getAttribute("viewBox");
+      await plan.getByRole("button", { name: ar ? "تكبير" : "Zoom in", exact: true }).click();
+      await expect(svg).not.toHaveAttribute("viewBox", initial!);
+    }
 
     await plan.getByRole("searchbox").fill(project.search);
     const feature = plan.getByRole("button", { name: project.feature, exact: true });
-    await expect(feature).toHaveCount(2);
+    await expect(feature).toHaveCount(project.route.endsWith("/dhahban")?1:2);
     await feature.last().click();
     const dialog = plan.getByRole("dialog");
     await expect(dialog.getByRole("heading", { name: project.feature, exact: true })).toBeVisible();

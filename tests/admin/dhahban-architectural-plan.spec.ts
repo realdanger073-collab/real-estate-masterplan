@@ -7,7 +7,8 @@ for (const locale of ["ar","en"] as const) {
       await page.goto(route);
       const plan = page.getByRole("region", {name:locale==="ar"?"المخطط التفاعلي":"Interactive plan",exact:true});
       await expect(plan).toBeVisible();
-      await expect(plan.locator("svg polygon")).toHaveCount(21);
+      await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-polygon-count","21");
+      await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-map-ready","true",{timeout:30000});
       const label=locale==="ar"?"مظلة الوقود":"Fuel canopy";
       await plan.getByRole("searchbox").fill(label);
       await plan.getByRole("button",{name:label,exact:true}).last().click();

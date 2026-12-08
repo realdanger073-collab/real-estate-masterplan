@@ -142,10 +142,13 @@ export async function getPreviewProjectPlan(key?: string) {
       return points ? [points] : [];
     }) : [];
     return { ...cad, sidewalkReference, cadSource: true, survey: schematic, reviewPosition: location.center as [number, number],
-      candidateGeographic: { imagery: "riwa-candidate" as const, corners: location.corners as NonNullable<PlanDrawing["geographic"]>["corners"] } };
+      notice: ["مخطط القطع من الأوتوكاد. تسجيل رغبة شراء فقط؛ الألوان تميّز الاستخدام ولا تعبّر عن حالة البيع.", "CAD parcel drawing. Purchase interest only; colors distinguish land use, not availability."] as const,
+      geographic: { imagery: "riwa" as const, corners: location.corners as NonNullable<PlanDrawing["geographic"]>["corners"] } };
   }
   // The supplied architectural sheet is not georeferenced; keep the local coordinates.
-  const fallback: LocalPlan | undefined = footprint ?? schematic;
+  const siteOutline = key === "dhahban" ? readDrawing(siteFootprints.dhahban) : undefined;
+  const fallback: LocalPlan | undefined = footprint ? { ...footprint, localMap: true, survey: siteOutline,
+    notice: ["المحطة للبيع بالكامل. التصميم المعماري معروض بإحداثيات الرسم؛ الموقع الجغرافي في طبقة مستقلة.", "Entire station for sale. Architectural design uses drawing coordinates; geographic site is a separate layer."] } : schematic;
   const filename = process.env.AWAED_PRIVATE_PLAN_FILE;
   if (!key || !projects.has(key) || !filename || !isAbsolute(filename) || !await isPrivatePlanReview()) return fallback;
   try {

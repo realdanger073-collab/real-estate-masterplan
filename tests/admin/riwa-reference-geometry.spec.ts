@@ -8,7 +8,7 @@ for (const [project,count] of [[1,278],[2,404]] as const) {
    const plan=page.getByRole("region",{name:"Interactive plan",exact:true});
    await expect(plan).toBeVisible();
    await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
-   await expect(plan.locator("svg g[role=button]")).toHaveCount(count);
+   await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-matched-count",String(count));
    await plan.getByRole("searchbox").fill("plot "+count);
    await plan.getByRole("button",{name:new RegExp("plot "+count+"$","i")}).last().click();
    const dialog=plan.getByRole("dialog");
@@ -29,32 +29,34 @@ for (const [project,count] of [[1,278],[2,404]] as const) {
  });
 }
 
-for (const project of [1,2]) test("Trial map is optional and marked estimated for Riwa "+project,async({page})=>{
- await page.route("https://tiles.openfreemap.org/styles/liberty", route => route.fulfill({json:{version:8,glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",sources:{},layers:[{id:"background",type:"background"}]}}));
+for (const project of [1,2]) test("Georeferenced engineering map is default for Riwa "+project,async({page})=>{
  await page.route("https://tiles.openfreemap.org/fonts/**",route=>route.fulfill({body:""}));
  await page.goto("/en/riwa"+project);
  const plan=page.getByRole("region",{name:"Interactive plan",exact:true});
- await expect(plan.locator("svg[aria-label]")).toBeVisible();
- await plan.getByRole("button",{name:"Show estimated geographic location"}).click();
- await expect(plan.getByText(/geographic placement is unverified/)).toBeVisible();
- await expect(plan.getByRole("region",{name:"Estimated geographic plan"}).locator("canvas.maplibregl-canvas")).toBeVisible();
- await plan.getByRole("button",{name:"Return to CAD drawing"}).click();
+ const map=plan.getByTestId("unified-plan-map");
+ await expect(map).toHaveAttribute("data-map-ready","true",{timeout:30000});
+ await expect(map).toHaveAttribute("data-plan-mode","engineering");
+ await expect(plan.getByRole("region",{name:"Georeferenced plan"}).locator("canvas.maplibregl-canvas")).toBeVisible();
+ await expect(plan.getByRole("button",{name:"Satellite",exact:true})).toHaveCount(0);
+ await expect(map.getByRole("button",{name:"Zoom in",exact:true})).toBeVisible();
+ await expect(map.getByRole("button",{name:"Full screen",exact:true})).toBeVisible();
+ await expect(plan.getByRole("button",{name:"Browse plan features"})).toBeVisible();
  await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
- await expect(plan.locator("svg g[role=button]")).toHaveCount(project===1?278:404);
+ await expect(map).toHaveAttribute("data-matched-count",String(project===1?278:404));
 });
 
-for(const [project,count] of [[1,9],[2,6]] as const)test("Named KML facilities for Riwa "+project,async({page})=>{await page.goto("/en/riwa"+project);const plan=page.getByRole("region",{name:"Interactive plan",exact:true});await plan.getByRole("combobox",{name:"Feature type"}).selectOption("facility");await expect(plan.locator("svg g[role=button]")).toHaveCount(count);await plan.getByRole("button",{name:"Mosque",exact:true}).first().click();await expect(plan.getByRole("dialog").getByText("Area on source plan")).toBeVisible();await expect(plan.getByRole("dialog").getByText("Source KML facility layer")).toBeVisible();});
+for(const [project,count] of [[1,9],[2,6]] as const)test("Named KML facilities for Riwa "+project,async({page})=>{await page.goto("/en/riwa"+project);const plan=page.getByRole("region",{name:"Interactive plan",exact:true});await plan.getByRole("combobox",{name:"Feature type"}).selectOption("facility");await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-matched-count",String(count));await plan.getByRole("button",{name:"Mosque",exact:true}).first().click();await expect(plan.getByRole("dialog").getByText("Area on source plan")).toBeVisible();await expect(plan.getByRole("dialog").getByText("Source KML facility layer")).toBeVisible();});
 
 for(const [project,count,plots] of [[1,19,278],[2,36,404]] as const)test("Optional screened sidewalk layer for Riwa "+project,async({page})=>{
  await page.goto("/en/riwa"+project);
  const plan=page.getByRole("region",{name:"Interactive plan",exact:true});
  const toggle=plan.getByRole("button",{name:"Reference sidewalk layer"});
  await expect(toggle).toHaveAttribute("aria-pressed","false");
- await expect(plan.getByTestId("riwa-sidewalk-reference")).toHaveCount(0);
+ await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-sidewalk-count","0");
  await toggle.click();
- await expect(plan.getByTestId("riwa-sidewalk-reference").locator("polyline")).toHaveCount(count);
+ await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-sidewalk-count",String(count));
  await expect(plan.getByText(/not approved boundaries or road routes/)).toBeVisible();
  await plan.getByRole("combobox",{name:"Feature type"}).selectOption("plot");
- await expect(plan.locator("svg g[role=button]")).toHaveCount(plots);
- await toggle.click();await expect(plan.getByTestId("riwa-sidewalk-reference")).toHaveCount(0);
+ await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-matched-count",String(plots));
+ await toggle.click();await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-sidewalk-count","0");
 });

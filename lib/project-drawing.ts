@@ -20,12 +20,19 @@ export function projectDrawing(plan: PlanDrawing & { geographic: NonNullable<Pla
       type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: xy(text).map(point) },
     })),
   };
+  const sidewalks: FeatureCollection<GeoJSON.LineString> = {
+    type: "FeatureCollection", features: (plan.sidewalkReference ?? []).map(text => ({
+      type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: xy(text).map(point) },
+    })),
+  };
   const supplied = new Intl.NumberFormat(language === 0 ? "ar" : "en", { maximumFractionDigits: 2 });
   const features: FeatureCollection<Geometry> = {
     type: "FeatureCollection",
     features: plan.regions.flatMap((region, index) => {
       const area = region.areaM2 === undefined ? "" : supplied.format(region.areaM2) + (language === 0 ? " م²" : " m²");
-      const properties = { index, kind: region.kind, area, label: region.number ?? region.label[language], pointOnly: !region.points };
+      const facility = region.kind !== "facility" ? "" : region.symbol ?? (/garden|park/i.test(region.label[1]) ? "garden" : "service");
+      const properties = { index, kind: region.kind, area, label: region.number ?? region.label[language], pointOnly: !region.points,
+        facility, commercial: region.kind === "plot" && /^Commercial/i.test(region.label[1]) };
       const label = { type: "Feature" as const, properties, geometry: { type: "Point" as const, coordinates: point(region.anchor) } };
       if (!region.points) return [label];
       const ring = xy(region.points).map(point);
@@ -36,5 +43,5 @@ export function projectDrawing(plan: PlanDrawing & { geographic: NonNullable<Pla
   const lng = corners.map(p => p[0]);
   const lat = corners.map(p => p[1]);
   const bounds: [Position, Position] = [[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]];
-  return { linework, features, bounds };
+  return { linework, sidewalks, features, bounds };
 }

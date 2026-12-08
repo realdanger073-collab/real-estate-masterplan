@@ -17,6 +17,7 @@ export type PlanRegion = {
 
 export type PlanDrawing = {
   cadSource?: boolean;
+  localMap?: boolean;
   candidateGeographic?: NonNullable<PlanDrawing["geographic"]>;
   view: [number, number];
   frameView?: [number, number];
@@ -28,7 +29,7 @@ export type PlanDrawing = {
   roads?: { path: string; width: number; label?: Bilingual }[];
   geographic?: {
     corners: [[number, number], [number, number], [number, number], [number, number]];
-    imagery: "dhahban" | "al-bashayer" | "riwa-candidate";
+    imagery: "dhahban" | "al-bashayer" | "riwa" | "riwa-candidate" | "local-engineering";
   };
 };
 

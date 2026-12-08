@@ -10,27 +10,46 @@ import images from "@/data/plan-satellite.json";
 import { PlanMapControls, SatelliteCredit, showSatellite, type SatelliteImage } from "./PlanMapControls";
 
 type Drawing = PlanDrawing & { geographic: NonNullable<PlanDrawing["geographic"]> };
-const palette: ExpressionSpecification = ["match", ["get", "kind"], "boundary", "#f5eed9", "facility", "#a6bc98", "shop", "#bad0da",
-  "parking", "#e3ebef", "access", "#f1dfb4", "plot", "#f4e8cd", "#dfebe8"];
+const palette: ExpressionSpecification = ["match", ["get", "kind"],
+  "boundary", "#F7F3E9",
+  "facility", ["match", ["get", "facility"], "mosque", "#7E9C9E", "garden", "#579A81", "school", "#B8799C", "#B8799C"],
+  "plot", ["case", ["boolean", ["get", "commercial"], false], "#C3D5E3", "#579A81"],
+  "shop", "#B8799C", "parking", "#DDE5E8", "access", "#FFFDF7", "component", "#7E9C9E", "#E4DCC7"];
+const facilityIcons = {
+  garden: "M16 3 L6 17 H11 L4 25 H14 V30 H18 V25 H28 L21 17 H26 Z",
+  mosque: "M5 29 V17 H9 V12 H12 V17 H14 V13 Q16 6 21 13 V17 H24 V5 H27 V29 Z M17 29 V22 H21 V29 Z",
+  school: "M4 5 H28 V29 H4 Z M9 10 H13 V14 H9 Z M19 10 H23 V14 H19 Z M9 19 H13 V23 H9 Z M19 19 H23 V23 H19 Z",
+  service: "M3 9 H29 L26 3 H6 Z M5 12 H27 V29 H5 Z M10 17 H22 V29 H10 Z",
+  health: "M12 4 H20 V12 H28 V20 H20 V28 H12 V20 H4 V12 H12 Z",
+};
 
-export function GeographicDrawing({ plan, locale, matching, active, onSelect, onUnavailable, fullscreen, toggleFullscreen }: {
+export function GeographicDrawing({ plan, locale, matching, active, onSelect, onUnavailable, fullscreen, toggleFullscreen, sidewalkVisible = false, showBlocks = false }: {
   plan: Drawing; locale: Locale; matching: number[]; active: number;
   onSelect: (index: number) => void; onUnavailable: () => void;
-  fullscreen: boolean; toggleFullscreen: () => void;
+  fullscreen: boolean; toggleFullscreen: () => void; sidewalkVisible?: boolean; showBlocks?: boolean;
 }) {
   const arabic = locale === "ar";
   const host = useRef<HTMLDivElement>(null);
   const latest = useRef({ matching, active, onSelect, onUnavailable });
   latest.current = { matching, active, onSelect, onUnavailable };
   const [map, setMap] = useState<MapInstance>();
+  const currentMap = useRef<MapInstance | undefined>(undefined);
   const [satellite, setSatellite] = useState(false);
   const candidate = plan.geographic.imagery === "riwa-candidate";
-  const image = plan.geographic.imagery === "riwa-candidate" ? undefined : images[plan.geographic.imagery] as SatelliteImage;
-  const drawing = useMemo(() => projectDrawing(plan, arabic ? 0 : 1), [plan, arabic]);
+  const local = plan.geographic.imagery === "local-engineering";
+  // A site image is usable only if it covers the entire drawing. The Jeddah
+  // raster stops east of Riwa 2 and clips Riwa 1; never show it as a full layer.
+  const image = plan.geographic.imagery === "dhahban" || plan.geographic.imagery === "al-bashayer"
+    ? images[plan.geographic.imagery] as SatelliteImage : undefined;
+  // Server-action revalidation can send a fresh object with identical geometry.
+  // Keep the map instance alive across lead submissions and guard stale effects.
+  const geometryKey = useMemo(() => JSON.stringify(plan), [plan]);
+  const drawing = useMemo(() => projectDrawing(JSON.parse(geometryKey) as Drawing, arabic ? 0 : 1), [geometryKey, arabic]);
 
   useEffect(() => {
     let disposed = false;
     let instance: MapInstance | undefined;
+    const timeout = window.setTimeout(() => { if (!disposed && !instance?.loaded()) latest.current.onUnavailable(); }, 15000);
     import("maplibre-gl").then(({ Map, NavigationControl, getRTLTextPluginStatus, setRTLTextPlugin }) => {
       if (disposed || !host.current) return;
       if (arabic && getRTLTextPluginStatus() === "unavailable") {
@@ -41,6 +60,7 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
         bounds: drawing.bounds,
         fitBoundsOptions: { padding: { top: 65, bottom: 28, left: 20, right: 40 }, maxZoom: 18.5 },
         maxZoom: 22, renderWorldCopies: false, pitchWithRotate: false, dragRotate: false,
+        attributionControl: local ? false : undefined,
         style: candidate ? "https://tiles.openfreemap.org/styles/liberty" : {
           version: 8,
           glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
@@ -50,55 +70,84 @@ export function GeographicDrawing({ plan, locale, matching, active, onSelect, on
         locale: arabic ? { "NavigationControl.ZoomIn": "تكبير", "NavigationControl.ZoomOut": "تصغير", "Map.Title": "المخطط الهندسي" } : { "Map.Title": "Engineering plan" },
       });
       instance = current;
+      currentMap.current = current;
       current.touchZoomRotate.disableRotation();
       current.addControl(new NavigationControl({ showCompass: false }), "top-right");
       current.once("load", () => {
+        if (disposed) return;
+        window.clearTimeout(timeout);
         current.addSource("linework", { type: "geojson", data: drawing.linework });
+        current.addSource("sidewalks", { type: "geojson", data: drawing.sidewalks });
+        for (const [name, path] of Object.entries(facilityIcons)) {
+          const canvas = document.createElement("canvas"); canvas.width = canvas.height = 64;
+          const ctx = canvas.getContext("2d");
+          if (ctx) { ctx.scale(2,2); ctx.fillStyle="#fff"; ctx.fill(new Path2D(path),"evenodd"); current.addImage("facility-"+name,ctx.getImageData(0,0,64,64),{pixelRatio:2}); }
+        }
         current.addSource("drawing", { type: "geojson", data: drawing.features, promoteId: "index" });
         current.addLayer({ id: "features", type: "fill", source: "drawing", filter: ["==", ["geometry-type"], "Polygon"],
           paint: { "fill-color": palette, "fill-opacity": ["case", ["boolean", ["feature-state", "dim"], false], .18, .87] } });
         current.addLayer({ id: "survey-lines", type: "line", source: "linework",
           layout: { "line-join": "round", "line-cap": "round" },
           paint: { "line-color": "#39576A", "line-opacity": .75, "line-width": ["interpolate", ["linear"], ["zoom"], 16, .65, 20, 1.1] } });
+        current.addLayer({ id: "sidewalk-casing", type: "line", source: "sidewalks", layout: {visibility:"none", "line-join":"round", "line-cap":"round"},
+          paint: {"line-color":"#BAA47B","line-width":3} });
+        current.addLayer({ id: "sidewalk-bed", type: "line", source: "sidewalks", layout: {visibility:"none", "line-join":"round", "line-cap":"round"},
+          paint: {"line-color":"#FFFDF7","line-width":1.5} });
         current.addLayer({ id: "feature-lines", type: "line", source: "drawing", filter: ["==", ["geometry-type"], "Polygon"],
-          layout: { "line-join": "round" }, paint: { "line-color": ["case", ["boolean", ["feature-state", "active"], false], "#B38107", "#042A46"],
+          layout: { "line-join": "round" }, paint: { "line-color": ["case", ["boolean", ["feature-state", "active"], false], "#042A46", "#A68B48"],
             "line-width": ["case", ["boolean", ["feature-state", "active"], false], 3, 1.25] } });
         current.addLayer({ id: "pins", type: "circle", source: "drawing", filter: ["all", ["==", ["geometry-type"], "Point"], ["==", ["get", "pointOnly"], true]],
           paint: { "circle-radius": 4, "circle-color": "#F7CE1C", "circle-stroke-width": 1, "circle-stroke-color": "#042A46",
             "circle-opacity": ["case", ["boolean", ["feature-state", "dim"], false], .2, 1] } });
+        current.addLayer({ id: "facility-icons", type: "symbol", source: "drawing",
+          filter: ["all", ["==", ["geometry-type"], "Point"], ["==", ["get","kind"], "facility"]],
+          layout: {"icon-image":["concat","facility-",["get","facility"]],"icon-size":["interpolate",["linear"],["zoom"],14,.5,17,.7,20,.9],"icon-allow-overlap":false},
+        });
         current.addLayer({ id: "names", type: "symbol", source: "drawing", filter: ["==", ["geometry-type"], "Point"],
-          layout: { "text-field": ["step", ["zoom"], ["get", "label"], 19, ["case", ["==", ["get", "area"], ""], ["get", "label"], ["concat", ["get", "label"], "\n", ["get", "area"]]]],
-            "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 16, 10, 21, 15],
+          layout: { "text-field": ["step", ["zoom"], ["get", "label"], 17.5, ["case", ["==", ["get", "area"], ""], ["get", "label"], ["concat", ["get", "label"], "\n", ["get", "area"]]]],
+            "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 13, 9, 17, 11, 21, 14],
             "text-padding": 4, "text-allow-overlap": false, "text-max-width": 10 },
           paint: { "text-color": "#111827", "text-halo-color": "#fffdfa", "text-halo-width": 1.25 } });
-        current.on("click", ["features", "pins", "names"], event => {
+        current.on("click", ["features", "pins", "names", "facility-icons"], event => {
           const row = event.features?.find(f => f.properties.kind !== "boundary") ?? event.features?.[0];
           const index = row?.properties.index;
           if (typeof index === "number" && latest.current.matching.includes(index)) latest.current.onSelect(index);
         });
-        current.on("mouseenter", ["features", "pins", "names"], () => { current.getCanvas().style.cursor = "pointer"; });
-        current.on("mouseleave", ["features", "pins", "names"], () => { current.getCanvas().style.cursor = ""; });
+        current.on("mouseenter", ["features", "pins", "names", "facility-icons"], () => { current.getCanvas().style.cursor = "pointer"; });
+        current.on("mouseleave", ["features", "pins", "names", "facility-icons"], () => { current.getCanvas().style.cursor = ""; });
         setMap(current);
       });
     }).catch(() => { if (!disposed) latest.current.onUnavailable(); });
-    return () => { disposed = true; instance?.remove(); };
-  }, [drawing, arabic, candidate]);
+    return () => { disposed = true; window.clearTimeout(timeout); if (currentMap.current === instance) currentMap.current = undefined; instance?.remove(); };
+  }, [drawing, arabic, candidate, local]);
 
   useEffect(() => {
-    if (!map) return;
+    if (!map || currentMap.current !== map || !map.getSource("drawing")) return;
     const visible = new Set(matching);
     plan.regions.forEach((_, index) => map.setFeatureState({ source: "drawing", id: index }, { dim: !visible.has(index), active: index === active }));
-    map.setFilter("names", ["all", ["==", ["geometry-type"], "Point"], ["in", ["get", "index"], ["literal", matching]]]);
-  }, [map, matching, active, plan.regions]);
+    map.setFilter("names", ["all", ["==", ["geometry-type"], "Point"], ["in", ["get", "index"], ["literal", matching]],
+      ["!=", ["get","kind"], "facility"], (showBlocks ? true : ["!=", ["get","kind"], "block"]) ] as ExpressionSpecification);
+    map.setFilter("pins", ["all", ["==", ["geometry-type"], "Point"], ["==", ["get","pointOnly"], true], ["in", ["get","index"], ["literal",matching]], (showBlocks ? true : ["!=", ["get","kind"], "block"])] as ExpressionSpecification);
+    map.setFilter("facility-icons", ["all", ["==", ["geometry-type"], "Point"], ["==", ["get","kind"], "facility"], ["in", ["get","index"], ["literal",matching]]]);
+  }, [map, matching, active, plan.regions, showBlocks]);
 
   useEffect(() => {
-    if (!map) return;
+    if (!map || currentMap.current !== map || !map.getSource("drawing")) return;
+    for (const id of ["sidewalk-casing","sidewalk-bed"]) map.setLayoutProperty(id,"visibility",sidewalkVisible?"visible":"none");
+  }, [map, sidewalkVisible]);
+  useEffect(() => { if (map && currentMap.current === map) { const observer = new ResizeObserver(()=>map.resize()); if(host.current)observer.observe(host.current); return ()=>observer.disconnect(); } }, [map]);
+
+  useEffect(() => {
+    if (!map || currentMap.current !== map || !map.getSource("drawing")) return;
     if (image) showSatellite(map, image, satellite, "features");
     map.setPaintProperty("features", "fill-opacity", ["case", ["boolean", ["feature-state", "dim"], false], .15, satellite ? .43 : .87]);
   }, [map, image, satellite]);
 
-  return <div className="awaed-plan-frame absolute inset-0 isolate overflow-hidden rounded-xl border border-stone bg-[#F6F2E8]" data-plan-mode={satellite ? "satellite" : "engineering"}>
-    <div ref={host} role="region" aria-label={candidate ? (arabic ? "المخطط الجغرافي التقديري" : "Estimated geographic plan") : (arabic ? "المخطط المسند جغرافيًا" : "Georeferenced plan")}
+  return <div className="awaed-plan-frame absolute inset-0 isolate overflow-hidden bg-[#F7F3E9]" data-plan-mode={satellite ? "satellite" : "engineering"}
+    data-testid="unified-plan-map" data-map-ready={!!map} data-matched-count={matching.length}
+    data-polygon-count={drawing.features.features.filter(f=>f.geometry.type==="Polygon").length}
+    data-sidewalk-count={sidewalkVisible ? drawing.sidewalks.features.length : 0}>
+    <div ref={host} role="region" aria-label={local ? (arabic ? "المخطط الهندسي المحلي" : "Local engineering plan") : candidate ? (arabic ? "المخطط الجغرافي التقديري" : "Estimated geographic plan") : (arabic ? "المخطط المسند جغرافيًا" : "Georeferenced plan")}
       className="h-full w-full" dir="ltr" />
     <PlanMapControls arabic={arabic} satellite={satellite} toggleSatellite={image ? () => setSatellite(value => !value) : undefined}
       ready={!!map} fullscreen={fullscreen} toggleFullscreen={toggleFullscreen} />
