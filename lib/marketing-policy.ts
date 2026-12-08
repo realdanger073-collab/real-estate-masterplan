@@ -6,6 +6,10 @@ export const campaignCode = /^[a-f0-9]{16}$/;
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 export const destinations = {"/ar":"الرئيسية","/en":"English home","/doha":"الدوحة هيلز","/riwa1":"رواء 1","/riwa2":"رواء 2","/en/projects/doha-hills":"Doha Hills","/en/riwa1":"Riwa 1","/en/riwa2":"Riwa 2"} as const;
 export const platforms = {snapchat:"سناب شات",tiktok:"تيك توك",instagram:"إنستغرام",other:"أخرى"} as const;
+// Approved Snapchat Ads account (Windsor.ai, confirmed 2026-12-08). Server and admin reporting only.
+// This is an advertising account identifier, never a public Snapchat profile link; Fahd's and all other accounts are excluded.
+export const approvedSnapchatAdAccount = {name:"مسوق عقاري Self Service",id:"50c0445c-4017-4829-a2ea-9a8e2d14b8ad"} as const;
+export function isApprovedSnapchatAdAccount(id:unknown){return id===approvedSnapchatAdAccount.id;}
 export function marketingEnabled(site:string|undefined,db:string|undefined) {
   return site?.trim()==="https://awaed-real-estate-preview.realdanger073.workers.dev" && db?.trim()==="https://kjajmbhuntdouhockaao.supabase.co";
 }
