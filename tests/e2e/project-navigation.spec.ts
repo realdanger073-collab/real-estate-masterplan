@@ -30,7 +30,16 @@ for (const locale of ["ar","en"] as const) {
       await expect(gallery.getByRole("heading",{name:ar?"معرض "+name:name+" Gallery",exact:true})).toBeVisible();
       await expect(gallery.getByTestId("gallery-images").locator("img").first()).toBeVisible();
       await nav.getByRole("link").click();
-      await expect(page.locator("#"+target+" form").first()).toBeVisible();
+      const form=page.locator("#"+target+" form");
+      await expect(form).toHaveCount(1);
+      await expect(form).toBeVisible();
+      await expect(form.locator('input[name="name"]')).toHaveAttribute("required","");
+      await expect(form.locator('input[name="phone"]')).toHaveAttribute("required","");
+      await expect(form.locator('button[name="channel"][value="whatsapp"]')).toBeVisible();
+      if(target==="interest" || route.includes("doha")){
+        await expect(form.locator('input[name="category"]')).toHaveValue("interest");
+        await expect(form.locator('textarea[name="message"]')).toHaveCount(0);
+      }
     });
   }
 }
