@@ -53,10 +53,10 @@ async function events(page:Page, name:string) {
 test("consent, sanitized UTM, duplicate prevention and contact events",async({context,page})=>{
   const count=await isolated(context);
   await page.goto(fakeOfficial+"/en/about?utm_source=tiktok&utm_medium=paid_social&utm_campaign=awaed_marketing&ref=Ab12Cd34Ef56Gh78&email=synthetic%40example.test#contact");
-  const googleConsent=page.locator("aside").filter({hasText:"Allow optional Google Analytics measurement?"});
-  await expect(googleConsent.getByRole("button",{name:"Accept",exact:true})).toBeVisible();
+  const googleConsent=page.locator("aside").filter({hasText:"Optional privacy preferences"});
+  await expect(googleConsent.getByRole("button",{name:"Analytics only",exact:true})).toBeVisible();
   expect(count()).toBe(0);
-  await googleConsent.getByRole("button",{name:"Accept",exact:true}).click();
+  await googleConsent.getByRole("button",{name:"Analytics only",exact:true}).click();
   await expect.poll(count).toBe(1);
   await expect.poll(()=>events(page,"awaed_page_view")).toHaveLength(1);
   const [view]=await events(page,"awaed_page_view");
@@ -79,7 +79,7 @@ test("consent, sanitized UTM, duplicate prevention and contact events",async({co
   const contacts=[...await events(page,"awaed_phone_click"),...await events(page,"awaed_whatsapp_click")];
   expect(JSON.stringify(contacts)).not.toContain("0500000000");
   expect(JSON.stringify(contacts)).not.toContain("966500000000");
-  await clickAndWaitForReload(page,"Analytics preferences");
+  await page.getByRole("button",{name:"Privacy preferences",exact:true}).click(); await clickAndWaitForReload(page,"Decline");
   await expect.poll(()=>page.evaluate(()=>localStorage.getItem("awaed-analytics-consent"))).toBe("no");
   await expect(page.locator("#awaed-gtm")).toHaveCount(0);
   expect(count()).toBe(1);
@@ -89,7 +89,7 @@ test("decline and nonofficial or private paths never initialize GTM",async({cont
   const count=await isolated(context);
   await page.goto(fakeOfficial+"/en/about");
   await clickAndWaitForReload(page,"Decline");
-  await expect(page.getByRole("button",{name:"Analytics preferences",exact:true})).toBeVisible();
+  await expect(page.getByRole("button",{name:"Privacy preferences",exact:true})).toBeVisible();
   expect(count()).toBe(0);
   await page.evaluate(()=>localStorage.setItem("awaed-analytics-consent","yes"));
   await page.goto(fakeOfficial+"/admin/login",{waitUntil:"networkidle"});
@@ -117,4 +117,30 @@ test("a persisted purchase-interest form queues one lead and carries no contact 
   expect(leads).toHaveLength(1);
   expect(leads[0].awaed_page_location).toBe(fakeOfficial + "/en/riwa2");
   expect(JSON.stringify(leads)).not.toMatch(/Synthetic lead|0500000000/);
+});
+test("advertising opt-in, analytics-only, and withdrawal",async({context,page})=>{
+ const count=await isolated(context);
+ const updates=()=>page.evaluate(()=>((window as Window & {dataLayer?:unknown[]}).dataLayer??[]).flatMap(entry=>{const e=entry as ArrayLike<unknown>;return e?.[0]==="consent"&&e?.[1]==="update"?[e[2]]:[];}));
+ await page.goto(fakeOfficial+"/en/about");
+ await expect(page.getByRole("button",{name:"Analytics only",exact:true})).toBeVisible();
+ expect(count()).toBe(0);
+ await page.getByRole("button",{name:"Analytics only",exact:true}).click();
+ await expect.poll(count).toBe(1);
+ await expect.poll(updates).toContainEqual({analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+ expect(await events(page,"awaed_ads_ready")).toHaveLength(0);
+ await page.getByRole("button",{name:"Privacy preferences",exact:true}).click();
+ await page.getByRole("button",{name:"Analytics and advertising",exact:true}).click();
+ await expect.poll(()=>events(page,"awaed_ads_ready")).toHaveLength(1);
+ await expect.poll(updates).toContainEqual({analytics_storage:"granted",ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted"});
+ expect(await events(page,"awaed_page_view")).toHaveLength(1);
+ expect(count()).toBe(1);
+ await page.getByRole("button",{name:"Privacy preferences",exact:true}).click();
+ await clickAndWaitForReload(page,"Analytics only");
+ await expect.poll(count).toBe(2);
+ await expect.poll(updates).toContainEqual({analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+ expect(await events(page,"awaed_ads_ready")).toHaveLength(0);
+ await page.getByRole("button",{name:"Privacy preferences",exact:true}).click();
+ await clickAndWaitForReload(page,"Decline");
+ await expect(page.locator("#awaed-gtm")).toHaveCount(0);
+ expect(count()).toBe(2);
 });
