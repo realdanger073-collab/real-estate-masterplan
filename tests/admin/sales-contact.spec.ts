@@ -150,3 +150,52 @@ test("plot 53 message updates immediately when name is entered and edited", asyn
   await expect(message).not.toHaveValue(/معكم محمد أحمد،/);
   await expect(dialog.locator('a[href*="wa.me"]')).toHaveCount(0);
 });
+
+
+for (const locale of ["ar", "en"] as const) {
+  test(`plot 53 ${locale} saves exactly once before opening WhatsApp and allows a failed save to be retried`, async ({ page, request }) => {
+    test.setTimeout(120_000);
+    await request.post(fixture + "/__fixture/reset");
+    await request.post(fixture + "/__fixture/doha-published");
+    const ar = locale === "ar";
+    const name = ar ? "عميل اختبار عربي" : "Bilingual QA customer";
+    const phone = "0500000013";
+    const plotId = "da722001-0510-4000-8000-000000000053";
+    let handoff = false;
+    await page.route("https://wa.me/**", async route => {
+      const db = await (await request.get(fixture + "/__fixture/state")).json();
+      const rows = db.inquiries.filter((row: { name: string }) => row.name === name);
+      expect(rows).toHaveLength(1);
+      expect(rows[0]).toMatchObject({ name, phone, plot_id: plotId, email: null });
+      expect(new URL(route.request().url()).searchParams.get("text")).toContain("53");
+      handoff = true;
+      await route.fulfill({ body: "Isolated WhatsApp test destination", contentType: "text/plain" });
+    });
+    await page.goto("/" + locale + "/projects/doha-hills?plot=53");
+    const plot = page.locator("dialog[open]").filter({ has: page.getByRole("button", { name: ar ? "واتساب" : "WhatsApp", exact: true }) });
+    await plot.getByRole("button", { name: ar ? "واتساب" : "WhatsApp", exact: true }).click();
+    const dialog = page.getByRole("dialog", { name: ar ? "تواصل مباشر مع المبيعات" : "Contact sales directly", exact: true });
+    await dialog.locator('input[name="name"]').fill(name);
+    await dialog.locator('input[name="phone"]').fill(phone);
+    const message = dialog.locator('textarea[name="message"]');
+    await expect(message).toHaveValue(/53/);
+    const draft = await message.inputValue();
+    await page.waitForTimeout(1300);
+    await request.post(fixture + "/__fixture/fail?table=inquiries");
+    const submit = dialog.getByRole("button", { name: ar ? "متابعة إلى واتساب" : "Continue to WhatsApp", exact: true });
+    try {
+      await submit.click();
+      await expect(dialog.getByRole("alert")).toContainText(ar ? "تعذر حفظ البيانات مؤقتًا" : "We could not save your details right now");
+      await expect(dialog.locator('input[name="phone"]')).toHaveValue(phone);
+      await expect(message).toHaveValue(draft);
+      expect(handoff).toBe(false);
+      const failed = await (await request.get(fixture + "/__fixture/state")).json();
+      expect(failed.inquiries.filter((row: { name: string }) => row.name === name)).toHaveLength(0);
+    } finally {
+      await request.post(fixture + "/__fixture/fail");
+    }
+    await submit.click();
+    await expect(page).toHaveURL(/https:\/\/wa\.me\//);
+    expect(handoff).toBe(true);
+  });
+}
