@@ -111,7 +111,20 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(page.getByText("Recorded area 899.01 m²")).toBeVisible();
   await expect(preliminaryPrice.getByText("3,150,000 SAR", { exact: true })).toBeVisible();
   await page.getByText("Estimate calculator", { exact: true }).click();
-  await expect(page.getByText(/Land price:.*3,150,000/)).toBeVisible();
+  const calculator = plotDetails.locator("section").filter({ has: page.getByRole("heading", { name: "Purchase cost calculator", exact: true }) });
+  await expect(calculator).toBeVisible();
+  for (const [label, amount] of [
+    ["Property value", "3,150,000.00"],
+    ["Brokerage (2.5%)", "78,750.00"],
+    ["Real estate transaction tax (5%)", "157,500.00"],
+  ]) {
+    const fee = calculator.locator("dl > div").filter({ has: page.getByText(label, { exact: true }) });
+    await expect(fee).toHaveCount(1);
+    await expect(fee.locator("dd")).toContainText(amount);
+  }
+  await expect(calculator.locator("dl > div")).toHaveCount(3);
+  await expect(calculator.getByText("Estimated total", { exact: true })).toBeVisible();
+  await expect(calculator.locator("output")).toContainText("3,386,250.00");
   await plotDetails.getByRole("button", { name: "Close plot details" }).click();
   await page.getByText("Search and display options", { exact: true }).click();
   await page.getByLabel("Property search").fill("plot 1 under 3149999");
