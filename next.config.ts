@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import { isIndexingEnabled } from "./lib/website-analytics";
-import { previewPixelOrigin, previewPixelPaths, previewPixelCsp } from "./lib/preview-pixel-csp";
+import { previewPixelOrigin, previewPixelCspPaths, previewPixelCsp } from "./lib/preview-pixel-csp";
 
 const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 // Full resource CSP and HSTS apply on every HTTPS origin (Preview, awaedreal.sa, www.awaedreal.sa, CI HTTPS smoke);
@@ -15,7 +15,10 @@ const httpsReportOnlyCsp = "default-src 'self'; script-src 'self' 'wasm-unsafe-e
 const nextConfig: NextConfig = {
   // Build-time QA switch; the test container still requires the exact preview
   // origin and an explicit browser-session opt-in.
-  env: { AWAED_PREVIEW_GTM_QA: siteOrigin === previewPixelOrigin && process.env.AWAED_PREVIEW_GTM_QA === "1" ? "1" : "0" },
+  env: {
+    AWAED_PREVIEW_GTM_QA: siteOrigin === previewPixelOrigin && process.env.AWAED_PREVIEW_GTM_QA === "1" ? "1" : "0",
+    AWAED_PREVIEW_QA_HARNESS: siteOrigin === previewPixelOrigin && process.env.AWAED_PREVIEW_GTM_QA === "1" && process.env.AWAED_PREVIEW_PIXEL_CSP === "1" ? "1" : "0",
+  },
   reactStrictMode: true,
   ...(process.env.AWAED_TEST_DIST_DIR ? { distDir: process.env.AWAED_TEST_DIST_DIR } : {}),
   // Isolated E2E builds use memory cache instead of serializing large vendor modules to disk.
@@ -47,11 +50,12 @@ const nextConfig: NextConfig = {
           ] : []),
         ],
       },
-      ...(siteOrigin === previewPixelOrigin && process.env.AWAED_PREVIEW_PIXEL_CSP === "1" ? previewPixelPaths.map(source => ({
+      ...(siteOrigin === previewPixelOrigin && process.env.AWAED_PREVIEW_PIXEL_CSP === "1" ? previewPixelCspPaths.map(source => ({
         source,
         headers: [
           { key: "Content-Security-Policy", value: previewPixelCsp(httpsEnforcedCsp, siteOrigin, "1", source) },
           { key: "Content-Security-Policy-Report-Only", value: previewPixelCsp(httpsReportOnlyCsp, siteOrigin, "1", source) },
+          ...(source === "/api/qa/tracking" ? [{ key: "Referrer-Policy", value: "no-referrer" }] : []),
         ],
       })) : []),
       {

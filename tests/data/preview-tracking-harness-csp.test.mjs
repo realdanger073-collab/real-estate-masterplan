@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {stripTypeScriptTypes} from 'node:module';
+const read=async p=>import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(await readFile(new URL(p,import.meta.url),'utf8'))).toString('base64'));
+const csp=await read('../../lib/preview-pixel-csp.ts'),h=await read('../../lib/preview-tracking-harness.ts');
+const base="default-src 'self'; script-src 'self' https://www.googletagmanager.com; object-src 'none'; frame-ancestors 'none'";
+test('dedicated harness uses same existing vendor CSP; normal analytics allowlist unchanged',()=>{assert.equal(csp.previewPixelOrigin,h.qaHarnessOrigin);assert.ok(!csp.previewPixelPaths.includes(h.qaHarnessPath));assert.equal(csp.previewPixelCsp(base,csp.previewPixelOrigin,'1',h.qaHarnessPath),csp.previewPixelCsp(base,csp.previewPixelOrigin,'1','/en/about'))});
+test('official hosts and disabled flag never extend harness CSP',()=>{for(const [o,f] of [['https://awaedreal.sa','1'],['https://www.awaedreal.sa','1'],[csp.previewPixelOrigin,'0'],[csp.previewPixelOrigin,undefined]])assert.equal(csp.previewPixelCsp(base,o,f,h.qaHarnessPath),base)});
+test('unknown and private paths unchanged',()=>{for(const p of ['/admin','/api/health','/api/property-interest','/api/qa/tracking/extra','/r/test','/en/projects/private'])assert.equal(csp.previewPixelCsp(base,csp.previewPixelOrigin,'1',p),base)});
