@@ -16,5 +16,20 @@ test('build and runtime exact preview origin and explicit flag',()=>{
  assert.equal(m.qaHarnessMode('https://awaedreal.sa'+path,origin,'1'),null);
 });
 test('HTML is static, synthetic and contains only the QA container',()=>{
- for(const mode of ['clean','snap']){const html=m.qaHarnessHtml(mode);assert.ok(html.includes('GTM-TPVF7CTZ'));assert.ok(!html.includes('GTM-M92HQPB5'));assert.ok(!html.includes('G-FWXGXGRSR0'));assert.ok(!html.includes(a));assert.ok(!html.includes(b));assert.ok(!/<(?:input|textarea|form|iframe)\b/i.test(html));assert.ok(!html.includes('tel:'));assert.ok(!html.includes('wa.me'));}
+ for(const mode of ['clean','snap','tiktok']){const html=m.qaHarnessHtml(mode);assert.ok(html.includes('GTM-TPVF7CTZ'));assert.ok(!html.includes('GTM-M92HQPB5'));assert.ok(!html.includes('G-FWXGXGRSR0'));assert.ok(!html.includes(a));assert.ok(!html.includes(b));assert.ok(!/<(?:input|textarea|form|iframe)\b/i.test(html));assert.ok(!html.includes('tel:'));assert.ok(!html.includes('wa.me'));}
 });
+
+const tt="?tt_test_id=DCCAV3JC77U78T2B0C10_1796780000";
+for(const [name,url,expected] of [
+ ["TikTok official query shape",base+tt,"tiktok"],
+ ["TikTok wrong pixel",base+"?tt_test_id=OTHERPIXEL_1796780000",null],
+ ["TikTok wrong timestamp",base+"?tt_test_id=DCCAV3JC77U78T2B0C10_123",null],
+ ["TikTok duplicate",base+tt+"&tt_test_id=DCCAV3JC77U78T2B0C10_1796780000",null],
+ ["TikTok mixed Snap",base+tt+"&ScTestModeId="+a,null],
+ ["TikTok encoded",base+tt.replace("_","%5F"),null],
+ ["TikTok PII",base+tt+"&email=synthetic%40example.test",null],
+ ["TikTok fragment",base+tt+"#x",null],
+ ["TikTok production","https://awaedreal.sa"+path+tt,null],
+ ["TikTok customer route",origin+"/en/services"+tt,null],
+])test(name,()=>assert.equal(ok(url),expected));
+test("TikTok test value not reflected into HTML",()=>assert.ok(!m.qaHarnessHtml("tiktok").includes("1796780000")));

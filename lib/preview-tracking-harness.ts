@@ -8,14 +8,18 @@ const uuid = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-
 // Accept only the observed Snap test parameter names and conservative UUID values.
 // No encodings, duplicates, unknown keys, click-ID-only links or arbitrary free text.
 const snapQueryPattern = `^\\?(?:ScTestModeId=${uuid}(?:&ScCid=${uuid})?|ScCid=${uuid}&ScTestModeId=${uuid})$`;
-export type QaHarnessMode = "clean" | "snap";
+// Only the observed TikTok QA pixel and 10-digit test timestamp are accepted.
+const tiktokQueryPattern = "^\\?tt_test_id=DCCAV3JC77U78T2B0C10_[1-9][0-9]{9}$";
+export type QaHarnessMode = "clean" | "snap" | "tiktok";
 export function qaHarnessMode(raw: string, buildOrigin: string | undefined, flag: string | undefined): QaHarnessMode | null {
   if (buildOrigin !== qaHarnessOrigin || flag !== "1") return null;
   try {
     const u = new URL(raw);
     if (u.origin !== qaHarnessOrigin || u.pathname !== qaHarnessPath || u.username || u.password || u.hash || raw.length > 512) return null;
     if (!u.search) return "clean";
-    return new RegExp(snapQueryPattern).test(u.search) ? "snap" : null;
+    if (new RegExp(snapQueryPattern).test(u.search)) return "snap";
+    if (new RegExp(tiktokQueryPattern).test(u.search)) return "tiktok";
+    return null;
   } catch { return null; }
 }
 
@@ -24,14 +28,14 @@ export function qaHarnessHtml(mode: QaHarnessMode): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Awaed isolated tracking QA</title></head><body>
 <h1>Awaed — isolated tracking QA</h1>
 <p>Internal synthetic browser test only. Use a fresh isolated browser context, not a customer session. No CRM, real contact links, forms, campaign links, or customer data.</p>
-<p>Test mode: ${mode === "snap" ? "Snap Test Events" : "Clean URL (Tag Assistant / TikTok)"}. The operator must explicitly enable the QA session and approve the exact test URL in session storage before selecting consent. Use the official vendor test session and isolate the other vendor's network traffic when testing one platform.</p>
+<p>Test mode: ${mode === "snap" ? "Snap Test Events" : mode === "tiktok" ? "TikTok Test Events" : "Clean URL (Tag Assistant)"}. The operator must explicitly enable the QA session and approve the exact test URL in session storage before selecting consent. Use the official vendor test session and isolate the other vendor's network traffic when testing one platform.</p>
 <p id="state" role="status">Not started. All tracking is off.</p>
 <button type="button" id="analytics">Analytics only</button> <button type="button" id="advertising">Analytics and advertising</button> <button type="button" id="decline">Decline / stop test</button>
 <hr><button type="button" id="lead" disabled>Test lead</button> <button type="button" id="whatsapp" disabled>Test WhatsApp</button> <button type="button" id="phone" disabled>Test phone</button>
 <script>
 (function(){
   'use strict';
-  const origin=${JSON.stringify(qaHarnessOrigin)}, path=${JSON.stringify(qaHarnessPath)}, mode=${JSON.stringify(mode)}, sessionKey=${JSON.stringify(qaHarnessSessionKey)}, approvalKey=${JSON.stringify(qaHarnessApprovalKey)}, container=${JSON.stringify(qaHarnessContainer)}, snapPattern=new RegExp(${JSON.stringify(snapQueryPattern)});
+  const origin=${JSON.stringify(qaHarnessOrigin)}, path=${JSON.stringify(qaHarnessPath)}, mode=${JSON.stringify(mode)}, sessionKey=${JSON.stringify(qaHarnessSessionKey)}, approvalKey=${JSON.stringify(qaHarnessApprovalKey)}, container=${JSON.stringify(qaHarnessContainer)}, snapPattern=new RegExp(${JSON.stringify(snapQueryPattern)}),tiktokPattern=new RegExp(${JSON.stringify(tiktokQueryPattern)});
   const key='awaed-analytics-consent', neutral=origin+path;
   const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
   const analytics={...denied,analytics_storage:'granted'};
@@ -44,7 +48,7 @@ export function qaHarnessHtml(mode: QaHarnessMode): string {
   function gate(){try{
     const query=location.search;
     return window.top===window&&location.origin===origin&&location.pathname===path&&!location.hash&&cleanReferrers.has(document.referrer)&&
-      (mode==='clean'?!query:snapPattern.test(query))&&sessionStorage.getItem(sessionKey)==='1'&&sessionStorage.getItem(approvalKey)===(query||'clean');
+      (mode==='clean'?!query:mode==='snap'?snapPattern.test(query):mode==='tiktok'&&tiktokPattern.test(query))&&sessionStorage.getItem(sessionKey)==='1'&&sessionStorage.getItem(approvalKey)===(query||'clean');
   }catch{return false;}}
   function setStatus(message){state.textContent=message;}
   function syncButtons(){for(const [id,event] of actions)document.getElementById(id).disabled=!adsReady||sent.has(event)||stopping;}
