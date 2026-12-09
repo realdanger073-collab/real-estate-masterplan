@@ -32,6 +32,10 @@ for (const project of projects) {
       await expect(svg).not.toHaveAttribute("viewBox", initial!);
     }
 
+    const filters = plan.locator("details").filter({ has: page.locator("summary").filter({ hasText: ar ? "البحث والتصفية" : "Search and filters" }) });
+    await expect(filters).not.toHaveAttribute("open", "");
+    await filters.locator("summary").click();
+    await expect(filters).toHaveAttribute("open", "");
     await plan.getByRole("searchbox").fill(project.search);
     const feature = plan.getByRole("button", { name: project.feature, exact: true });
     await expect(feature).toHaveCount(project.route.endsWith("/dhahban")?1:2);
