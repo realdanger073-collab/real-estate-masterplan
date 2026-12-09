@@ -32,7 +32,8 @@ test("service WhatsApp requires a saved name and phone and blocks navigation on 
   await request.post(fixture + "/__fixture/fail?table=inquiries");
   try {
     await next.click();
-    await expect(lead.getByRole("alert")).toContainText("تعذر حفظ البيانات");
+    await expect(lead.getByRole("alert")).toContainText("تعذر حفظ البيانات مؤقتًا");
+    await expect(lead.getByRole("alert")).not.toContainText("تحقق من الاسم");
     expect(navigated).toBe(false);
     await expect(lead.getByLabel("الاسم")).toHaveValue("عميل خدمة تجريبي");
     await expect(lead.getByLabel("رقم الجوال")).toHaveValue("0500000000");
