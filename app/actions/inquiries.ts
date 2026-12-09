@@ -5,6 +5,7 @@ import { createClient, createPublicClient } from "@/lib/supabase/server";
 import { checkInquiryRateLimit } from "@/lib/rate-limit";
 import { salesService } from "@/lib/supabase/sales-service";
 import { inquiryWriterMode } from "@/lib/inquiry-write-policy";
+import { inquiryFailureMessage, type InquiryFailureReason } from "@/lib/inquiry-feedback";
 import { marketingLeadFields,markCampaignContact } from "@/lib/marketing-server";
 
 export type InquiryActionState = {
@@ -12,6 +13,7 @@ export type InquiryActionState = {
   saved?: boolean;
   whatsappReady?: boolean;
   savedMessage?: string;
+  errorMessage?: string;
   fieldErrors?: Partial<Record<"name" | "email" | "phone" | "message", string>>;
 };
 
@@ -28,6 +30,11 @@ export async function submitInquiry(
   const plotId = String(formData.get("plot_id") ?? "").trim();
   const locale = formData.get("locale") === "en" ? "en" : "ar";
   const isArabic = locale === "ar";
+  const failure = (reason: InquiryFailureReason, retryAfterSeconds?: number): InquiryActionState => {
+    // Reason codes only: never log customer names, phones, messages or tokens.
+    console.warn("Inquiry not saved", { code: reason });
+    return { status: "error", errorMessage: inquiryFailureMessage(reason, isArabic, retryAfterSeconds) };
+  };
   const startedAt = Number(formData.get("form_started_at") ?? 0);
   const elapsed = Date.now() - startedAt;
 
@@ -48,21 +55,22 @@ export async function submitInquiry(
   if (Object.keys(fieldErrors).length > 0) return { status: "error", fieldErrors };
   // A minimum completion time is a weak bot signal, not a rate limiter.
   if (!Number.isFinite(startedAt) || startedAt <= 0 || elapsed < 1200 || elapsed > 6 * 60 * 60 * 1000) {
-    return { status: "error" };
+    return failure("form-timing");
   }
 
   const rateLimit = await checkInquiryRateLimit().catch(() => null);
   if (!rateLimit) {
-    console.error("Inquiry rate limiting failed", { code: "rate-limiter-unavailable" });
-    return { status: "error" };
+    return failure("temporarily-unavailable");
   }
   if (!rateLimit.configured) {
     console.warn("Inquiry rate limiting is inactive: Upstash Redis is not configured.");
   }
-  if (!rateLimit.allowed) return { status: "error" };
+  if (!rateLimit.allowed) return rateLimit.configured
+    ? failure("rate-limited", rateLimit.retryAfterSeconds)
+    : failure("temporarily-unavailable");
 
   const mode = inquiryWriterMode(process.env.NEXT_PUBLIC_SITE_URL, process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NODE_ENV, process.env.AWAED_LOCAL_CAD_PREVIEW);
-  if (mode === "blocked" || (mode === "private" && process.env.NODE_ENV === "production" && !rateLimit.configured)) return { status: "error" };
+  if (mode === "blocked" || (mode === "private" && process.env.NODE_ENV === "production" && !rateLimit.configured)) return failure("temporarily-unavailable");
 
   try {
     // No anonymous write fallback on the official or isolated Preview sites.
@@ -70,10 +78,11 @@ export async function submitInquiry(
     let verifiedPlotId: string | null = null;
     if (plotId) {
       const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-      if (!uuidPattern.test(plotId)) return { status: "error" };
+      if (!uuidPattern.test(plotId)) return failure("plot-unavailable");
       const { data: plot, error: plotError } = await createPublicClient()
         .from("plots").select("id").eq("id", plotId).eq("is_published", true).eq("is_demo", false).maybeSingle();
-      if (plotError || !plot) return { status: "error" };
+      if (plotError) return failure("temporarily-unavailable");
+      if (!plot) return failure("plot-unavailable");
       verifiedPlotId = plot.id;
     }
     const { error } = await supabase.from("inquiries").insert({
@@ -88,15 +97,20 @@ export async function submitInquiry(
     if (error) {
       // Log only the database error code; never log inquiry PII or message content.
       console.error("Inquiry submission failed", { code: error.code ?? "unknown" });
-      return { status: "error" };
+      return failure("temporarily-unavailable");
     }
     if (whatsapp) await markCampaignContact("whatsapp").catch(()=>{});
-    revalidatePath("/admin");
-    revalidatePath("/admin/clients");
+    // The insert already committed. A cache refresh failure must not report an unsaved inquiry or invite a duplicate submission.
+    try {
+      revalidatePath("/admin");
+      revalidatePath("/admin/clients");
+    } catch {
+      console.warn("Inquiry saved; dashboard refresh failed", { code: "cache-refresh" });
+    }
     return { status: "success", saved: true, whatsappReady: whatsapp, ...(whatsapp ? { savedMessage: message } : {}) };
   } catch {
     // Keep unexpected failures private and avoid logging visitor-submitted data.
     console.error("Inquiry submission failed", { code: "unexpected" });
-    return { status: "error" };
+    return failure("temporarily-unavailable");
   }
 }
