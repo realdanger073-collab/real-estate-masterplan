@@ -183,7 +183,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
               : "bg-red-50 text-red-800"
           }`}
         >
-          {state.status === "success" ? labels.success : Object.keys(state.fieldErrors ?? {}).length ? (locale === "ar" ? "فضلاً راجع الحقول الموضحة أعلاه." : "Please review the highlighted fields above.") : labels.error}
+          {state.status === "success" ? labels.success : Object.keys(state.fieldErrors ?? {}).length ? (locale === "ar" ? "فضلاً راجع الحقول الموضحة أعلاه." : "Please review the highlighted fields above.") : (state.errorMessage ?? labels.error)}
         </p>
       )}
       <button
