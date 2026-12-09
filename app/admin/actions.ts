@@ -133,14 +133,21 @@ export async function signIn(formData: FormData) {
   }
   if (loginRateLimited) redirect("/admin/login?error=rate-limited");
 
-  const supabase = await createClient();
+  const supabase = await createClient().catch(() => null);
+  if (!supabase) {
+    console.warn("Admin login failed", { code: "client-configuration" });
+    redirect("/admin/login?error=configuration");
+  }
   const result = await supabase.auth.signInWithPassword({ email, password }).catch(() => null);
   if (!result || (result.error && (result.error.status ?? 0) >= 500)) {
     redirect("/admin/login?error=connection");
   }
   if (result.error?.code === "email_not_confirmed") redirect("/admin/login?error=email-not-confirmed");
   if (result.error?.status === 429) redirect("/admin/login?error=rate-limited");
-  if (result.error || !result.data.user) redirect("/admin/login?error=invalid-credentials");
+  if (result.error || !result.data.user) {
+    console.warn("Admin login rejected", { status: result.error?.status ?? 0 });
+    redirect("/admin/login?error=invalid-credentials");
+  }
 
   const profile = await supabase.from("profiles").select("role").eq("id", result.data.user.id).maybeSingle();
   if (!profile.error && profile.data?.role !== "admin") {
