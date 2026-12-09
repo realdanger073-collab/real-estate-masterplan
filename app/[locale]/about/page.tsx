@@ -31,6 +31,20 @@ export default async function AboutPage({params}:{params:Promise<{locale:string}
  return <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F6F8FA]">
   <section className="awaed-editorial-banner bg-[#042A46] px-5 py-14 text-white sm:px-8 lg:px-12"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold tracking-[.18em] text-[#F7CE1C]">{ar?"تعرف علينا":"GET TO KNOW US"}</p><h1 className="mt-3 text-4xl font-light sm:text-6xl">{ar?"من نحن":"About us"}</h1><p className="mt-3 max-w-2xl text-lg text-white/75">{name} · {companyIdentity[locale].slogan}</p>{about&&<p className="mt-5 max-w-3xl whitespace-pre-line text-sm leading-8 text-white/90">{about}</p>}</div></section>
   <CompanyIdentity locale={locale} />
+  <section aria-labelledby="company-credentials-heading" className="mx-auto max-w-7xl px-5 pt-12 sm:px-8 lg:px-12">
+   <div className="awaed-info-panel border-t-4 border-t-[#F7CE1C]">
+    <p className="text-xs font-bold text-[#174D70]">{ar?"بيانات الشركة الرسمية":"OFFICIAL COMPANY DETAILS"}</p>
+    <h2 id="company-credentials-heading" className="mt-2 text-2xl font-bold text-[#042A46]">{ar?"التراخيص والاعتمادات":"Licenses and registration"}</h2>
+    <p className="mt-3 text-sm leading-7 text-[#456074]">{ar?"شركة عوايد العقارية · شركة ذات مسؤولية محدودة":"Awaed Real Estate · Limited liability company"}</p>
+    <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+     {[
+      {label:ar?"السجل التجاري (الرقم الوطني الموحد)":"Commercial registration (Unified National Number)",number:"7052575896"},
+      {label:ar?"رخصة فال":"FAL license",number:"1200049021"},
+      {label:ar?"ترخيص الإعلان العقاري":"Real estate advertising license",number:"6201080993"},
+     ].map(({label,number})=><div key={number} className="min-w-0 rounded-xl border border-[#DCE5EB] bg-[#F6F8FA] p-4"><dt className="text-sm font-semibold leading-6 text-[#456074]">{label}</dt><dd dir="ltr" className="mt-2 text-start text-xl font-bold tabular-nums text-[#042A46]">{number}</dd></div>)}
+    </dl>
+   </div>
+  </section>
   <section className="mx-auto grid max-w-7xl gap-6 px-5 py-12 sm:px-8 md:grid-cols-2 lg:px-12">
    <article className="awaed-info-panel"><h2 className="text-xl font-bold text-[#174D70]">{ar?"بيانات التواصل":"Contact details"}</h2><div className="mt-5 space-y-4 text-sm text-[#456074]">
     <p>{ar?"الهاتف":"Phone"}: <a dir="ltr" href={`tel:${phone}`} className="font-semibold text-[#174D70]">{phone}</a></p>
