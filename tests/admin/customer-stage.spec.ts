@@ -39,9 +39,12 @@ test("favorites compare three public parcels and property sheets use the canonic
   await expect(comparison).toBeVisible();
   await expect(comparison.locator("..").getByRole("article")).toHaveCount(3);
   await page.goto("/en/properties/" + first);
-  await page.getByLabel("Taxes and percentage fees (%)").fill("2");
-  await page.getByLabel("Additional fixed fees (SAR)").fill("50");
-  await expect(page.locator("output")).toContainText("510,050");
+  await expect(page.getByText("Brokerage (2.5%)", {exact:true})).toBeVisible();
+  await expect(page.getByText("Real estate transaction tax (5%)", {exact:true})).toBeVisible();
+  await expect(page.locator("output")).toContainText("537,500");
+  await page.goto("/ar/properties/" + first);
+  await expect(page.getByText("السعي (2.5%)", {exact:true})).toBeVisible();
+  await expect(page.locator("output")).toBeVisible();
   await page.goto("/en/properties/" + first + "/sheet");
   await expect(page.locator("img[alt='QR code for the property link']")).toHaveAttribute("src", /^data:image\/gif/);
   await expect(page.getByRole("link", { name: /127\.0\.0\.1/ })).toHaveAttribute("href", `http://127.0.0.1:13100/en/properties/${first}`);

@@ -26,3 +26,7 @@ export function quoteTotals(prices: number[], rates: QuoteRates) {
 export function staffQuoteRatesAllowed(rates: QuoteRates, limits: Record<keyof QuoteRates, number | null>) {
   return quoteRateFields.every(({key}) => limits[key] !== null && Number.isFinite(limits[key]) && rates[key] >= 0 && rates[key] <= limits[key]!);
 }
+
+/** Approved customer-facing purchase estimate; no extra VAT line is charged on brokerage. */
+export const approvedQuoteRates: Readonly<QuoteRates> = Object.freeze({ brokerage: 2.5, vat: 0, transfer: 5 });
+export function approvedQuoteTotals(prices: number[]) { return quoteTotals(prices, approvedQuoteRates); }

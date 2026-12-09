@@ -2,8 +2,8 @@
 import {getDohaPreviewEstimates} from "@/lib/doha-preview-estimates";
 import { requireSales } from "@/lib/supabase/sales-auth";
 import { salesService } from "@/lib/supabase/sales-service";
-import { getPublicPlan, getTransactionRates } from "@/lib/public-plan";
-import { parseQuoteRate, quoteTotals, staffQuoteRatesAllowed } from "@/lib/quote-rates";
+import { getPublicPlan } from "@/lib/public-plan";
+import { approvedQuoteRates, approvedQuoteTotals } from "@/lib/quote-rates";
 import { readQuoteCustomer } from "@/lib/quote-customer";
 import { redirect } from "next/navigation";
 import { randomUUID } from "node:crypto";
@@ -28,14 +28,10 @@ export async function createQuote(form: FormData) {
   const demoItems=demo?(estimates??[]).filter(p=>ids.includes("preview-"+p.number)&&p.priceHalalas>0).map(p=>({id:"preview-"+p.number,project:"doha-hills",plot:String(p.number),block:String(p.block),area:p.area,price:p.priceHalalas/100})):[];
   if(demo&&demoItems.length!==ids.length)throw new Error("Invalid preview selection");
   if(!demo&&(unavailable || plots.some(p=>!p||p.status!=="available"||!p.geometry||!Number.isFinite(p.area_m2)||p.area_m2<=0||p.price===null||!Number.isFinite(p.price)||p.price<=0))) throw new Error("Only available, verified and priced plots can be quoted");
-  const brokerageRate = parseQuoteRate(form.get("brokerage"));
-  const vatRate = parseQuoteRate(form.get("vat"));
-  const transferRate = parseQuoteRate(form.get("transfer"));
-  if (brokerageRate === null || vatRate === null || transferRate === null) throw new Error("Invalid quote rates");
-  const rates = { brokerage: brokerageRate, vat: vatRate, transfer: transferRate };
-  if (!isAdmin && !staffQuoteRatesAllowed(rates, await getTransactionRates())) throw new Error("Quote rates exceed configured staff limits");
+  // The client cannot override approved customer-facing fees.
+  const rates = { ...approvedQuoteRates };
   const items=demo?demoItems:plots.flatMap(p=>p?[{id:p.id,project:p.project_key,plot:p.plot_number,block:p.block_number,area:p.area_m2,price:p.price!,image:p.cover_image_url ?? p.gallery_images?.[0] ?? null}]:[]);
-  const totals = quoteTotals(items.map(({ price }) => price), rates);
+  const totals = approvedQuoteTotals(items.map(({ price }) => price));
   const id=randomUUID();
   const issued=new Date();
   const value={id,demo,customer,phone,email:email || null,customerRef:linked?.reference ?? null,items,rates,...totals,issued:issued.toISOString(),expires:new Date(issued.getTime()+days*86400000).toISOString(),employee:user.email??""};

@@ -1,18 +1,14 @@
-"use client";
-import { useState } from "react";
+import { approvedQuoteRates, approvedQuoteTotals } from "@/lib/quote-rates";
 
 export default function PropertyCostCalculator({ price, ar }: { price: number; ar: boolean }) {
-  const [rate, setRate] = useState("");
-  const [fees, setFees] = useState("");
-  const valid = rate !== "" && fees !== "" && Number.isFinite(Number(rate)) && Number(rate) >= 0 && Number(rate) <= 100 && Number.isFinite(Number(fees)) && Number(fees) >= 0;
-  const total = price + price * Number(rate) / 100 + Number(fees);
+  if (!Number.isFinite(price) || price <= 0) return null;
+  const totals = approvedQuoteTotals([price]);
   const money = (n: number) => n.toLocaleString(ar ? "ar-SA" : "en-SA", { style: "currency", currency: "SAR" });
+  const items = [[ar?"قيمة العقار":"Property value",totals.subtotal],[ar?"السعي ("+approvedQuoteRates.brokerage+"%)":"Brokerage ("+approvedQuoteRates.brokerage+"%)",totals.brokerage],[ar?"ضريبة التصرفات العقارية ("+approvedQuoteRates.transfer+"%)":"Real estate transaction tax ("+approvedQuoteRates.transfer+"%)",totals.transfer]] as const;
   return <section className="mt-6 grid gap-3 border-t pt-5">
     <h3 className="font-bold">{ar ? "حاسبة تكلفة الشراء" : "Purchase cost calculator"}</h3>
-    <p className="text-sm">{ar ? "أدخل النسبة والرسوم التي يتحملها المشتري بعد التحقق منها. الحسبة تقديرية وليست عرضًا ملزمًا." : "Enter verified buyer-paid rates and fees. This is an estimate, not a binding offer."}</p>
-    <label className="grid gap-1 text-sm">{ar ? "نسبة الرسوم والضرائب (%)" : "Taxes and percentage fees (%)"}<input type="number" min="0" max="100" step="any" value={rate} onChange={e => setRate(e.target.value)} className="rounded-lg border p-2" /></label>
-    <label className="grid gap-1 text-sm">{ar ? "رسوم إضافية ثابتة (ر.س)" : "Additional fixed fees (SAR)"}<input type="number" min="0" step="any" value={fees} onChange={e => setFees(e.target.value)} className="rounded-lg border p-2" /></label>
-    <p className="text-sm">{ar ? "سعر الأرض: " : "Land price: "}{money(price)}</p>
-    <output aria-live="polite" className="font-bold">{valid && Number.isFinite(total) ? money(total) : (ar ? "أدخل القيم لحساب الإجمالي" : "Enter values to calculate total")}</output>
+    <p className="text-sm">{ar ? "تُحتسب النسب من قيمة العقار فقط، دون إضافة ضريبة على السعي إلى هذا التقدير. الحسبة تقديرية وليست عرضًا ملزمًا." : "Both rates are calculated on the property value only. No additional VAT is added to the brokerage amount in this estimate. This is not a binding offer."}</p>
+    <dl className="grid gap-2">{items.map(([label,value])=><div key={label} className="flex flex-wrap justify-between gap-2"><dt>{label}</dt><dd dir="ltr" className="font-semibold tabular-nums">{money(value)}</dd></div>)}</dl>
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#F6F8FA] p-3"><span>{ar?"الإجمالي التقديري":"Estimated total"}</span><output dir="ltr" className="font-bold tabular-nums">{money(totals.total)}</output></div>
   </section>;
 }

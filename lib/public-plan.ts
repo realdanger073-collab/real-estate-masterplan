@@ -1,6 +1,7 @@
 import { isBashayerPublic } from "./projects";
 import { isBashayer } from "./project-visibility";
 import "server-only";
+import { approvedQuoteRates } from "./quote-rates";
 import { normalizeSalesPhone, primarySalesPhone } from "@/lib/sales-contacts";
 import { createPublicClient } from "@/lib/supabase/server";
 import { DOHA_PROJECT, readApprovedShape, type Parcel } from "@/lib/parcel-plan";
@@ -60,13 +61,4 @@ export async function getSalesWhatsapp() {
   }
 }
 
-export async function getTransactionRates() {
-  try {
-    const {data} = await createPublicClient().from("project_content").select("value").eq("key","site_profile").maybeSingle();
-    const rate = (key:string): number|null => {
-      const value = data?.value?.[key];
-      return typeof value === "string" && /^\d{1,3}(\.\d{1,2})?$/.test(value) && Number(value)<=100 ? Number(value) : null;
-    };
-    return {brokerage:rate("brokerage_rate"),vat:rate("brokerage_vat_rate"),transfer:rate("transfer_tax_rate")};
-  } catch { return {brokerage:null,vat:null,transfer:null}; }
-}
+export async function getTransactionRates() { return { ...approvedQuoteRates }; }

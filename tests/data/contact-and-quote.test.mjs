@@ -40,3 +40,10 @@ test("quote fees round independently in halalas and staff are bounded by configu
   assert.equal(staffQuoteRatesAllowed({ ...rates, brokerage: 3 }, rates), false);
   assert.equal(staffQuoteRatesAllowed(rates, { ...rates, transfer: null }), false);
 });
+
+test("approved customer estimate uses independent rates and no additional brokerage VAT", async()=>{
+ const {approvedQuoteTotals,approvedQuoteRates}=await load("quote-rates.ts");
+ assert.deepEqual(approvedQuoteRates,{brokerage:2.5,vat:0,transfer:5});
+ assert.deepEqual(approvedQuoteTotals([1000000]),{subtotal:1000000,brokerage:25000,vat:0,transfer:50000,total:1075000});
+ assert.deepEqual(approvedQuoteTotals([123.45,543.21]),{subtotal:666.66,brokerage:16.67,vat:0,transfer:33.33,total:716.66});
+});

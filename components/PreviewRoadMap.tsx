@@ -1,5 +1,6 @@
 "use client";
 
+import { approvedQuoteTotals } from "@/lib/quote-rates";
 import { SalesWhatsApp } from "./SalesWhatsApp";
 import pricing from "@/docs/data/doha-hills-preliminary-pricing.json";
 import reference from "@/data/doha-municipal-reference.json";
@@ -26,7 +27,7 @@ function loadLibrary() {
   }).catch((error) => { loading = undefined; throw error; });
   return loading;
 }
-export function PreviewRoadMap({ locale, parcels, inventory = [], whatsapp = null, referenceOnly = false, rates = {brokerage:null,vat:null,transfer:null} }: { locale: "ar" | "en"; parcels: CadParcel[]; inventory?: Parcel[]; whatsapp?: string | null; referenceOnly?: boolean; rates?: {brokerage:number|null;vat:number|null;transfer:number|null} }) {
+export function PreviewRoadMap({ locale, parcels, inventory = [], whatsapp = null, referenceOnly = false, rates: _legacyRates }: { locale: "ar" | "en"; parcels: CadParcel[]; inventory?: Parcel[]; whatsapp?: string | null; referenceOnly?: boolean; rates?: {brokerage:number|null;vat:number|null;transfer:number|null} }) {
   const ar = locale === "ar";
   const [active, setActive] = useState(true);
   const [selected, setSelected] = useState<CadParcel[]>([]);
@@ -45,11 +46,10 @@ export function PreviewRoadMap({ locale, parcels, inventory = [], whatsapp = nul
   const contact = !referenceOnly && /^[1-9][0-9]{7,14}$/.test(phone) ? "https://wa.me/"+phone+"?text="+encodeURIComponent((ar?"استفسار عن قطع الدوحة هيلز: ":"Doha Hills plot inquiry: ")+selected.map(p=>p.plot).join(", ")) : null;
   const area = records.every(r => r?.area_m2 != null) ? records.reduce((s,r)=>s+(r?.area_m2 ?? 0),0) : null;
   const total = records.every(r => r?.estimated_price_sar != null) ? records.reduce((s,r)=>s+(r?.estimated_price_sar ?? 0),0) : null;
-  const round = (n:number) => Math.round(n*100)/100;
-  const baseFee = total !== null && rates.brokerage !== null ? round(total*rates.brokerage/100) : null;
-  const fee = baseFee !== null && rates.vat !== null ? round(baseFee+round(baseFee*rates.vat/100)) : baseFee === 0 ? 0 : null;
-  const tax = total !== null && rates.transfer !== null ? round(total*rates.transfer/100) : null;
-  const grand = total !== null && fee !== null && tax !== null ? round(total+fee+tax) : null;
+  const amounts = total !== null ? approvedQuoteTotals(records.map(r=>r?.estimated_price_sar ?? 0)) : null;
+  const fee = amounts?.brokerage ?? null;
+  const tax = amounts?.transfer ?? null;
+  const grand = amounts?.total ?? null;
   const fmt = (n:number|null) => n === null ? (ar ? "غير مكتمل" : "Incomplete") : n.toLocaleString(locale,{maximumFractionDigits:2});
   const highlight = useRef<((ids:number[])=>void)|null>(null);
   const reset = useRef<(() => void) | null>(null);
@@ -139,9 +139,9 @@ export function PreviewRoadMap({ locale, parcels, inventory = [], whatsapp = nul
         <div className="space-y-2 p-4">
           {referenceOnly ? <p>{ar ? "رقم القطعة على الرسم المرجعي:" : "Plot number on the reference drawing:"} <strong>{selected.map(p => p.plot).join("، ")}</strong></p> : <>
           {[[ar?"رقم القطعة":"Plot number",selected.map(p=>p.plot).join("، ")],[ar?"رقم البلوك":"Block",confirmed.map(r=>r?.block_number ?? (ar?"غير مؤكد":"Unconfirmed")).join("، ")],[ar?"الحالة":"Status",confirmed.map(r=>r ? parcelStatuses[r.status][locale] : (ar?"غير مؤكدة":"Unconfirmed")).join("، ")],[ar?"المساحة (م²)":"Area (m²)",fmt(area)],[ar?"سعر المتر (ر.س)":"Rate (SAR/m²)",Array.from(new Set(records.map(r=>r?.price_per_m2_sar))).map(n=>fmt(n??null)).join("، ")],[ar?"إجمالي سعر الشراء (ر.س)":"Purchase total (SAR)",fmt(total)]].map(([label,value],i)=><div key={label} className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3 ${i===5?"border-[#F7CE1C] bg-amber-50":"border-slate-200 bg-slate-50"}`}><span>{label}</span><strong>{value}</strong></div>)}
-          {[[ar?"السعي شامل الضريبة":"Brokerage incl. VAT",fee,"bg-amber-50"],[ar?"ضريبة التصرفات العقارية":"Transfer tax",tax,"bg-red-50"],[ar?"الإجمالي التقديري":"Estimated grand total",grand,"bg-emerald-50"]].map(([label,value,style])=><div key={String(label)} className={"flex justify-between gap-2 rounded-xl border p-3 "+style}><span>{label}</span><strong>{fmt(value as number|null)}</strong></div>)}
+          {[[ar?"السعي (2.5%)":"Brokerage (2.5%)",fee,"bg-amber-50"],[ar?"ضريبة التصرفات العقارية":"Transfer tax",tax,"bg-red-50"],[ar?"الإجمالي التقديري":"Estimated grand total",grand,"bg-emerald-50"]].map(([label,value,style])=><div key={String(label)} className={"flex justify-between gap-2 rounded-xl border p-3 "+style}><span>{label}</span><strong>{fmt(value as number|null)}</strong></div>)}
           <div className="flex flex-wrap gap-2">{selected.map(p=><button key={p.id} type="button" onClick={()=>setSelected(prev=>prev.filter(item=>item.id!==p.id))} className="rounded-lg border px-3 py-2" aria-label={(ar?"إزالة القطعة ":"Remove plot ")+p.plot}>{p.plot} ×</button>)}</div>
-          <p className="rounded-xl bg-amber-50 p-3 text-sm">{ar?"أسعار أولية وحدود تقريبية. الرسوم تقديرية وفق إعدادات الإدارة، ولا تمثل التزامًا نهائيًا.":"Preliminary prices and approximate boundaries. Fees are estimates based on admin settings, not a final obligation."}</p>
+          <p className="rounded-xl bg-amber-50 p-3 text-sm">{ar?"أسعار أولية وحدود تقريبية. الرسوم تقديرية وفق النسب المعتمدة، ولا تمثل التزامًا نهائيًا.":"Preliminary prices and approximate boundaries. Fees are estimates based on admin settings, not a final obligation."}</p>
           </>}
           {contact && <SalesWhatsApp locale={locale} phone={phone} message={(ar?"استفسار عن قطع الدوحة هيلز: ":"Doha Hills plot inquiry: ")+selected.map(p=>p.plot).join(", ")} label={ar?"التواصل عبر واتساب":"Contact via WhatsApp"} className="block w-full rounded-xl bg-green-700 p-3 text-center font-bold text-white" />}
           <button type="button" className="w-full rounded-xl bg-[#042A46] p-3 font-bold text-white" onClick={()=>setDetailsOpen(false)}>{ar?"متابعة تحديد القطع":"Continue selecting"}</button>

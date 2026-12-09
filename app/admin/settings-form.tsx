@@ -1,4 +1,5 @@
 import { AdminMutationForm, AdminSubmitButton } from "@/components/AdminActionButtons";
+import { approvedQuoteRates } from "@/lib/quote-rates";
 import { openingSite } from "@/lib/opening-settings";
 import { updateSiteProfile } from "./actions";
 
@@ -24,8 +25,8 @@ export function SettingsForm({ profile }: { profile: Record<string, string> }) {
           <label className="text-sm">رابط تيك توك<input name="tiktok" type="url" placeholder="https://www.tiktok.com/@…" defaultValue={profileValue("tiktok")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
           <label className="text-sm">رابط سناب شات<input name="snapchat" type="url" defaultValue={profileValue("snapchat")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
           <label className="text-sm">رابط لينكدإن<input name="linkedin" type="url" defaultValue={profileValue("linkedin")} className="mt-1 w-full rounded-lg border border-ink/20 px-3 py-2"/></label>
-          <div className="sm:col-span-2 border-t pt-4"><h3 className="font-bold">إعدادات تقدير تكاليف الشراء</h3><p className="text-sm">أدخل النسب المعتمدة فقط. الفراغ يعني غير محدد، والصفر يعني عدم احتساب الرسم.</p></div>
-          {([["brokerage_rate","السعي (%)"],["brokerage_vat_rate","ضريبة السعي (%)"],["transfer_tax_rate","ضريبة التصرفات العقارية (%)"]] as const).map(([key,label])=><label key={key} className="text-sm">{label}<input name={key} type="number" min="0" max="100" step="0.01" defaultValue={profileValue(key)} className="mt-1 w-full rounded-lg border px-3 py-2"/></label>)}
+          <div className="sm:col-span-2 border-t pt-4"><h3 className="font-bold">إعدادات تقدير تكاليف الشراء</h3><p className="text-sm">النسب ثابتة للعروض الجديدة لجميع المشاريع. لا تضاف ضريبة على السعي إلى إجمالي العرض.</p></div>
+          {([["brokerage_rate","السعي (%)"],["brokerage_vat_rate","ضريبة السعي (%)"],["transfer_tax_rate","ضريبة التصرفات العقارية (%)"]] as const).map(([key,label])=><label key={key} className="text-sm">{label}<input name={key} type="number" min="0" max="100" step="0.01" readOnly value={key==="brokerage_rate"?approvedQuoteRates.brokerage:key==="transfer_tax_rate"?approvedQuoteRates.transfer:approvedQuoteRates.vat} className="mt-1 w-full rounded-lg border bg-slate-50 px-3 py-2"/></label>)}
           <AdminSubmitButton label="حفظ بيانات الموقع" pendingLabel="جارٍ الحفظ…" className="rounded-lg bg-ink px-4 py-3 font-semibold text-white sm:col-span-2"/>
         </AdminMutationForm>
       </section>

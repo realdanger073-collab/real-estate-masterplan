@@ -1,4 +1,5 @@
 "use server";
+import { approvedQuoteRates } from "@/lib/quote-rates";
 
 import { companySocialUrl } from "@/lib/company-social";
 
@@ -397,9 +398,9 @@ export async function deleteOffer(formData: FormData) {
 export async function updateSiteProfile(formData: FormData) {
   const { supabase, user } = await requireAdmin();
   const profile = {
-    brokerage_rate: text(formData, "brokerage_rate"),
-    brokerage_vat_rate: text(formData, "brokerage_vat_rate"),
-    transfer_tax_rate: text(formData, "transfer_tax_rate"),
+    brokerage_rate: String(approvedQuoteRates.brokerage),
+    brokerage_vat_rate: String(approvedQuoteRates.vat),
+    transfer_tax_rate: String(approvedQuoteRates.transfer),
     company_name_ar: text(formData, "company_name_ar").slice(0, 160),
     company_name_en: text(formData, "company_name_en").slice(0, 160),
     about_ar: text(formData, "about_ar").slice(0, 2000),
