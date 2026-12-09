@@ -61,7 +61,7 @@ export function SalesWhatsApp({locale, phone = primarySalesPhone, message, plotI
         </label>
         <p className="text-xs">{ar ? "نحفظ بيانات التواصل لمتابعة استفسارك لدى فريق المبيعات." : "We save your contact details to follow up on your inquiry."}</p>
         <button disabled={pending || !lead.ready || state.whatsappReady} className="rounded-lg bg-[#16734A] p-3 font-bold text-white disabled:opacity-60">{pending ? (ar ? "جارٍ حفظ البيانات..." : "Saving details...") : (ar ? "متابعة إلى واتساب" : "Continue to WhatsApp")}</button>
-        {state.status === "error" && <p role="alert" className="text-sm text-red-700">{ar ? "تعذر حفظ البيانات. تحقق من الاسم والجوال وحاول مرة أخرى." : "Could not save your details. Check your name and phone and try again."}</p>}
+        {state.status === "error" && <p role="alert" className="text-sm text-red-700">{state.errorMessage ?? (ar ? "فضلاً راجع الحقول الموضحة أعلاه." : "Please review the highlighted fields above.")}</p>}
         {state.whatsappReady && <a href={url} className="font-semibold underline">{ar ? "تم الحفظ — افتح واتساب" : "Saved — open WhatsApp"}</a>}
       </form></>}
     </dialog>
