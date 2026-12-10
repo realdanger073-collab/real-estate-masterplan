@@ -9,6 +9,12 @@ export function riyadhDate() {
 
 export async function OperationsOverview({ supabase }: { supabase: AdminClient }) {
   const today = riyadhDate();
+  const dayStart=new Date(today+"T00:00:00+03:00").toISOString();
+  const [dailyInterest,dailyInquiry,dailyPartnership]=await Promise.all([
+    supabase.from("customer_requests").select("id",{count:"exact",head:true}).eq("category","interest").gte("created_at",dayStart),
+    supabase.from("inquiries").select("id",{count:"exact",head:true}).gte("created_at",dayStart),
+    supabase.from("customer_requests").select("id",{count:"exact",head:true}).eq("category","partnership").gte("created_at",dayStart),
+  ]);
   const [interest, partnership, inquiries, clients, vip, followups, resale, latest] = await Promise.all([
     supabase.from("customer_requests").select("id", { count: "exact", head: true }).eq("category", "interest").is("read_at", null),
     supabase.from("customer_requests").select("id", { count: "exact", head: true }).eq("category", "partnership").is("read_at", null),
@@ -22,7 +28,8 @@ export async function OperationsOverview({ supabase }: { supabase: AdminClient }
 
   return (
     <section aria-label="متابعة العملاء والطلبات" className="space-y-3">
-      <h2 className="text-xl font-bold">متابعة العملاء والطلبات</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-bold">متابعة العملاء والطلبات</h2><span className="text-xs text-ink-soft">توقيت السعودية</span></div>
+      <div className="grid gap-3 sm:grid-cols-3">{([["رغبات الشراء اليوم",dailyInterest,"/admin/purchase-interest"],["استفسارات اليوم",dailyInquiry,"/admin?section=inquiries"],["شراكات اليوم",dailyPartnership,"/admin/partnerships"]] as const).map(([label,r,href])=><Link key={href} href={href} className="rounded-xl border border-stone border-t-4 border-t-brass bg-white p-4 hover:border-ink"><span className="text-sm text-ink-soft">{label}</span><strong className="mt-2 block text-3xl font-bold tabular-nums">{r.error||r.count===null?"—":r.count.toLocaleString("ar-SA")}</strong></Link>)}</div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {([
           ["رغبات شراء غير مقروءة", interest.count, "/admin/purchase-interest?unread=1"],

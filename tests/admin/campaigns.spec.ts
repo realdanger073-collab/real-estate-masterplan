@@ -58,6 +58,12 @@ test("QR and export denied before login; report and QR after admin login",async(
  await page.waitForURL(/\/admin(?:\?.*)?$/);
  await page.goto("/admin/campaigns");
  await expect(page.getByText("Synthetic influencer — سناب شات")).toBeVisible();
+ await expect(page.getByRole("heading",{name:"نشاط اليوم"})).toBeVisible();
+ await expect(page.getByRole("region",{name:"أداء المؤثرين خلال الفترة"})).toBeVisible();
+ await page.getByRole("link",{name:"7 أيام",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"نشاط آخر 7 أيام"})).toBeVisible();
+ await expect(page.getByRole("button",{name:"تحديث البيانات",exact:true})).toBeEnabled();
+ await page.screenshot({path:test.info().outputPath("campaign-operations.png"),fullPage:true});
  const qr=page.getByRole("img",{name:"QR Synthetic influencer"});
  await expect(qr).toHaveAttribute("src",/^data:image\/gif;base64,/);
  await expect(page.getByRole("link",{name:/127\.0\.0\.1:13100\/r\/abcdef0123456789/})).toBeVisible();

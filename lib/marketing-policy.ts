@@ -32,5 +32,5 @@ export function readAttribution(secret:string,value:string|undefined,now=Date.no
 }
 export function visitorKey(secret:string,campaign:string,browser:string){return mac(secret,"visitor\0"+campaign+"\0"+browser);}
 export function campaignMetrics(cost:number,visitors:number,converted:number){
- return {conversion:visitors>0?converted/visitors*100:null,costPerLead:converted>0?cost/converted:null};
+ return {conversion:visitors>0?converted/visitors*100:null,costPerLead:converted>0&&cost>0?cost/converted:null};
 }
