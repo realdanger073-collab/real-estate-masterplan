@@ -109,6 +109,7 @@ async function Overview({ supabase }: { supabase: Awaited<ReturnType<typeof requ
           </article>
         ))}
       </section>
+      <section aria-label="متابعة المبيعات والتسويق" className="rounded-2xl border border-stone bg-white p-5"><div className="mb-4"><p className="text-xs font-semibold text-ink-soft">مركز العمليات</p><h2 className="text-xl font-bold">متابعة العملاء والحملات</h2></div><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{[["الحملات والمؤثرون","/admin/campaigns","قياس الروابط والتحويلات"],["الاستفسارات","/admin?section=inquiries&status=new","متابعة الطلبات الجديدة"],["رغبات الشراء","/admin/purchase-interest","إدارة الاهتمامات العقارية"],["عروض الأسعار","/admin/sales","متابعة العروض"]].map(([title,url,description])=><Link key={url} href={url} className="group rounded-xl border border-stone p-4 transition hover:border-brass hover:bg-[#F4F7FA]"><h3 className="font-bold text-ink">{title}</h3><p className="mt-1 text-xs text-ink-soft">{description}</p><span className="mt-3 inline-block text-sm font-semibold text-ink group-hover:underline">فتح القسم ←</span></Link>)}</div></section>
       <OperationsOverview supabase={supabase} />
     </div>
   );
