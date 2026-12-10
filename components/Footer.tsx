@@ -79,6 +79,10 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
         <div className="mx-auto flex max-w-[1600px] flex-col gap-2 px-5 py-4 text-sm text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
           <p>© {new Date().getFullYear()} {dict.footer.rights}</p>
           <p>{dict.footer.demoNote}</p>
+          <div className="text-sm text-white/80">
+            <span>{ar ? "إعدادات الخصوصية" : "Privacy settings"}</span>
+            <div id="awaed-privacy-controls" className="mt-2 grid gap-2" />
+          </div>
         </div>
       </div>
     </footer>

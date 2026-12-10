@@ -1,5 +1,7 @@
 "use client";
 
+import { createPortal } from "react-dom";
+
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { trackCampaignContact } from "@/components/MarketingContactTracker";
@@ -139,7 +141,11 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
   }
   if(!allowed||!publicPage||choice===null||new URLSearchParams(search).has("campaign_ref"))return null;
   const en=path?.startsWith("/en");
+  if(choice!=="unset"){
+    const target=document.getElementById("awaed-privacy-controls");
+    return target?createPortal(<button type="button" className="text-start text-sm underline underline-offset-4 hover:text-[#F7CE1C]" onClick={()=>{if(choice==="yes")choose("no");else setChoice("unset");}}>{en?"Analytics preferences":"تفضيلات الإحصاءات"}</button>,target):null;
+  }
   return <aside className="fixed bottom-4 left-4 z-50 max-w-xs rounded-lg border bg-white p-3 text-sm text-black shadow" dir={en?"ltr":"rtl"}>
-    {choice==="unset"?<><p>{en?"Allow optional Google Analytics measurement?":"هل تسمح بإحصاءات Google Analytics الاختيارية؟"}</p><div className="mt-2 flex gap-3"><button type="button" onClick={()=>choose("yes")}>{en?"Accept":"موافقة"}</button><button type="button" onClick={()=>choose("no")}>{en?"Decline":"رفض"}</button></div></>:<button type="button" onClick={()=>{if(choice==="yes")choose("no");else setChoice("unset");}}>{en?"Analytics preferences":"تفضيلات الإحصاءات"}</button>}
+    <><p>{en?"Allow optional Google Analytics measurement?":"هل تسمح بإحصاءات Google Analytics الاختيارية؟"}</p><div className="mt-2 flex gap-3"><button type="button" onClick={()=>choose("yes")}>{en?"Accept":"موافقة"}</button><button type="button" onClick={()=>choose("no")}>{en?"Decline":"رفض"}</button></div></>
   </aside>;
 }
