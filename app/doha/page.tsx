@@ -1,4 +1,4 @@
-import { companyIdentity } from "@/lib/company-identity";
+import { companyIdentity, companyOffice } from "@/lib/company-identity";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import Image from "next/image";
@@ -42,6 +42,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       <PublicHero images={getProjectHeroImages("doha-hills")} title="الدوحة هيلز" lead="حي قباء – شمال جدة">
         <a href="#project-plan" className="awaed-button awaed-button-gold">استكشف المخطط</a>
         <a href="#contact" className="awaed-button awaed-button-glass">سجّل اهتمامك</a>
+        <a href={companyOffice.mapUrl} target="_blank" rel="noopener noreferrer" className="awaed-button awaed-button-glass">موقع المخطط والاتجاهات</a>
       </PublicHero>
       <ProjectNavigation locale="ar" />
       <section id="overview" className="lab-project-overview"><div><p className="lab-page-kicker"><span/>عن المشروع</p><h2>الدوحة هيلز</h2></div><p className="lab-overview-text whitespace-pre-line">{project?.description_ar || dictionary.home.overviewText}</p></section>
