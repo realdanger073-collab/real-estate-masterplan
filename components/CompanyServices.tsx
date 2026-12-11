@@ -1,3 +1,4 @@
+import { companyOffice } from "@/lib/company-identity";
 import { createPublicClient } from "@/lib/supabase/server";
 import { filterPublicServices, serviceTextLanguage, serviceWhatsAppLabel, type PublicService } from "@/lib/public-service-copy";
 import { SalesWhatsApp } from "./SalesWhatsApp";
@@ -29,7 +30,7 @@ export function ProjectLocation({locale}:{locale:string}) {
  const contacts=salesContacts;
  return <section className="bg-[#F6F8FA] py-14"><div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
  <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-  <div><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar?"موقع الدوحة هيلز":"DOHA HILLS LOCATION"}</p><h2 className="mt-3 text-2xl font-bold text-[#174D70]">{ar?"حي قباء – شمال جدة":"Quba District — North Jeddah"}</h2></div>
+  <div><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar?"موقع الدوحة هيلز":"DOHA HILLS LOCATION"}</p><h2 className="mt-3 text-2xl font-bold text-[#174D70]">{ar?"حي قباء – شمال جدة":"Quba District — North Jeddah"}</h2><a href={companyOffice.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[#042A46] px-4 py-2 font-bold text-white">{ar?"الاتجاهات إلى الدوحة هيلز ومكتب عوايد":"Directions to Doha Hills and Awaed office"}</a></div>
   <div className="rounded-none border border-[#DCE5EB] bg-white p-5"><p className="text-sm font-bold text-[#174D70]">{ar?"أرقام التواصل":"Sales contacts"}</p><div className="mt-3 flex flex-col gap-2" dir="ltr">{contacts.map(phone=><a key={phone} href={`tel:${phone}`} className="text-lg font-semibold tracking-wide text-[#174D70] hover:text-[#A98500]">{phone}</a>)}</div></div>
  </div>
  <div className="mt-6 flex flex-wrap gap-3 text-xs text-[#456074]"><span className="rounded-none border border-[#DCE5EB] bg-white px-4 py-2">{ar?"ترخيص الإعلان: 6201080993":"Ad license: 6201080993"}</span><span className="rounded-none border border-[#DCE5EB] bg-white px-4 py-2">{ar?"رخصة فال: 1200049021":"FAL license: 1200049021"}</span></div>
