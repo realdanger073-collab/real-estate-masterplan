@@ -32,10 +32,6 @@ export default function DohaPdfPage() {
             style={{left: `${x / 1125 * 100}%`,top: `${y / 2287 * 100}%`,width: `${(x2-x) / 1125 * 100}%`,height: `${(y2-y) / 2287 * 100}%`}} />
         ))}
       </div>
-      <nav aria-label="روابط الإعلان" className="mx-auto grid max-w-[680px] grid-cols-2 gap-2 px-4 pb-5 pt-2 text-center text-sm">
-        {links.slice(0,5).map(({label,href}, index) => <a key={label} href={href} className={`flex min-h-11 items-center justify-center rounded-full border border-[#F7CE1C] px-2 py-2 ${index === 4 ? "col-span-2 bg-[#F7CE1C] text-[#042A46]" : ""}`}>{label}</a>)}
-        <a href="/doha-pdf/brochure.pdf" className="col-span-2 py-2 underline underline-offset-4">تحميل الإعلان PDF</a>
-      </nav>
     </main>
   );
 }
