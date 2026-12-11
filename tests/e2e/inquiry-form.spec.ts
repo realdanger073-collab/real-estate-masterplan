@@ -10,6 +10,7 @@ for (const locale of ["ar", "en"]) {
     const email = contact.getByRole("textbox", { name: locale === "ar" ? /البريد الإلكتروني/ : /email/i });
     const phone = contact.getByRole("textbox", { name: locale === "ar" ? /الجوال/ : /phone/i });
     const message = contact.getByRole("textbox", { name: locale === "ar" ? /نص الاستفسار/ : /message/i });
+    const privacy = contact.getByRole("link", { name: locale === "ar" ? "سياسة الخصوصية" : "Privacy policy", exact: true });
     const submit = contact.getByRole("button", { name: locale === "ar" ? /إرسال/ : /send/i });
     const skipLink = page.getByRole("link", { name: locale === "ar" ? /تجاوز إلى المحتوى/ : /skip to content/i });
 
@@ -24,7 +25,7 @@ for (const locale of ["ar", "en"]) {
     }
     await expect(name).toBeFocused();
 
-    for (const control of [name, email, phone, message, submit]) {
+    for (const control of [name, email, phone, message, privacy, submit]) {
       await expect(control).toBeVisible();
       await expect(control).toBeEnabled();
     }
@@ -38,12 +39,23 @@ for (const locale of ["ar", "en"]) {
     await page.keyboard.press("Tab");
     await expect(message).toBeFocused();
     await page.keyboard.press("Tab");
+    await expect(privacy).toBeFocused();
+    await expect(privacy).toHaveAttribute("href", `/${locale}/legal/privacy`);
+    await page.keyboard.press("Tab");
     await expect(submit).toBeFocused();
 
+    await page.keyboard.press("Shift+Tab");
+    await expect(privacy).toBeFocused();
     await page.keyboard.press("Shift+Tab");
     await expect(message).toBeFocused();
     await message.fill("A keyboard-only inquiry test message.");
     await expect(page.locator("#inquiry-message-count")).toContainText("37");
+    // The privacy notice is a working keyboard-accessible link, not a skipped tab stop.
+    await page.keyboard.press("Tab");
+    await expect(privacy).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(new RegExp(`/${locale}/legal/privacy$`));
+    await expect(page.getByRole("heading", { level: 1, name: locale === "ar" ? "سياسة الخصوصية" : "Privacy policy", exact: true })).toBeVisible();
   });
 
   test(`${locale}: required fields prevent empty inquiry submission`, async ({ page }) => {
