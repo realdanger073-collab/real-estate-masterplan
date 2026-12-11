@@ -1,6 +1,6 @@
 import { InquiryForm } from "@/components/InquiryForm";
 import { getDictionary } from "@/lib/dictionaries";
-import { companyIdentity } from "@/lib/company-identity";
+import { companyIdentity, companyOffice } from "@/lib/company-identity";
 import { LabPageHeading, LabSectionHeading } from "@/components/design-lab/LabEditorial";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -28,7 +28,7 @@ export default async function AboutPage({params}:{params:Promise<{locale:string}
  const name=ar ? "عوايد العقارية" : "Awaed Real Estate";
  const about=companyIdentity[locale].about;
  const phone=profile.phone?.trim() || primarySalesPhone;
- const address=(ar?profile.address_ar:profile.address_en)||"";
+ const address=companyOffice[locale].address;
  const socials=companySocialLinks({...profile,snapchat:"https://www.snapchat.com/add/awaedreal",tiktok:"https://www.tiktok.com/@awaedreal"});
  return <main id="main-content" tabIndex={-1} className="lab-interior lab-about-page" data-lab-page="about">
   <LabPageHeading locale={locale} title={ar?"من نحن":"About us"} lead={about} eyebrow={companyIdentity[locale].slogan}><a href="#contact" className="lab-interior-button">{ar?"تواصل معنا":"Contact us"}</a><a href="#company-credentials-heading" className="lab-breadcrumb !mb-0">{ar?"التراخيص والاعتمادات":"Licenses and registration"}</a></LabPageHeading>
@@ -54,7 +54,7 @@ export default async function AboutPage({params}:{params:Promise<{locale:string}
     <p>{ar?"الهاتف":"Phone"}: <a dir="ltr" href={`tel:${phone}`} className="font-semibold text-[#174D70]">{phone}</a></p>
     {profile.email&&<p>{ar?"البريد الإلكتروني":"Email"}: <a href={`mailto:${profile.email}`} className="font-semibold text-[#174D70]">{profile.email}</a></p>}
     <div><SalesWhatsApp locale={locale} phone={profile.whatsapp?.trim() || primarySalesPhone} /></div>
-    {address&&<p>{ar?"العنوان":"Address"}: {address}</p>}
+    <p>{ar?"عنوان مقر عوايد":"Awaed office address"}: {address}</p><a href={companyOffice.mapUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-lg bg-[#042A46] px-4 py-2 font-bold text-white hover:bg-[#174D70]">{ar?"الاتجاهات إلى مقر عوايد":"Directions to Awaed office"}</a>
     <p><a href="#contact" className="font-semibold text-[#174D70] underline">{ar?"أرسل استفسارك إلى فريق المبيعات":"Send an enquiry to the sales team"}</a></p>
    </div></article>
    <article className="awaed-info-panel"><h2 className="text-xl font-bold text-[#174D70]">{ar?"حسابات التواصل الاجتماعي":"Social media"}</h2><div className="mt-5 flex flex-wrap gap-3">{socials.map(([label,url])=><a key={label} href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#174D70]/20 px-4 py-2 text-sm font-semibold text-[#174D70] hover:bg-[#F6F8FA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#174D70]">{label==="Snapchat"?<><svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M12 3c-3 0-5 2-5 5v3l-3 2 3 2 1 3 4-1 4 1 1-3 3-2-3-2V8c0-3-2-5-5-5Z" strokeLinejoin="round"/></svg><span>{ar?"سناب شات":"Snapchat"} <bdi dir="ltr" className="block text-xs font-normal">@awaedreal</bdi></span></>:label==="TikTok"?<><svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="currentColor"><path d="M14 3h3c0 3 2 5 5 5v3c-2 0-4-1-5-2v8a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3Z"/></svg><span>{ar?"تيك توك":"TikTok"} <bdi dir="ltr" className="block text-xs font-normal">@awaedreal</bdi></span></>:<span>{label} ↗</span>}</a>)}</div>{socials.length===0&&<p className="mt-4 text-sm text-[#456074]">{ar?"للاستفسارات، تواصل مباشرة مع فريق المبيعات.":"For enquiries, contact our sales team directly."}</p>}</article>
