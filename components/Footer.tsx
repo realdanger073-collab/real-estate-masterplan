@@ -1,5 +1,5 @@
 import { SHOW_PUBLIC_MASTERPLAN } from "@/lib/public-navigation";
-import { companyIdentity } from "@/lib/company-identity";
+import { companyIdentity, companyOffice } from "@/lib/company-identity";
 import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/lib/dictionaries";
@@ -28,7 +28,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   const ar = locale === "ar";
   const companyName = (ar ? profile.company_name_ar : profile.company_name_en) || dict.brand.name;
   const about = companyIdentity[locale].slogan;
-  const address = (ar ? profile.address_ar : profile.address_en) || "";
+  const address = companyOffice[locale].address;
   const socials = companySocialLinks({ ...profile, snapchat: profile.snapchat || "https://www.snapchat.com/add/awaedreal", tiktok: profile.tiktok || "https://www.tiktok.com/@awaedreal" });
 
   return (
@@ -38,7 +38,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
           <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized className="mb-3 h-[64px] w-auto rounded-sm bg-white p-1.5 object-contain" />
           <p className="text-lg font-bold">{companyName}</p><p className="mt-2 text-xs text-white/70">{ar?"الاسم المسجل: شركة عوايد العقاريه":"Registered legal name: شركة عوايد العقاريه"} · <bdi>7052575896</bdi></p>
           {about && <p className="mt-3 max-w-md text-base leading-8 text-white/70">{about}</p>}
-          {address && <p className="mt-3 text-base text-white/70">{address}</p>}
+          <a href={companyOffice.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 block max-w-md text-sm leading-7 text-white/85 underline underline-offset-4 hover:text-[#F7CE1C]">{address}<span className="block font-semibold text-[#F7CE1C]">{ar ? "موقع مقر عوايد على الخريطة" : "View Awaed office on Google Maps"}</span></a>
         </div>
         <div>
           <h2>
