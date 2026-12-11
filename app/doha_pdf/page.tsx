@@ -25,7 +25,7 @@ export default function DohaPdfPage() {
     <main dir="rtl" lang="ar" className="min-h-screen bg-[#042A46] text-white">
       <h1 className="sr-only">مخطط الدوحة هيلز – حي قباء، شمال جدة</h1>
       <div className="relative mx-auto w-full max-w-[680px]">
-        <Image src="/doha-pdf/poster.webp" alt="إعلان الدوحة هيلز: تملّك أرضك في شمال جدة، 71 قطعة سكنية و4 مرافق، عوايد العقارية." width={1125} height={2287} unoptimized priority className="block h-auto w-full" />
+        <Image src="/doha-pdf/poster.webp" alt="إعلان الدوحة هيلز: تملّك أرضك في شمال جدة، 71 قطعة سكنية و4 أراضٍ تجارية، عوايد العقارية." width={1125} height={2287} unoptimized priority className="block h-auto w-full" />
         {links.map(({label,href,rect:[x,y,x2,y2]}) => (
           <a key={label} href={href} aria-label={label}
             className="absolute rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white hover:bg-white/10"
@@ -33,7 +33,7 @@ export default function DohaPdfPage() {
         ))}
       </div>
       <nav aria-label="روابط الإعلان" className="mx-auto grid max-w-[680px] grid-cols-2 gap-2 px-4 pb-5 pt-2 text-center text-sm">
-        {links.slice(0,5).map(({label,href}) => <a key={label} href={href} className="flex min-h-11 items-center justify-center rounded-full border border-[#F7CE1C] px-2 py-2 last:col-span-2 last:bg-[#F7CE1C] last:text-[#042A46]">{label}</a>)}
+        {links.slice(0,5).map(({label,href}, index) => <a key={label} href={href} className={`flex min-h-11 items-center justify-center rounded-full border border-[#F7CE1C] px-2 py-2 ${index === 4 ? "col-span-2 bg-[#F7CE1C] text-[#042A46]" : ""}`}>{label}</a>)}
         <a href="/doha-pdf/brochure.pdf" className="col-span-2 py-2 underline underline-offset-4">تحميل الإعلان PDF</a>
       </nav>
     </main>
