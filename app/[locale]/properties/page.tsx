@@ -1,3 +1,4 @@
+import { LabPageHeading } from "@/components/design-lab/LabEditorial";
 import { isBashayerPublic } from "@/lib/projects";
 import Link from "next/link";
 import { isAwaedPublicPlanEnabled } from "@/lib/preview-site";
@@ -76,25 +77,17 @@ export default async function PropertiesPage({ params, searchParams }: { params:
   }
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F5F2ED]">
-      <section className="awaed-editorial-banner bg-[#042A46] px-5 py-20 text-white sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold tracking-[.18em] text-[#F7CE1C]">{ar ? "اكتشف العقارات" : "DISCOVER PROPERTIES"}</p>
-          <h1 className="mt-3 text-4xl font-light sm:text-6xl">{ar ? "الأراضي والعقارات" : "Properties & Land"}</h1>
-          <p className="mt-3 max-w-2xl leading-8 text-white/90">{ar ? "استعرض العقارات وتعرّف على مواصفاتها ومواقعها." : "Explore properties, specifications and locations."}</p>
-          <Link href={`/${locale}/favorites`} className="mt-4 inline-block font-semibold text-[#F7CE1C] underline">{ar ? "المفضلة والمقارنة" : "Favorites and comparison"}</Link>
-          <p className="mt-5 text-sm text-white/60">{ar ? `عدد العقارات: ${properties.length}` : `Properties: ${properties.length}`}</p>
-        </div>
-      </section>
+    <main id="main-content" tabIndex={-1} className="lab-interior lab-listing-page" data-lab-page="properties">
+      <LabPageHeading locale={locale} title={ar?"الأراضي والعقارات":"Properties & land"} lead={ar?"استعرض العقارات وتعرّف على مواصفاتها ومواقعها.":"Explore properties, specifications and locations."}><Link href={`/${locale}/favorites`} className="lab-interior-button">{ar?"المفضلة والمقارنة":"Favorites and comparison"}</Link></LabPageHeading>
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-12">
         {project === "doha-hills" && isAwaedPublicPlanEnabled() && <Link className="mb-5 inline-block font-semibold underline" href={`/${locale}/projects/doha-hills${/^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? "?plot=" + plot : ""}#project-plan`}>{ar ? "المخطط السكني" : "Residential masterplan"}</Link>}
-        <form method="get" className="awaed-info-panel mb-5 grid gap-3">
+        <form method="get" className="lab-search-primary mb-5">
           {isProjectKey(project) && <input type="hidden" name="project" value={project} />}
           <label className="grid gap-2 font-semibold">{ar ? "البحث عن عقار" : "Find a property"}<input name="q" maxLength={200} defaultValue={natural} list="natural-search-examples" placeholder={ar ? "ميزانيتي 2.5 مليون مساحة 720 متاح" : "budget 2.5 million area 720 available"} className="rounded-none border p-3" /></label>
           <datalist id="natural-search-examples">{(ar ? ["ميزانيتي 2.5 مليون", "مساحة بين 600 و800", "ارخص ارض متاحة", "قطعة رقم 25"] : ["budget 2.5 million", "area between 600 and 800", "cheapest available", "plot 25"]).map(example => <option key={example} value={example} />)}</datalist>
           <button className="rounded-none bg-[#042A46] p-3 font-bold text-white">{ar ? "بحث" : "Search"}</button>
         </form>
-        <form method="get" className="awaed-info-panel mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <details className="lab-search-panel" open={Boolean(plot||block||status||budget||minArea||maxArea||sort)}><summary>{ar?"الفلاتر المتقدمة":"Advanced filters"}</summary><form method="get" className="awaed-info-panel grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {isProjectKey(project) && <input type="hidden" name="project" value={project} />}
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم القطعة" : "Plot number"}<input name="plot" maxLength={40} defaultValue={plot} className="rounded-none border p-3" /></label>
           <label className="grid gap-2 text-sm font-semibold">{ar ? "رقم البلك" : "Block number"}<input name="block" maxLength={40} defaultValue={block} className="rounded-none border p-3" /></label>
@@ -105,7 +98,8 @@ export default async function PropertiesPage({ params, searchParams }: { params:
           <label className="grid gap-2 text-sm font-semibold">{ar ? "الترتيب" : "Sort"}<select name="sort" defaultValue={sort} className="rounded-none border p-3"><option value="">{ar ? "الأحدث" : "Newest"}</option><option value="price">{ar ? "الأقل سعرًا" : "Lowest price"}</option><option value="area">{ar ? "الأكبر مساحة" : "Largest area"}</option></select></label>
           <button className="rounded-none bg-[#042A46] p-3 font-bold text-white">{ar ? "تطبيق الفلاتر" : "Apply filters"}</button>
           <Link href={`/${locale}/properties${isProjectKey(project) ? "?project=" + project : ""}`} className="p-3 text-center underline">{ar ? "مسح الفلاتر" : "Clear filters"}</Link>
-        </form>
+        </form></details>
+        {!loadFailed&&<p className="mb-4 text-sm font-semibold text-ink-soft">{ar?`عدد العقارات: ${properties.length}`:`Properties: ${properties.length}`}</p>}
         {loadFailed ? <div role="alert" className="rounded-none border border-amber-200 bg-amber-50 p-6 text-amber-900">{ar ? "تعذر تحميل العقارات حاليًا. حاول مرة أخرى لاحقًا." : "Listings are temporarily unavailable. Please try again later."}</div> :
         properties.length === 0 ? <div className="rounded-none border border-dashed border-[#DCE5EB] bg-white px-6 py-16 text-center"><h2 className="text-xl font-bold text-[#174D70]">{ar ? "لا توجد عقارات مطابقة" : "No matching listings"}</h2><p className="mt-3 text-sm leading-7 text-[#456074]">{ar ? "جرّب زيادة الميزانية أو توسيع نطاق المساحة أو إزالة بعض الفلاتر." : "Try increasing your budget, widening the area range, or removing filters."}</p></div> :
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">

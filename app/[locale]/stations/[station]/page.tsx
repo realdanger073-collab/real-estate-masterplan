@@ -39,14 +39,14 @@ export default async function StationPage({ params }: Props) {
     : (ar ? "استفسر عن الشراء" : "Enquire about buying");
 
   return (
-    <main id="main-content" tabIndex={-1} className="text-ink">
+    <main id="main-content" tabIndex={-1} className="lab-project-page" data-lab-page="project">
       <PublicHero images={getProjectHeroImages(station)} title={project.name} lead={project.offer}>
         <a href="#contact" className="awaed-button awaed-button-gold">{contact}</a>
       </PublicHero>
-      <ProjectNavigation locale={locale} target="contact" />
-      <section id="overview" className="awaed-shell awaed-section awaed-editorial-intro">
+      <ProjectNavigation locale={locale} target="contact" contactLabel={contact} />
+      <section id="overview" className="lab-project-overview">
         <h2 className="awaed-section-title">{ar ? "عن المشروع" : "Project overview"}</h2>
-        <p className="mt-4 max-w-prose leading-8">{project.description}</p>
+        <p className="lab-overview-text">{project.description}</p>
       </section>
       <section id="project-plan" className="awaed-shell awaed-section space-y-4">
         <h2 className="text-3xl font-bold">{ar ? "المخطط التفاعلي" : "Interactive plan"}</h2>
@@ -54,7 +54,7 @@ export default async function StationPage({ params }: Props) {
       </section>
       <div id="project-gallery" className="scroll-mt-24"><ProjectGallery locale={locale} project={listing.album} projectName={project.name} /></div>
       <section id="contact" className="awaed-section bg-[#F5F2ED]">
-        <div className="awaed-shell awaed-contact-panel">
+        <div className="lab-contact-frame">
           <h2 className="text-3xl font-bold">{contact}</h2>
           <InquiryForm labels={getDictionary(locale).home.inquiryForm} locale={locale} initialMessage={project.inquiry} />
         </div>

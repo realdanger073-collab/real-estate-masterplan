@@ -23,13 +23,20 @@ for (const locale of ["ar","en"] as const) {
     test("single interest link and project-specific gallery "+route, async ({page}) => {
       await page.goto(route);
       const nav=page.getByRole("navigation",{name:ar?"أقسام المشروع":"Project sections",exact:true});
-      await expect(nav.getByRole("link")).toHaveCount(1);
-      await expect(nav.getByRole("link",{name:ar?"رغبة الشراء":"Purchase interest",exact:true})).toHaveAttribute("href","#"+target);
+      await expect(nav.getByRole("link")).toHaveCount(5);
+      const contact=nav.locator(`a[href="#${target}"]`);
+      await expect(contact).toHaveCount(1);
+      await expect(contact).toBeVisible();
+      for(const id of ["overview","project-plan","project-gallery"]){
+        await expect(nav.locator(`a[href="#${id}"]`)).toBeVisible();
+        await expect(page.locator(`#${id}`)).toHaveCount(1);
+      }
       const name=await page.locator("main h1").first().innerText();
       const gallery=page.locator(".awaed-project-gallery");
       await expect(gallery.getByRole("heading",{name:ar?"معرض "+name:name+" Gallery",exact:true})).toBeVisible();
       await expect(gallery.getByTestId("gallery-images").locator("img").first()).toBeVisible();
-      await nav.getByRole("link").click();
+      await contact.click();
+      await expect(page).toHaveURL(new RegExp("#"+target+"$"));
       const form=page.locator("#"+target+" form");
       await expect(form).toHaveCount(1);
       await expect(form).toBeVisible();

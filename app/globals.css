@@ -450,3 +450,82 @@ body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; over
   .awaed-photo-story { min-height: clamp(28rem, 32vw, 62rem); }
   .awaed-intro-band p { max-width: 56rem; font-size: clamp(1.15rem, 1.1vw, 1.45rem); line-height: 1.85; }
 }
+
+/* Isolated design lab: homepage navigation, existing brand and motion system. */
+.awaed-home-flow .awaed-quick-link {
+  min-block-size: 7.5rem;
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+.awaed-home-flow .awaed-quick-link h2 {
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.awaed-home-flow .awaed-quick-link p {
+  max-inline-size: 36ch;
+  line-height: 1.65;
+}
+.awaed-home-flow .awaed-quick-link > span[aria-hidden="true"] {
+  flex: 0 0 auto;
+  color: #725900;
+}
+.awaed-home-flow .awaed-quick-link:focus-visible {
+  outline: 2px solid var(--awaed-navy);
+  outline-offset: -4px;
+  background-color: var(--awaed-surface);
+}
+@media (hover: hover) {
+  .awaed-home-flow .awaed-quick-link:hover {
+    background-color: var(--awaed-surface);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .awaed-home-flow .awaed-quick-link > span[aria-hidden="true"] {
+    transition: transform 180ms cubic-bezier(.2,.7,.25,1);
+  }
+  .awaed-home-flow .awaed-quick-link:dir(ltr):hover > span[aria-hidden="true"] {
+    transform: translateX(4px);
+  }
+  .awaed-home-flow .awaed-quick-link:dir(rtl):hover > span[aria-hidden="true"] {
+    transform: translateX(-4px);
+  }
+}
+
+/* Design Lab: shared public editorial typography and interactive states.
+   Avoid map workspaces, forms, admin and property print views. */
+.awaed-public .awaed-editorial-banner h1 {
+  text-wrap: balance;
+  line-height: 1.22;
+}
+.awaed-public .awaed-editorial-banner p {
+  max-inline-size: 65ch;
+  line-height: 1.75;
+}
+.awaed-public .awaed-display { font-size: clamp(2.4rem, 6.3vw, 6rem); }
+.awaed-public[dir="ltr"] .awaed-display { letter-spacing: -.035em; }
+.awaed-public :is(.awaed-intro-band,.awaed-photo-story__copy,.awaed-home-warm) h2 {
+  text-wrap: balance;
+}
+.awaed-public .awaed-button {
+  min-block-size: 48px;
+  text-align: center;
+}
+.awaed-public .awaed-button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.awaed-public .awaed-text-link { text-underline-offset: .35em; }
+.awaed-public .awaed-text-link:focus-visible {
+  outline: 2px solid #f7ce1c;
+  outline-offset: 4px;
+}
+.awaed-public .awaed-lab-portfolio-cta {
+  --spotlight-card-surface: #f6f8fa !important;
+  --spotlight-card-shadow: none !important;
+  --spotlight-card-border: #dce5eb !important;
+  border-radius: .75rem;
+}
+@media (max-width: 420px) {
+  .awaed-public .awaed-editorial-banner h1 { overflow-wrap: anywhere; }
+  .awaed-public .awaed-lab-portfolio-cta > div { min-width: 0; }
+  .awaed-public .awaed-lab-portfolio-cta a { inline-size: 100%; text-align: center; }
+}

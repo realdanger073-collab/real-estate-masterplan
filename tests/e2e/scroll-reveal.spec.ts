@@ -64,14 +64,14 @@ test("nearby homepage cards stagger within the same viewport", async ({ page }, 
   await trackReveals(page);
   await page.goto("/en");
   await page.waitForLoadState("load");
-  await page.locator(".awaed-quick-link").first().evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
+  await page.locator(".lab-project-card").first().evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
   await expect.poll(async () => (await events(page)).some(event => event.delay === 75)).toBe(true);
 });
 
 test("reduced motion keeps offscreen content visible without reveal animations", async ({ page }) => {
   await trackReveals(page);
   await page.goto("/ar/projects");
-  const card = page.locator(".awaed-photo-story").last();
+  const card = page.locator(".lab-catalog-card").last();
   await card.evaluate(el => el.scrollIntoView({ behavior: "instant" }));
   await expect(card).toHaveCSS("opacity", "1");
   expect(await events(page)).toHaveLength(0);

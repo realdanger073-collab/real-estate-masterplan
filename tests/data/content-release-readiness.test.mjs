@@ -77,7 +77,9 @@ test("public editorial copy does not describe the project as an attached adverti
   }
   const home=await source("app/[locale]/page.tsx");
   assert.doesNotMatch(home,/المرفقين|وفق الإعلان|supplied flyer|source plan/i);
-  assert.match(home,/شراكات التطوير العقاري/);
+  assert.match(home,/شراكات التطوير/);
+  assert.match(home,/services#partnerships/);
+  assert.match(await source("app/[locale]/services/page.tsx"),/id="partnerships"/);
   assert.match(await source("components/CompanyServices.tsx"),/رخصة فال/);
 });
 

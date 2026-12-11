@@ -39,9 +39,9 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
   const status = parcelStatuses[property.status]?.[locale];
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F6F8FA]">
+    <main id="main-content" tabIndex={-1} className="lab-interior lab-property-detail" data-lab-page="property">
       {track && <PropertyView id={id} />}
-      <section className="awaed-editorial-banner px-5 text-white sm:px-8 lg:px-12">
+      <section className="lab-property-heading awaed-editorial-banner px-5 text-white sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <Link href={`/${locale}/properties`} className="text-sm text-white/70 hover:text-white">← {ar ? "العودة إلى العقارات" : "Back to properties"}</Link>
           <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
@@ -62,7 +62,7 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
             <p className="mt-4 whitespace-pre-line text-sm leading-8 text-[#456074]">{property.description}</p>
           </div>}
         </div>}
-        <aside className="awaed-info-panel">
+        <aside className="awaed-info-panel lab-property-specifications">
           <h2 className="text-xl font-bold text-[#174D70]">{ar ? "مواصفات العقار" : "Specifications"}</h2>
           <div className="mt-5"><ParcelFacts parcel={parcel} locale={locale} /></div>
           <div className="mt-4"><ParcelSales parcel={parcel} locale={locale} whatsapp={whatsapp} origin={getSiteUrl()} track={track} /></div>
@@ -79,7 +79,7 @@ export default async function PropertyDetailsPage({ params }: { params: Promise<
         </aside>
       </section>
       {parcel.project_key === "doha-hills" && <section className="mx-auto max-w-7xl space-y-8 px-5 pb-12 sm:px-8 lg:px-12">
-        <div><p className="text-xs font-bold tracking-widest text-[#A68B48]">DOHA HILLS</p><h2 className="mt-2 text-2xl font-bold text-[#042A46]">{ar?"اكتشف مشروع الدوحة هيلز":"Discover Doha Hills"}</h2><Link href={`/${locale}/masterplan`} className="mt-4 inline-block rounded-full bg-[#042A46] px-6 py-3 text-white">{ar?"استكشف المخطط التفاعلي":"Explore the interactive masterplan"}</Link></div>
+        <div><p className="text-xs font-bold tracking-widest text-[#A68B48]">DOHA HILLS</p><h2 className="mt-2 text-2xl font-bold text-[#042A46]">{ar?"اكتشف مشروع الدوحة هيلز":"Discover Doha Hills"}</h2><Link href={ar ? "/doha#project-plan" : "/en/projects/doha-hills#project-plan"} className="mt-4 inline-block rounded-full bg-[#042A46] px-6 py-3 text-white">{ar?"استكشف المخطط التفاعلي":"Explore the interactive masterplan"}</Link></div>
         {[{title:ar?"التصورات المستقبلية للمشروع":"Future project concepts",files:["concept-overview.webp","concept-park.webp","concept-street.webp"]},{title:ar?"صور المشروع الواقعية":"Actual project photographs",files:["site-overview.webp","site-roads.webp","site-center.webp"]}].map(group=><div key={group.title}><h3 className="mb-3 text-xl font-bold text-[#042A46]">{group.title}</h3><div className="grid gap-4 sm:grid-cols-3">{group.files.map((file,index)=><img key={file} src={"/doha-hills/"+file} alt={group.title+" "+(index+1)} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover"/>)}</div></div>)}
       </section>}
       {!!similar.length && <section className="mx-auto max-w-7xl px-5 pb-10 sm:px-8 lg:px-12">

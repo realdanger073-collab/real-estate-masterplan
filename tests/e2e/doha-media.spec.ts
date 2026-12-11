@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 
 test("clean hero supports keyboard navigation and preserves aerial video in the project gallery", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/en");
-  const showcase = page.getByRole("region", { name: "Project showcase" });
-  const hero = showcase.locator("header.awaed-swipe-hero");
+  await page.goto("/en/projects/doha-hills");
+  const showcase = page.locator("main > header.awaed-swipe-hero");
+  const hero = showcase;
   await expect(hero.locator('img[data-active="true"]')).toHaveAttribute("src", "/doha-hills/concept-overview.webp");
   await expect(showcase.locator("video")).toHaveCount(0);
   await hero.focus();

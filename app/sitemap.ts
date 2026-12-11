@@ -1,3 +1,4 @@
+import { SHOW_PUBLIC_MASTERPLAN } from "@/lib/public-navigation";
 import type { MetadataRoute } from "next";
 import { createPublicClient } from "@/lib/supabase/server";
 import { getPublishedProjects, isBashayerPublic } from "@/lib/projects";
@@ -17,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ar/about", "/en/about",
     "/ar/projects", "/en/projects",
     "/ar/gallery", "/en/gallery",
-    "/ar/masterplan", "/en/masterplan",
+    ...(SHOW_PUBLIC_MASTERPLAN ? ["/ar/masterplan", "/en/masterplan"] : []),
     ...(showBashayer ? ["/ar/stations/al-bashayer", "/en/stations/al-bashayer"] : []),
     "/ar/stations/dhahban", "/en/stations/dhahban",
   ];

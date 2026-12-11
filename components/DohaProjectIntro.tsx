@@ -8,6 +8,6 @@ export function DohaProjectIntro({ locale, name, location, description }: { loca
       <a href="#project-plan" className="awaed-button awaed-button-gold">{ar ? "استكشف المخطط" : "Explore the plan"}</a>
       <a href="#contact" className="awaed-button awaed-button-glass">{ar ? "سجّل اهتمامك" : "Register your interest"}</a>
     </PublicHero>
-    <section className="awaed-shell awaed-section awaed-editorial-intro">{description && <p className="mt-5 max-w-prose whitespace-pre-line leading-8">{description}</p>}</section>
+    <section id="overview" className="lab-project-overview"><div><p className="lab-page-kicker"><span/>{ar?"عن المشروع":"ABOUT THE PROJECT"}</p><h2>{name}</h2></div><p className="lab-overview-text whitespace-pre-line">{description||location}</p></section>
   </>;
 }

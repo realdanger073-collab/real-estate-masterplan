@@ -38,22 +38,18 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       <a href="#main-content" className="sr-only z-50 bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:start-4 focus:top-4">تجاوز إلى المحتوى</a>
       <Header locale="ar" dict={dictionary} />
       <ScrollReveal />
-      <main id="main-content" tabIndex={-1} className="awaed-doha-page bg-white text-ink">
+      <main id="main-content" tabIndex={-1} className="awaed-doha-page lab-project-page bg-white text-ink" data-lab-page="doha">
       <PublicHero images={getProjectHeroImages("doha-hills")} title="الدوحة هيلز" lead="حي قباء – شمال جدة">
         <a href="#project-plan" className="awaed-button awaed-button-gold">استكشف المخطط</a>
         <a href="#contact" className="awaed-button awaed-button-glass">سجّل اهتمامك</a>
       </PublicHero>
       <ProjectNavigation locale="ar" />
-      <section className="awaed-shell awaed-section grid gap-8 sm:grid-cols-2">
-        <div><h2 className="text-3xl font-bold">عوايد العقارية</h2><p className="mt-4 leading-8">{companyIdentity.ar.about}</p></div>
-        <div><h2 className="text-3xl font-bold">عن الدوحة هيلز</h2><p className="mt-4 whitespace-pre-line leading-8">{project?.description_ar || dictionary.home.overviewText}</p></div>
-      </section>
-      <DohaMediaGallery locale="ar" />
+      <section id="overview" className="lab-project-overview"><div><p className="lab-page-kicker"><span/>عن المشروع</p><h2>الدوحة هيلز</h2></div><p className="lab-overview-text whitespace-pre-line">{project?.description_ar || dictionary.home.overviewText}</p></section>
       <section id="project-plan" className="mx-auto max-w-[1920px] space-y-5 px-4 py-10 sm:px-6">
         <h2 className="text-3xl font-bold">المخطط التفاعلي</h2>
         {isAwaedPublicPlanEnabled() ? <DohaPreviewPlan locale="ar" initialPlot={initialPlot} /> : <PublicPlan locale="ar" project={DOHA_PROJECT} />}
       </section>
-      <ProjectGallery locale="ar" project="doha" projectName="الدوحة هيلز" />
+      <div id="project-gallery"><DohaMediaGallery locale="ar" /><ProjectGallery locale="ar" project="doha" projectName="الدوحة هيلز" /></div>
       <section className="mx-auto max-w-[1600px] px-6 py-10">
         <h2 className="text-3xl font-bold">مرافق المشروع المخططة</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -87,8 +83,8 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
         <p className="mt-3 text-xs text-ink-soft">أوقات الوصول تقريبية.</p>
       </section>
       <section id="contact" className="bg-ink px-6 py-12 text-white">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="text-3xl font-bold">سجّل اهتمامك بالدوحة هيلز</h2>
+        <div className="lab-contact-frame">
+          <div><h2>سجّل اهتمامك بالدوحة هيلز</h2><p className="mt-3 leading-7 text-ink-soft">تواصل مع فريق المبيعات لمعرفة تفاصيل المشروع.</p></div>
           <CustomerRequestForm locale="ar" project={DOHA_PROJECT} />
         </div>
       </section>

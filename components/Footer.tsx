@@ -1,3 +1,4 @@
+import { SHOW_PUBLIC_MASTERPLAN } from "@/lib/public-navigation";
 import { companyIdentity } from "@/lib/company-identity";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,7 +33,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
 
   return (
     <footer className="awaed-site-footer border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">
-      <div className={`awaed-shell awaed-footer-grid grid gap-8 py-12 md:grid-cols-2 [&>*]:min-w-0 ${socials.length > 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+      <div className={`awaed-shell awaed-footer-grid lab-footer-grid grid gap-8 py-12 md:grid-cols-2 [&>*]:min-w-0 ${socials.length > 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         <div>
           <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized className="mb-3 h-[64px] w-auto rounded-sm bg-white p-1.5 object-contain" />
           <p className="text-lg font-bold">{companyName}</p>
@@ -41,7 +42,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
         </div>
         <div>
           <h2>
-            <Link href={`/${locale}#contact`} className="inline-flex min-h-11 items-center rounded-lg bg-[#F7CE1C] px-4 text-sm font-bold text-[#042A46] hover:bg-white">
+            <Link href={`/${locale}/about#contact`} className="inline-flex min-h-11 items-center rounded-lg bg-[#F7CE1C] px-4 text-sm font-bold text-[#042A46] hover:bg-white">
               {ar ? "تواصل معنا" : "Contact us"}
             </Link>
           </h2>
@@ -64,12 +65,12 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
         </div>
         <nav aria-label={ar ? "روابط الموقع" : "Site links"}>
           <h2 className="font-semibold text-[#F7CE1C]">{ar ? "استكشف عوايد العقارية" : "Explore Awaed Real Estate"}</h2>
-          <div className="mt-4 grid gap-3 text-base text-white/80">{[["",dict.nav.home],["projects",dict.nav.project],["masterplan",dict.nav.masterplan],["properties",dict.nav.properties],["about",dict.nav.about],["services",dict.nav.services],["gallery",ar ? "المعرض" : "Gallery"],["offers",dict.nav.offers]].map(([path,label]) => <Link key={path} prefetch={false} href={path ? `/${locale}/${path}` : `/${locale}`} className="hover:text-[#F7CE1C]">{label}</Link>)}</div>
+          <div className="lab-footer-links mt-4 text-white/80">{[["",dict.nav.home],["projects",dict.nav.project],...(SHOW_PUBLIC_MASTERPLAN ? [["masterplan",dict.nav.masterplan]] : []),["properties",dict.nav.properties],["about",dict.nav.about],["services",dict.nav.services],["gallery",ar ? "المعرض" : "Gallery"],["offers",dict.nav.offers]].map(([path,label]) => <Link key={path} prefetch={false} href={path ? `/${locale}/${path}` : `/${locale}`} className="hover:text-[#F7CE1C]">{label}</Link>)}</div>
         </nav>
         {socials.length > 0 && (
           <div>
             <h2 className="font-semibold text-[#F7CE1C]">{ar ? "تابعنا" : "Follow us"}</h2>
-            <div className="mt-3 flex flex-wrap gap-3 text-base text-white/75">
+            <div className="lab-footer-social mt-3 flex flex-wrap gap-2 text-white/75">
               {socials.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-[#F7CE1C] hover:underline">{name === "Snapchat" ? <svg aria-hidden="true" viewBox="0 0 24 24" className="inline-block size-5 me-2" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M12 3c-3 0-5 2-5 5v3l-3 2 3 2 1 3 4-1 4 1 1-3 3-2-3-2V8c0-3-2-5-5-5Z" strokeLinejoin="round"/></svg> : name === "TikTok" ? <svg aria-hidden="true" viewBox="0 0 24 24" className="inline-block size-5 me-2" fill="currentColor"><path d="M14 3h3c0 3 2 5 5 5v3c-2 0-4-1-5-2v8a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3Z"/></svg> : null}{name}</a>)}
             </div>
           </div>
@@ -78,7 +79,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1600px] flex-col gap-2 px-5 py-4 text-sm text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
           <p>© {new Date().getFullYear()} {dict.footer.rights}</p>
-          <p>{dict.footer.demoNote}</p><div className="text-sm"><span>{ar ? "إعدادات الخصوصية" : "Privacy settings"}</span><div id="awaed-privacy-controls" className="mt-2 grid gap-2" /></div>
+          <div className="lab-footer-legal"><p>{dict.footer.demoNote}</p><Link href={`/${locale}/about#company-credentials-heading`}>{ar?"التراخيص والاعتمادات":"Licenses and registration"}</Link></div><div className="text-sm"><span>{ar ? "إعدادات الخصوصية" : "Privacy settings"}</span><div id="awaed-privacy-controls" className="mt-2 grid gap-2" /></div>
         </div>
       </div>
     </footer>

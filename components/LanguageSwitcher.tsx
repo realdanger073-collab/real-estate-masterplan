@@ -17,6 +17,7 @@ export function LanguageSwitcher({
   const rest = pathname.replace(/^\/(ar|en)/, "");
   const projectPath = rest.replace(/^\/upcoming\/riwa-([12])$/, "/riwa$1");
   const href = pathname === "/doha" ? "/en/projects/doha-hills"
+    : target === "ar" && projectPath === "/projects/doha-hills" ? "/doha"
     : target === "ar" && /^\/riwa[12]$/.test(projectPath) ? projectPath
     : `/${target}${projectPath}`;
 

@@ -21,7 +21,7 @@ test("purchase and partnership requests stay private and retain project context"
   await expect(page.locator("#interest form").getByRole("button",{name:"تم تسجيل اهتمامك"})).toBeDisabled();
   await expect(page.locator("#interest form").getByRole("link",{name:"متابعة إلى واتساب"})).toBeVisible();
 
-  await page.goto("/ar#partnerships");
+  await page.goto("/ar/services#partnerships");
   const partnership = page.locator("#partnerships");
   await partnership.getByLabel("اسم المالك").fill("مالك الاختبار");
   await partnership.getByLabel("رقم الجوال").fill("0500000001");

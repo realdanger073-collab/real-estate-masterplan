@@ -1,19 +1,15 @@
+import { SHOW_PUBLIC_MASTERPLAN } from "@/lib/public-navigation";
 import { companyIdentity } from "@/lib/company-identity";
-import { CompanyIdentity } from "@/components/CompanyIdentity";
-import { CustomerRequestForm } from "@/components/CustomerRequestForm";
-import { RiwaProjects } from "@/components/RiwaProjects";
 import { HeroPhoto } from "@/components/PublicHero";
 import { projectImages } from "@/lib/project-imagery";
-
-import LuxuryHero from "@/components/LuxuryHero";
+import { portfolio, portfolioHref } from "@/lib/portfolio";
+import { isBashayerPublic } from "@/lib/projects";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { InquiryForm } from "@/components/InquiryForm";
-import { CompanyServices, ProjectLocation } from "@/components/CompanyServices";
-import { HomeHighlights } from "@/components/HomeHighlights";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale } from "@/lib/i18n";
 import { getSiteUrl } from "@/lib/site-url";
+import "./home-lab.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -25,7 +21,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
-  const t = dict.home;
+
   const ar = locale === "ar";
   const siteUrl = `${getSiteUrl()}/`;
   const organizationId = `${siteUrl}#organization`;
@@ -61,66 +57,50 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     ],
   };
 
+  const showBashayer = await isBashayerPublic();
+
+  const identity = companyIdentity[locale];
+  const projects = portfolio.filter(project => project.key !== "al-bashayer" || showBashayer);
+  const [featured, ...otherProjects] = projects;
+  const arrow = ar ? "←" : "→";
+  const dohaHref = portfolioHref(locale, featured);
   return (
-    <main id="main-content" tabIndex={-1} className="awaed-home-flow">
+    <main id="main-content" tabIndex={-1} className="lab-home-v2 lab-home-v3" data-design-revision="editorial-07">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <LuxuryHero locale={locale} primary={t.ctaPrimary} secondary={t.ctaSecondary} />
-      <section id="projects" className="awaed-intro-band">
-        <div className="awaed-reveal awaed-shell grid items-center gap-6 lg:grid-cols-[1fr_1.1fr]">
-          <h2>{ar ? "عن عوايد العقارية" : "About Awaed Real Estate"}</h2>
-          <div>
-            <p>{companyIdentity[locale].about}</p>
-            <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-              <Link className="awaed-text-link" href={`/${locale}/projects`}>{ar ? "استكشف مشاريعنا" : "Explore our projects"}</Link>
-              <Link className="awaed-text-link" href={`/${locale}/about`}>{ar ? "من نحن" : "About us"}</Link>
-            </p>
+      <section className="lab-masthead" aria-label={identity.name}>
+        <div className="lab-masthead-copy">
+          <p className="lab-kicker"><span/> {ar ? "عوايد العقارية" : "AWAED REAL ESTATE"}</p>
+          <h1>{ar ? <>نُسوّق الفرص<br/><em>ونصنع القيمة</em></> : <>We market opportunities<br/><em>and create value.</em></>}</h1>
+          <p className="lab-masthead-lead">{ar ? "فرص عقارية، حلول تطويرية، وشراكات تصنع مستقبل الأصول العقارية." : "Real estate opportunities, development solutions and partnerships that shape the future of property assets."}</p>
+          <div className="lab-masthead-actions">
+            <a href="#projects" className="lab-action lab-action-gold">{ar ? "استكشف مشاريعنا" : "Explore our projects"} <span aria-hidden="true">{arrow}</span></a>
+            <Link href={`/${locale}/about#contact`} className="lab-action lab-action-outline">{ar ? "تواصل مع المبيعات" : "Contact sales"}</Link>
           </div>
+          <div className="lab-masthead-index"><span dir="ltr">AWAED</span><span>{ar ? "فرصنا العقارية" : "OUR PORTFOLIO"}</span><i/></div>
+        </div>
+        <Link href={dohaHref} className="lab-masthead-visual" aria-label={featured.name[locale]}>
+          <HeroPhoto image={projectImages["doha-hills"]} priority sizes="(min-width: 900px) 58vw, 100vw"/>
+          <div className="lab-visual-tag">{ar ? "تصوّر مستقبلي" : "Future concept"}</div>
+          <div className="lab-visual-caption"><div><p>{ar ? "المشروع الأبرز · شمال جدة" : "FEATURED PROJECT · NORTH JEDDAH"}</p><h2>{featured.name[locale]}</h2></div><span className="lab-visual-cta">{ar?"تفاصيل المشروع":"Project details"} <span aria-hidden="true">{arrow}</span></span></div>
+        </Link>
+      </section>
+
+      <section id="projects" className="lab-section lab-projects">
+        <div className="lab-section-head"><div><p className="lab-kicker"><span/> {ar ? "محفظة المشاريع" : "OUR PORTFOLIO"}</p><h2>{ar ? "اكتشف مشاريعنا" : "Discover our projects"}</h2></div><Link href={`/${locale}/projects`} className="lab-text-action">{ar ? "جميع المشاريع" : "All projects"} <span aria-hidden="true">{arrow}</span></Link></div>
+        <div className="lab-project-grid lab-compact-grid">
+          {otherProjects.map(project=><article key={project.key} className="lab-project-card"><Link href={portfolioHref(locale,project)}><div className="lab-project-image"><HeroPhoto image={projectImages[project.key]} sizes="(min-width: 900px) 30vw, 90vw"/><span>{ar ? "تصوّر مستقبلي" : "Future concept"}</span></div><div className="lab-project-body"><p className="lab-project-type">{project.kind==="upcoming" ? (ar?"رغبات الشراء":"Purchase interest") : project.kind==="lease" ? (ar?"للتأجير":"For lease") : (ar?"فرصة عقارية":"Real estate opportunity")}</p><h3>{project.name[locale]}</h3><p>{project.summary[locale]}</p><div className="lab-card-end"><span>{ar?"تفاصيل المشروع":"Project details"}</span><span aria-hidden="true">{arrow}</span></div></div></Link></article>)}
         </div>
       </section>
-
-      <section className="awaed-home-feature">
-        <HeroPhoto image={projectImages["doha-hills"]} />
-        <div className="awaed-shell awaed-reveal">
-          <div className="awaed-photo-story__copy">
-            <h2>{ar ? "الدوحة هيلز" : "Doha Hills"}</h2>
-            <p>{ar ? "أراضٍ سكنية في حي قباء، شمال جدة." : "Residential land in Quba District, North Jeddah."}</p>
-            <Link href={ar ? "/doha" : "/en/projects/doha-hills"} className="awaed-button awaed-button-gold mt-5">{t.ctaProject}<span aria-hidden="true">{ar ? "←" : "→"}</span></Link>
-          </div>
-        </div>
-      </section>
-      <RiwaProjects locale={locale} />
-      <CompanyIdentity locale={locale} />
-      <section className="mx-auto grid max-w-[1600px] gap-px bg-[#DCE5EB] sm:grid-cols-3" aria-label={ar ? "استكشف عوايد العقارية" : "Explore Awaed Real Estate"}>
-        {[["masterplan", ar ? "المخطط التفاعلي" : "Interactive masterplan", ar ? "استكشف القطع وتفاصيلها" : "Explore plots and details"], ["services", ar ? "خدماتنا العقارية" : "Real estate services", ar ? "اكتشف فرص الاستثمار والتطوير" : "Discover investment and development opportunities"], ["#contact", ar ? "تواصل مع المبيعات" : "Contact sales", ar ? "أرسل استفسارك" : "Send an enquiry"]].map(([path,title,detail]) => <Link key={path} href={`/${locale}${path.startsWith("#") ? path : "/"+path}`} className="awaed-reveal awaed-quick-link group flex items-center justify-between gap-4 bg-white p-6 sm:p-8"><div><h2 className="mt-2 text-xl font-semibold">{title}</h2><p className="mt-2 text-sm text-[#456074]">{detail}</p></div><span aria-hidden="true" className="text-2xl text-[#8A6B16]">{ar ? "←" : "→"}</span></Link>)}
-      </section>
-
-
-      <section className="awaed-reveal mx-auto max-w-[1600px] px-5 py-12 sm:px-8 lg:px-12"><div className="flex flex-wrap items-center justify-between gap-5 rounded-none border border-[#E8EEF2] bg-[#F6F8FA] p-7 sm:p-10"><div><h2 className="text-2xl font-bold text-[#042A46]">{ar ? "استكشف مشاريع عوايد العقارية" : "Explore Awaed Real Estate projects"}</h2><p className="mt-2 text-[#456074]">{ar ? "المشاريع الحالية والقادمة والسابقة في مكان واحد." : "Current, upcoming and past projects in one place."}</p></div><Link href={`/${locale}/projects`} className="rounded-none bg-[#042A46] px-6 py-3 font-bold text-white">{ar ? "جميع المشاريع" : "All projects"}</Link></div></section>
-      <HomeHighlights locale={locale} />
-      <div className="[content-visibility:auto] [contain-intrinsic-block-size:auto_480px]">
-        <CompanyServices locale={locale} />
-      </div>
-      <div className="[content-visibility:auto] [contain-intrinsic-block-size:auto_390px]">
-        <ProjectLocation locale={locale} />
-      </div>
-
-      <section className="awaed-home-warm border-y border-[#F6F8FA]">
-        <div className="awaed-reveal mx-auto grid max-w-[1600px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-20">
-          <div><p className="text-xs font-bold tracking-[.18em] text-[#A98500]">{ar ? "عن المخطط" : "ABOUT THE MASTERPLAN"}</p><h2 className="mt-3 text-3xl font-light">{t.overviewTitle}</h2><p className="mt-5 max-w-xl leading-8 text-[#456074]">{t.overviewText}</p><Link href={ar ? "/doha" : "/en/projects/doha-hills"} className="mt-7 inline-flex rounded-none border border-[#174D70]/30 px-6 py-3 text-sm font-bold text-[#174D70] hover:bg-white">{t.ctaProject}</Link></div>
-          <div className="rounded-none bg-white p-7 shadow-sm sm:p-9"><h3 className="text-xl font-bold">{ar ? "بيانات الموقع" : "Site information"}</h3><dl className="mt-5 divide-y divide-[#E8EEF2] border-y border-[#E8EEF2]">{(ar ? [["المدينة","شمال جدة"],["الموقع","حي قباء – شمال جدة"],["المرافق المخططة","مسجد · حضانة · مركز تجاري"],["الاستفسار عن القطع","تواصل مع فريق المبيعات"]] : [["City","North Jeddah"],["Location","Quba District — North Jeddah"],["Planned amenities","Mosque · Nursery · Commercial center"],["Plot enquiries","Contact the sales team"]]).map(([label,value]) => <div key={label} className="flex items-center justify-between gap-4 py-4 text-sm"><dt className="text-[#456074]">{label}</dt><dd className="text-end font-semibold text-[#174D70]">{value}</dd></div>)}</dl><p className="mt-4 text-xs leading-6 text-[#456074]">{ar ? "الأسعار والتوفر قابلة للتغيير." : "Prices and availability are subject to change."}</p></div>
-        </div>
-      </section>
-
-      <section id="partnerships" className="awaed-reveal awaed-shell awaed-section awaed-contact-panel text-ink">
-        <h2 className="text-3xl font-bold">{ar ? "شراكات التطوير العقاري" : "Real estate development partnerships"}</h2>
-        <p className="mt-3">{ar ? "نرحب بملّاك الأراضي الراغبين في تطوير أصولهم العقارية أو تسويقها، لدراسة فرص الشراكة." : "We welcome landowners interested in development or marketing partnerships."}</p>
-        <CustomerRequestForm locale={locale} />
-      </section>
-
-      <section id="contact" className="mx-auto max-w-[1600px] scroll-mt-28 px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-        <div className="awaed-reveal grid gap-10 rounded-2xl bg-[#042A46] p-6 text-white sm:p-10 lg:grid-cols-[.8fr_1.2fr] lg:p-14">
-          <div><p className="text-xs font-bold tracking-[.18em] text-[#F7CE1C]">{ar ? "تواصل معنا" : "GET IN TOUCH"}</p><h2 className="mt-4 text-3xl font-light">{t.contactTitle}</h2><p className="mt-4 leading-8 text-white/65">{t.contactText}</p></div>
-          <div className="awaed-info-panel border-none"><h3 className="text-lg font-bold">{t.inquiryForm.title}</h3><InquiryForm labels={t.inquiryForm} locale={locale} /></div>
+      {SHOW_PUBLIC_MASTERPLAN && <section className="lab-plan lab-plan-compact">
+        <div className="lab-plan-art"><img src="/doha-hills-plan-cover.webp" alt={ar?"مخطط الدوحة هيلز":"Doha Hills masterplan"} loading="lazy" decoding="async"/><div className="lab-plan-label"><i/>{ar?"المخطط العقاري":"MASTERPLAN"}</div></div>
+        <div className="lab-plan-copy"><p className="lab-kicker"><span/> {ar?"تجربة رقمية":"DIGITAL EXPERIENCE"}</p><h2>{ar?"استكشف المخططات التفاعلية":"Explore interactive masterplans"}</h2><p>{ar?"تعرّف على مواقع المشاريع والقطع وتفاصيلها.":"Discover project locations, plots and details."}</p><Link href={`/${locale}/masterplan`} className="lab-action lab-action-gold">{ar?"استكشف المخطط":"Explore masterplan"}<span aria-hidden="true">{arrow}</span></Link></div>
+      </section>}
+      <section className="lab-section lab-final">
+        <div className="lab-final-about"><p className="lab-kicker"><span/> {ar?"عوايد العقارية":"AWAED REAL ESTATE"}</p><h2>{ar?"نحو قيمة عقارية مستدامة":"Creating lasting real estate value"}</h2><p>{ar?"نتخصص في تسويق الفرص العقارية، وتطوير الأراضي، وبناء الشراكات الاستراتيجية.":"We specialize in real estate marketing, land development and strategic partnerships."}</p><Link className="lab-text-action" href={`/${locale}/about`}>{ar?"تعرّف علينا":"About us"} <span aria-hidden="true">{arrow}</span></Link></div>
+        <div className="lab-final-links">
+          <Link href={`/${locale}/services`} className="lab-final-link"><span><strong>{ar?"خدماتنا العقارية":"Our services"}</strong><small>{ar?"التسويق والتطوير":"Marketing and development"}</small></span><span aria-hidden="true">{arrow}</span></Link>
+          <Link id="partnerships" href={`/${locale}/services#partnerships`} className="lab-final-link"><span><strong>{ar?"شراكات التطوير":"Development partnerships"}</strong><small>{ar?"لملّاك الأراضي والمطورين":"For landowners and developers"}</small></span><span aria-hidden="true">{arrow}</span></Link>
+          <Link id="contact" href={`/${locale}/about#contact`} className="lab-final-link lab-final-contact"><span><strong>{ar?"تواصل مع فريق المبيعات":"Contact the sales team"}</strong><small>{ar?"نساعدك في اختيار الفرصة المناسبة":"Find the right opportunity"}</small></span><span aria-hidden="true">{arrow}</span></Link>
         </div>
       </section>
     </main>

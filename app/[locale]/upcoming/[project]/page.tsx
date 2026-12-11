@@ -37,15 +37,15 @@ export default async function RiwaPage({ params }: Props) {
   const ar = locale === "ar";
   const name = demandProjects[project][locale];
   return (
-    <main id="main-content" tabIndex={-1} className="text-ink">
+    <main id="main-content" tabIndex={-1} className="lab-project-page" data-lab-page="project">
       <PublicHero images={getProjectHeroImages(project)} title={name}
         lead={ar ? "تعرّف على المشروع وسجّل رغبتك بالشراء لدى عوايد العقارية." : "Explore the project and register your purchase interest with Awaed Real Estate."}>
         <a href="#interest" className="awaed-button awaed-button-gold">{ar ? "سجّل رغبتك بالشراء" : "Register purchase interest"}</a>
       </PublicHero>
       <ProjectNavigation locale={locale} target="interest" />
-      <section id="overview" className="awaed-shell awaed-section awaed-editorial-intro">
+      <section id="overview" className="lab-project-overview">
         <h2 className="awaed-section-title">{ar ? `عن مشروع ${name}` : `About ${name}`}</h2>
-        <p className="mt-4 max-w-prose leading-8">{ar ? "قريبًا، سجّل اهتمامك." : "Coming soon. Register your interest."}</p>
+        <p className="lab-overview-text">{ar ? "قريبًا، سجّل اهتمامك." : "Coming soon. Register your interest."}</p>
       </section>
       <section id="project-plan" className="awaed-shell awaed-section space-y-4">
         <h2 className="text-3xl font-bold">{ar ? "المخطط التفاعلي" : "Interactive plan"}</h2>
@@ -53,7 +53,7 @@ export default async function RiwaPage({ params }: Props) {
       </section>
       <section id="project-gallery"><ProjectGallery locale={locale} project={project} projectName={name} /></section>
       <section id="interest" className="awaed-section bg-[#F5F2ED]">
-        <div className="awaed-shell awaed-contact-panel">
+        <div className="lab-contact-frame">
           <h2 className="text-3xl font-bold">{ar ? "تسجيل رغبة شراء" : "Purchase interest registration"}</h2>
           <CustomerRequestForm locale={locale} project={project} />
         </div>

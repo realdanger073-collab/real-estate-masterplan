@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 for (const locale of ["ar", "en"]) {
   test(`${locale}: inquiry form exposes labeled keyboard-operable controls`, async ({ page }) => {
-    await page.goto(`/${locale}`);
+    await page.goto(`/${locale}/about`);
     const contact = page.locator("#contact");
     await expect(contact).toBeVisible();
 
@@ -47,7 +47,7 @@ for (const locale of ["ar", "en"]) {
   });
 
   test(`${locale}: required fields prevent empty inquiry submission`, async ({ page }) => {
-    await page.goto(`/${locale}`);
+    await page.goto(`/${locale}/about`);
     const submit = page.locator("#contact").getByRole("button", {
       name: locale === "ar" ? /إرسال/ : /send/i,
     });
@@ -62,8 +62,8 @@ for (const locale of ["ar", "en"]) {
 }
 
 test("the Arabic footer contact link opens the enquiry form from another page", async ({ page }) => {
-  await page.goto("/ar/masterplan");
+  await page.goto("/ar/projects");
   await page.getByRole("contentinfo").getByRole("link", { name: "تواصل معنا" }).click();
-  await expect(page).toHaveURL(/\/ar#contact$/, { timeout: 15_000 });
+  await expect(page).toHaveURL(/\/ar\/about#contact$/, { timeout: 15_000 });
   await expect(page.locator("#contact textarea[name=message]")).toBeVisible();
 });

@@ -16,10 +16,10 @@ test("Doha is featured and its review geometry stays separate from published inv
     json: { version: 8, sources: {}, layers: [] },
   }));
   await page.goto("/en/projects");
-  await expect(page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Doha Hills", exact: true }) }).getByRole("link", { name: "Project details" })).toBeVisible();
+  await expect(page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Doha Hills", exact: true }) }).getByRole("link", { name: "Explore the project" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Upcoming projects" }).getByRole("link", { name: /Future lot/ })).toBeVisible();
   await expect(page.getByRole("region", { name: "Past projects" }).getByRole("link", { name: /Past estate/ })).toBeVisible();
-  await page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Doha Hills", exact: true }) }).getByRole("link", { name: "Project details" }).click({ timeout: 60_000 });
+  await page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Doha Hills", exact: true }) }).getByRole("link", { name: "Explore the project" }).click({ timeout: 60_000 });
   await expect(page).toHaveURL(/\/en\/projects\/doha-hills$/, { timeout: 60_000 });
   const residentialPlan = page.getByRole("region", { name: "Residential plan" });
   await residentialPlan.scrollIntoViewIfNeeded();
@@ -69,7 +69,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(page.getByText("Not offered or unverified", { exact: true })).toBeVisible();
   if (process.env.AWAED_UI_CAPTURE) await page.locator("#project-plan").screenshot({ path: process.env.AWAED_UI_CAPTURE + "/" + test.info().project.name + "-doha.png" });
   const projectNav = page.getByRole("navigation", { name: "Project sections", exact: true });
-  await expect(projectNav.getByRole("link")).toHaveCount(1);
+  await expect(projectNav.getByRole("link")).toHaveCount(5);
   await expect(projectNav.getByRole("link", { name: "Purchase interest", exact: true })).toHaveAttribute("href", "#contact");
   await expect(page.locator("#contact form input[name=project]")).toHaveValue("doha-hills");
   await expect(page.getByRole("link", { name: "Find project listings", exact: true })).toHaveCount(0);

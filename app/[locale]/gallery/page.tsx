@@ -1,3 +1,4 @@
+import { LabPageHeading } from "@/components/design-lab/LabEditorial";
 import { isBashayerPublic } from "@/lib/projects";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n";
@@ -9,5 +10,5 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
 export default async function GalleryPage({params}:{params:Promise<{locale:string}>}) {
  const {locale}=await params;
  if(!isLocale(locale)) notFound();
- return <main id="main-content"><ProjectGallery locale={locale} showBashayer={await isBashayerPublic()}/></main>;
+ return <main id="main-content" tabIndex={-1} className="lab-interior lab-gallery-page" data-lab-page="gallery"><LabPageHeading locale={locale} title={locale==="ar"?"معرض المشاريع":"Project gallery"} lead={locale==="ar"?"استكشف صور المشاريع والتصورات المعمارية والفيديوهات.":"Explore project photography, architectural concepts and videos."}/><ProjectGallery headingLevel="h2" locale={locale} showBashayer={await isBashayerPublic()}/></main>;
 }

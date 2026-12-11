@@ -4,7 +4,7 @@ test("five approved navigation sections and footer contact choices", async ({pag
   await page.goto("/ar/services");
   const nav=page.locator("header nav:visible");
   if (!(await nav.count())) await page.locator("header details summary").click();
-  expect(await page.locator("header nav:visible a").allTextContents()).toEqual(["الرئيسية","المشاريع","المخطط العام","الخدمات","المعرض"]);
+  expect(await page.locator("header nav:visible > a").allTextContents()).toEqual(["الرئيسية","المشاريع","الخدمات","من نحن","المعرض"]);
   if (await page.locator("header details[open]").count()) await page.keyboard.press("Escape");
   const footer=page.getByRole("contentinfo");
   for (const phone of ["0566874411","0557511167","0558279992"]) {
@@ -18,10 +18,11 @@ test("five approved navigation sections and footer contact choices", async ({pag
 
 test("Doha title and compact aerial video", async ({page})=>{
   await page.goto("/ar");
-  await expect(page.getByRole("region",{name:"عرض المشروع"}).getByText("الدوحة هيلز",{exact:true})).toBeVisible();
+  await expect(page.locator(".lab-masthead-visual").getByText("الدوحة هيلز",{exact:true})).toBeVisible();
   await expect(page.getByRole("heading",{name:"الدوحة هيلز بالصور"})).toHaveCount(0);
   await expect(page.getByRole("heading",{name:"أحدث العقارات"})).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText("المقاولات العامة");
+  await page.goto("/ar/about");
   await expect(page.locator('#contact input[name="email"]')).not.toHaveAttribute("required","");
   await expect(page.locator('#contact input[name="phone"]')).toHaveAttribute("required","");
   await page.goto("/doha");
@@ -43,12 +44,12 @@ for (const locale of ["ar", "en"] as const) {
       await footer.scrollIntoViewIfNeeded();
       await expect(footer).toHaveCSS("background-color", "rgb(3, 31, 53)");
       await expect(footer).toHaveCSS("color", "rgb(255, 255, 255)");
-      await expect(footer.getByRole("link", {name: ar ? "تواصل معنا" : "Contact us", exact:true})).toHaveAttribute("href", `/${locale}#contact`);
+      await expect(footer.getByRole("link", {name: ar ? "تواصل معنا" : "Contact us", exact:true})).toHaveAttribute("href", `/${locale}/about#contact`);
       for (const phone of ["0566874411", "0557511167", "0558279992"]) {
         await expect(footer.locator("summary").filter({hasText:phone})).toBeVisible();
       }
       const links = footer.getByRole("navigation", {name:ar ? "روابط الموقع" : "Site links"});
-      for (const suffix of ["", "/projects", "/masterplan", "/properties", "/about", "/services", "/gallery", "/offers"]) {
+      for (const suffix of ["", "/projects", "/properties", "/about", "/services", "/gallery", "/offers"]) {
         await expect(links.locator(`a[href="/${locale}${suffix}"]`)).toBeVisible();
       }
       expect(await footer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy();

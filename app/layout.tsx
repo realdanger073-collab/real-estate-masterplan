@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./design-lab-interiors.css";
 import { WebsiteAnalytics } from "@/components/WebsiteAnalytics";
 import { isPreviewQaBuild } from "@/lib/preview-analytics-qa";
 import { MarketingContactTracker } from "@/components/MarketingContactTracker";

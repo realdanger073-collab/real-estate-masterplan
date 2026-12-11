@@ -134,6 +134,7 @@ export function PublicHero({ image, images, title, lead, children, controls, pri
             active={i===active} onLoad={()=>setReady(current=>current.includes(photo.src)?current:[...current,photo.src])}
             onError={()=>{if(i===target && target!==active)setIndex(active);if(photo.src===prefetch)setPrefetch(null);}} />
         : null)}
+      {count>0 && <span className="lab-hero-concept">{ar?"تصوّر مستقبلي":"Future concept"}</span>}
       <div className="awaed-photo-hero__content">
         <h1 className="awaed-display">{title}</h1>
         {lead && <p className="awaed-photo-hero__lead">{lead}</p>}
