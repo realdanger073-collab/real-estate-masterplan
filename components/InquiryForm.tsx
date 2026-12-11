@@ -170,7 +170,7 @@ export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }
         {state.fieldErrors?.message && <span id="inquiry-message-error" className="mt-1 block text-xs text-red-700">{state.fieldErrors.message}</span>}
       </label>
       <p id="inquiry-message-count" className="text-xs text-ink-soft sm:col-span-2" aria-live="polite">{messageLength.toLocaleString(locale)} / 5,000</p>
-      <p id="inquiry-privacy" className="text-xs text-ink-soft sm:col-span-2">{labels.privacy}</p>
+      <p id="inquiry-privacy" className="text-xs text-ink-soft sm:col-span-2">{labels.privacy} <a href={`/${locale}/legal/privacy`} className="underline">{locale==="ar"?"سياسة الخصوصية":"Privacy policy"}</a></p>
       {state.status !== "idle" && (
         <p
           ref={feedbackRef}

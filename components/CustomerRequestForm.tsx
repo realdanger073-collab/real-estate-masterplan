@@ -58,7 +58,7 @@ export function CustomerRequestForm({ locale, project, plotId, plotNumber, featu
   const [submissionId, setSubmissionId] = useState("");
   useEffect(() => setSubmissionId((id) => id || crypto.randomUUID()), []);
   return (
-    <form action={action} className="mt-5 grid gap-4 sm:grid-cols-2">
+    <form action={action} className="mt-5 grid gap-4 sm:grid-cols-2"><p className="text-xs text-ink-soft sm:col-span-2">{ar?"تُستخدم بياناتك لمعالجة طلبك.":"Your data is used to process your request."} <a href={`/${locale}/legal/privacy`} className="underline">{ar?"سياسة الخصوصية":"Privacy policy"}</a></p>
       <input type="hidden" name="submission_id" value={submissionId} />
       {plotId && <input type="hidden" name="plot_id" value={plotId} />}
       <input type="hidden" name="category" value={project ? "interest" : "partnership"} />

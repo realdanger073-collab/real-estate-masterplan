@@ -3,7 +3,8 @@ privacy:{ar:{title:"سياسة الخصوصية",sections:[
 ["الجهة المسؤولة","شركة عوايد العقاريه (الرقم الوطني الموحد 7052575896) مسؤولة عن معالجة البيانات عبر المنصة. للتواصل بشأن الخصوصية، استخدم مركز الشكاوى أو قنوات التواصل المنشورة."],
 ["البيانات والأغراض","نعالج الاسم والجوال والبريد الاختياري وبيانات الاستفسار ورغبة الشراء والشكوى لتقديم الخدمة ومتابعتها وحمايتها. لا ترسل وثائق الهوية أو معلومات بنكية أو صحية عبر النماذج العامة."],
 ["المشاركة","قد تعالج الجهات التقنية ومقدمو الاستضافة وقاعدة البيانات القدر اللازم لتقديم الخدمة وفق الضوابط النظامية والتعاقدية. قد نفصح للجهات المختصة متى أوجب النظام ذلك."],
-["الموافقات","التحليلات والإعلانات اختيارية وفق إعدادات الموافقة في تذييل الموقع؛ رفضها لا يحجب الخدمات الأساسية."],
+["المسوغ والحقول","تُطلب البيانات اللازمة لمعالجة الطلب الذي يقدمه المستفيد، وفق المسوغ النظامي المنطبق على نوع الخدمة، وتستخدم المعالجة اللازمة للأمن والالتزامات النظامية عند انطباقها. الاسم والجوال والحقول المحددة بالإلزام ضرورية لمعالجة الطلب؛ البريد اختياري حيث يظهر كذلك. لا تُستخدم الموافقة على الطلب كموافقة للتسويق."],
+["الموافقات","التحليلات والإعلانات اختيارية وفق إعدادات الموافقة في تذييل الموقع؛ رفضها لا يحجب الخدمات الأساسية. يمكن العدول عن الموافقة من إعدادات الخصوصية. عند اختيار واتساب، ينتقل المستفيد لخدمة خارجية تخضع لسياستها."],
 ["الحفظ والإتلاف","تُحفظ البيانات للمدة اللازمة للغرض والالتزامات النظامية وحفظ الحقوق، ثم تُتلف أو تزال صفة التعريف بها. المدد التفصيلية ومواقع المعالجة بانتظار مراجعة المنشأة."],
 ["حقوقك","لك الحق في العلم والوصول والحصول على نسخة وتصحيح البيانات وطلب إتلافها وسحب الموافقة ضمن الحدود النظامية، وتقديم طلب عبر مركز الشكاوى أو التواصل مع الجهة المختصة."],
 ["الحماية والنقل","تُستخدم صلاحيات مقيدة وتدابير حماية مناسبة. أي نقل خارج المملكة يخضع لنظام حماية البيانات الشخصية ولوائحه؛ لا تدّعي هذه المسودة استيفاء شرط الاستضافة المحلية."]
@@ -11,7 +12,8 @@ privacy:{ar:{title:"سياسة الخصوصية",sections:[
 ["Controller","Awaed Real Estate is responsible for processing personal data through the platform. Contact us through the complaints centre."],
 ["Purpose","We collect names, mobile numbers, optional emails and enquiry, purchase-interest and complaint details to provide, follow up and secure services. Do not submit identity documents, banking or health data."],
 ["Sharing","Technology, hosting and database providers may process necessary data subject to legal and contractual safeguards. Disclosure may occur as required by law."],
-["Consent","Optional analytics and advertising depend on footer consent settings. Declining does not prevent essential services."],
+["Basis and fields","Data necessary to handle the requested service is processed under the applicable lawful basis; necessary security and statutory processing applies where relevant. Name, mobile and fields marked required are needed to handle the request; email is optional where indicated. A service request is not marketing consent."],
+["Consent","Optional analytics and advertising depend on footer consent settings. Declining does not prevent essential services. Withdraw consent using privacy settings. Choosing WhatsApp takes you to an external service governed by its own policy."],
 ["Retention","We retain data only as needed for the purpose, legal obligations and protection of rights, then delete or de-identify it. Specific periods and processing locations are pending company review."],
 ["Rights","Subject to law, you may request access, a copy, correction, deletion or withdrawal of consent through the complaints centre or contact the competent authority."],
 ["Protection and transfers","Restricted access and safeguards apply. Transfers outside Saudi Arabia must comply with applicable data protection law. This draft does not certify local hosting."]
