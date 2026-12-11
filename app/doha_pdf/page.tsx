@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const links = [
   { label: "تفاصيل المشروع", href: "/doha", rect: [585, 1648, 1015, 1721] },
-  { label: "موقع المخطط", href: "https://www.google.com/maps/search/?api=1&query=21.836464935573762%2C39.137339883581866", rect: [126, 1648, 555, 1721] },
+  { label: "موقع المخطط", href: "https://maps.app.goo.gl/c8E3TzZaRRAFLVpo7?g_st=ic", rect: [126, 1648, 555, 1721] },
   { label: "المخطط التفاعلي", href: "/doha#project-plan", rect: [585, 1745, 1015, 1818] },
   { label: "واتساب عوايد", href: "https://wa.me/966566874411", rect: [126, 1745, 555, 1818] },
   { label: "سجّل اهتمامك", href: "/doha#contact", rect: [585, 1842, 1015, 1915] },
