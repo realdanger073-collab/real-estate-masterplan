@@ -5,7 +5,7 @@ export function isOfficialAnalyticsHost(hostname:string){
 }
 const publicPage=/^\/(?:ar|en)(?:\/(?:projects(?:\/(?:doha-hills|riwa-1|riwa-2|al-bashayer|dhahban))?|upcoming\/(?:riwa-1|riwa-2)|stations\/(?:al-bashayer|dhahban)|riwa[12]|properties(?:\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})?|masterplan|about|services|offers|gallery))?\/?$/i;
 export function isWebsiteAnalyticsPath(path:string){
-  return publicPage.test(path)||/^\/(?:doha|riwa1|riwa2)\/?$/.test(path);
+  return publicPage.test(path)||/^\/(?:doha|doha_pdf|riwa1|riwa2)\/?$/.test(path);
 }
 const sources=new Set(["snapchat","tiktok","google","instagram","facebook","bing","youtube","newsletter"]);
 const media=new Set(["paid_social","influencer","organic_social","cpc","organic","referral","email","social"]);
