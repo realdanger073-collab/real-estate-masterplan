@@ -18,3 +18,12 @@ export const companyIdentity = {
     fields: ["Raw land and infrastructure development","Real estate marketing","Land and masterplan marketing","Marketing for real estate developers","Investment opportunity marketing","Commercial and residential property marketing"],
   },
 } as const;
+
+// Official public office location; not a project or parcel location.
+export const companyOffice = {
+  mapUrl: "https://maps.app.goo.gl/c8E3TzZaRRAFLVpo7?g_st=ic",
+  ar: { address: "شارع عمرو بن معد، حي طيبة، جدة 23835، المملكة العربية السعودية", streetAddress: "شارع عمرو بن معد، حي طيبة", locality: "جدة" },
+  en: { address: "Amr Bin Maad Street, Taiba, Jeddah 23835, Saudi Arabia", streetAddress: "Amr Bin Maad Street, Taiba", locality: "Jeddah" },
+  postalCode: "23835",
+  country: "SA",
+} as const;
