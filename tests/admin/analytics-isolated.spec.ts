@@ -151,9 +151,9 @@ test("partnership conversion follows persistence, without exposing personal data
   await request.post(fixture + "/__fixture/reset");
   await isolated(context);
   await context.addInitScript(() => localStorage.setItem("awaed-analytics-consent", "yes"));
-  await page.goto(fakeOfficial + "/en");
+  await page.goto(fakeOfficial + "/en/services#partnerships");
   await expect.poll(() => events(page, "awaed_page_view")).toHaveLength(1);
-  const form = page.locator("form").filter({has:page.locator("input[name=category][value=partnership]")}).first();
+  const form = page.locator("#partnerships form").filter({has:page.locator("input[name=category][value=partnership]")}).first();
   await form.locator("input[name=name]").fill("Synthetic owner");
   await form.locator("input[name=phone]").fill("0500000000");
   await form.locator("input[name=location]").fill("Synthetic land");

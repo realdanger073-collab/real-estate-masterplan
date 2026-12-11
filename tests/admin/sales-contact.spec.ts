@@ -98,9 +98,9 @@ test("inquiry and purchase interest WhatsApp buttons persist in the original reg
 });
 
 
-test("home inquiry keeps phone and message on failure, and validates before opening WhatsApp", async ({page,request}) => {
+test("contact inquiry keeps phone and message on failure, and validates before opening WhatsApp", async ({page,request}) => {
   await request.post(fixture + "/__fixture/reset");
-  await page.goto("/ar");
+  await page.goto("/ar/about#contact");
   const form = page.locator("#contact form");
   const name = form.locator('input[name="name"]');
   const phone = form.locator('input[name="phone"]');
