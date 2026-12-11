@@ -1,5 +1,5 @@
 import { SHOW_PUBLIC_MASTERPLAN } from "@/lib/public-navigation";
-import { companyIdentity } from "@/lib/company-identity";
+import { companyIdentity, companyOffice } from "@/lib/company-identity";
 import { HeroPhoto } from "@/components/PublicHero";
 import { projectImages } from "@/lib/project-imagery";
 import { portfolio, portfolioHref } from "@/lib/portfolio";
@@ -47,6 +47,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         name: brandName,
         alternateName,
         url: siteUrl,
+        location: {
+          "@type": "Place",
+          name: ar ? "مقر عوايد العقارية" : "Awaed Real Estate office",
+          hasMap: companyOffice.mapUrl,
+          address: { "@type": "PostalAddress", streetAddress: companyOffice[locale].streetAddress, addressLocality: companyOffice[locale].locality, postalCode: companyOffice.postalCode, addressCountry: companyOffice.country },
+        },
+        address: { "@type": "PostalAddress", streetAddress: companyOffice[locale].streetAddress, addressLocality: companyOffice[locale].locality, postalCode: companyOffice.postalCode, addressCountry: companyOffice.country },
         logo: {
           "@type": "ImageObject",
           url: `${siteUrl}awaed-icon-512.png`,
