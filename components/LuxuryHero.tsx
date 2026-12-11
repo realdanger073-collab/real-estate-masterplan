@@ -8,8 +8,8 @@ export default function LuxuryHero({ locale, primary, secondary }: { locale: Loc
   const ar = locale === "ar";
   return <section aria-label={ar ? "عرض المشروع" : "Project showcase"} className="awaed-home-hero">
     <PublicHero cornerActions images={getProjectHeroImages("doha-hills")} title={companyIdentity[locale].name} lead={companyIdentity[locale].slogan} controls={<h2 className="text-lg font-semibold">{ar ? "الدوحة هيلز" : "Doha Hills"}</h2>}>
-      <Link href={`/${locale}/masterplan`} className="awaed-button awaed-button-gold">{primary}<span aria-hidden="true">{ar ? "←" : "→"}</span></Link>
-      <Link href={`/${locale}#contact`} className="awaed-button awaed-button-glass">{secondary}</Link>
+      <Link href={`/${locale}/projects`} className="awaed-button awaed-button-gold">{primary}<span aria-hidden="true">{ar ? "←" : "→"}</span></Link>
+      <Link href={`/${locale}/about#contact`} className="awaed-button awaed-button-glass">{secondary}</Link>
     </PublicHero>
   </section>;
 }

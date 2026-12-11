@@ -42,9 +42,9 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
         </div>
         <div>
           <h2>
-            <Link href={`/${locale}/about#contact`} className="inline-flex min-h-11 items-center rounded-lg bg-[#F7CE1C] px-4 text-sm font-bold text-[#042A46] hover:bg-white">
+            <a href={`/${locale}/about#contact`} className="inline-flex min-h-11 items-center rounded-lg bg-[#F7CE1C] px-4 text-sm font-bold text-[#042A46] hover:bg-white">
               {ar ? "تواصل معنا" : "Contact us"}
-            </Link>
+            </a>
           </h2>
           <div className="mt-3 flex flex-col gap-2 text-base text-white/90">
             {salesContacts.map(phone => <details key={phone} name="awaed-footer-contact" className="group rounded-lg border border-white/25 bg-white/5">

@@ -4,6 +4,7 @@ const servers=Array.isArray(base.webServer)?base.webServer:[base.webServer!];
 export default defineConfig({
   ...base,
   testDir:"./tests/preview-analytics",
+  outputDir:"test-results/preview-analytics",
   projects:base.projects?.filter(project=>project.name==="admin-desktop"),
   webServer:servers.map(server=>server.command.includes("next dev")?{
     ...server,env:{...server.env,NEXT_PUBLIC_SITE_URL:"https://awaed-real-estate-preview.realdanger073.workers.dev",
