@@ -25,6 +25,8 @@ const routes = [
   { path: "/en/offers", expected: 200, label: "English offers" },
   { path: "/ar/about", expected: 200, label: "Arabic about" },
   { path: "/en/about", expected: 200, label: "English about" },
+  ...["ar","en"].flatMap(locale=>["legal/privacy","legal/terms","legal/intellectual-property","complaints","advertisers"].map(path=>({path:`/${locale}/${path}`,expected:200,label:"Compliance page"}))),
+  ...(isHostedPreview?["ar","en"].map(locale=>({path:`/${locale}/regulator-review`,expected:200,label:"Isolated regulator review"})):[]),
   { path: "/doha", expected: 200, label: "standalone Doha Hills page" },
   { path: "/doha/opening", expected: 307, redirectTarget: "/doha", label: "legacy Doha link redirects to project" },
   { path: "/doha/opening?lang=en", expected: 307, redirectTarget: "/en/projects/doha-hills", label: "English legacy Doha link redirects to project" },

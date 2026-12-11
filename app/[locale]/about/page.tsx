@@ -39,7 +39,7 @@ export default async function AboutPage({params}:{params:Promise<{locale:string}
    <div className="awaed-info-panel border-t-4 border-t-[#F7CE1C]">
     <p className="text-xs font-bold text-[#174D70]">{ar?"بيانات الشركة الرسمية":"OFFICIAL COMPANY DETAILS"}</p>
     <h2 id="company-credentials-heading" className="mt-2 text-2xl font-bold text-[#042A46]">{ar?"التراخيص والاعتمادات":"Licenses and registration"}</h2>
-    <p className="mt-3 text-sm leading-7 text-[#456074]">{ar?"شركة عوايد العقارية · شركة ذات مسؤولية محدودة":"Awaed Real Estate · Limited liability company"}</p>
+    <p className="mt-3 text-sm leading-7 text-[#456074]">{ar?"شركة عوايد العقاريه · شركة ذات مسؤولية محدودة":"Awaed Real Estate · Limited liability company"}</p>
     <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
      {[
       {label:ar?"السجل التجاري (الرقم الوطني الموحد)":"Commercial registration (Unified National Number)",number:"7052575896"},

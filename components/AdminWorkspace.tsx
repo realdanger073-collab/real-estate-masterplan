@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { adminSections, type AdminSection } from "@/lib/admin-navigation";
 
 const icons: Record<AdminSection, string> = {
+  complaints: "!",
   projects: "▤",
   interest: "◉",
   marketing: "↗",
@@ -21,6 +22,7 @@ const icons: Record<AdminSection, string> = {
 };
 
 const sectionPaths: Partial<Record<AdminSection, string>> = {
+  complaints: "/admin/complaints",
   overview: "/admin",
   marketing: "/admin/campaigns",
   invitations: "/admin/invitations",

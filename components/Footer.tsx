@@ -36,7 +36,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
       <div className={`awaed-shell awaed-footer-grid lab-footer-grid grid gap-8 py-12 md:grid-cols-2 [&>*]:min-w-0 ${socials.length > 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         <div>
           <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized className="mb-3 h-[64px] w-auto rounded-sm bg-white p-1.5 object-contain" />
-          <p className="text-lg font-bold">{companyName}</p>
+          <p className="text-lg font-bold">{companyName}</p><p className="mt-2 text-xs text-white/70">{ar?"الاسم المسجل: شركة عوايد العقاريه":"Registered legal name: شركة عوايد العقاريه"} · <bdi>7052575896</bdi></p>
           {about && <p className="mt-3 max-w-md text-base leading-8 text-white/70">{about}</p>}
           {address && <p className="mt-3 text-base text-white/70">{address}</p>}
         </div>
@@ -76,6 +76,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
           </div>
         )}
       </div>
+      <nav aria-label={ar?"السياسات والشكاوى":"Policies and complaints"} className="awaed-shell flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 py-4 text-sm text-white/85">{[["legal/privacy",ar?"سياسة الخصوصية":"Privacy policy"],["legal/terms",ar?"شروط الاستخدام":"Terms of use"],["legal/intellectual-property",ar?"حقوق الملكية الفكرية":"Intellectual property"],["complaints",ar?"مركز الشكاوى":"Complaints"],["advertisers",ar?"تسجيل المعلنين":"Advertiser registration"]].map(([p,l])=><Link key={p} href={`/${locale}/${p}`} prefetch={false} className="hover:underline">{l}</Link>)}</nav>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1600px] flex-col gap-2 px-5 py-4 text-sm text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
           <p>© {new Date().getFullYear()} {dict.footer.rights}</p>

@@ -17,6 +17,7 @@ export const adminSections = {
   guestInvitations: "دعوات العملاء والزوار",
   invitations: "دعوات الموظفين",
   settings: "الشركة والتواصل",
+  complaints: "الشكاوى",
   audit: "سجل التغييرات",
 };
 export type AdminSection = keyof typeof adminSections;
