@@ -1,0 +1,293 @@
+{
+  "version": "159.0.4402.55",
+  "results": [
+    {
+      "route": "/ar",
+      "width": 320,
+      "overflow": 0,
+      "heading": "نُسوّق الفرص ونصنع القيمة",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/en",
+      "width": 320,
+      "overflow": 0,
+      "heading": "We market opportunities and create value.",
+      "dir": "ltr",
+      "status": 200
+    },
+    {
+      "route": "/doha",
+      "width": 320,
+      "overflow": 0,
+      "heading": "الدوحة هيلز",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/doha_pdf",
+      "width": 320,
+      "overflow": 0,
+      "heading": "الدوحة هيلز",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/masterplan",
+      "width": 320,
+      "overflow": 0,
+      "heading": "المخطط العام لمشاريع عوايد",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/gallery",
+      "width": 320,
+      "overflow": 0,
+      "heading": "معرض المشاريع",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/services",
+      "width": 320,
+      "overflow": 0,
+      "heading": "خدماتنا العقارية",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/about",
+      "width": 320,
+      "overflow": 0,
+      "heading": "من نحن",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/projects",
+      "width": 320,
+      "overflow": 0,
+      "heading": "مشاريعنا العقارية",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/riwa1",
+      "width": 320,
+      "overflow": 0,
+      "heading": "رواء 1",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/riwa2",
+      "width": 320,
+      "overflow": 0,
+      "heading": "رواء 2",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/stations/dhahban",
+      "width": 320,
+      "overflow": 0,
+      "heading": "محطة ذهبان",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "نُسوّق الفرص ونصنع القيمة",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/en",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "We market opportunities and create value.",
+      "dir": "ltr",
+      "status": 200
+    },
+    {
+      "route": "/doha",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "الدوحة هيلز",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/doha_pdf",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "الدوحة هيلز",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/masterplan",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "المخطط العام لمشاريع عوايد",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/gallery",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "معرض المشاريع",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/services",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "خدماتنا العقارية",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/about",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "من نحن",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/projects",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "مشاريعنا العقارية",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/riwa1",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "رواء 1",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/riwa2",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "رواء 2",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/stations/dhahban",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "محطة ذهبان",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "نُسوّق الفرص ونصنع القيمة",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/en",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "We market opportunities and create value.",
+      "dir": "ltr",
+      "status": 200
+    },
+    {
+      "route": "/doha",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "الدوحة هيلز",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/doha_pdf",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "الدوحة هيلز",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/masterplan",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "المخطط العام لمشاريع عوايد",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/gallery",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "معرض المشاريع",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/services",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "خدماتنا العقارية",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/about",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "من نحن",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/projects",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "مشاريعنا العقارية",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/riwa1",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "رواء 1",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/riwa2",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "رواء 2",
+      "dir": "rtl",
+      "status": 200
+    },
+    {
+      "route": "/ar/stations/dhahban",
+      "width": 3840,
+      "overflow": 0,
+      "heading": "محطة ذهبان",
+      "dir": "rtl",
+      "status": 200
+    }
+  ]
+}

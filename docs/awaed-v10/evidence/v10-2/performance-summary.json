@@ -1,0 +1,246 @@
+{
+  "a82ff40": {
+    "/ar": {
+      "lcp": {
+        "median": 3468,
+        "min": 2504,
+        "max": 6548
+      },
+      "ttfbMedian": 1023,
+      "lcpAfterFirstByteMedian": 2150,
+      "clsMax": 0.000956726609173914,
+      "numberOfInteractionSamples": 5,
+      "interactionMedian": 88,
+      "traceLongTasks": 32,
+      "longestTraceEvents": [
+        {
+          "activity": "RunTask",
+          "durationMs": 971.8,
+          "script": ""
+        },
+        {
+          "activity": "EvaluateScript",
+          "durationMs": 960.1,
+          "script": "webpack-6abdb18e8d111f9b.js"
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 810.0,
+          "script": ""
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 587.8,
+          "script": ""
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 543.9,
+          "script": ""
+        }
+      ]
+    },
+    "/doha": {
+      "lcp": {
+        "median": 2852,
+        "min": 2592,
+        "max": 17816
+      },
+      "ttfbMedian": 491,
+      "lcpAfterFirstByteMedian": 2362,
+      "clsMax": 0.0011465078764148055,
+      "numberOfInteractionSamples": 5,
+      "interactionMedian": 592,
+      "traceLongTasks": 94,
+      "longestTraceEvents": [
+        {
+          "activity": "RunTask",
+          "durationMs": 2573.9,
+          "script": ""
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 1618.1,
+          "script": ""
+        },
+        {
+          "activity": "UpdateLayoutTree",
+          "durationMs": 1384.3,
+          "script": ""
+        },
+        {
+          "activity": "FunctionCall",
+          "durationMs": 988.4,
+          "script": "05f6971a.698db1e8d133163c.js"
+        },
+        {
+          "activity": "Layout",
+          "durationMs": 937.3,
+          "script": ""
+        }
+      ]
+    },
+    "/doha_pdf": {
+      "lcp": {
+        "median": 2768,
+        "min": 2104,
+        "max": 3364
+      },
+      "ttfbMedian": 771,
+      "lcpAfterFirstByteMedian": 1722,
+      "clsMax": 0.003066908569409605,
+      "numberOfInteractionSamples": 0,
+      "interactionMedian": null,
+      "traceLongTasks": 23,
+      "longestTraceEvents": [
+        {
+          "activity": "RunTask",
+          "durationMs": 536.1,
+          "script": ""
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 389.1,
+          "script": ""
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 383.5,
+          "script": ""
+        },
+        {
+          "activity": "Layout",
+          "durationMs": 361.9,
+          "script": ""
+        },
+        {
+          "activity": "Layout",
+          "durationMs": 334.1,
+          "script": ""
+        }
+      ]
+    }
+  },
+  "b0a785f": {
+    "/ar": {
+      "lcp": {
+        "median": 2768,
+        "min": 2004,
+        "max": 8480
+      },
+      "ttfbMedian": 1289,
+      "lcpAfterFirstByteMedian": 1527,
+      "clsMax": 0.0017062793433502985,
+      "numberOfInteractionSamples": 5,
+      "interactionMedian": 64,
+      "traceLongTasks": 37,
+      "longestTraceEvents": [
+        {
+          "activity": "RunTask",
+          "durationMs": 1895.8,
+          "script": ""
+        },
+        {
+          "activity": "Layout",
+          "durationMs": 898.6,
+          "script": ""
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 691.5,
+          "script": ""
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 649.9,
+          "script": ""
+        },
+        {
+          "activity": "EvaluateScript",
+          "durationMs": 621.0,
+          "script": "webpack-3cd69c4112d5a70e.js"
+        }
+      ]
+    },
+    "/doha": {
+      "lcp": {
+        "median": 2808,
+        "min": 2220,
+        "max": 3732
+      },
+      "ttfbMedian": 728,
+      "lcpAfterFirstByteMedian": 1956,
+      "clsMax": 0.0011465078764148055,
+      "numberOfInteractionSamples": 5,
+      "interactionMedian": 200,
+      "traceLongTasks": 96,
+      "longestTraceEvents": [
+        {
+          "activity": "RunTask",
+          "durationMs": 2687.9,
+          "script": ""
+        },
+        {
+          "activity": "FunctionCall",
+          "durationMs": 2324.1,
+          "script": "05f6971a.698db1e8d133163c.js"
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 1390.5,
+          "script": ""
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 1265.7,
+          "script": ""
+        },
+        {
+          "activity": "EvaluateScript",
+          "durationMs": 1264.9,
+          "script": "05f6971a.698db1e8d133163c.js"
+        }
+      ]
+    },
+    "/doha_pdf": {
+      "lcp": {
+        "median": 2060,
+        "min": 1640,
+        "max": 3092
+      },
+      "ttfbMedian": 935,
+      "lcpAfterFirstByteMedian": 1239,
+      "clsMax": 0.003066908569409605,
+      "numberOfInteractionSamples": 0,
+      "interactionMedian": null,
+      "traceLongTasks": 32,
+      "longestTraceEvents": [
+        {
+          "activity": "RunTask",
+          "durationMs": 1350.2,
+          "script": ""
+        },
+        {
+          "activity": "Layout",
+          "durationMs": 860.9,
+          "script": ""
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 585.4,
+          "script": ""
+        },
+        {
+          "activity": "UpdateLayoutTree",
+          "durationMs": 482.8,
+          "script": ""
+        },
+        {
+          "activity": "RunTask",
+          "durationMs": 342.4,
+          "script": ""
+        }
+      ]
+    }
+  }
+}

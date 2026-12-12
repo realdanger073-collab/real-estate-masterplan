@@ -1,0 +1,77 @@
+[
+  {
+    "attempt": 1,
+    "dest": "legal/privacy",
+    "status": 200
+  },
+  {
+    "attempt": 1,
+    "dest": "legal/terms",
+    "status": 200
+  },
+  {
+    "attempt": 1,
+    "dest": "legal/intellectual-property",
+    "status": 200
+  },
+  {
+    "attempt": 1,
+    "dest": "complaints",
+    "status": 200
+  },
+  {
+    "attempt": 1,
+    "dest": "advertisers",
+    "status": 200
+  },
+  {
+    "attempt": 2,
+    "dest": "legal/privacy",
+    "status": 200
+  },
+  {
+    "attempt": 2,
+    "dest": "legal/terms",
+    "status": 200
+  },
+  {
+    "attempt": 2,
+    "dest": "legal/intellectual-property",
+    "status": 200
+  },
+  {
+    "attempt": 2,
+    "dest": "complaints",
+    "status": 200
+  },
+  {
+    "attempt": 2,
+    "dest": "advertisers",
+    "status": 200
+  },
+  {
+    "attempt": 3,
+    "dest": "legal/privacy",
+    "status": 200
+  },
+  {
+    "attempt": 3,
+    "dest": "legal/terms",
+    "status": 200
+  },
+  {
+    "attempt": 3,
+    "dest": "legal/intellectual-property",
+    "status": 200
+  },
+  {
+    "attempt": 3,
+    "dest": "complaints",
+    "status": 200
+  },
+  {
+    "attempt": 3,
+    "dest": "advertisers",
+    "status": 200
+  }
+]

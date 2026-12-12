@@ -1,0 +1,70 @@
+{
+  "period": {
+    "from": "2026-12-05",
+    "to": "2026-12-11"
+  },
+  "ga4": {
+    "retrieval": "Windsor API, existing property, aggregate historical events",
+    "events": [
+      {
+        "event_name": "page_view",
+        "event_count": 151
+      },
+      {
+        "event_name": "phone_click",
+        "event_count": 1
+      },
+      {
+        "event_name": "generate_lead",
+        "event_count": 4
+      },
+      {
+        "event_name": "whatsapp_click",
+        "event_count": 2
+      }
+    ]
+  },
+  "searchConsole": {
+    "retrieval": "Windsor API, aggregate search data",
+    "days": [
+      {
+        "date": "2026-12-05",
+        "clicks": 0,
+        "impressions": 0
+      },
+      {
+        "date": "2026-12-06",
+        "clicks": 0,
+        "impressions": 0
+      },
+      {
+        "date": "2026-12-07",
+        "clicks": 0,
+        "impressions": 0
+      },
+      {
+        "date": "2026-12-08",
+        "clicks": 2,
+        "impressions": 9
+      },
+      {
+        "date": "2026-12-09",
+        "clicks": 3,
+        "impressions": 19
+      },
+      {
+        "date": "2026-12-10",
+        "clicks": 4,
+        "impressions": 61
+      }
+    ]
+  },
+  "diagnostics": {
+    "ga4DebugView": "waiting for debug events in available property",
+    "gtmQa": "GA4 tags visibly pending in the workspace",
+    "googleAds": "no connected account in Windsor",
+    "snapchat": "receipt unverified in available Events Manager session",
+    "tiktok": "no matching receipt exposed in the available Events Manager view"
+  },
+  "testEventsSentToOfficialCampaigns": false
+}

@@ -1,0 +1,457 @@
+{
+  "run": "48984924650",
+  "suites": {
+    "admin-desktop": {
+      "expected": 76,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "admin-mobile": {
+      "expected": 76,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "admin-tablet": {
+      "expected": 76,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "analytics": {
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "public": {
+      "expected": 227,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 1
+    },
+    "webkit": {
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "recovered": [
+    {
+      "file": "analytics-isolated.spec.ts",
+      "test": "a persisted purchase-interest form queues one lead and carries no contact data",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "analytics-isolated.spec.ts",
+      "test": "a persisted purchase-interest form queues one lead and carries no contact data",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "analytics-isolated.spec.ts",
+      "test": "advertising opt-in, analytics-only, and withdrawal",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "analytics-isolated.spec.ts",
+      "test": "advertising opt-in, analytics-only, and withdrawal",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "analytics-isolated.spec.ts",
+      "test": "consent, sanitized UTM, duplicate prevention and contact events",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "analytics-isolated.spec.ts",
+      "test": "consent, sanitized UTM, duplicate prevention and contact events",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "analytics-isolated.spec.ts",
+      "test": "decline and nonofficial or private paths never initialize GTM",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "analytics-isolated.spec.ts",
+      "test": "decline and nonofficial or private paths never initialize GTM",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "analytics-isolated.spec.ts",
+      "test": "partnership conversion follows persistence, without exposing personal data",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "analytics-isolated.spec.ts",
+      "test": "partnership conversion follows persistence, without exposing personal data",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "campaigns.spec.ts",
+      "test": "QR and export denied before login; report and QR after admin login",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "campaigns.spec.ts",
+      "test": "QR and export denied before login; report and QR after admin login",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "campaigns.spec.ts",
+      "test": "short link, opt-in, repeat, lead attribution, contact, withdrawal and decline",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "campaigns.spec.ts",
+      "test": "short link, opt-in, repeat, lead attribution, contact, withdrawal and decline",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 1024x768",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 1024x768",
+      "profile": "chromium-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 1366x768",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 1366x768",
+      "profile": "chromium-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 1920x1080",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 1920x1080",
+      "profile": "chromium-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 2560x1440",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 2560x1440",
+      "profile": "chromium-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 320x568",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 320x568",
+      "profile": "chromium-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 3440x1440",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 3440x1440",
+      "profile": "chromium-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 3840x2160",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 3840x2160",
+      "profile": "chromium-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 390x844",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 390x844",
+      "profile": "chromium-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 768x1024",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "responsive-layout.spec.ts",
+      "test": "layout 768x1024",
+      "profile": "chromium-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "scroll-reveal.spec.ts",
+      "test": "nearby homepage cards stagger within the same viewport",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "scroll-reveal.spec.ts",
+      "test": "server-rendered content stays visible without JavaScript",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "unified-plan-display.spec.ts",
+      "test": "Unified plan viewport 1440x900",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "unified-plan-display.spec.ts",
+      "test": "Unified plan viewport 1440x900",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "unified-plan-display.spec.ts",
+      "test": "Unified plan viewport 1920x1080",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "unified-plan-display.spec.ts",
+      "test": "Unified plan viewport 1920x1080",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "unified-plan-display.spec.ts",
+      "test": "Unified plan viewport 3840x2160",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "unified-plan-display.spec.ts",
+      "test": "Unified plan viewport 3840x2160",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "unified-plan-display.spec.ts",
+      "test": "Unified plan viewport 390x844",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "unified-plan-display.spec.ts",
+      "test": "Unified plan viewport 390x844",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "unified-plan-display.spec.ts",
+      "test": "Unified plan viewport 768x1024",
+      "profile": "admin-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "unified-plan-display.spec.ts",
+      "test": "Unified plan viewport 768x1024",
+      "profile": "admin-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "visual-refresh.spec.ts",
+      "test": "the hero remains readable without JavaScript",
+      "profile": "chromium-mobile",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    },
+    {
+      "file": "visual-refresh.spec.ts",
+      "test": "the hero remains readable without JavaScript",
+      "profile": "chromium-tablet",
+      "outcome": "expected",
+      "attempts": [
+        "passed"
+      ]
+    }
+  ]
+}

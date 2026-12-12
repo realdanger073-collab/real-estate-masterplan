@@ -1,0 +1,67 @@
+[
+  {
+    "alias": "qx1",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "vt2",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "nk3",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "rz4",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "wp5",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "jm6",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "hf7",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "yc8",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "gb9",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "lx0",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "ds1",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "pk2",
+    "status": 307,
+    "destination": "/doha"
+  },
+  {
+    "alias": "mn3",
+    "status": 307,
+    "destination": "/doha"
+  }
+]

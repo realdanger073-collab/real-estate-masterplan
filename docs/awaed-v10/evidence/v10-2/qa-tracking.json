@@ -1,0 +1,16 @@
+{
+  "siteHarness": true,
+  "gtmHttp": 200,
+  "gtmContainer": "GTM-TPVF7CTZ",
+  "events": [
+    "awaed_analytics_ready",
+    "awaed_page_view",
+    "awaed_ads_ready",
+    "awaed_generate_lead",
+    "awaed_whatsapp_click",
+    "awaed_phone_click"
+  ],
+  "allOnce": true,
+  "revoked": true,
+  "adNetworkBlockedByTest": true
+}
