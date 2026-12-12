@@ -95,3 +95,31 @@ test("a cache read failure still renders through the original Worker", async () 
   const actual = await servePreviewPublicDocument(documentRequest("/ar/advertisers"), "release-1", cache, context, () => page("origin"));
   assert.equal(await actual.text(), "origin");
 });
+
+test("shared home snapshots cannot retain a conditional project across visibility changes", async () => {
+  const { cache, context, flush, entries } = fixture();
+  const request = documentRequest("/en");
+  const render = async () => page('<a href="/en/stations/al-bashayer">Visible project</a>');
+  const visible = await servePreviewPublicDocument(request, "release-1", cache, context, render);
+  assert.match(await visible.text(), /al-bashayer/);
+  await flush();
+  assert.equal(entries.size, 0);
+
+  const hidden = await servePreviewPublicDocument(request, "release-1", cache, context, () => page("Home without conditional listing"));
+  assert.equal(await hidden.text(), "Home without conditional listing");
+  await flush();
+  const cached = await servePreviewPublicDocument(request, "release-1", cache, context, () => assert.fail("rerender"));
+  assert.equal(cached.headers.get("x-awaed-preview-cache"), "HIT");
+});
+
+test("the home inspection is bounded and skips encoded payloads", async () => {
+  const { cache, context, flush, entries } = fixture();
+  const request = documentRequest("/ar");
+  for (const rendered of [page("x".repeat(256 * 1024 + 1)), page("compressed", { "content-encoding": "br" })]) {
+    const actual = await servePreviewPublicDocument(request, "release-1", cache, context, () => rendered);
+    assert.equal(actual.status, 200);
+    await actual.text();
+    await flush();
+    assert.equal(entries.size, 0);
+  }
+});

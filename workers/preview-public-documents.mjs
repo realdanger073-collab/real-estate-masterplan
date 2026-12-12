@@ -1,5 +1,7 @@
 const previewOrigin = "https://awaed-real-estate-preview.realdanger073.workers.dev";
+const homePaths = new Set(["/ar", "/en"]);
 const publicDocumentPaths = new Set([
+  ...homePaths,
   "/doha_pdf",
   ...["ar", "en"].flatMap(locale => [
     "advertisers",
@@ -14,6 +16,45 @@ const requestVariantHeaders = [
   "if-match", "if-none-match", "if-modified-since", "if-unmodified-since",
 ];
 const publicTtlSeconds = 45;
+const homeInspectionBytes = 256 * 1024;
+const conditionalProject = /al-bashayer|albashayer|البشائر|البشاير/i;
+
+async function cacheableHomeBody(response) {
+  if (!response.body) return null;
+  if (response.headers.has("content-encoding")) {
+    void response.body.cancel().catch(() => {});
+    return null;
+  }
+  const reader = response.body.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > homeInspectionBytes) {
+      void reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+
+  const body = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return conditionalProject.test(new TextDecoder().decode(body)) ? null : body;
+}
+
+async function storePublicDocument(cache, key, response, home) {
+  const body = home ? await cacheableHomeBody(response) : response.body;
+  if (!body) return;
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", "public, max-age=" + publicTtlSeconds);
+  await cache.put(key, new Response(body, { headers }));
+}
 
 function publicDocumentKey(request, version) {
   if (request.method !== "GET" || !version) return null;
@@ -52,9 +93,9 @@ export async function servePreviewPublicDocument(request, version, cache, contex
       !/\bnoindex\b/i.test(response.headers.get("x-robots-tag") ?? "") ||
       response.headers.get("vary")?.includes("*")) return response;
 
-  const copy = response.clone();
-  const headers = new Headers(copy.headers);
-  headers.set("Cache-Control", "public, max-age=" + publicTtlSeconds);
-  context.waitUntil(cache.put(key, new Response(copy.body, { headers })).catch(() => {}));
+  // A home snapshot may only omit the conditional project. An old cache entry
+  // cannot reveal Al Bashayer after an administrator hides it.
+  const home = homePaths.has(new URL(request.url).pathname);
+  context.waitUntil(storePublicDocument(cache, key, response.clone(), home).catch(() => {}));
   return clientResponse(response, "MISS");
 }
