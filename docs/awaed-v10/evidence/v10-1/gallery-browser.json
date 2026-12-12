@@ -1,0 +1,11 @@
+{
+  "photos": 76,
+  "videos": 5,
+  "showMore": true,
+  "photoDialog": true,
+  "photoNext": true,
+  "keyboardEscapeReturnsFocus": true,
+  "videoFilter": true,
+  "videoPosterLoaded": true,
+  "videoPlayback": true
+}

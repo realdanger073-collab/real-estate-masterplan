@@ -1,0 +1,30 @@
+{
+  cold: true,
+  href: '/doha?utm_source=tiktok&utm_medium=paid_social&utm_campaign=doha_marketing#project-plan',
+  ms: 673,
+  in5s: true,
+  log: [
+    { event: 'request', ms: 270, rsc: false, status: undefined },
+    { event: 'response', ms: 451, rsc: false, status: 200 }
+  ]
+}
+{
+  cold: false,
+  href: '/doha?utm_source=tiktok&utm_medium=paid_social&utm_campaign=doha_marketing#project-plan',
+  ms: 381,
+  in5s: true,
+  log: [
+    { event: 'request', ms: 83, rsc: false, status: undefined },
+    { event: 'response', ms: 264, rsc: false, status: 200 }
+  ]
+}
+{
+  cold: true,
+  href: '/doha?utm_source=tiktok&utm_medium=paid_social&utm_campaign=doha_marketing#project-plan',
+  ms: 441,
+  in5s: true,
+  log: [
+    { event: 'request', ms: 152, rsc: false, status: undefined },
+    { event: 'response', ms: 306, rsc: false, status: 200 }
+  ]
+}
