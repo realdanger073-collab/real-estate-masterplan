@@ -26,6 +26,8 @@
     "preview": {
       "name": "awaed-real-estate-preview",
       "main": "preview-worker.mjs",
+      "minify": true,
+      "version_metadata": { "binding": "AWAED_PREVIEW_VERSION" },
       "workers_dev": true,
       "vars": {
         "AWAED_RATE_LIMIT_BACKEND": "durable-object"
