@@ -45,6 +45,7 @@ export default async function DohaPdfPage({ searchParams }: { searchParams: Prom
         </div>
         <figure className="overflow-hidden rounded-2xl border border-white/20">
           <picture>
+            <source media="(max-width: 480px)" type="image/avif" srcSet={concept.mobileAvifCandidates} sizes={conceptSizes} />
             <source type="image/avif" srcSet={concept.avifCandidates} sizes={conceptSizes} />
             <img src={concept.src} srcSet={concept.candidates} sizes={conceptSizes} width={1600} height={1076} fetchPriority="high" className="aspect-[4/3] h-auto w-full object-cover sm:aspect-[3/2] lg:aspect-[4/3]" alt="تصوّر معماري جوي للدوحة هيلز" />
           </picture>

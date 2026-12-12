@@ -1,7 +1,6 @@
 import {expect,test} from "@playwright/test";
 const fixture="http://127.0.0.1:13912";
 const link="/r/abcdef0123456789";
-test.skip(({isMobile})=>isMobile,"Campaign fixture journey runs on desktop; shared browser tests cover mobile");
 test("short link, opt-in, repeat, lead attribution, contact, withdrawal and decline",async({page,request,context})=>{
  await request.post(fixture+"/__fixture/reset");
  await request.post(fixture+"/__fixture/campaign");

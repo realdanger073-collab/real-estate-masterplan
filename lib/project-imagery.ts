@@ -9,6 +9,7 @@ export const projectImages = {
   "doha-hills": {
     ...dohaImage("concept-overview"),
     avifCandidates: [480, 768, 1120, 1600].map(width => `/doha-hills/concept-overview-cover-${width}.avif ${width}w`).join(", "),
+    mobileAvifCandidates: "/doha-hills/concept-overview-cover-480.avif 480w, /doha-hills/concept-overview-cover-896.avif 896w",
     focus: "50% 57%",
   },
   "riwa-1": {

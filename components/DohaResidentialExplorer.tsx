@@ -107,7 +107,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
     {deferGeographic && <button type="button" aria-pressed={geo} className="inline-flex min-h-11 items-center rounded-lg border border-stone bg-white px-4 py-2 text-sm font-semibold text-ink" onClick={() => setGeo(v => !v)}>{geo ? t("عرض المخطط الهندسي المحلي", "Show local engineering plan") : t("عرض الخريطة الجغرافية", "Show geographic map")}</button>}
     <div>
     {demo && <p className="bg-amber-100 px-3 py-2 text-sm font-bold text-amber-950">{t("بيانات تجريبية — حالات البيع افتراضية", "Demo data — simulated sale statuses")}</p>}
-    {geo ? <><DeferredPlanMap><DohaGeoPlan ar={ar} onSelect={select}
+    {geo ? <><DeferredPlanMap rootMargin="0px"><DohaGeoPlan ar={ar} onSelect={select}
       fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} onUnavailable={() => setGeo(false)}
       items={plots.map(plot => ({ plot, enabled: visible.has(plot.number), picked: selected.includes(plot.number),
         color: mode === "tier" ? tierColors[plot.tier - 1] : parcelStatuses[statusFor(plot)].color }))} /></DeferredPlanMap>

@@ -58,8 +58,7 @@ test("Arabic and English project content reveals once while maps and forms stay 
   expect(finalEvents.some(event => event.insideProtected)).toBe(false);
 });
 
-test("nearby homepage cards stagger within the same viewport", async ({ page }, info) => {
-  test.skip(info.project.name.includes("mobile"), "One desktop row tests simultaneous entry");
+test("nearby homepage cards stagger within the same viewport", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await trackReveals(page);
   await page.goto("/en");
@@ -77,9 +76,8 @@ test("reduced motion keeps offscreen content visible without reveal animations",
   expect(await events(page)).toHaveLength(0);
 });
 
-test("server-rendered content stays visible without JavaScript", async ({ browser, baseURL }, info) => {
-  test.skip(info.project.name.includes("mobile"), "Server-rendered state is the same in both projects");
-  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+test("server-rendered content stays visible without JavaScript", async ({ browser, baseURL, isMobile, hasTouch, viewport }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, isMobile, hasTouch, viewport: isMobile ? viewport : { width: 390, height: 844 } });
   try {
     const page = await context.newPage();
     await page.goto(new URL("/en/riwa1", baseURL).href);

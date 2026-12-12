@@ -61,14 +61,22 @@ jobs:
           SUITE: ${{ matrix.suite }}
           NEXT_PUBLIC_SUPABASE_URL: ""
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
+          PLAYWRIGHT_JSON_OUTPUT_NAME: browser-results/${{ matrix.suite }}.json
         run: |
           case "$SUITE" in
-            public) npm run test:e2e ;;
-            admin-*) npm run test:e2e:admin -- --project="$SUITE" ;;
-            analytics) npx --no-install playwright test --config playwright.preview-analytics.config.ts ;;
-            webkit) PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- --project=webkit-mobile tests/e2e/doha-campaign-landing.spec.ts ;;
+            public) npm run test:e2e -- --reporter=github,json ;;
+            admin-*) npm run test:e2e:admin -- --project="$SUITE" --reporter=github,json ;;
+            analytics) npx --no-install playwright test --config playwright.preview-analytics.config.ts --reporter=github,json ;;
+            webkit) PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- --project=webkit-mobile --reporter=github,json tests/e2e/doha-campaign-landing.spec.ts ;;
             *) exit 1 ;;
           esac
+      - name: Record browser outcomes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-results-${{ matrix.suite }}
+          path: browser-results/${{ matrix.suite }}.json
+          if-no-files-found: error
 
   deploy:
     if: ${{ (github.ref == 'refs/heads/integration/awaed-unified-preview' || github.ref == 'refs/heads/integration/awaed-v10-master-launch') && github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true }}

@@ -35,7 +35,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
     <footer className="awaed-site-footer border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">
       <div className={`awaed-shell awaed-footer-grid lab-footer-grid grid gap-8 py-12 md:grid-cols-2 [&>*]:min-w-0 ${socials.length > 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         <div>
-          <Image src="/awaed-logo.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={550} height={699} unoptimized className="mb-3 h-[64px] w-auto rounded-sm bg-white p-1.5 object-contain" />
+          <Image src="/awaed-logo-header.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={142} height={180} unoptimized className="mb-3 h-[64px] w-auto rounded-sm bg-white p-1.5 object-contain" />
           <p className="text-lg font-bold">{companyName}</p><p className="mt-2 text-xs text-white/70">{ar?"الاسم المسجل: شركة عوايد العقاريه":"Registered legal name: شركة عوايد العقاريه"} · <bdi>7052575896</bdi></p>
           {about && <p className="mt-3 max-w-md text-base leading-8 text-white/70">{about}</p>}
           <a href={companyOffice.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 block max-w-md text-sm leading-7 text-white/85 underline underline-offset-4 hover:text-[#F7CE1C]">{address}<span className="block font-semibold text-[#F7CE1C]">{ar ? "موقع مقر عوايد على الخريطة" : "View Awaed office on Google Maps"}</span></a>

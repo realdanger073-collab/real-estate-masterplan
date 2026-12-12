@@ -20,12 +20,11 @@ for (const locale of ["ar", "en"] as const) {
   });
 }
 
-test("the hero remains readable without JavaScript", async ({ browser }) => {
-  test.skip(test.info().project.name !== "chromium-desktop", "Same server-rendered content on all viewports");
-  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+test("the hero remains readable without JavaScript", async ({ browser, baseURL, isMobile, hasTouch, viewport }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, isMobile, hasTouch, viewport: isMobile ? viewport : { width: 390, height: 844 } });
   try {
     const page = await context.newPage();
-    await page.goto(new URL("/riwa1", test.info().project.use.baseURL).href);
+    await page.goto(new URL("/riwa1", baseURL).href);
     await expect(page.locator("main h1")).toBeVisible();
     await expect(page.locator("main > header img").first()).toBeVisible();
     await page.locator("main a[href='#interest']").first().click();

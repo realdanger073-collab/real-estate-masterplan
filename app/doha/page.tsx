@@ -10,7 +10,7 @@ import { Footer } from "@/components/Footer";
 import { ProjectNavigation } from "@/components/ProjectNavigation";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import { PublicHero } from "@/components/PublicHero";
-import { getProjectHeroImages } from "@/lib/project-imagery";
+import { getProjectHeroImages, projectImages } from "@/lib/project-imagery";
 import { DohaPreviewPlan } from "@/components/DohaPreviewPlan";
 import { PublicPlan } from "@/components/PublicPlan";
 import { ProjectLocation } from "@/components/CompanyServices";
@@ -82,7 +82,11 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
               ))}
             </div>
             <div className="relative mx-auto max-w-3xl overflow-hidden rounded-xl border border-[#d7b66d]/60 shadow-2xl">
-              <picture><source media="(max-width: 767px)" srcSet="/doha-hills/concept-overview-mobile.webp" /><source media="(max-width: 1440px)" srcSet="/doha-hills/concept-overview-medium.webp" /><Image src="/doha-hills/concept-overview.webp" alt="تصور مستقبلي للدوحة هيلز" width={1200} height={675} unoptimized loading="lazy" decoding="async" className="h-auto w-full" /></picture>
+              <picture>
+                <source media="(max-width: 480px)" type="image/avif" srcSet={projectImages["doha-hills"].mobileAvifCandidates} sizes="90vw" />
+                <source type="image/avif" srcSet={projectImages["doha-hills"].avifCandidates} sizes="(min-width: 850px) 768px, 90vw" />
+                <Image src="/doha-hills/concept-overview.webp" alt="تصور مستقبلي للدوحة هيلز" width={1600} height={1076} unoptimized loading="lazy" decoding="async" fetchPriority="low" className="h-auto w-full" />
+              </picture>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071c32] to-transparent px-4 pb-4 pt-12 text-center"><p className="text-xl font-bold sm:text-3xl">الدوحة هيلز</p></div>
             </div>
           </div>

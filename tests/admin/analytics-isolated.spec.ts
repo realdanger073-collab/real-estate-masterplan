@@ -7,8 +7,10 @@ const fakePreview = "https://preview.example.test";
 
 // Every browser request is intercepted. Official-domain URLs only resolve
 // through the local fixture, and GTM is a stub, never the real container.
-// The device-specific UI checks run in the main suites. This suite validates the integration once.
-test.skip(({ isMobile }) => isMobile, "The intercepted analytics integration is exercised on desktop Chromium.");
+test.use({ serviceWorkers: "block" });
+test.beforeEach(async ({ context }) => {
+  await context.routeWebSocket("**/*", socket => socket.close());
+});
 
 test.afterEach(async ({ context }) => {
   await context.unrouteAll({ behavior: "ignoreErrors" });
@@ -56,6 +58,7 @@ test("consent, sanitized UTM, duplicate prevention and contact events",async({co
   const googleConsent=page.locator("aside").filter({hasText:"Optional privacy preferences"});
   await expect(googleConsent.getByRole("button",{name:"Analytics only",exact:true})).toBeVisible();
   expect(count()).toBe(0);
+  expect(await page.evaluate(()=>sessionStorage.getItem("awaed-approved-campaign"))).toBeNull();
   await googleConsent.getByRole("button",{name:"Analytics only",exact:true}).click();
   await expect.poll(count).toBe(1);
   await expect.poll(()=>events(page,"awaed_page_view")).toHaveLength(1);
@@ -81,6 +84,7 @@ test("consent, sanitized UTM, duplicate prevention and contact events",async({co
   expect(JSON.stringify(contacts)).not.toContain("966500000000");
   await page.getByRole("button",{name:"Privacy preferences",exact:true}).click(); await clickAndWaitForReload(page,"Decline");
   await expect.poll(()=>page.evaluate(()=>localStorage.getItem("awaed-analytics-consent"))).toBe("no");
+  expect(await page.evaluate(()=>sessionStorage.getItem("awaed-approved-campaign"))).toBeNull();
   await expect(page.locator("#awaed-gtm")).toHaveCount(0);
   expect(count()).toBe(1);
 });
@@ -104,7 +108,11 @@ test("a persisted purchase-interest form queues one lead and carries no contact 
   await request.post(fixture + "/__fixture/reset");
   await isolated(context);
   await context.addInitScript(() => localStorage.setItem("awaed-analytics-consent", "yes"));
+  const campaign = "?utm_source=tiktok&utm_medium=paid_social&utm_campaign=riwa2_marketing";
+  await page.goto(fakeOfficial + "/en/about" + campaign);
+  await expect.poll(() => events(page, "awaed_page_view")).toHaveLength(1);
   await page.goto(fakeOfficial + "/en/riwa2");
+  await expect(page).toHaveURL(fakeOfficial + "/en/riwa2");
   await expect.poll(() => events(page, "awaed_page_view")).toHaveLength(1);
   const form = page.locator("#interest form");
   await form.locator('input[name="name"]').fill("Synthetic lead");
@@ -115,7 +123,7 @@ test("a persisted purchase-interest form queues one lead and carries no contact 
   expect(state.customer_requests).toHaveLength(1);
   const leads = await events(page, "awaed_generate_lead");
   expect(leads).toHaveLength(1);
-  expect(leads[0].awaed_page_location).toBe(fakeOfficial + "/en/riwa2");
+  expect(leads[0].awaed_page_location).toBe(fakeOfficial + "/en/riwa2" + campaign);
   expect(leads[0].awaed_lead_type).toBe("purchase_interest");
   expect(JSON.stringify(leads)).not.toMatch(/Synthetic lead|0500000000/);
 });

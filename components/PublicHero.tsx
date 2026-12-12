@@ -6,6 +6,7 @@ export type HeroImage = {
   src: string;
   candidates?: string;
   avifCandidates?: string;
+  mobileAvifCandidates?: string;
   focus?: string;
   mobileFocus?: string;
 };
@@ -21,8 +22,33 @@ export function HeroPhoto({ image, priority = false, sizes = "100vw", active, on
       fetchPriority={priority ? "high" : eager ? undefined : "low"} decoding={priority ? undefined : "async"} draggable={false} data-active={active} onLoad={onLoad} onError={onError} />
   );
   return image.avifCandidates
-    ? <picture className="contents"><source type="image/avif" srcSet={image.avifCandidates} sizes={sizes} />{photo}</picture>
+    ? <picture className="contents">
+        {image.mobileAvifCandidates && <source media="(max-width: 480px)" type="image/avif" srcSet={image.mobileAvifCandidates} sizes={sizes} />}
+        <source type="image/avif" srcSet={image.avifCandidates} sizes={sizes} />{photo}
+      </picture>
     : photo;
+}
+
+export function ViewportHeroPhoto({ image, sizes }: { image: HeroImage; sizes: string }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!frame.current || !("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setVisible(true);
+    }, { rootMargin: "160px" });
+    observer.observe(frame.current);
+    return () => observer.disconnect();
+  }, []);
+  return <div ref={frame} className="absolute inset-0">
+    {visible && <HeroPhoto image={image} sizes={sizes} />}
+    <noscript><HeroPhoto image={image} sizes={sizes} /></noscript>
+  </div>;
 }
 
 export function PublicHero({ image, images, title, lead, children, controls, priority = true, cornerActions = false }: {

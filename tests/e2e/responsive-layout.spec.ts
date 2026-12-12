@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 const sizes = [[320,568],[390,844],[768,1024],[1024,768],[1366,768],[1920,1080],[2560,1440],[3440,1440],[3840,2160]];
 test.describe("Responsive public layout", () => {
-  test.skip(({ isMobile }) => isMobile, "Explicit viewport matrix uses desktop Chromium");
   for (const [width,height] of sizes) {
     test(`layout ${width}x${height}`, async ({ page }, info) => {
       test.setTimeout(120000);
@@ -44,7 +43,7 @@ test.describe("Responsive public layout", () => {
         expect(dimensions.document, route).toBeLessThanOrEqual(dimensions.viewport + 2);
         expect(dimensions.body, route).toBeLessThanOrEqual(dimensions.viewport + 2);
         expect(dimensions.navOverflow, route).toBeFalsy();
-        await page.screenshot({path:info.outputPath(route.replaceAll("/","-")+".png"),animations:"disabled"});
+        await page.screenshot({path:info.outputPath(route.replaceAll("/","-")+".png"),animations:"disabled",scale:"css"});
       }
     });
   }

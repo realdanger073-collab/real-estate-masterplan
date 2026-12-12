@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { companyIdentity, companyOffice } from "@/lib/company-identity";
-import { HeroPhoto } from "@/components/PublicHero";
+import { HeroPhoto, ViewportHeroPhoto } from "@/components/PublicHero";
 import { projectImages } from "@/lib/project-imagery";
 import { portfolio, portfolioHref } from "@/lib/portfolio";
 import { isBashayerPublic } from "@/lib/projects";
@@ -81,7 +81,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Link href={`/${locale}/about#contact`} className="lab-action lab-action-outline">{ar ? "تواصل مع المبيعات" : "Contact sales"}</Link>
           </div>
         </div>
-        <Link href={dohaHref} className="lab-masthead-visual" aria-label={featured.name[locale]}>
+        <Link href={dohaHref} prefetch={false} className="lab-masthead-visual" aria-label={featured.name[locale]}>
           <HeroPhoto image={projectImages["doha-hills"]} priority sizes="(min-width: 900px) 58vw, 100vw"/>
           <div className="lab-visual-tag">{ar ? "تصوّر مستقبلي" : "Future concept"}</div>
           <div className="lab-visual-caption"><div><p>{ar ? "حي قباء · شمال جدة" : "QUBA DISTRICT · NORTH JEDDAH"}</p><h2>{featured.name[locale]}</h2></div><span className="lab-visual-cta">{ar?"تفاصيل المشروع":"Project details"} <span aria-hidden="true">{arrow}</span></span></div>
@@ -124,7 +124,7 @@ function HomeProjectCard({ project, locale }: { project: HomeProject; locale: Lo
     <article className="lab-project-card">
       <Link href={portfolioHref(locale, project)} prefetch={false}>
         <div className="lab-project-image">
-          <HeroPhoto image={projectImages[project.key]} sizes={`(min-width: 900px) 30vw, ${mobileSize}`} />
+          <ViewportHeroPhoto image={projectImages[project.key]} sizes={`(min-width: 900px) 30vw, ${mobileSize}`} />
           <span>{ar ? "تصوّر مستقبلي" : "Future concept"}</span>
         </div>
         <div className="lab-project-body">

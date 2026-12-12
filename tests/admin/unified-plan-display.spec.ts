@@ -36,8 +36,7 @@ test("Dhahban satellite belongs only to its georeferenced site outline",async({p
  await expect(map).toHaveAttribute("data-plan-mode","engineering");
 });
 
-for (const [w,h] of [[390,844],[768,1024],[1440,900],[1920,1080],[3840,2160]]) test("Unified plan viewport "+w+"x"+h,async({page},info)=>{
- test.skip(info.project.name!=="admin-desktop","Five CSS viewport sizes are measured once in Chromium");
+for (const [w,h] of [[390,844],[768,1024],[1440,900],[1920,1080],[3840,2160]]) test("Unified plan viewport "+w+"x"+h,async({page})=>{
  await page.setViewportSize({width:w,height:h});
  await page.route("https://tiles.openfreemap.org/fonts/**",r=>r.fulfill({body:""}));
  for(const [route,count] of [["/en/riwa1",287],["/en/riwa2",410],["/en/stations/dhahban",21]] as const){

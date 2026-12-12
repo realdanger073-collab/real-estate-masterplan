@@ -4,12 +4,13 @@ import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { trackCampaignContact } from "@/components/MarketingContactTracker";
-import { isOfficialAnalyticsHost, isWebsiteAnalyticsPath, safeAnalyticsLocation, safeAnalyticsReferrer } from "@/lib/website-analytics";
+import { approvedCampaignParameters, isOfficialAnalyticsHost, isWebsiteAnalyticsPath, safeAnalyticsLocation, safeAnalyticsReferrer } from "@/lib/website-analytics";
 
 import { isPreviewQaSession, previewQaContainer, previewQaLocation, previewQaSessionKey } from "@/lib/preview-analytics-qa";
 
 const ID = "GTM-M92HQPB5";
 const KEY = "awaed-analytics-consent";
+const campaignSessionKey = "awaed-approved-campaign";
 type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 type AnalyticsEvent = "awaed_generate_lead" | "awaed_whatsapp_click" | "awaed_phone_click";
 const denied = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
@@ -23,8 +24,25 @@ let previewForSession = false;
 function consentGranted(){
   try { return analyticsAllowed(localStorage.getItem(KEY)); } catch { return false; }
 }
+function clearCampaignSession(){
+  try { sessionStorage.removeItem(campaignSessionKey); } catch {}
+}
+function sessionCampaignLocation(raw:string){
+  const safe = safeAnalyticsLocation(raw);
+  if (!safe) return null;
+  const page = new URL(safe);
+  try {
+    if (page.search) {
+      sessionStorage.setItem(campaignSessionKey, page.search);
+    } else {
+      const previous = new URLSearchParams(sessionStorage.getItem(campaignSessionKey) ?? "");
+      page.search = approvedCampaignParameters(key => previous.getAll(key)).toString();
+    }
+  } catch {}
+  return page.href;
+}
 function analyticsPayload(raw:string,referrer:string){
-  const page=previewForSession?previewQaLocation(raw):safeAnalyticsLocation(raw);
+  const page=previewForSession?previewQaLocation(raw):sessionCampaignLocation(raw);
   return page?{awaed_page_location:page,awaed_page_referrer:previewForSession?"":safeAnalyticsReferrer(referrer)}:null;
 }
 type LeadKind = "purchase_interest" | "partnership" | "inquiry" | "whatsapp_inquiry";
@@ -55,6 +73,7 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
     enabledForSession=official||isolated;
     setQa(isolated);
     setAllowed(official||isolated);
+    if(official&&document.referrer&&new URL(document.referrer).origin!==location.origin)clearCampaignSession();
     try{setChoice(localStorage.getItem(KEY)??"unset");}catch{setChoice("unset");}
     return ()=>{enabledForSession=false;previewForSession=false;};
   },[enabled,previewEnabled]);
@@ -65,6 +84,7 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
     function syncConsent(){
       let next="unset";
       try{next=localStorage.getItem(KEY)??"unset";}catch{}
+      if(!analyticsAllowed(next))clearCampaignSession();
       if((!analyticsAllowed(next)||(adsActive.current&&next!=="all")) && document.getElementById("awaed-gtm")){
         (window as AnalyticsWindow).gtag?.("consent","update",consentState(next));
         location.reload();
@@ -159,6 +179,7 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
   },[allowed,publicPage,choice]);
   function choose(value:string){
     try{localStorage.setItem(KEY,value);}catch{return;}
+    if(!analyticsAllowed(value))clearCampaignSession();
     setEditing(false);
     setChoice(value);
     if(value==="no"||(adsActive.current&&value!=="all")){
