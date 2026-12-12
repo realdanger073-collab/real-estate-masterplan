@@ -38,6 +38,9 @@ test("paid attribution follows internal campaign links and keeps direct contact 
   await expect(link).toHaveAttribute("href", "/doha?utm_source=snapchat&utm_medium=paid_social&utm_campaign=doha_marketing#project-plan");
   await expect(page.getByRole("link", { name: "واتساب عوايد" })).toHaveAttribute("href", "https://wa.me/966566874411");
   await expect.poll(() => page.locator("figure img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-  await link.click();
+  await Promise.all([
+    page.waitForRequest(request => request.isNavigationRequest() && new URL(request.url()).pathname === "/doha"),
+    link.click(),
+  ]);
   await expect(page).toHaveURL(/\/doha\?utm_source=snapchat&utm_medium=paid_social&utm_campaign=doha_marketing#project-plan$/);
 });

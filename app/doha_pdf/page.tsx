@@ -34,11 +34,11 @@ export default async function DohaPdfPage({ searchParams }: { searchParams: Prom
           <h1 className="awaed-display !text-white">الدوحة هيلز</h1>
           <p className="mt-2 text-lg leading-relaxed text-white/85">حي قباء، شمال جدة</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={`${dohaHref}#project-plan`} className="awaed-button awaed-button-gold min-h-11">استكشف المخطط</Link>
-            <Link href={`${dohaHref}#contact`} className="awaed-button awaed-button-glass min-h-11">سجّل اهتمامك</Link>
+            <a href={`${dohaHref}#project-plan`} className="awaed-button awaed-button-gold min-h-11">استكشف المخطط</a>
+            <a href={`${dohaHref}#contact`} className="awaed-button awaed-button-glass min-h-11">سجّل اهتمامك</a>
           </div>
           <nav aria-label="روابط مشروع الدوحة هيلز" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/20 pt-3 text-sm text-white/90">
-            <Link href={dohaHref} className="inline-flex min-h-11 items-center underline underline-offset-4">تفاصيل المشروع</Link>
+            <a href={dohaHref} className="inline-flex min-h-11 items-center underline underline-offset-4">تفاصيل المشروع</a>
             <a href={companyOffice.mapUrl} className="inline-flex min-h-11 items-center underline underline-offset-4">موقع المشروع</a>
             <a href={`https://wa.me/${normalizeSalesPhone(primarySalesPhone)}`} className="inline-flex min-h-11 items-center underline underline-offset-4">واتساب عوايد</a>
           </nav>
