@@ -17,6 +17,9 @@ export default defineConfig({
     { name: "chromium-desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "chromium-mobile", use: { ...devices["iPhone 13"], browserName: "chromium" } },
     { name: "chromium-tablet", use: { ...devices["iPad (gen 7)"], browserName: "chromium" } },
+    ...(process.env.PLAYWRIGHT_WEBKIT === "1"
+      ? [{ name: "webkit-mobile", use: { ...devices["iPhone 13"] } }]
+      : []),
   ],
   webServer: process.env.PLAYWRIGHT_BASE_URL ? undefined : {
     command: "npm run dev",

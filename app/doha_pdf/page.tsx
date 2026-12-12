@@ -4,9 +4,11 @@ import Link from "next/link";
 import { companyOffice } from "@/lib/company-identity";
 import { projectImages } from "@/lib/project-imagery";
 import { normalizeSalesPhone, primarySalesPhone } from "@/lib/sales-contacts";
+import { approvedLandingParameters } from "@/lib/website-analytics";
 
 const description = "الدوحة هيلز في حي قباء شمال جدة. استكشف المخطط التفاعلي وسجّل اهتمامك لدى عوايد العقارية.";
 const concept = projectImages["doha-hills"];
+const conceptSizes = "(min-width: 1600px) 800px, (min-width: 1024px) 51vw, calc(100vw - 40px)";
 
 export const metadata: Metadata = {
   title: "الدوحة هيلز",
@@ -21,26 +23,31 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DohaPdfPage() {
+export default async function DohaPdfPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const attribution = approvedLandingParameters(await searchParams).toString();
+  const dohaHref = attribution ? `/doha?${attribution}` : "/doha";
   return (
     <div lang="ar" dir="rtl" className="awaed-public min-h-screen bg-ink text-white">
       <main className="awaed-shell grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(20rem,0.85fr)_minmax(0,1.15fr)] lg:gap-14 lg:py-20">
         <div>
-          <Image src="/doha-pdf/doha-hills-mark.png" alt="" width={346} height={297} unoptimized className="mb-5 h-auto w-24 sm:w-28" />
+          <Image src="/doha-pdf/doha-hills-mark-web.webp" alt="" width={240} height={206} unoptimized className="mb-5 h-auto w-24 sm:w-28" />
           <h1 className="awaed-display !text-white">الدوحة هيلز</h1>
           <p className="mt-2 text-lg leading-relaxed text-white/85">حي قباء، شمال جدة</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/doha#project-plan" className="awaed-button awaed-button-gold min-h-11">استكشف المخطط</Link>
-            <Link href="/doha#contact" className="awaed-button awaed-button-glass min-h-11">سجّل اهتمامك</Link>
+            <Link href={`${dohaHref}#project-plan`} className="awaed-button awaed-button-gold min-h-11">استكشف المخطط</Link>
+            <Link href={`${dohaHref}#contact`} className="awaed-button awaed-button-glass min-h-11">سجّل اهتمامك</Link>
           </div>
           <nav aria-label="روابط مشروع الدوحة هيلز" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/20 pt-3 text-sm text-white/90">
-            <Link href="/doha" className="inline-flex min-h-11 items-center underline underline-offset-4">تفاصيل المشروع</Link>
+            <Link href={dohaHref} className="inline-flex min-h-11 items-center underline underline-offset-4">تفاصيل المشروع</Link>
             <a href={companyOffice.mapUrl} className="inline-flex min-h-11 items-center underline underline-offset-4">موقع المشروع</a>
             <a href={`https://wa.me/${normalizeSalesPhone(primarySalesPhone)}`} className="inline-flex min-h-11 items-center underline underline-offset-4">واتساب عوايد</a>
           </nav>
         </div>
         <figure className="overflow-hidden rounded-2xl border border-white/20">
-          <img src={concept.src} srcSet={concept.candidates} sizes="(min-width: 1024px) 54vw, 100vw" width={1600} height={1076} fetchPriority="high" className="aspect-[4/3] h-auto w-full object-cover sm:aspect-[3/2] lg:aspect-[4/3]" alt="تصوّر معماري جوي للدوحة هيلز" />
+          <picture>
+            <source type="image/avif" srcSet={concept.avifCandidates} sizes={conceptSizes} />
+            <img src={concept.src} srcSet={concept.candidates} sizes={conceptSizes} width={1600} height={1076} fetchPriority="high" className="aspect-[4/3] h-auto w-full object-cover sm:aspect-[3/2] lg:aspect-[4/3]" alt="تصوّر معماري جوي للدوحة هيلز" />
+          </picture>
           <figcaption className="border-t border-white/15 px-4 py-3 text-sm leading-6 text-white/90">
             صورة توضيحية للتصميم المعماري المقترح.
           </figcaption>

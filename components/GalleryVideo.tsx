@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export function DohaGalleryVideo({ label }: { label: string }) {
+export function GalleryVideo({ label, src, poster, className }: { label: string; src: string; poster: string; className: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const [nearViewport, setNearViewport] = useState(false);
 
@@ -24,10 +24,10 @@ export function DohaGalleryVideo({ label }: { label: string }) {
   }, []);
 
   return (
-    <video ref={video} src="/doha-hills/site-clip.mp4"
-      poster={nearViewport ? "/doha-hills/site-overview-medium.webp" : undefined}
-      width={1280} height={960} controls playsInline preload="none"
-      className="mx-auto mt-5 aspect-video w-full max-w-[520px] rounded-xl bg-ink object-contain shadow-sm" aria-label={label}
+    <video ref={video} src={src}
+      poster={nearViewport ? poster : undefined}
+      width={1280} height={720} controls playsInline preload="none"
+      className={className} aria-label={label}
       onFocus={() => setNearViewport(true)} />
   );
 }

@@ -31,3 +31,13 @@ test("Doha campaign landing offers readable controls at 320px without replacing 
   await expect(page).toHaveURL(/\/doha#project-plan$/);
   await expect(page.locator("#project-plan")).toBeVisible();
 });
+
+test("paid attribution follows internal campaign links and keeps direct contact clean", async ({ page }) => {
+  await page.goto("/doha_pdf?utm_source=snapchat&utm_medium=paid_social&utm_campaign=doha_marketing&utm_content=unapproved");
+  const link = page.getByRole("link", { name: "استكشف المخطط", exact: true });
+  await expect(link).toHaveAttribute("href", "/doha?utm_source=snapchat&utm_medium=paid_social&utm_campaign=doha_marketing#project-plan");
+  await expect(page.getByRole("link", { name: "واتساب عوايد" })).toHaveAttribute("href", "https://wa.me/966566874411");
+  await expect.poll(() => page.locator("figure img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await link.click();
+  await expect(page).toHaveURL(/\/doha\?utm_source=snapchat&utm_medium=paid_social&utm_campaign=doha_marketing#project-plan$/);
+});

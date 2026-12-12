@@ -6,7 +6,11 @@ export function dohaImage(name: string): HeroImage {
 }
 
 export const projectImages = {
-  "doha-hills": { ...dohaImage("concept-overview"), focus: "50% 57%" },
+  "doha-hills": {
+    ...dohaImage("concept-overview"),
+    avifCandidates: [480, 768, 1120, 1600].map(width => `/doha-hills/concept-overview-cover-${width}.avif ${width}w`).join(", "),
+    focus: "50% 57%",
+  },
   "riwa-1": {
     src: "/gallery/riwa/071.webp",
     candidates: "/visual/riwa-1-640.webp 640w, /visual/riwa-1-1024.webp 1024w, /gallery/riwa/071.webp 1600w",

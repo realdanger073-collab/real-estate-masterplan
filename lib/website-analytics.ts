@@ -10,15 +10,28 @@ export function isWebsiteAnalyticsPath(path:string){
 const sources=new Set(["snapchat","tiktok","google","instagram","facebook","bing","youtube","newsletter"]);
 const media=new Set(["paid_social","influencer","organic_social","cpc","organic","referral","email","social"]);
 const campaigns=new Set(["awaed_marketing","doha_marketing","riwa1_marketing","riwa2_marketing","al_bashayer_marketing","dhahban_marketing","ar_marketing","en_marketing"]);
+export function approvedCampaignParameters(readValues: (key: string) => readonly string[]) {
+  const result = new URLSearchParams();
+  for (const [key, allowed] of [["utm_source", sources], ["utm_medium", media], ["utm_campaign", campaigns]] as const) {
+    const values = readValues(key);
+    if (values.length === 1 && allowed.has(values[0])) result.set(key, values[0]);
+  }
+  return result;
+}
+
+export function approvedLandingParameters(query: Record<string, string | string[] | undefined>) {
+  return approvedCampaignParameters(key => {
+    const value = query[key];
+    return typeof value === "string" ? [value] : (value ?? []);
+  });
+}
+
 export function safeAnalyticsLocation(raw:string):string|null{
   try{
     const url=new URL(raw);
     if(url.protocol!=="https:"||url.username||url.password||url.port||!isOfficialAnalyticsHost(url.hostname)||!isWebsiteAnalyticsPath(url.pathname))return null;
     const result=new URL(url.origin+url.pathname.replace(/\/$/,""));
-    for(const [key,allowed] of [["utm_source",sources],["utm_medium",media],["utm_campaign",campaigns]] as const){
-      const values=url.searchParams.getAll(key);
-      if(values.length===1&&allowed.has(values[0]))result.searchParams.set(key,values[0]);
-    }
+    result.search = approvedCampaignParameters(key => url.searchParams.getAll(key)).toString();
     return result.toString();
   }catch{return null;}
 }

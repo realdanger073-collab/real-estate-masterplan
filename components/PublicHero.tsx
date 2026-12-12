@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 export type HeroImage = {
   src: string;
   candidates?: string;
+  avifCandidates?: string;
   focus?: string;
   mobileFocus?: string;
 };
@@ -14,11 +15,14 @@ export function HeroPhoto({ image, priority = false, sizes = "100vw", active, on
     "--photo-focus": image.focus ?? "50% 50%",
     "--photo-mobile-focus": image.mobileFocus ?? image.focus ?? "50% 50%",
   } as CSSProperties;
-  return (
+  const photo = (
     <img src={image.src} srcSet={image.candidates} sizes={image.candidates ? sizes : undefined}
       alt="" className="awaed-hero-photo" style={focus} referrerPolicy="no-referrer" loading={priority || eager ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : undefined} decoding={priority ? undefined : "async"} draggable={false} data-active={active} onLoad={onLoad} onError={onError} />
+      fetchPriority={priority ? "high" : eager ? undefined : "low"} decoding={priority ? undefined : "async"} draggable={false} data-active={active} onLoad={onLoad} onError={onError} />
   );
+  return image.avifCandidates
+    ? <picture className="contents"><source type="image/avif" srcSet={image.avifCandidates} sizes={sizes} />{photo}</picture>
+    : photo;
 }
 
 export function PublicHero({ image, images, title, lead, children, controls, priority = true, cornerActions = false }: {
@@ -65,7 +69,7 @@ export function PublicHero({ image, images, title, lead, children, controls, pri
     // A cached/server-rendered image may finish before React attaches onLoad.
     // Inspect the requested DOM image as well as future load events.
     if (!targetSrc) return;
-    const image = Array.from(header.current?.querySelectorAll<HTMLImageElement>(":scope > img.awaed-hero-photo") ?? [])
+    const image = Array.from(header.current?.querySelectorAll<HTMLImageElement>("img.awaed-hero-photo") ?? [])
       .find(element => element.getAttribute("src") === targetSrc);
     if (image?.complete && image.naturalWidth > 0) {
       setReady(current => current.includes(targetSrc) ? current : [...current, targetSrc]);

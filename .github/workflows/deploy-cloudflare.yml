@@ -21,10 +21,60 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  check-browser:
     if: ${{ (github.ref == 'refs/heads/integration/awaed-unified-preview' || github.ref == 'refs/heads/integration/awaed-v10-master-launch') && github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: public
+            browser: chromium
+          - suite: admin-desktop
+            browser: chromium
+          - suite: admin-mobile
+            browser: chromium
+          - suite: admin-tablet
+            browser: chromium
+          - suite: analytics
+            browser: chromium
+          - suite: webkit
+            browser: webkit
+    steps:
+      - name: Verify the selected commit
+        env:
+          APPROVED_SHA: ${{ inputs.approved_commit_sha }}
+        run: test "$APPROVED_SHA" = "$GITHUB_SHA"
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install --global npm@10.8.2
+      - run: npm ci --no-audit --no-fund
+      - run: npx --no-install playwright install --with-deps "${{ matrix.browser }}"
+      - name: Test with isolated local services
+        env:
+          SUITE: ${{ matrix.suite }}
+          NEXT_PUBLIC_SUPABASE_URL: ""
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
+        run: |
+          case "$SUITE" in
+            public) npm run test:e2e ;;
+            admin-*) npm run test:e2e:admin -- --project="$SUITE" ;;
+            analytics) npx --no-install playwright test --config playwright.preview-analytics.config.ts ;;
+            webkit) PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- --project=webkit-mobile tests/e2e/doha-campaign-landing.spec.ts ;;
+            *) exit 1 ;;
+          esac
+
+  deploy:
+    if: ${{ (github.ref == 'refs/heads/integration/awaed-unified-preview' || github.ref == 'refs/heads/integration/awaed-v10-master-launch') && github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true }}
+    needs: check-browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     environment: cloudflare-preview
     env:
       CLOUDFLARE_ACCOUNT_ID: 0de214bb0357418d072daff6f039a74f
@@ -94,27 +144,6 @@ jobs:
 
       - name: Validate project data and Preview Durable Objects
         run: node --test tests/data/*.test.mjs tests/workers/*.test.mjs
-
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-
-      - name: Test the site without remote services
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: ""
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
-        run: npm run test:e2e
-
-      - name: Test administration and property workflows
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: ""
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
-        run: npm run test:e2e:admin
-
-      - name: Test isolated advertising consent
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: ""
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
-        run: npx --no-install playwright test --config playwright.preview-analytics.config.ts
 
       - name: Build Cloudflare Worker
         env:

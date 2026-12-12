@@ -308,7 +308,8 @@ body > div[lang] > main.awaed-home-flow { background:#fff; overflow-x:clip; over
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
   @supports (animation-timeline: scroll()) {
-    .awaed-photo-hero > .awaed-hero-photo {
+    .awaed-photo-hero > .awaed-hero-photo,
+    .awaed-photo-hero > picture > .awaed-hero-photo {
       animation: awaed-photo-drift linear both;
       animation-timeline: scroll(root block);
       animation-range: 0 85svh;
