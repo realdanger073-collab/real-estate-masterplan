@@ -1,5 +1,9 @@
 # Current execution queue — Awaed
 
+## عوايد V10
+
+- الفرع `integration/awaed-v10-master-launch`. مرجع العمل الجاري ونتائج الفحوص في [سجل تقدم V10](AWAED_V10_PROGRESS.md)، والقرارات والمتطلبات في [سجل المشروع](AWAED_MASTER_PROJECT_REGISTER.md).
+
 ## التحديث البصري العام
 
 - فرع العمل `design/awaed-visual-refresh`، مع دمج آخر تحديثات المعاينة لرسائل العملاء والفوتر.
