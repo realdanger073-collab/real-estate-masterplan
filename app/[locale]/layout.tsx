@@ -9,7 +9,7 @@ import { dirOf, isLocale, locales } from "@/lib/i18n";
 import { getSiteUrl } from "@/lib/site-url";
 import { isIndexingEnabled } from "@/lib/website-analytics";
 
-// The shared footer reads the current site profile through the Supabase SSR client.
+// Public pages stream the current site profile from the Supabase SSR client per request.
 export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
