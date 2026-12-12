@@ -1,0 +1,32 @@
+[
+  {
+    "environment": "official",
+    "url": "https://awaedreal.sa/doha_pdf",
+    "version": "13.8.0",
+    "fetchTime": "2026-12-12T03:31:09.861Z",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 0.81,
+      "accessibility": 0.94,
+      "seo": 0.54
+    },
+    "lcpMs": 3681,
+    "cls": 0,
+    "tbtMs": 0
+  },
+  {
+    "environment": "preview",
+    "url": "https://awaed-real-estate-preview.realdanger073.workers.dev/doha_pdf",
+    "version": "13.8.0",
+    "fetchTime": "2026-12-12T03:55:22.584Z",
+    "formFactor": "mobile",
+    "scores": {
+      "performance": 1,
+      "accessibility": 1,
+      "seo": 0.69
+    },
+    "lcpMs": 1830,
+    "cls": 0,
+    "tbtMs": 40
+  }
+]

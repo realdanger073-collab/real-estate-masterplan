@@ -1,0 +1,15 @@
+{
+  "unknownReviewer": {
+    "verified": true
+  },
+  "previewComplaint": {
+    "verified": true,
+    "badCodeRejected": true,
+    "contactAndTokenHidden": true
+  },
+  "previewSalesInterest": {
+    "verified": true,
+    "confirmedBeforeContinuation": true,
+    "externalMessageSent": false
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "tool": "Chrome DevTools Protocol",
+  "network": {
+    "latencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750
+  },
+  "cpuThrottling": {
+    "desktop": 2,
+    "tablet": 4,
+    "mobile": 4
+  },
+  "results": [
+    {
+      "profile": "desktop",
+      "path": "/ar",
+      "lcp": 4516,
+      "cls": 0.0008519183123553241,
+      "ttfb": 634,
+      "initialScriptRequests": 11,
+      "overflow": false,
+      "interactionSampleMs": 16
+    },
+    {
+      "profile": "desktop",
+      "path": "/doha",
+      "lcp": 7000,
+      "cls": 0.0029175511657128774,
+      "ttfb": 696,
+      "initialScriptRequests": 14,
+      "overflow": false,
+      "interactionSampleMs": 32
+    },
+    {
+      "profile": "desktop",
+      "path": "/doha_pdf",
+      "lcp": 2924,
+      "cls": 0.0004758581090856482,
+      "ttfb": 609,
+      "initialScriptRequests": 8,
+      "overflow": false,
+      "interactionSampleMs": 32
+    },
+    {
+      "profile": "tablet",
+      "path": "/ar",
+      "lcp": 7040,
+      "cls": 0,
+      "ttfb": 637,
+      "initialScriptRequests": 11,
+      "overflow": false,
+      "interactionSampleMs": 176
+    },
+    {
+      "profile": "tablet",
+      "path": "/doha",
+      "lcp": 6900,
+      "cls": 0.004548549846125146,
+      "ttfb": 751,
+      "initialScriptRequests": 14,
+      "overflow": false,
+      "interactionSampleMs": 24
+    },
+    {
+      "profile": "tablet",
+      "path": "/doha_pdf",
+      "lcp": 4396,
+      "cls": 0.0009063564939424396,
+      "ttfb": 609,
+      "initialScriptRequests": 8,
+      "overflow": false,
+      "interactionSampleMs": 32
+    },
+    {
+      "profile": "mobile",
+      "path": "/ar",
+      "lcp": 4696,
+      "cls": 0.000956726609173914,
+      "ttfb": 610,
+      "initialScriptRequests": 11,
+      "overflow": false,
+      "interactionSampleMs": 16
+    },
+    {
+      "profile": "mobile",
+      "path": "/doha",
+      "lcp": 5276,
+      "cls": 0.002479323282747017,
+      "ttfb": 661,
+      "initialScriptRequests": 14,
+      "overflow": false,
+      "interactionSampleMs": 24
+    },
+    {
+      "profile": "mobile",
+      "path": "/doha_pdf",
+      "lcp": 3588,
+      "cls": 0.003066908569409605,
+      "ttfb": 591,
+      "initialScriptRequests": 8,
+      "overflow": false,
+      "interactionSampleMs": null
+    }
+  ]
+}

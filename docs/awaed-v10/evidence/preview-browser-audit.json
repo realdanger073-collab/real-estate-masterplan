@@ -1,0 +1,1531 @@
+{
+  "origin": "https://awaed-real-estate-preview.realdanger073.workers.dev",
+  "controls": {
+    "campaignLinks": {
+      "project": "/doha",
+      "plan": "/doha#project-plan",
+      "interest": "/doha#contact",
+      "directions": "https://maps.app.goo.gl/c8E3TzZaRRAFLVpo7?g_st=ic",
+      "directContact": "https://wa.me/966566874411"
+    },
+    "keyboardPlan": true,
+    "masterplanProjectCount": 4,
+    "hiddenBashayerListed": false,
+    "masterplanLocationPanel": 1
+  },
+  "issues": [],
+  "pages": [
+    {
+      "path": "/ar",
+      "status": 200,
+      "loadedPath": "/ar",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "نُسوّق الفرصونصنع القيمة",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/en",
+      "status": 200,
+      "loadedPath": "/en",
+      "rtl": "ltr",
+      "language": "en",
+      "noindex": true,
+      "heading": "We market opportunitiesand create value.",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/doha_pdf",
+      "status": 200,
+      "loadedPath": "/doha_pdf",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "الدوحة هيلز",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/doha",
+      "status": 200,
+      "loadedPath": "/doha",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "الدوحة هيلز",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/riwa1",
+      "status": 200,
+      "loadedPath": "/riwa1",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "رواء 1",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/riwa2",
+      "status": 200,
+      "loadedPath": "/riwa2",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "رواء 2",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/ar/masterplan",
+      "status": 200,
+      "loadedPath": "/ar/masterplan",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "المخطط العام لمشاريع عوايد",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/en/masterplan",
+      "status": 200,
+      "loadedPath": "/en/masterplan",
+      "rtl": "ltr",
+      "language": "en",
+      "noindex": true,
+      "heading": "Awaed projects masterplan",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/ar/projects",
+      "status": 200,
+      "loadedPath": "/ar/projects",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "مشاريعنا العقارية",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/en/projects",
+      "status": 200,
+      "loadedPath": "/en/projects",
+      "rtl": "ltr",
+      "language": "en",
+      "noindex": true,
+      "heading": "Our real estate projects",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/ar/stations/dhahban",
+      "status": 200,
+      "loadedPath": "/ar/stations/dhahban",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "محطة ذهبان",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/en/stations/dhahban",
+      "status": 200,
+      "loadedPath": "/en/stations/dhahban",
+      "rtl": "ltr",
+      "language": "en",
+      "noindex": true,
+      "heading": "Dhahban Station",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/ar/about",
+      "status": 200,
+      "loadedPath": "/ar/about",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "من نحن",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/en/about",
+      "status": 200,
+      "loadedPath": "/en/about",
+      "rtl": "ltr",
+      "language": "en",
+      "noindex": true,
+      "heading": "About us",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/ar/gallery",
+      "status": 200,
+      "loadedPath": "/ar/gallery",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "معرض المشاريع",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/en/gallery",
+      "status": 200,
+      "loadedPath": "/en/gallery",
+      "rtl": "ltr",
+      "language": "en",
+      "noindex": true,
+      "heading": "Project gallery",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/ar/services",
+      "status": 200,
+      "loadedPath": "/ar/services",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "خدماتنا العقارية",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/en/services",
+      "status": 200,
+      "loadedPath": "/en/services",
+      "rtl": "ltr",
+      "language": "en",
+      "noindex": true,
+      "heading": "Our real estate services",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/ar/properties",
+      "status": 200,
+      "loadedPath": "/ar/properties",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "الأراضي والعقارات",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/en/properties",
+      "status": 200,
+      "loadedPath": "/en/properties",
+      "rtl": "ltr",
+      "language": "en",
+      "noindex": true,
+      "heading": "Properties & land",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/ar/complaints",
+      "status": 200,
+      "loadedPath": "/ar/complaints",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "مركز الشكاوى",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/en/complaints",
+      "status": 200,
+      "loadedPath": "/en/complaints",
+      "rtl": "ltr",
+      "language": "en",
+      "noindex": true,
+      "heading": "Complaints centre",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/ar/legal/privacy",
+      "status": 200,
+      "loadedPath": "/ar/legal/privacy",
+      "rtl": "rtl",
+      "language": "ar",
+      "noindex": true,
+      "heading": "سياسة الخصوصية",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "path": "/en/legal/privacy",
+      "status": 200,
+      "loadedPath": "/en/legal/privacy",
+      "rtl": "ltr",
+      "language": "en",
+      "noindex": true,
+      "heading": "Privacy policy",
+      "widths": [
+        {
+          "width": 320,
+          "overflow": 0
+        },
+        {
+          "width": 360,
+          "overflow": 0
+        },
+        {
+          "width": 375,
+          "overflow": 0
+        },
+        {
+          "width": 390,
+          "overflow": 0
+        },
+        {
+          "width": 414,
+          "overflow": 0
+        },
+        {
+          "width": 430,
+          "overflow": 0
+        },
+        {
+          "width": 768,
+          "overflow": 0
+        },
+        {
+          "width": 1024,
+          "overflow": 0
+        },
+        {
+          "width": 1280,
+          "overflow": 0
+        },
+        {
+          "width": 1440,
+          "overflow": 0
+        },
+        {
+          "width": 1920,
+          "overflow": 0
+        },
+        {
+          "width": 2560,
+          "overflow": 0
+        },
+        {
+          "width": 3840,
+          "overflow": 0
+        }
+      ]
+    }
+  ]
+}
