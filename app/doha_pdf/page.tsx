@@ -33,6 +33,10 @@ export default async function DohaPdfPage({ searchParams }: { searchParams: Prom
           <Image src="/doha-pdf/doha-hills-mark-web.webp" alt="" width={240} height={206} unoptimized className="mb-5 h-auto w-24 sm:w-28" />
           <h1 className="awaed-display !text-white">الدوحة هيلز</h1>
           <p className="mt-2 text-lg leading-relaxed text-white/85">حي قباء، شمال جدة</p>
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm leading-7 text-white/85">
+            <span>71 قطعة سكنية</span>
+            <span>نظام البناء أربعة أدوار وملحق</span>
+          </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={`${dohaHref}#project-plan`} className="awaed-button awaed-button-gold min-h-11">استكشف المخطط</a>
             <a href={`${dohaHref}#contact`} className="awaed-button awaed-button-glass min-h-11">سجّل اهتمامك</a>
