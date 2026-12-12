@@ -1,0 +1,27 @@
+[
+  {
+    "engine": "chromium",
+    "mobile": true,
+    "locale": "ar",
+    "homeToDoha": true,
+    "dohaToPlan": true,
+    "actualPlotSelection": true,
+    "interestForm": true,
+    "campaignToPlanWithUtm": true
+  },
+  {
+    "engine": "webkit",
+    "mobile": true,
+    "error": "expect(page).toHaveURL(expected) failed  Expected pattern: /\\/doha\\?utm_source=tiktok&utm_medium=paid_social&utm_campaign=doha_marketing#project-plan$/ Received string:  \"https://awaed-real-estate-preview.realdanger073.workers.dev/doha_pdf?utm_source=tiktok&utm_medium=paid_social&utm_campaign=doha_marketing\""
+  },
+  {
+    "engine": "chromium",
+    "mobile": false,
+    "locale": "en",
+    "homeToDoha": true,
+    "dohaToPlan": true,
+    "actualPlotSelection": true,
+    "interestForm": true,
+    "campaignToPlanWithUtm": true
+  }
+]
