@@ -14,6 +14,11 @@ const plex = localFont({
   src: [{ path: "./fonts/Alexandria-Variable.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-plex",
   display: "swap",
+  preload: false,
+  declarations: [{
+    prop: "unicode-range",
+    value: "U+0100-05FF, U+0900-1FFF, U+2070-209F, U+20D0-218F, U+2200-10FFFF",
+  }],
 });
 
 export const metadata: Metadata = {

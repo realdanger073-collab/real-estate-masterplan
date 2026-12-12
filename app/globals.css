@@ -1,7 +1,17 @@
 @import "tailwindcss";
 
+/* The approved Alexandria font supplies uncommon characters through the full face below. */
+@font-face {
+  font-family: "Alexandria Core";
+  src: url("./fonts/Alexandria-Core.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0600-08FF, U+2000-206F, U+20A0-20CF, U+2190-21FF;
+}
+
 @theme inline {
-  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Alexandria Core", var(--font-plex), ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme {
