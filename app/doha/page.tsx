@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { companyIdentity, companyOffice } from "@/lib/company-identity";
+import { companyOffice } from "@/lib/company-identity";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import Image from "next/image";

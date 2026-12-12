@@ -45,7 +45,7 @@ export function ViewportHeroPhoto({ image, sizes }: { image: HeroImage; sizes: s
     observer.observe(frame.current);
     return () => observer.disconnect();
   }, []);
-  return <div ref={frame} className="absolute inset-0">
+  return <div ref={frame} className="absolute inset-0 bg-stone">
     {visible && <HeroPhoto image={image} sizes={sizes} />}
     <noscript><HeroPhoto image={image} sizes={sizes} /></noscript>
   </div>;

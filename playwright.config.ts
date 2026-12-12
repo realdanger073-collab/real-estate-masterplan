@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const useProductionBuild = process.env.PLAYWRIGHT_USE_BUILD === "1";
+
 export default defineConfig({
   testDir: "./tests/e2e",
   outputDir: "test-results/public",
@@ -22,15 +24,15 @@ export default defineConfig({
       : []),
   ],
   webServer: process.env.PLAYWRIGHT_BASE_URL ? undefined : {
-    command: "npm run dev",
+    command: useProductionBuild ? "npm run start -- --hostname 127.0.0.1" : "npm run dev",
     url: "http://127.0.0.1:3000/api/health",
     reuseExistingServer: false,
     env: {
-      NEXT_PUBLIC_SITE_URL: "http://127.0.0.1:3000",
+      NEXT_PUBLIC_SITE_URL: useProductionBuild ? "https://qa.example.test" : "http://127.0.0.1:3000",
       NEXT_PUBLIC_SUPABASE_URL: "",
       NEXT_PUBLIC_SUPABASE_ANON_KEY: "",
       AWAED_LOCAL_CAD_PREVIEW: "0",
-      AWAED_TEST_DIST_DIR: ".next-public-test",
+      AWAED_TEST_DIST_DIR: useProductionBuild ? ".next" : ".next-public-test",
     },
     timeout: 120_000,
   },
