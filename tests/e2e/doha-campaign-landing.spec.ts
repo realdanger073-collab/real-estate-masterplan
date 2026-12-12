@@ -5,7 +5,13 @@ test("Doha campaign landing offers readable controls at 320px without replacing 
   const response = await page.goto("/doha_pdf");
   expect(response?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.getByRole("heading", { name: "الدوحة هيلز" })).toBeVisible();
+  const title = page.getByRole("heading", { name: "الدوحة هيلز" });
+  await expect(title).toBeVisible();
+  const inlineMargins = await title.evaluate(element => {
+    const box = element.getBoundingClientRect();
+    return Math.min(box.left, innerWidth - box.right);
+  });
+  expect(inlineMargins).toBeGreaterThanOrEqual(16);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://awaedreal.sa/doha_pdf");
   await expect(page.getByText("صورة توضيحية للتصميم المعماري المقترح.")).toBeVisible();

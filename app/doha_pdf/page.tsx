@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function DohaPdfPage() {
   return (
-    <div lang="ar" dir="rtl" className="min-h-screen bg-ink text-white">
+    <div lang="ar" dir="rtl" className="awaed-public min-h-screen bg-ink text-white">
       <main className="awaed-shell grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(20rem,0.85fr)_minmax(0,1.15fr)] lg:gap-14 lg:py-20">
         <div>
           <Image src="/doha-pdf/doha-hills-mark.png" alt="" width={346} height={297} unoptimized className="mb-5 h-auto w-24 sm:w-28" />
