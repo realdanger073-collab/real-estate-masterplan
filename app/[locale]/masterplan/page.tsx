@@ -1,5 +1,4 @@
-import { SHOW_PUBLIC_MASTERPLAN } from "@/lib/public-navigation";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { isAwaedPublicPlanEnabled } from "@/lib/preview-site";
 import { DohaPreviewPlan } from "@/components/DohaPreviewPlan";
@@ -20,7 +19,6 @@ import { isLocale } from "@/lib/i18n";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  if (!SHOW_PUBLIC_MASTERPLAN) return { robots: { index: false, follow: false } };
   const title = locale === "ar" ? "المخطط العام لمشاريع عوايد" : "Awaed projects masterplan";
   const description = locale === "ar" ? "استكشف مواقع مشاريع عوايد ومخططاتها التفاعلية." : "Explore Awaed project locations and interactive plans.";
   return { title, description, alternates: { canonical: `/${locale}/masterplan`, languages: { ar: "/ar/masterplan", en: "/en/masterplan", "x-default": "/ar/masterplan" } }, openGraph: { title, description } };
@@ -31,9 +29,6 @@ export default async function MasterplanPage({ params, searchParams }: {
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  // Preserve engineering regression coverage only in the isolated local fixture.
-  const fixture = process.env.NODE_ENV === "development" && process.env.AWAED_CAMPAIGN_FIXTURE === "1" && process.env.NEXT_PUBLIC_SITE_URL === "http://127.0.0.1:13100" && process.env.NEXT_PUBLIC_SUPABASE_URL === "http://127.0.0.1:13912";
-  if (!SHOW_PUBLIC_MASTERPLAN && !fixture) redirect(`/${locale}/projects`);
   const dict = getDictionary(locale);
   const ar = locale === "ar";
   const filters = { all: ar ? "جميع المشاريع" : "All projects", sale: ar ? "البيع" : "Sale", lease: ar ? "التأجير" : "Lease", upcoming: ar ? "القادمة" : "Upcoming" };

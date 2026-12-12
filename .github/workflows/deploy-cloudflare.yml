@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.ref == 'refs/heads/integration/awaed-unified-preview' && github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true }}
+    if: ${{ (github.ref == 'refs/heads/integration/awaed-unified-preview' || github.ref == 'refs/heads/integration/awaed-v10-master-launch') && github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     environment: cloudflare-preview

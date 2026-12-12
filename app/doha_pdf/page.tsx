@@ -1,37 +1,58 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { companyOffice } from "@/lib/company-identity";
+import { projectImages } from "@/lib/project-imagery";
+import { normalizeSalesPhone, primarySalesPhone } from "@/lib/sales-contacts";
+
+const description = "الدوحة هيلز في حي قباء شمال جدة. استكشف المخطط التفاعلي وسجّل اهتمامك لدى عوايد العقارية.";
+const concept = projectImages["doha-hills"];
 
 export const metadata: Metadata = {
-  title: "مخطط الدوحة هيلز",
-  description: "الدوحة هيلز – حي قباء، شمال جدة. استكشف المخطط وسجّل اهتمامك لدى عوايد العقارية.",
+  title: "الدوحة هيلز",
+  description,
   alternates: { canonical: "https://awaedreal.sa/doha_pdf" },
   robots: { index: false, follow: true },
-  openGraph: { images: ["/doha-pdf/poster.webp"] },
+  openGraph: {
+    title: "الدوحة هيلز | عوايد العقارية",
+    description,
+    images: [new URL(concept.src, "https://awaedreal.sa")],
+    locale: "ar_SA",
+  },
 };
-
-const links = [
-  { label: "تفاصيل المشروع", href: "/doha", rect: [585, 1648, 1015, 1721] },
-  { label: "موقع المخطط", href: "https://maps.app.goo.gl/c8E3TzZaRRAFLVpo7?g_st=ic", rect: [126, 1648, 555, 1721] },
-  { label: "المخطط التفاعلي", href: "/doha#project-plan", rect: [585, 1745, 1015, 1818] },
-  { label: "واتساب عوايد", href: "https://wa.me/966566874411", rect: [126, 1745, 555, 1818] },
-  { label: "سجّل اهتمامك", href: "/doha#contact", rect: [585, 1842, 1015, 1915] },
-  { label: "رمز موقع المشروع", href: "/doha", rect: [95, 2040, 215, 2160] },
-  { label: "موقع عوايد العقارية", href: "/", rect: [240, 2040, 730, 2095] },
-  { label: "سناب شات عوايد", href: "https://www.snapchat.com/add/awaedreal", rect: [240, 2100, 550, 2150] },
-] as const;
 
 export default function DohaPdfPage() {
   return (
-    <main dir="rtl" lang="ar" className="min-h-screen bg-[#042A46] text-white">
-      <h1 className="sr-only">مخطط الدوحة هيلز – حي قباء، شمال جدة</h1>
-      <div className="relative mx-auto w-full max-w-[680px]">
-        <Image src="/doha-pdf/poster.webp" alt="إعلان الدوحة هيلز: تملّك أرضك في شمال جدة، 71 قطعة سكنية و4 أراضٍ تجارية، عوايد العقارية." width={1125} height={2287} unoptimized priority className="block h-auto w-full" />
-        {links.map(({label,href,rect:[x,y,x2,y2]}) => (
-          <a key={label} href={href} aria-label={label}
-            className="absolute rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white hover:bg-white/10"
-            style={{left: `${x / 1125 * 100}%`,top: `${y / 2287 * 100}%`,width: `${(x2-x) / 1125 * 100}%`,height: `${(y2-y) / 2287 * 100}%`}} />
-        ))}
-      </div>
-    </main>
+    <div lang="ar" dir="rtl" className="min-h-screen bg-ink text-white">
+      <main className="awaed-shell grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(20rem,0.85fr)_minmax(0,1.15fr)] lg:gap-14 lg:py-20">
+        <div>
+          <Image src="/doha-pdf/doha-hills-mark.png" alt="" width={346} height={297} unoptimized className="mb-5 h-auto w-24 sm:w-28" />
+          <h1 className="awaed-display !text-white">الدوحة هيلز</h1>
+          <p className="mt-2 text-lg leading-relaxed text-white/85">حي قباء، شمال جدة</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/doha#project-plan" className="awaed-button awaed-button-gold min-h-11">استكشف المخطط</Link>
+            <Link href="/doha#contact" className="awaed-button awaed-button-glass min-h-11">سجّل اهتمامك</Link>
+          </div>
+          <nav aria-label="روابط مشروع الدوحة هيلز" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/20 pt-3 text-sm text-white/90">
+            <Link href="/doha" className="inline-flex min-h-11 items-center underline underline-offset-4">تفاصيل المشروع</Link>
+            <a href={companyOffice.mapUrl} className="inline-flex min-h-11 items-center underline underline-offset-4">موقع المشروع</a>
+            <a href={`https://wa.me/${normalizeSalesPhone(primarySalesPhone)}`} className="inline-flex min-h-11 items-center underline underline-offset-4">واتساب عوايد</a>
+          </nav>
+        </div>
+        <figure className="overflow-hidden rounded-2xl border border-white/20">
+          <img src={concept.src} srcSet={concept.candidates} sizes="(min-width: 1024px) 54vw, 100vw" width={1600} height={1076} fetchPriority="high" className="aspect-[4/3] h-auto w-full object-cover sm:aspect-[3/2] lg:aspect-[4/3]" alt="تصوّر معماري جوي للدوحة هيلز" />
+          <figcaption className="border-t border-white/15 px-4 py-3 text-sm leading-6 text-white/90">
+            صورة توضيحية للتصميم المعماري المقترح.
+          </figcaption>
+        </figure>
+      </main>
+      <footer className="border-t border-white/20">
+        <div className="awaed-shell flex flex-wrap items-center gap-x-6 gap-y-2 py-4 text-sm text-white/85">
+          <Link className="py-2 font-semibold hover:text-brass" href="/ar">عوايد العقارية</Link>
+          <Link className="py-2 underline underline-offset-4 hover:text-brass" href="/ar/legal/privacy">سياسة الخصوصية</Link>
+          <div id="awaed-privacy-controls" className="grid gap-2" />
+        </div>
+      </footer>
+    </div>
   );
 }

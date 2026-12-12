@@ -45,11 +45,11 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
         <a href={companyOffice.mapUrl} target="_blank" rel="noopener noreferrer" className="awaed-button awaed-button-glass">موقع المخطط والاتجاهات</a>
       </PublicHero>
       <ProjectNavigation locale="ar" />
-      <section id="overview" className="lab-project-overview"><div><p className="lab-page-kicker"><span/>عن المشروع</p><h2>الدوحة هيلز</h2></div><p className="lab-overview-text whitespace-pre-line">{project?.description_ar || dictionary.home.overviewText}</p></section>
       <section id="project-plan" className="mx-auto max-w-[1920px] space-y-5 px-4 py-10 sm:px-6">
         <h2 className="text-3xl font-bold">المخطط التفاعلي</h2>
         {isAwaedPublicPlanEnabled() ? <DohaPreviewPlan locale="ar" initialPlot={initialPlot} /> : <PublicPlan locale="ar" project={DOHA_PROJECT} />}
       </section>
+      <section id="overview" className="lab-project-overview"><div><p className="lab-page-kicker"><span/>عن المشروع</p><h2>الدوحة هيلز</h2></div><p className="lab-overview-text whitespace-pre-line">{project?.description_ar || dictionary.home.overviewText}</p></section>
       <div id="project-gallery"><DohaMediaGallery locale="ar" /><ProjectGallery locale="ar" project="doha" projectName="الدوحة هيلز" /></div>
       <section className="mx-auto max-w-[1600px] px-6 py-10">
         <h2 className="text-3xl font-bold">مرافق المشروع المخططة</h2>

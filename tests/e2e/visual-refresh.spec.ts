@@ -44,7 +44,11 @@ test("project marketing imagery uses the same curated future concepts in the cat
   await expect(covers).toHaveCount(4);
   for (let i = 0; i < images.length; i++) await expect(covers.nth(i)).toHaveAttribute("src", images[i]);
   await page.goto("/ar/masterplan");
-  await expect(page).toHaveURL(/\/ar\/projects$/);
+  await expect(page).toHaveURL(/\/ar\/masterplan$/);
+  await expect(page.locator("main aside a img")).toHaveCount(4);
+  for (let i = 0; i < images.length; i++) {
+    await expect(page.locator("main aside a img").nth(i)).toHaveAttribute("src", images[i]);
+  }
   await page.goto("/ar/services");
   await expect(page.locator(".lab-expertise-card")).toHaveCount(6);
 });

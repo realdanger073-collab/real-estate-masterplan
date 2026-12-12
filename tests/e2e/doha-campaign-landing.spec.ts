@@ -1,0 +1,27 @@
+import { expect, test } from "@playwright/test";
+
+test("Doha campaign landing offers readable controls at 320px without replacing the project", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  const response = await page.goto("/doha_pdf");
+  expect(response?.status()).toBe(200);
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { name: "الدوحة هيلز" })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://awaedreal.sa/doha_pdf");
+  await expect(page.getByText("صورة توضيحية للتصميم المعماري المقترح.")).toBeVisible();
+
+  const plan = page.getByRole("link", { name: "استكشف المخطط", exact: true });
+  const interest = page.getByRole("link", { name: "سجّل اهتمامك", exact: true });
+  await expect(plan).toHaveAttribute("href", "/doha#project-plan");
+  await expect(interest).toHaveAttribute("href", "/doha#contact");
+  for (const action of [plan, interest]) {
+    expect((await action.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  }
+  await expect(page.getByRole("link", { name: "موقع المشروع" })).toHaveAttribute("href", "https://maps.app.goo.gl/c8E3TzZaRRAFLVpo7?g_st=ic");
+  await expect(page.getByRole("link", { name: "واتساب عوايد" })).toHaveAttribute("href", "https://wa.me/966566874411");
+  expect(await page.locator("html").evaluate(element => element.scrollWidth)).toBe(320);
+  await plan.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/doha#project-plan$/);
+  await expect(page.locator("#project-plan")).toBeVisible();
+});

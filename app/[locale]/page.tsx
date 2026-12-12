@@ -1,4 +1,3 @@
-import { SHOW_PUBLIC_MASTERPLAN } from "@/lib/public-navigation";
 import { companyIdentity, companyOffice } from "@/lib/company-identity";
 import { HeroPhoto } from "@/components/PublicHero";
 import { projectImages } from "@/lib/project-imagery";
@@ -98,10 +97,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {otherProjects.map(project=><article key={project.key} className="lab-project-card"><Link href={portfolioHref(locale,project)}><div className="lab-project-image"><HeroPhoto image={projectImages[project.key]} sizes="(min-width: 900px) 30vw, 90vw"/><span>{ar ? "تصوّر مستقبلي" : "Future concept"}</span></div><div className="lab-project-body"><p className="lab-project-type">{project.kind==="upcoming" ? (ar?"رغبات الشراء":"Purchase interest") : project.kind==="lease" ? (ar?"للتأجير":"For lease") : (ar?"فرصة عقارية":"Real estate opportunity")}</p><h3>{project.name[locale]}</h3><p>{project.summary[locale]}</p><div className="lab-card-end"><span>{ar?"تفاصيل المشروع":"Project details"}</span><span aria-hidden="true">{arrow}</span></div></div></Link></article>)}
         </div>
       </section>
-      {SHOW_PUBLIC_MASTERPLAN && <section className="lab-plan lab-plan-compact">
-        <div className="lab-plan-art"><img src="/doha-hills-plan-cover.webp" alt={ar?"مخطط الدوحة هيلز":"Doha Hills masterplan"} loading="lazy" decoding="async"/><div className="lab-plan-label"><i/>{ar?"المخطط العقاري":"MASTERPLAN"}</div></div>
-        <div className="lab-plan-copy"><p className="lab-kicker"><span/> {ar?"تجربة رقمية":"DIGITAL EXPERIENCE"}</p><h2>{ar?"استكشف المخططات التفاعلية":"Explore interactive masterplans"}</h2><p>{ar?"تعرّف على مواقع المشاريع والقطع وتفاصيلها.":"Discover project locations, plots and details."}</p><Link href={`/${locale}/masterplan`} className="lab-action lab-action-gold">{ar?"استكشف المخطط":"Explore masterplan"}<span aria-hidden="true">{arrow}</span></Link></div>
-      </section>}
       <section className="lab-section lab-final">
         <div className="lab-final-about"><p className="lab-kicker"><span/> {ar?"عوايد العقارية":"AWAED REAL ESTATE"}</p><h2>{ar?"نحو قيمة عقارية مستدامة":"Creating lasting real estate value"}</h2><p>{ar?"نتخصص في تسويق الفرص العقارية، وتطوير الأراضي، وبناء الشراكات الاستراتيجية.":"We specialize in real estate marketing, land development and strategic partnerships."}</p><Link className="lab-text-action" href={`/${locale}/about`}>{ar?"تعرّف علينا":"About us"} <span aria-hidden="true">{arrow}</span></Link></div>
         <div className="lab-final-links">

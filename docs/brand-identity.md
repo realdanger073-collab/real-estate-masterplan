@@ -25,7 +25,7 @@ Premium, calm, contemporary real estate. Use generous whitespace, confident navy
 - Plot availability colors (available/reserved/sold) remain functional status colors and must not be confused with brand colors.
 
 ## Typography
-Continue using IBM Plex Sans Arabic across Arabic and Latin UI for consistency. Use strong, clear Arabic headings and comfortable body line-height.
+Use the bundled Alexandria variable font across the Arabic and English UI. Use strong, clear headings and comfortable body line-height.
 
 ## Scope
 This guide defines the website and admin visual baseline. Social templates, campaign art direction, print stationery and brand photography can be developed as a separate marketing kit.

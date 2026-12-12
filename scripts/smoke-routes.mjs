@@ -9,13 +9,14 @@ const routes = [
   { path: "/", accepts: (status) => status >= 300 && status < 400, label: "locale redirect" },
   { path: "/ar", expected: 200, label: "Arabic home" },
   { path: "/en", expected: 200, label: "English home" },
-  { path: "/ar/masterplan", expected: 307, redirectTarget: "/ar/projects", label: "Arabic masterplan" },
-  { path: "/en/masterplan", expected: 307, redirectTarget: "/en/projects", label: "English masterplan" },
+  { path: "/masterplan", expected: 307, redirectTarget: "/ar/masterplan", label: "Legacy masterplan link" },
+  { path: "/ar/masterplan", expected: 200, label: "Arabic masterplan" },
+  { path: "/en/masterplan", expected: 200, label: "English masterplan" },
 { path: "/ar/gallery", expected: 200, label: "Arabic gallery" },
 { path: "/en/gallery", expected: 200, label: "English gallery" },
-  { path: "/ar/project", accepts: status => status === 200 || status === 307, projectTarget: "/ar/projects/doha-hills", label: "Arabic legacy project" },
+  { path: "/ar/project", expected: 307, projectTarget: "/ar/projects/doha-hills", catalogTarget: "/ar/projects", label: "Arabic legacy project" },
   { path: "/ar/projects", expected: 200, label: "Arabic projects" },
-  { path: "/en/project", accepts: status => status === 200 || status === 307, projectTarget: "/en/projects/doha-hills", label: "English legacy project" },
+  { path: "/en/project", expected: 307, projectTarget: "/en/projects/doha-hills", catalogTarget: "/en/projects", label: "English legacy project" },
   { path: "/en/projects", expected: 200, label: "English projects" },
   { path: "/ar/properties", expected: 200, label: "Arabic properties" },
   { path: "/en/properties", expected: 200, label: "English properties" },
@@ -26,9 +27,14 @@ const routes = [
   { path: "/ar/about", expected: 200, label: "Arabic about" },
   { path: "/en/about", expected: 200, label: "English about" },
   ...["ar","en"].flatMap(locale=>["legal/privacy","legal/terms","legal/intellectual-property","complaints","advertisers"].map(path=>({path:`/${locale}/${path}`,expected:200,label:"Compliance page"}))),
-  ...(isHostedPreview?["ar","en"].flatMap(locale=>[{path:`/${locale}/regulator-review`,expected:200,label:"Isolated regulator review"},{path:`/${locale}/regulator-review/login`,expected:200,label:"Reviewer login",reviewerLogin:true},{path:`/${locale}/regulator-review/workspace`,accepts:status=>status===404||status===200,label:"Guest reviewer workspace denied",reviewerDenied:true}]):[]),
-  ...(isHostedPreview?[{path:"/admin/licenses",accepts:status=>status===200||status===307,label:"Guest license register denied",licenseDenied:true}]:[]),
+  ...(isHostedPreview ? ["ar", "en"].flatMap(locale => [
+    { path: `/${locale}/regulator-review`, expected: 200, label: "Isolated regulator review" },
+    { path: `/${locale}/regulator-review/login`, expected: 200, label: "Reviewer login", reviewerLogin: true },
+    { path: `/${locale}/regulator-review/workspace`, accepts: status => status === 404 || status === 200, label: "Guest reviewer workspace denied", reviewerDenied: true },
+  ]) : []),
+  { path: "/admin/licenses", accepts: status => status === 200 || status === 307, label: "Guest license register denied", licenseDenied: true },
   { path: "/doha", expected: 200, label: "standalone Doha Hills page" },
+  { path: "/doha_pdf", expected: 200, label: "standalone Doha Hills campaign page" },
   { path: "/doha/opening", expected: 307, redirectTarget: "/doha", label: "legacy Doha link redirects to project" },
   { path: "/doha/opening?lang=en", expected: 307, redirectTarget: "/en/projects/doha-hills", label: "English legacy Doha link redirects to project" },
   { path: "/ar/stations/al-bashayer", expected: process.env.SMOKE_BASHAYER_VISIBLE === "1" ? 200 : 404, label: "Al Bashayer visibility" },
@@ -97,7 +103,8 @@ for (const route of routes) {
     if (route.projectTarget && response.status === 307) {
       const location = response.headers.get("location");
       const target = location && new URL(location, base);
-      if (!target || target.origin !== new URL(base).origin || target.pathname !== route.projectTarget) throw new Error("Unexpected project redirect");
+      const validPath = target && (target.pathname === route.projectTarget || (!requirePublishedProject && target.pathname === route.catalogTarget));
+      if (!validPath || target.origin !== new URL(base).origin) throw new Error("Unexpected project redirect");
       const destination = await fetchRoute(target);
       if (destination.status !== 200) throw new Error(`Project destination returned HTTP ${destination.status}`);
     } else if (route.projectTarget && requirePublishedProject) {
@@ -155,7 +162,7 @@ for (const route of routes) {
       continue;
     }
 
-    if (isHostedPreview && ["/ar", "/en", "/admin/login", "/doha"].includes(route.path)) {
+    if (isHostedPreview && ["/ar", "/en", "/admin/login", "/doha", "/doha_pdf"].includes(route.path)) {
       const csp = response.headers.get("content-security-policy") || "";
       const report = response.headers.get("content-security-policy-report-only") || "";
       if (!csp.includes("object-src 'none'") || !csp.includes("frame-ancestors 'none'") || !report.includes("default-src 'self'") || !/max-age=86400/i.test(response.headers.get("strict-transport-security") || "")) throw new Error("Preview security headers missing");

@@ -7,7 +7,7 @@ export const previewPixelSources = [
   "https://anlytics-ipv6.tiktokw.us",
 ] as const;
 export const previewPixelPaths = [
-  "/doha", "/riwa1", "/riwa2",
+  "/doha", "/doha_pdf", "/riwa1", "/riwa2",
   ...["ar","en"].flatMap(locale => [
     "/"+locale,
     ...["about","services","offers","gallery","masterplan","properties","projects","riwa1","riwa2",

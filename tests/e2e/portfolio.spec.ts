@@ -4,8 +4,12 @@ for (const locale of ["ar", "en"] as const) {
   const ar = locale === "ar";
   test(`public portfolio keeps unapproved local outlines hidden in ${locale}`, async ({ page }) => {
     await page.goto(`/${locale}/masterplan`);
-    await expect(page).toHaveURL(new RegExp(`/${locale}/projects$`));
-    await expect(page.locator('header a[href*="/masterplan"],footer a[href*="/masterplan"]')).toHaveCount(0);
+    await expect(page).toHaveURL(new RegExp(`/${locale}/masterplan$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(ar ? "المخطط العام لمشاريع عوايد" : "Awaed projects masterplan");
+    await expect(page.locator('aside a[href*="al-bashayer"]')).toHaveCount(0);
+    await page.goto(`/${locale}`);
+    await expect(page.locator('main a[href*="/masterplan"]')).toHaveCount(0);
+    await expect(page.locator(`footer a[href="/${locale}/masterplan"]`)).toBeVisible();
     const station = await page.goto(`/${locale}/stations/al-bashayer`);
     expect(station?.status()).toBe(404);
     await expect(page.locator("#project-plan")).toHaveCount(0);

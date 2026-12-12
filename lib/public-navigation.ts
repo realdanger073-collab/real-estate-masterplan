@@ -1,2 +1,2 @@
-// Temporary public visibility switch. Individual project plans are independent.
-export const SHOW_PUBLIC_MASTERPLAN: boolean = false;
+// The standalone map is public. The homepage has no masterplan section.
+export const SHOW_PUBLIC_MASTERPLAN = true;

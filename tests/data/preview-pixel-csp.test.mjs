@@ -14,6 +14,7 @@ test("public preview route grants only documented vendor script origins",()=>{
  assert.equal(result,base.replace("https://www.googletagmanager.com","https://www.googletagmanager.com "+m.previewPixelSources.join(" ")));
  assert.equal(m.previewPixelCsp(result,m.previewPixelOrigin,"1","/doha"),result);
  assert.ok(!result.includes("https://*"));
+ assert.equal(m.previewPixelCsp(base,m.previewPixelOrigin,"1","/doha_pdf"),result);
 });
 test("private and unknown routes never receive expanded CSP",()=>{
  for(const path of ["/admin","/admin/login","/ar/admin","/api/health","/invite","/r/test","/doha/opening","/en/projects/private"])
