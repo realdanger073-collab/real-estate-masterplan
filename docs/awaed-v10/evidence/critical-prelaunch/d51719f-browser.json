@@ -1,0 +1,79 @@
+[
+  {
+    "engine": "chromium-mobile",
+    "lang": "ar",
+    "homeStatus": 200,
+    "homeToDoha": true,
+    "detailPath": "/doha",
+    "buildingCopy": true,
+    "selectionViaList": true,
+    "plotDialog": true,
+    "interestForm": true,
+    "campaignStatus": 200,
+    "utmHref": "/doha?utm_source=snapchat&utm_medium=paid_social&utm_campaign=doha_marketing#project-plan",
+    "campaignToPlan": true,
+    "http5xx": [],
+    "blockedRequests": 1
+  },
+  {
+    "engine": "webkit-mobile",
+    "lang": "ar",
+    "homeStatus": 200,
+    "homeToDoha": true,
+    "detailPath": "/doha",
+    "buildingCopy": true,
+    "selectionViaList": true,
+    "plotDialog": true,
+    "interestForm": true,
+    "campaignStatus": 200,
+    "utmHref": "/doha?utm_source=snapchat&utm_medium=paid_social&utm_campaign=doha_marketing#project-plan",
+    "campaignToPlan": true,
+    "http5xx": [],
+    "blockedRequests": 0
+  },
+  {
+    "engine": "chromium-desktop",
+    "lang": "en",
+    "homeStatus": 200,
+    "homeToDoha": true,
+    "detailPath": "/en/projects/doha-hills",
+    "buildingCopy": true,
+    "selectionViaList": true,
+    "plotDialog": true,
+    "interestForm": true,
+    "campaignStatus": 200,
+    "utmHref": "/doha?utm_source=snapchat&utm_medium=paid_social&utm_campaign=doha_marketing#project-plan",
+    "campaignToPlan": true,
+    "http5xx": [],
+    "blockedRequests": 1
+  },
+  {
+    "label": "riwa1",
+    "path": "/ar/upcoming/riwa-1",
+    "status": 200,
+    "interactivePlan": true,
+    "overflow": false
+  },
+  {
+    "label": "riwa2",
+    "path": "/ar/upcoming/riwa-2",
+    "status": 200,
+    "interactivePlan": true,
+    "overflow": false
+  },
+  {
+    "label": "dhahban",
+    "path": "/ar/stations/dhahban",
+    "status": 200,
+    "interactivePlan": true,
+    "overflow": false
+  },
+  {
+    "label": "masterplan",
+    "path": "/ar/masterplan",
+    "status": 200,
+    "masterplan": true,
+    "mapElements": 11,
+    "overflow": false
+  }
+]

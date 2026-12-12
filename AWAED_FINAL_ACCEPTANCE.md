@@ -131,3 +131,7 @@
 | الأمن والتشغيل | CONDITIONAL GO للمعاينة. التشغيل التجاري ينتظر قبول الأدوار واستعادة البنية المعتمدة. |
 | الجاهزية النظامية | NO-GO حتى اعتماد المستندات والبنية والربط. |
 | الإطلاق الرسمي | **NO-GO**. |
+
+## Subsequent hosted candidate d51719f
+
+See [current hosted acceptance](docs/awaed-v10/d51719f-hosted-acceptance.md). The original V10.2 freeze above is historical; d51719f is the new tested Preview candidate. Official release remains NO-GO.

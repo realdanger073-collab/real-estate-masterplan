@@ -36,3 +36,7 @@
 - [جرد الصفحات ومسارات الإدارة وواجهات API](route-inventory.md).
 - [مصفوفة الامتثال والاستضافة ونفاذ والربط](compliance.md).
 - [قرارات المالك والتكاليف وخطة النشر والتراجع والمراقبة](release-runbook.md).
+
+## Hosted acceptance after prelaunch fixes
+
+[d51719f validation and raw evidence](d51719f-hosted-acceptance.md). Technical internal CONDITIONAL GO; commercial release NO-GO.

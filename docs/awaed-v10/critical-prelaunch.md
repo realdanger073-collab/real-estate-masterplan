@@ -47,3 +47,5 @@
 - Direct Wrangler login is not authenticated. The existing Preview-only GitHub workflow is the permitted deployment path.
 - The previous hosted CPU failures remain an open release gate until a new deployment and bounded checks pass. No production release or billing change.
 - Private PDF-related evidence and sampled frames are retained locally; only non-sensitive operational evidence is committed to the public repository.
+
+- Subsequent hosted validation: [d51719f acceptance](d51719f-hosted-acceptance.md). Bounded and browser concurrency checks pass; live CPU telemetry and commercial gates remain open.

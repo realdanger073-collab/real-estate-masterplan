@@ -1,0 +1,78 @@
+[
+  {
+    "path": "/ar",
+    "probes": [
+      {
+        "path": "/api/health",
+        "status": 200,
+        "cpuError": false
+      },
+      {
+        "path": "/en",
+        "status": 200,
+        "cpuError": false
+      }
+    ],
+    "errors": [],
+    "status": 200,
+    "headingVisible": true,
+    "pass": true
+  },
+  {
+    "path": "/doha",
+    "probes": [
+      {
+        "path": "/doha_pdf",
+        "status": 200,
+        "cpuError": false
+      },
+      {
+        "path": "/ar/masterplan",
+        "status": 200,
+        "cpuError": false
+      }
+    ],
+    "errors": [],
+    "status": 200,
+    "headingVisible": true,
+    "pass": true
+  },
+  {
+    "path": "/ar/upcoming/riwa-1",
+    "probes": [
+      {
+        "path": "/en/upcoming/riwa-2",
+        "status": 200,
+        "cpuError": false
+      },
+      {
+        "path": "/en/stations/dhahban",
+        "status": 200,
+        "cpuError": false
+      }
+    ],
+    "errors": [],
+    "status": 200,
+    "headingVisible": true,
+    "pass": true
+  },
+  {
+    "path": "/doha_pdf",
+    "probes": [
+      {
+        "path": "/ar",
+        "status": 200,
+        "cpuError": false
+      },
+      {
+        "path": "/doha",
+        "status": 200,
+        "cpuError": false
+      }
+    ],
+    "errors": [],
+    "status": 200,
+    "headingVisible": true,
+    "pass": true
+  }
+]

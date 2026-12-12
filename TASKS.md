@@ -175,3 +175,5 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - [ ] Verify rendered Preview routes and deploy only the approved candidate; no production change.
 
 - Next gate: verify the resumed Preview deployment, bounded load, hosted map and customer journey before any acceptance. Keep external approvals open.
+
+- Hosted d51719f acceptance recorded. Bounded CPU-symptom tests, customer journey, maps and restricted performance pass. Keep live telemetry, physical devices, CRM operational acceptance, QA platform receipt and external approvals open; no production deployment.

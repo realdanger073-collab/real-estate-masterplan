@@ -1,0 +1,84 @@
+[
+  {
+    "profile": "normal",
+    "path": "/doha",
+    "status": 200,
+    "mapReady": true,
+    "defaultMode": "engineering",
+    "renderedNumbers": 71,
+    "satellite": true,
+    "zoomControl": true,
+    "http5xx": []
+  },
+  {
+    "profile": "provider-offline",
+    "path": "/doha",
+    "status": 200,
+    "mapReady": true,
+    "defaultMode": "engineering",
+    "renderedNumbers": 71,
+    "satellite": true,
+    "zoomControl": true,
+    "http5xx": []
+  },
+  {
+    "profile": "webgl-unavailable",
+    "path": "/doha",
+    "status": 200,
+    "fallbackPlotCount": 71,
+    "fallbackSelection": true,
+    "http5xx": []
+  },
+  {
+    "profile": "riwa1",
+    "path": "/en/upcoming/riwa-1",
+    "status": 200,
+    "canvas": true,
+    "mode": "engineering",
+    "matchedCount": 316,
+    "satellite": true,
+    "zoomControl": true,
+    "detailDialog": true,
+    "detailHeading": "Commercial residential plot 1",
+    "http5xx": []
+  },
+  {
+    "profile": "riwa2",
+    "path": "/en/upcoming/riwa-2",
+    "status": 200,
+    "canvas": true,
+    "mode": "engineering",
+    "matchedCount": 447,
+    "satellite": true,
+    "zoomControl": true,
+    "detailDialog": true,
+    "detailHeading": "Commercial residential plot 1",
+    "http5xx": []
+  },
+  {
+    "profile": "dhahban",
+    "path": "/en/stations/dhahban",
+    "status": 200,
+    "canvas": true,
+    "mode": "engineering",
+    "matchedCount": 21,
+    "zoomControl": true,
+    "detailDialog": true,
+    "detailHeading": "Station outline",
+    "http5xx": []
+  },
+  {
+    "profile": "masterplan",
+    "path": "/en/masterplan",
+    "status": 200,
+    "projectLinks": 4,
+    "hiddenProjectAbsent": true,
+    "projectSelectionLinks": [
+      "doha-hills",
+      "riwa-1",
+      "riwa-2",
+      "dhahban"
+    ],
+    "http5xx": []
+  }
+]
