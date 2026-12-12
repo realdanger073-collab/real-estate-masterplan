@@ -1,0 +1,89 @@
+{
+  "imageCount": 397,
+  "decodedImages": 397,
+  "videos": [
+    {
+      "file": "doha-hills/site-clip.mp4",
+      "duration": 8.0,
+      "sampledFrames": 3,
+      "fullDecode": true
+    },
+    {
+      "file": "gallery/videos/albashayer-building.mp4",
+      "duration": 28.0,
+      "sampledFrames": 3,
+      "fullDecode": true
+    },
+    {
+      "file": "gallery/videos/albashayer-station.mp4",
+      "duration": 26.0,
+      "sampledFrames": 3,
+      "fullDecode": true
+    },
+    {
+      "file": "gallery/videos/dhahban.mp4",
+      "duration": 30.0,
+      "sampledFrames": 3,
+      "fullDecode": true
+    },
+    {
+      "file": "gallery/videos/doha-concept.mp4",
+      "duration": 28.0,
+      "sampledFrames": 3,
+      "fullDecode": true
+    },
+    {
+      "file": "gallery/videos/doha-site.mp4",
+      "duration": 28.0,
+      "sampledFrames": 3,
+      "fullDecode": true
+    },
+    {
+      "file": "gallery/videos/riwa-concept.mp4",
+      "duration": 27.97,
+      "sampledFrames": 3,
+      "fullDecode": true
+    },
+    {
+      "file": "gallery/videos/riwa-site.mp4",
+      "duration": 28.0,
+      "sampledFrames": 3,
+      "fullDecode": true
+    }
+  ],
+  "albumImages": 160,
+  "visibleGalleryImages": 76,
+  "assetsWithoutGallerySourceRecord": [],
+  "missing": [],
+  "problems": [],
+  "campaignImageProvenanceCandidates": {
+    "concept-overview.webp": [
+      [
+        0.81,
+        "aerial_closeup_v3.png"
+      ],
+      [
+        46.39,
+        "masterplan_3d_render.png"
+      ],
+      [
+        49.1,
+        "commercial_eye_level_render.png"
+      ]
+    ],
+    "concept-overview-cover-1600.avif": [
+      [
+        1.29,
+        "aerial_closeup_v3.png"
+      ],
+      [
+        46.37,
+        "masterplan_3d_render.png"
+      ],
+      [
+        49.08,
+        "commercial_eye_level_render.png"
+      ]
+    ]
+  }
+}

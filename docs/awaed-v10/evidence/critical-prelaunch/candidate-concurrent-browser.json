@@ -1,0 +1,78 @@
+{
+  "routes": [
+    {
+      "route": "/ar",
+      "status": 503,
+      "h1Visible": true
+    },
+    {
+      "route": "/en",
+      "status": 503,
+      "h1Visible": true
+    },
+    {
+      "route": "/doha_pdf",
+      "status": 503,
+      "h1Visible": true
+    },
+    {
+      "route": "/doha",
+      "status": 503,
+      "h1Visible": true
+    },
+    {
+      "route": "/ar/masterplan",
+      "status": 503,
+      "h1Visible": true
+    },
+    {
+      "route": "/ar/gallery",
+      "status": 503,
+      "h1Visible": true
+    },
+    {
+      "route": "/admin/login",
+      "status": 503,
+      "h1Visible": true
+    },
+    {
+      "route": "/en/regulator-review/login",
+      "status": 503,
+      "h1Visible": true
+    }
+  ],
+  "networkFailures": [
+    {
+      "path": "/ar",
+      "status": 503
+    },
+    {
+      "path": "/en",
+      "status": 503
+    },
+    {
+      "path": "/doha_pdf",
+      "status": 503
+    },
+    {
+      "path": "/doha",
+      "status": 503
+    },
+    {
+      "path": "/ar/masterplan",
+      "status": 503
+    },
+    {
+      "path": "/ar/gallery",
+      "status": 503
+    },
+    {
+      "path": "/admin/login",
+      "status": 503
+    },
+    {
+      "path": "/en/regulator-review/login",
+      "status": 503
+    }
+  ]
+}

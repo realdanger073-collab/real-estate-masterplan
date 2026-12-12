@@ -3,7 +3,7 @@ import { companyIdentity, companyOffice } from "@/lib/company-identity";
 import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/lib/dictionaries";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/server";
 import { salesContacts } from "@/lib/sales-contacts";
 import { companySocialLinks } from "@/lib/company-social";
 import { SalesWhatsApp } from "./SalesWhatsApp";
@@ -18,7 +18,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   let profile: SiteProfile = {};
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     try {
-      const supabase = await createClient();
+      const supabase = createPublicClient();
       const { data } = await supabase.from("project_content").select("value").eq("key", "site_profile").maybeSingle();
       profile = (data?.value ?? {}) as SiteProfile;
     } catch {
@@ -80,7 +80,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1600px] flex-col gap-2 px-5 py-4 text-sm text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
           <p>© {new Date().getFullYear()} {dict.footer.rights}</p>
-          <div className="lab-footer-legal"><p>{dict.footer.demoNote}</p><Link href={`/${locale}/about#company-credentials-heading`}>{ar?"التراخيص والاعتمادات":"Licenses and registration"}</Link></div><div className="text-sm"><span>{ar ? "إعدادات الخصوصية" : "Privacy settings"}</span><div id="awaed-privacy-controls" className="mt-2 grid gap-2" /></div>
+          <div className="lab-footer-legal"><p>{dict.footer.demoNote}</p><Link prefetch={false} href={`/${locale}/about#company-credentials-heading`}>{ar?"التراخيص والاعتمادات":"Licenses and registration"}</Link></div><div className="text-sm"><span>{ar ? "إعدادات الخصوصية" : "Privacy settings"}</span><div id="awaed-privacy-controls" className="mt-2 grid gap-2" /></div>
         </div>
       </div>
     </footer>

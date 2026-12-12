@@ -1,0 +1,114 @@
+{
+  "range": {
+    "from": 1797114609000,
+    "to": 1797115374371
+  },
+  "aggregation": [
+    {
+      "metric": "count",
+      "values": [
+        {
+          "group": [
+            "ok",
+            200
+          ],
+          "value": 172,
+          "sampleCount": 172
+        },
+        {
+          "group": [
+            "ok",
+            307
+          ],
+          "value": 15,
+          "sampleCount": 15
+        },
+        {
+          "group": [
+            "ok",
+            404
+          ],
+          "value": 9,
+          "sampleCount": 9
+        },
+        {
+          "group": [
+            "ok",
+            0
+          ],
+          "value": 6,
+          "sampleCount": 6
+        },
+        {
+          "group": [
+            "ok",
+            204
+          ],
+          "value": 4,
+          "sampleCount": 4
+        },
+        {
+          "group": [
+            "canceled",
+            0
+          ],
+          "value": 4,
+          "sampleCount": 4
+        }
+      ]
+    },
+    {
+      "metric": "p95($workers.cpuTimeMs)",
+      "values": [
+        {
+          "group": [
+            "ok",
+            200
+          ],
+          "value": 272,
+          "sampleCount": 172
+        },
+        {
+          "group": [
+            "ok",
+            307
+          ],
+          "value": 192,
+          "sampleCount": 15
+        },
+        {
+          "group": [
+            "ok",
+            404
+          ],
+          "value": 39,
+          "sampleCount": 9
+        },
+        {
+          "group": [
+            "ok",
+            0
+          ],
+          "value": 233,
+          "sampleCount": 6
+        },
+        {
+          "group": [
+            "ok",
+            204
+          ],
+          "value": 22,
+          "sampleCount": 4
+        },
+        {
+          "group": [
+            "canceled",
+            0
+          ],
+          "value": 40,
+          "sampleCount": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "engine": "chromium",
+    "mobile": true,
+    "locale": "ar",
+    "homeToDoha": true,
+    "dohaToPlan": true,
+    "actualPlotSelection": true,
+    "interestForm": true,
+    "campaignToPlanWithUtm": true
+  },
+  {
+    "engine": "webkit",
+    "mobile": true,
+    "locale": "ar",
+    "homeToDoha": true,
+    "dohaToPlan": true,
+    "actualPlotSelection": true,
+    "interestForm": true,
+    "campaignToPlanWithUtm": true
+  },
+  {
+    "engine": "chromium",
+    "mobile": false,
+    "error": "expect(locator).toBeVisible() failed  Locator: getByRole('dialog', { name: 'Plot details' }).getByRole('heading', { name: /Plot 1 ·/ }) Expected: visible"
+  }
+]

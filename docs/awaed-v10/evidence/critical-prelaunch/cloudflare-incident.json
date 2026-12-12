@@ -1,0 +1,88 @@
+{
+  "time": {
+    "from": 1797111600000,
+    "to": 1797113820000
+  },
+  "grouped": [
+    {
+      "group": [
+        "a9f93cd1-47d6-439c-8a7e-233fa8bcbc2a",
+        "ok",
+        200
+      ],
+      "count": 194
+    },
+    {
+      "group": [
+        "a9f93cd1-47d6-439c-8a7e-233fa8bcbc2a",
+        "exceededCpu",
+        503
+      ],
+      "count": 95
+    },
+    {
+      "group": [
+        "a9f93cd1-47d6-439c-8a7e-233fa8bcbc2a",
+        "ok",
+        307
+      ],
+      "count": 30
+    },
+    {
+      "group": [
+        "e833fec3-d70d-48a0-8331-2d4795f28135",
+        "ok",
+        200
+      ],
+      "count": 14
+    },
+    {
+      "group": [
+        "a9f93cd1-47d6-439c-8a7e-233fa8bcbc2a",
+        "ok",
+        500
+      ],
+      "count": 7
+    },
+    {
+      "group": [
+        "a9f93cd1-47d6-439c-8a7e-233fa8bcbc2a",
+        "ok",
+        404
+      ],
+      "count": 7
+    },
+    {
+      "group": [
+        "a9f93cd1-47d6-439c-8a7e-233fa8bcbc2a",
+        "exceededCpu",
+        0
+      ],
+      "count": 5
+    },
+    {
+      "group": [
+        "a9f93cd1-47d6-439c-8a7e-233fa8bcbc2a",
+        "ok",
+        0
+      ],
+      "count": 3
+    },
+    {
+      "group": [
+        "a9f93cd1-47d6-439c-8a7e-233fa8bcbc2a",
+        "canceled",
+        0
+      ],
+      "count": 2
+    },
+    {
+      "group": [
+        "e833fec3-d70d-48a0-8331-2d4795f28135",
+        "ok",
+        404
+      ],
+      "count": 1
+    }
+  ]
+}

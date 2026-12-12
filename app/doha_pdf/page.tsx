@@ -60,8 +60,8 @@ export default async function DohaPdfPage({ searchParams }: { searchParams: Prom
       </main>
       <footer className="border-t border-white/20">
         <div className="awaed-shell flex flex-wrap items-center gap-x-6 gap-y-2 py-4 text-sm text-white/85">
-          <Link className="py-2 font-semibold hover:text-brass" href="/ar">عوايد العقارية</Link>
-          <Link className="py-2 underline underline-offset-4 hover:text-brass" href="/ar/legal/privacy">سياسة الخصوصية</Link>
+          <Link prefetch={false} className="py-2 font-semibold hover:text-brass" href="/ar">عوايد العقارية</Link>
+          <Link prefetch={false} className="py-2 underline underline-offset-4 hover:text-brass" href="/ar/legal/privacy">سياسة الخصوصية</Link>
           <div id="awaed-privacy-controls" className="grid gap-2" />
         </div>
       </footer>

@@ -1,0 +1,45 @@
+{
+  "routes": [
+    {
+      "route": "/ar",
+      "status": 200,
+      "h1Visible": true
+    },
+    {
+      "route": "/en",
+      "status": 200,
+      "h1Visible": true
+    },
+    {
+      "route": "/doha_pdf",
+      "status": 200,
+      "h1Visible": true
+    },
+    {
+      "route": "/doha",
+      "status": 200,
+      "h1Visible": true
+    },
+    {
+      "route": "/ar/masterplan",
+      "status": 200,
+      "h1Visible": true
+    },
+    {
+      "route": "/ar/gallery",
+      "status": 200,
+      "h1Visible": true
+    },
+    {
+      "route": "/admin/login",
+      "status": 200,
+      "h1Visible": true
+    },
+    {
+      "route": "/en/regulator-review/login",
+      "status": 200,
+      "h1Visible": true
+    }
+  ],
+  "networkFailures": []
+}

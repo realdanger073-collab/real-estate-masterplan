@@ -2,6 +2,8 @@
 
 ## عوايد V10
 
+- أولوية العمل الحالية عطل Cloudflare في المعاينة والتحقق من تعديل الدوحة. [سجل المعالجة](docs/awaed-v10/critical-prelaunch.md).
+
 - الفرع `integration/awaed-v10-master-launch`. مرجع العمل الجاري ونتائج الفحوص في [سجل تقدم V10](AWAED_V10_PROGRESS.md)، والقرارات والمتطلبات في [سجل المشروع](AWAED_MASTER_PROJECT_REGISTER.md).
 - تجمّدت المعاينة على V10.2 بعد مقارنة V10.3. مرجع قرار القبول هو [محضر القبول](AWAED_FINAL_ACCEPTANCE.md). الإغلاق الجاري للحسابات الاختبارية، قبول المبيعات والاستعادة، الأجهزة الفعلية، والأدلة النظامية.
 
@@ -171,3 +173,5 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - [x] Use existing square brand PNG for favicon and Organization logo; link WebSite and Organization structured data and refine bilingual metadata.
 - [x] TypeScript and targeted static checks passed; preserve preview indexing guard.
 - [ ] Verify rendered Preview routes and deploy only the approved candidate; no production change.
+
+- Next gate: verify the resumed Preview deployment, bounded load, hosted map and customer journey before any acceptance. Keep external approvals open.

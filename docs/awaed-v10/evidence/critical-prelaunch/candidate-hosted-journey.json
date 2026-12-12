@@ -1,0 +1,17 @@
+[
+  {
+    "engine": "chromium",
+    "mobile": true,
+    "error": "expect(locator).toBeAttached() failed  Locator: locator('#project-plan') Expected: attached"
+  },
+  {
+    "engine": "webkit",
+    "mobile": true,
+    "error": "page.goto: Timeout was reached Call log:   - navigating to \"https://awaed-real-estate-preview.realdanger073.workers.dev/ar\", waiting until \"domcontentloaded\" "
+  },
+  {
+    "engine": "chromium",
+    "mobile": false,
+    "error": "page.goto: net::ERR_CONNECTION_TIMED_OUT at https://awaed-real-estate-preview.realdanger073.workers.dev/en Call log:   - navigating to \"https://awaed-real-estate-preview.realdanger073.workers.dev/en\", waiting until \"domcontentloaded\" "
+  }
+]

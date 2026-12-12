@@ -1,0 +1,50 @@
+{
+  "suites": [
+    {
+      "suite": "browser-results-admin-desktop",
+      "passedFirstTry": 77,
+      "flaky": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "browser-results-admin-mobile",
+      "passedFirstTry": 77,
+      "flaky": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "browser-results-admin-tablet",
+      "passedFirstTry": 77,
+      "flaky": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "browser-results-analytics",
+      "passedFirstTry": 2,
+      "flaky": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "browser-results-public",
+      "passedFirstTry": 228,
+      "flaky": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "browser-results-webkit",
+      "passedFirstTry": 2,
+      "flaky": 0,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "firstTry": 463,
+  "flaky": 0,
+  "failed": 0,
+  "skipped": 0
+}

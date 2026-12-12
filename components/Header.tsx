@@ -27,7 +27,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <header onKeyDown={(event) => { if (event.key === "Escape" && menu.current?.open) { menu.current.open = false; menu.current.querySelector("summary")?.focus(); } }} className="awaed-site-header sticky top-0 z-40">
       <div className="mx-auto flex w-full min-w-0 max-w-[1600px] items-center justify-between gap-3 px-5 py-2 sm:px-8 2xl:px-12">
-        <Link href={`/${locale}`} aria-label={locale === "ar" ? "عوايد العقارية - الرئيسية" : "Awaed Real Estate - Home"} className="flex min-w-11 shrink-0 items-center">
+        <Link prefetch={false} href={`/${locale}`} aria-label={locale === "ar" ? "عوايد العقارية - الرئيسية" : "Awaed Real Estate - Home"} className="flex min-w-11 shrink-0 items-center">
           <Image src="/awaed-logo-header.webp" alt={locale === "ar" ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={142} height={180} unoptimized loading="eager" className="h-[48px] sm:h-[60px] w-auto object-contain" />
         </Link>
 

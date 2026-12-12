@@ -1,0 +1,20 @@
+[
+  {
+    "attempt": 1,
+    "errors": [],
+    "homeStatus": 200,
+    "selection": "first click"
+  },
+  {
+    "attempt": 2,
+    "errors": [],
+    "homeStatus": 200,
+    "selection": "first click"
+  },
+  {
+    "attempt": 3,
+    "errors": [],
+    "homeStatus": 200,
+    "selection": "first click"
+  }
+]

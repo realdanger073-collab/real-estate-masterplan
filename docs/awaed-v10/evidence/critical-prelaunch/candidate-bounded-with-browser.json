@@ -1,0 +1,227 @@
+{
+  "startedAtUtc": "2026-12-12T23:05:25.168Z",
+  "completedAtUtc": "2026-12-12T23:05:38.640Z",
+  "maximumConcurrency": 3,
+  "passed": false,
+  "rounds": [
+    {
+      "concurrency": 1,
+      "checks": [
+        {
+          "path": "/api/health",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 1038,
+          "totalMs": 1042,
+          "ray": "a6905fb30d2eb24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        },
+        {
+          "path": "/ar",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 420,
+          "totalMs": 429,
+          "ray": "a6905fb7b915b24a-MRS",
+          "documentCache": "MISS",
+          "cloudflareError": null
+        },
+        {
+          "path": "/en",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 322,
+          "totalMs": 337,
+          "ray": "a6905fbcbe57b24a-MRS",
+          "documentCache": "MISS",
+          "cloudflareError": null
+        },
+        {
+          "path": "/doha",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 467,
+          "totalMs": 547,
+          "ray": "a6905fc23c6eb24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        },
+        {
+          "path": "/doha_pdf",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 145,
+          "totalMs": 147,
+          "ray": "a6905fc66f73b24a-MRS",
+          "documentCache": "HIT",
+          "cloudflareError": null
+        },
+        {
+          "path": "/ar/masterplan",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 291,
+          "totalMs": 325,
+          "ray": "a6905fc9c833b24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        },
+        {
+          "path": "/ar/gallery",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 210,
+          "totalMs": 232,
+          "ray": "a6905fce6c2bb24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        },
+        {
+          "path": "/en/legal/terms",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 127,
+          "totalMs": 132,
+          "ray": "a6905fd27ea9b24a-MRS",
+          "documentCache": "HIT",
+          "cloudflareError": null
+        },
+        {
+          "path": "/ar/upcoming/riwa-1",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 163,
+          "totalMs": 405,
+          "ray": "a6905fd5cf75b24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        },
+        {
+          "path": "/en/upcoming/riwa-2",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 194,
+          "totalMs": 294,
+          "ray": "a6905fdaecefb24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        },
+        {
+          "path": "/en/stations/dhahban",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 149,
+          "totalMs": 234,
+          "ray": "a6905fdf393bb24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        },
+        {
+          "path": "/admin/login",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 165,
+          "totalMs": 166,
+          "ray": "a6905fe37cf8b24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        },
+        {
+          "path": "/en/regulator-review/login",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 208,
+          "totalMs": 222,
+          "ray": "a6905fe6fdf0b24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        },
+        {
+          "path": "/en/regulator-review/workspace",
+          "expected": 404,
+          "status": 404,
+          "passed": true,
+          "firstByteMs": 220,
+          "totalMs": 230,
+          "ray": "a6905feb387cb24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        },
+        {
+          "path": "/robots.txt",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 147,
+          "totalMs": 149,
+          "ray": "a6905feefa7cb24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        }
+      ]
+    },
+    {
+      "concurrency": 2,
+      "checks": [
+        {
+          "path": "/api/health",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 142,
+          "totalMs": 142,
+          "ray": "a6905ffbeca2b24a-MRS",
+          "documentCache": null,
+          "cloudflareError": null
+        },
+        {
+          "path": "/ar",
+          "expected": 200,
+          "status": 503,
+          "passed": false,
+          "firstByteMs": 344,
+          "totalMs": 345,
+          "ray": "a6905ffd0bb9e275-MRS",
+          "documentCache": null,
+          "cloudflareError": "1102"
+        },
+        {
+          "path": "/en",
+          "expected": 200,
+          "status": 200,
+          "passed": true,
+          "firstByteMs": 175,
+          "totalMs": 181,
+          "ray": "a6906000794eb24a-MRS",
+          "documentCache": "MISS",
+          "cloudflareError": null
+        },
+        {
+          "path": "/doha",
+          "expected": 200,
+          "status": 503,
+          "passed": false,
+          "firstByteMs": 148,
+          "totalMs": 149,
+          "ray": "a69060007df4e275-MRS",
+          "documentCache": null,
+          "cloudflareError": "1102"
+        }
+      ]
+    }
+  ]
+}

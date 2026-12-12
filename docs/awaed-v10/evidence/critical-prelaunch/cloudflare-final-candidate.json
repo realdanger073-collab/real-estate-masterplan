@@ -1,0 +1,114 @@
+{
+  "range": {
+    "from": 1797116594000,
+    "to": 1797117126007
+  },
+  "groups": [
+    {
+      "metric": "count",
+      "values": [
+        {
+          "group": [
+            "ok",
+            200
+          ],
+          "value": 119,
+          "sampleCount": 119
+        },
+        {
+          "group": [
+            "ok",
+            307
+          ],
+          "value": 17,
+          "sampleCount": 17
+        },
+        {
+          "group": [
+            "exceededCpu",
+            503
+          ],
+          "value": 13,
+          "sampleCount": 13
+        },
+        {
+          "group": [
+            "ok",
+            404
+          ],
+          "value": 7,
+          "sampleCount": 7
+        },
+        {
+          "group": [
+            "ok",
+            0
+          ],
+          "value": 1,
+          "sampleCount": 1
+        },
+        {
+          "group": [
+            "exceededCpu",
+            0
+          ],
+          "value": 1,
+          "sampleCount": 1
+        }
+      ]
+    },
+    {
+      "metric": "p95($workers.cpuTimeMs)",
+      "values": [
+        {
+          "group": [
+            "ok",
+            200
+          ],
+          "value": 179,
+          "sampleCount": 119
+        },
+        {
+          "group": [
+            "ok",
+            307
+          ],
+          "value": 246,
+          "sampleCount": 17
+        },
+        {
+          "group": [
+            "exceededCpu",
+            503
+          ],
+          "value": 37,
+          "sampleCount": 13
+        },
+        {
+          "group": [
+            "ok",
+            404
+          ],
+          "value": 72,
+          "sampleCount": 7
+        },
+        {
+          "group": [
+            "ok",
+            0
+          ],
+          "value": 269,
+          "sampleCount": 1
+        },
+        {
+          "group": [
+            "exceededCpu",
+            0
+          ],
+          "value": 12,
+          "sampleCount": 1
+        }
+      ]
+    }
+  ]
+}

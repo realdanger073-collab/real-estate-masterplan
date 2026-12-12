@@ -1,0 +1,18 @@
+{
+  "release": "b0a785f",
+  "passed": 43,
+  "failures": [
+    "FAIL /en/regulator-review/login (Reviewer login) — expected 200, received HTTP 503",
+    "FAIL /en/regulator-review/workspace (Guest reviewer workspace denied) — expected 3xx redirect, received HTTP 503",
+    "FAIL /admin/licenses (Guest license register denied) — expected 3xx redirect, received HTTP 503",
+    "FAIL /doha (standalone Doha Hills page) — expected 200, received HTTP 503",
+    "FAIL /doha_pdf (standalone Doha Hills campaign page) — expected 200, received HTTP 503",
+    "FAIL /ar/stations/al-bashayer (Al Bashayer visibility) — expected 404, received HTTP 503",
+    "FAIL /en/stations/dhahban (Dhahban station sale) — expected 200, received HTTP 503",
+    "FAIL /ar/upcoming/riwa-1 (Arabic Riwa 1 interest page) — expected 200, received HTTP 503",
+    "FAIL /en/upcoming/riwa-2 (English Riwa 2 interest page) — expected 200, received HTTP 503",
+    "FAIL /admin/guest-invitations (guest redirect from invitation management) — expected 3xx redirect, received HTTP 503",
+    "FAIL /admin/login (admin login page) — expected 200, received HTTP 503",
+    "FAIL /admin/forgot-password (admin password recovery request page) — expected 200, received HTTP 503"
+  ]
+}

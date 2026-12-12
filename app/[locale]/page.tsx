@@ -78,7 +78,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p className="lab-masthead-lead">{ar ? "نسوّق العقارات، ونطوّر الأراضي، ونبني الشراكات." : "Real estate marketing, land development and partnerships."}</p>
           <div className="lab-masthead-actions">
             <a href="#projects" className="lab-action lab-action-gold">{ar ? "استكشف مشاريعنا" : "Explore our projects"} <span aria-hidden="true">{arrow}</span></a>
-            <Link href={`/${locale}/about#contact`} className="lab-action lab-action-outline">{ar ? "تواصل مع المبيعات" : "Contact sales"}</Link>
+            <Link prefetch={false} href={`/${locale}/about#contact`} className="lab-action lab-action-outline">{ar ? "تواصل مع المبيعات" : "Contact sales"}</Link>
           </div>
         </div>
         <Link href={dohaHref} prefetch={false} className="lab-masthead-visual" aria-label={featured.name[locale]}>
@@ -89,7 +89,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <section id="projects" className="lab-section lab-projects">
-        <div className="lab-section-head"><h2>{ar ? "اكتشف مشاريعنا" : "Discover our projects"}</h2><Link href={`/${locale}/projects`} className="lab-text-action">{ar ? "جميع المشاريع" : "All projects"} <span aria-hidden="true">{arrow}</span></Link></div>
+        <div className="lab-section-head"><h2>{ar ? "اكتشف مشاريعنا" : "Discover our projects"}</h2><Link prefetch={false} href={`/${locale}/projects`} className="lab-text-action">{ar ? "جميع المشاريع" : "All projects"} <span aria-hidden="true">{arrow}</span></Link></div>
         <div className="lab-project-grid lab-compact-grid">
           {otherProjects.map(project => project.key === "al-bashayer"
             ? <Suspense key={project.key} fallback={null}><OptionalHomeProject locale={locale} project={project} /></Suspense>
@@ -97,11 +97,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
       <section className="lab-section lab-final">
-        <div className="lab-final-about"><p className="lab-kicker"><span/> {ar?"عوايد العقارية":"AWAED REAL ESTATE"}</p><h2>{ar?"نحو قيمة عقارية مستدامة":"Creating lasting real estate value"}</h2><p>{ar?"نتخصص في تسويق الفرص العقارية، وتطوير الأراضي، وبناء الشراكات الاستراتيجية.":"We specialize in real estate marketing, land development and strategic partnerships."}</p><Link className="lab-text-action" href={`/${locale}/about`}>{ar?"تعرّف علينا":"About us"} <span aria-hidden="true">{arrow}</span></Link></div>
+        <div className="lab-final-about"><p className="lab-kicker"><span/> {ar?"عوايد العقارية":"AWAED REAL ESTATE"}</p><h2>{ar?"نحو قيمة عقارية مستدامة":"Creating lasting real estate value"}</h2><p>{ar?"نتخصص في تسويق الفرص العقارية، وتطوير الأراضي، وبناء الشراكات الاستراتيجية.":"We specialize in real estate marketing, land development and strategic partnerships."}</p><Link prefetch={false} className="lab-text-action" href={`/${locale}/about`}>{ar?"تعرّف علينا":"About us"} <span aria-hidden="true">{arrow}</span></Link></div>
         <div className="lab-final-links">
-          <Link href={`/${locale}/services`} className="lab-final-link"><span><strong>{ar?"خدماتنا العقارية":"Our services"}</strong><small>{ar?"التسويق والتطوير":"Marketing and development"}</small></span><span aria-hidden="true">{arrow}</span></Link>
-          <Link id="partnerships" href={`/${locale}/services#partnerships`} className="lab-final-link"><span><strong>{ar?"شراكات التطوير":"Development partnerships"}</strong><small>{ar?"لملّاك الأراضي والمطورين":"For landowners and developers"}</small></span><span aria-hidden="true">{arrow}</span></Link>
-          <Link id="contact" href={`/${locale}/about#contact`} className="lab-final-link lab-final-contact"><span><strong>{ar?"تواصل مع فريق المبيعات":"Contact the sales team"}</strong><small>{ar?"نساعدك في اختيار الفرصة المناسبة":"Find the right opportunity"}</small></span><span aria-hidden="true">{arrow}</span></Link>
+          <Link prefetch={false} href={`/${locale}/services`} className="lab-final-link"><span><strong>{ar?"خدماتنا العقارية":"Our services"}</strong><small>{ar?"التسويق والتطوير":"Marketing and development"}</small></span><span aria-hidden="true">{arrow}</span></Link>
+          <Link prefetch={false} id="partnerships" href={`/${locale}/services#partnerships`} className="lab-final-link"><span><strong>{ar?"شراكات التطوير":"Development partnerships"}</strong><small>{ar?"لملّاك الأراضي والمطورين":"For landowners and developers"}</small></span><span aria-hidden="true">{arrow}</span></Link>
+          <Link prefetch={false} id="contact" href={`/${locale}/about#contact`} className="lab-final-link lab-final-contact"><span><strong>{ar?"تواصل مع فريق المبيعات":"Contact the sales team"}</strong><small>{ar?"نساعدك في اختيار الفرصة المناسبة":"Find the right opportunity"}</small></span><span aria-hidden="true">{arrow}</span></Link>
         </div>
       </section>
     </main>

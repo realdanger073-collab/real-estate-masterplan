@@ -1,0 +1,272 @@
+[
+  {
+    "version": "V10.2",
+    "route": "/api/health",
+    "status": 200,
+    "ttfb": 613,
+    "total": 618,
+    "code": null,
+    "browserVersion": null
+  },
+  {
+    "version": "V10.3",
+    "route": "/api/health",
+    "status": 200,
+    "ttfb": 729,
+    "total": 730,
+    "code": null,
+    "browserVersion": null
+  },
+  {
+    "version": "V10.3",
+    "route": "/ar",
+    "status": 200,
+    "ttfb": 539,
+    "total": 575,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.2",
+    "route": "/ar",
+    "status": 200,
+    "ttfb": 270,
+    "total": 299,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.2",
+    "route": "/en",
+    "status": 200,
+    "ttfb": 291,
+    "total": 299,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.3",
+    "route": "/en",
+    "status": 200,
+    "ttfb": 206,
+    "total": 288,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.3",
+    "route": "/doha",
+    "status": 200,
+    "ttfb": 246,
+    "total": 396,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.2",
+    "route": "/doha",
+    "status": 200,
+    "ttfb": 248,
+    "total": 313,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.2",
+    "route": "/doha_pdf",
+    "status": 200,
+    "ttfb": 145,
+    "total": 147,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.3",
+    "route": "/doha_pdf",
+    "status": 200,
+    "ttfb": 182,
+    "total": 184,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.3",
+    "route": "/ar/masterplan",
+    "status": 200,
+    "ttfb": 412,
+    "total": 432,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.2",
+    "route": "/ar/masterplan",
+    "status": 200,
+    "ttfb": 357,
+    "total": 375,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.2",
+    "route": "/ar/gallery",
+    "status": 200,
+    "ttfb": 231,
+    "total": 235,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.3",
+    "route": "/ar/gallery",
+    "status": 200,
+    "ttfb": 220,
+    "total": 224,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.3",
+    "route": "/en/legal/terms",
+    "status": 200,
+    "ttfb": 212,
+    "total": 267,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.2",
+    "route": "/en/legal/terms",
+    "status": 200,
+    "ttfb": 283,
+    "total": 309,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.2",
+    "route": "/ar/upcoming/riwa-1",
+    "status": 200,
+    "ttfb": 213,
+    "total": 542,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.3",
+    "route": "/ar/upcoming/riwa-1",
+    "status": 200,
+    "ttfb": 239,
+    "total": 411,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.3",
+    "route": "/en/upcoming/riwa-2",
+    "status": 200,
+    "ttfb": 585,
+    "total": 756,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.2",
+    "route": "/en/upcoming/riwa-2",
+    "status": 200,
+    "ttfb": 280,
+    "total": 431,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.2",
+    "route": "/en/stations/dhahban",
+    "status": 200,
+    "ttfb": 313,
+    "total": 323,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.3",
+    "route": "/en/stations/dhahban",
+    "status": 200,
+    "ttfb": 271,
+    "total": 277,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.3",
+    "route": "/admin/login",
+    "status": 200,
+    "ttfb": 177,
+    "total": 183,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.2",
+    "route": "/admin/login",
+    "status": 200,
+    "ttfb": 279,
+    "total": 280,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.2",
+    "route": "/en/regulator-review/login",
+    "status": 200,
+    "ttfb": 383,
+    "total": 418,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.3",
+    "route": "/en/regulator-review/login",
+    "status": 200,
+    "ttfb": 217,
+    "total": 257,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.3",
+    "route": "/en/regulator-review/workspace",
+    "status": 404,
+    "ttfb": 294,
+    "total": 348,
+    "code": null,
+    "browserVersion": "V10.3"
+  },
+  {
+    "version": "V10.2",
+    "route": "/en/regulator-review/workspace",
+    "status": 404,
+    "ttfb": 150,
+    "total": 183,
+    "code": null,
+    "browserVersion": "V10.2"
+  },
+  {
+    "version": "V10.2",
+    "route": "/robots.txt",
+    "status": 200,
+    "ttfb": 149,
+    "total": 150,
+    "code": null,
+    "browserVersion": null
+  },
+  {
+    "version": "V10.3",
+    "route": "/robots.txt",
+    "status": 200,
+    "ttfb": 156,
+    "total": 157,
+    "code": null,
+    "browserVersion": null
+  }
+]

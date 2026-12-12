@@ -1,0 +1,14 @@
+[
+  {
+    "profile": "map-normal",
+    "error": "page.goto: Timeout 20000ms exceeded. Call log:   - navigating to \"https://awaed-real-estate-preview.realdanger073.workers.dev/doha\", waiting until \"domcontentloaded\" "
+  },
+  {
+    "profile": "provider-offline",
+    "error": "page.goto: Timeout 20000ms exceeded. Call log:   - navigating to \"https://awaed-real-estate-preview.realdanger073.workers.dev/doha\", waiting until \"domcontentloaded\" "
+  },
+  {
+    "profile": "webgl-unavailable",
+    "error": "page.goto: net::ERR_NETWORK_CHANGED at https://awaed-real-estate-preview.realdanger073.workers.dev/doha Call log:   - navigating to \"https://awaed-real-estate-preview.realdanger073.workers.dev/doha\", waiting until \"domcontentloaded\" "
+  }
+]
