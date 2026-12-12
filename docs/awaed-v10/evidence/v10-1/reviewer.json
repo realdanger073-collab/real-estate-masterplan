@@ -1,0 +1,13 @@
+{
+  "environment": "isolated Preview",
+  "release": "080aa24",
+  "activeInvitationOpenedWorkspace": true,
+  "activeReviewerDenied": ["/admin", "/admin/sales", "/admin/licenses", "/admin/inquiries/export"],
+  "loginRateLimiterObserved": true,
+  "expiredInvitationHidWorkspace": true,
+  "restoredInvitationOpenedWorkspaceInSameSession": true,
+  "revokedInvitationHidWorkspaceInSameSession": true,
+  "syntheticAuthUsersRemoved": 2,
+  "syntheticUsersRemaining": 0,
+  "syntheticGrantsRemaining": 0
+}

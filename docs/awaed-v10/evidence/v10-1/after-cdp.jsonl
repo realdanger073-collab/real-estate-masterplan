@@ -1,0 +1,9 @@
+{"profile":"desktop","path":"/ar","lcp":4308,"cls":0.0008519183123553241,"ttfb":1472,"initialScriptRequests":11,"overflow":false,"interactionSampleMs":56}
+{"profile":"desktop","path":"/doha","lcp":6324,"cls":0.0029175511657128774,"ttfb":1250,"initialScriptRequests":14,"overflow":false,"interactionSampleMs":40}
+{"profile":"desktop","path":"/doha_pdf","lcp":1972,"cls":0.0004758581090856482,"ttfb":590,"initialScriptRequests":8,"overflow":false,"interactionSampleMs":16}
+{"profile":"tablet","path":"/ar","lcp":5336,"cls":0,"ttfb":1084,"initialScriptRequests":11,"overflow":false,"interactionSampleMs":16}
+{"profile":"tablet","path":"/doha","lcp":5088,"cls":0.004548549846125146,"ttfb":620,"initialScriptRequests":14,"overflow":false,"interactionSampleMs":200}
+{"profile":"tablet","path":"/doha_pdf","lcp":3060,"cls":0.0009063564939424396,"ttfb":605,"initialScriptRequests":8,"overflow":false,"interactionSampleMs":48}
+{"profile":"mobile","path":"/ar","lcp":3380,"cls":0.000956726609173914,"ttfb":612,"initialScriptRequests":11,"overflow":false,"interactionSampleMs":48}
+{"profile":"mobile","path":"/doha","lcp":3052,"cls":0.002479323282747017,"ttfb":650,"initialScriptRequests":14,"overflow":false,"interactionSampleMs":40}
+{"profile":"mobile","path":"/doha_pdf","lcp":2812,"cls":0.003066908569409605,"ttfb":1026,"initialScriptRequests":8,"overflow":false,"interactionSampleMs":16}

@@ -1,0 +1,44 @@
+[
+  {
+    "route": "/ar",
+    "diagnostic": "normal",
+    "lcp": 3168,
+    "ttfb": 611,
+    "imageLcp": true
+  },
+  {
+    "route": "/ar",
+    "diagnostic": "without-font-transfer",
+    "lcp": 2712,
+    "ttfb": 595,
+    "imageLcp": true
+  },
+  {
+    "route": "/doha",
+    "diagnostic": "normal",
+    "lcp": 3008,
+    "ttfb": 597,
+    "imageLcp": true
+  },
+  {
+    "route": "/doha",
+    "diagnostic": "without-font-transfer",
+    "lcp": 2672,
+    "ttfb": 648,
+    "imageLcp": true
+  },
+  {
+    "route": "/doha_pdf",
+    "diagnostic": "normal",
+    "lcp": 2720,
+    "ttfb": 951,
+    "imageLcp": true
+  },
+  {
+    "route": "/doha_pdf",
+    "diagnostic": "without-font-transfer",
+    "lcp": 2056,
+    "ttfb": 598,
+    "imageLcp": true
+  }
+]

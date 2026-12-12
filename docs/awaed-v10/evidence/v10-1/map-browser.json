@@ -1,0 +1,19 @@
+[
+  {
+    "profile": "map-normal",
+    "renderedNumbers": 64,
+    "satelliteToggle": true,
+    "zoomControl": true,
+    "plotSelection": true
+  },
+  {
+    "profile": "provider-offline",
+    "renderedNumbers": 64,
+    "plotSelection": true
+  },
+  {
+    "profile": "webgl-unavailable",
+    "engineeringFallback": true,
+    "plotSelection": true
+  }
+]

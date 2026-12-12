@@ -1,0 +1,22 @@
+{
+  "environment": "isolated preview",
+  "release": "be6e8d8",
+  "results": [
+    {
+      "platform": "snapchat",
+      "visits": 1,
+      "whatsapp": 1,
+      "phone": 1,
+      "leads": 1,
+      "plot_1_in_crm": true
+    },
+    {
+      "platform": "tiktok",
+      "visits": 0,
+      "whatsapp": 0,
+      "phone": 0,
+      "leads": 0,
+      "plot_1_in_crm": null
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "results": [
+    {
+      "key": "home-ar",
+      "url": "/ar",
+      "status": 200,
+      "heading": "نُسوّق الفرص ونصنع القيمة",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "home-en",
+      "url": "/en",
+      "status": 200,
+      "heading": "We market opportunities and create value.",
+      "dir": "ltr",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "doha",
+      "url": "/doha",
+      "status": 200,
+      "heading": "الدوحة هيلز",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "doha-en",
+      "url": "/en/projects/doha-hills",
+      "status": 200,
+      "heading": "Doha Hills",
+      "dir": "ltr",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "campaign",
+      "url": "/doha_pdf",
+      "status": 200,
+      "heading": "الدوحة هيلز",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "portfolio",
+      "url": "/ar/projects",
+      "status": 200,
+      "heading": "مشاريعنا العقارية",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "riwa1",
+      "url": "/riwa1",
+      "status": 200,
+      "heading": "رواء 1",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "riwa2",
+      "url": "/riwa2",
+      "status": 200,
+      "heading": "رواء 2",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "dhahban",
+      "url": "/ar/stations/dhahban",
+      "status": 200,
+      "heading": "محطة ذهبان",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "gallery",
+      "url": "/ar/gallery",
+      "status": 200,
+      "heading": "معرض المشاريع",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "services",
+      "url": "/ar/services",
+      "status": 200,
+      "heading": "خدماتنا العقارية",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "masterplan",
+      "url": "/ar/masterplan",
+      "status": 200,
+      "heading": "المخطط العام لمشاريع عوايد",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    },
+    {
+      "key": "about",
+      "url": "/ar/about",
+      "status": 200,
+      "heading": "من نحن",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0,
+      "footer": true
+    }
+  ],
+  "resources": [
+    {
+      "route": "/ar",
+      "lcp": {
+        "start": 3208,
+        "image": "/doha-hills/concept-overview-cover-1120.avif",
+        "tag": "IMG",
+        "load": 3185,
+        "render": 3208
+      },
+      "ttfb": 654,
+      "requests": [
+        {
+          "resource": "/_next/static/media/d63f2196ccd13592-s.p.woff2",
+          "type": "link",
+          "bytes": 126040,
+          "start": 697,
+          "end": 3699
+        },
+        {
+          "resource": "/awaed-logo-header.webp",
+          "type": "link",
+          "bytes": 20284,
+          "start": 699,
+          "end": 1727
+        },
+        {
+          "resource": "/_next/static/css/9a019e0252c3e6cc.css",
+          "type": "link",
+          "bytes": 16098,
+          "start": 699,
+          "end": 1556
+        },
+        {
+          "resource": "/_next/static/css/99e0923bf69d0a0a.css",
+          "type": "link",
+          "bytes": 7303,
+          "start": 700,
+          "end": 1364
+        },
+        {
+          "resource": "/_next/static/css/4bde98e78c4273c5.css",
+          "type": "link",
+          "bytes": 4236,
+          "start": 700,
+          "end": 1226
+        },
+        {
+          "resource": "/_next/static/chunks/webpack-bf25df918a17a744.js",
+          "type": "link",
+          "bytes": 2128,
+          "start": 720,
+          "end": 1073
+        },
+        {
+          "resource": "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+          "type": "script",
+          "bytes": 55795,
+          "start": 720,
+          "end": 2775
+        },
+        {
+          "resource": "/_next/static/chunks/1255-d8a1861c775d9bcc.js",
+          "type": "script",
+          "bytes": 46648,
+          "start": 720,
+          "end": 2492
+        },
+        {
+          "resource": "/_next/static/chunks/main-app-d4131b56191477cd.js",
+          "type": "script",
+          "bytes": 229,
+          "start": 721,
+          "end": 977
+        },
+        {
+          "resource": "/_next/static/chunks/1937-6fca61e7a7fcf82e.js",
+          "type": "script",
+          "bytes": 5473,
+          "start": 721,
+          "end": 1274
+        },
+        {
+          "resource": "/_next/static/chunks/app/layout-8556440d3ef7f63e.js",
+          "type": "script",
+          "bytes": 312,
+          "start": 722,
+          "end": 963
+        },
+        {
+          "resource": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+          "type": "script",
+          "bytes": 3575,
+          "start": 722,
+          "end": 1180
+        },
+        {
+          "resource": "/_next/static/chunks/1356-b1f982685cfcaf9f.js",
+          "type": "script",
+          "bytes": 5434,
+          "start": 722,
+          "end": 1292
+        },
+        {
+          "resource": "/_next/static/chunks/app/%5Blocale%5D/layout-93eabcdcda86f939.js",
+          "type": "script",
+          "bytes": 6627,
+          "start": 723,
+          "end": 1337
+        },
+        {
+          "resource": "/_next/static/chunks/app/%5Blocale%5D/page-588c4e2395186271.js",
+          "type": "script",
+          "bytes": 2690,
+          "start": 724,
+          "end": 1195
+        },
+        {
+          "resource": "/_next/static/chunks/app/%5Blocale%5D/error-3b777b09c28d6039.js",
+          "type": "script",
+          "bytes": 869,
+          "start": 724,
+          "end": 963
+        },
+        {
+          "resource": "/_next/static/chunks/app/%5Blocale%5D/not-found-312d11e2392771d8.js",
+          "type": "script",
+          "bytes": 819,
+          "start": 724,
+          "end": 965
+        },
+        {
+          "resource": "/doha-hills/concept-overview-cover-1120.avif",
+          "type": "img",
+          "bytes": 72834,
+          "start": 725,
+          "end": 3183
+        },
+        {
+          "resource": "/visual/riwa-1-640.webp",
+          "type": "img",
+          "bytes": 34860,
+          "start": 1801,
+          "end": 3060
+        },
+        {
+          "resource": "/visual/riwa-2-640.webp",
+          "type": "img",
+          "bytes": 37450,
+          "start": 1801,
+          "end": 3123
+        },
+        {
+          "resource": "/gallery/dhahban/001.webp",
+          "type": "img",
+          "bytes": 93662,
+          "start": 1801,
+          "end": 3726
+        },
+        {
+          "resource": "/ar/about",
+          "type": "fetch",
+          "bytes": 130,
+          "start": 2936,
+          "end": 3168
+        },
+        {
+          "resource": "/doha",
+          "type": "fetch",
+          "bytes": 119,
+          "start": 2937,
+          "end": 3183
+        },
+        {
+          "resource": "/ar/projects",
+          "type": "fetch",
+          "bytes": 139,
+          "start": 2937,
+          "end": 3541
+        }
+      ]
+    },
+    {
+      "route": "/doha",
+      "lcp": {
+        "start": 2996,
+        "image": "/doha-hills/concept-overview-cover-1120.avif",
+        "tag": "IMG",
+        "load": 2955,
+        "render": 2996
+      },
+      "ttfb": 596,
+      "requests": [
+        {
+          "resource": "/_next/static/css/9a019e0252c3e6cc.css",
+          "type": "link",
+          "bytes": 16098,
+          "start": 632,
+          "end": 1657
+        },
+        {
+          "resource": "/awaed-logo-header.webp",
+          "type": "link",
+          "bytes": 20284,
+          "start": 632,
+          "end": 1812
+        },
+        {
+          "resource": "/_next/static/media/d63f2196ccd13592-s.p.woff2",
+          "type": "link",
+          "bytes": 126040,
+          "start": 632,
+          "end": 3619
+        },
+        {
+          "resource": "/_next/static/css/99e0923bf69d0a0a.css",
+          "type": "link",
+          "bytes": 7303,
+          "start": 633,
+          "end": 1347
+        },
+        {
+          "resource": "/_next/static/css/7dfd643b849ac952.css",
+          "type": "link",
+          "bytes": 10068,
+          "start": 633,
+          "end": 1460
+        },
+        {
+          "resource": "/_next/static/chunks/webpack-bf25df918a17a744.js",
+          "type": "link",
+          "bytes": 2128,
+          "start": 658,
+          "end": 1061
+        },
+        {
+          "resource": "/_next/static/chunks/1255-d8a1861c775d9bcc.js",
+          "type": "script",
+          "bytes": 46648,
+          "start": 659,
+          "end": 2541
+        },
+        {
+          "resource": "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+          "type": "script",
+          "bytes": 55797,
+          "start": 659,
+          "end": 2711
+        },
+        {
+          "resource": "/_next/static/chunks/main-app-d4131b56191477cd.js",
+          "type": "script",
+          "bytes": 229,
+          "start": 659,
+          "end": 946
+        },
+        {
+          "resource": "/_next/static/chunks/1937-6fca61e7a7fcf82e.js",
+          "type": "script",
+          "bytes": 5473,
+          "start": 659,
+          "end": 1279
+        },
+        {
+          "resource": "/_next/static/chunks/app/layout-8556440d3ef7f63e.js",
+          "type": "script",
+          "bytes": 312,
+          "start": 659,
+          "end": 946
+        },
+        {
+          "resource": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+          "type": "script",
+          "bytes": 3575,
+          "start": 659,
+          "end": 1155
+        },
+        {
+          "resource": "/_next/static/chunks/1356-b1f982685cfcaf9f.js",
+          "type": "script",
+          "bytes": 5434,
+          "start": 659,
+          "end": 1264
+        },
+        {
+          "resource": "/_next/static/chunks/346-79f2cb941d1edbb2.js",
+          "type": "script",
+          "bytes": 5255,
+          "start": 659,
+          "end": 1280
+        },
+        {
+          "resource": "/_next/static/chunks/6023-df6441e6d84f2c2b.js",
+          "type": "script",
+          "bytes": 19419,
+          "start": 659,
+          "end": 1889
+        },
+        {
+          "resource": "/_next/static/chunks/4011-cc2d7f082c70af1e.js",
+          "type": "script",
+          "bytes": 5495,
+          "start": 659,
+          "end": 1300
+        },
+        {
+          "resource": "/_next/static/chunks/4072-6b09e7d071620044.js",
+          "type": "script",
+          "bytes": 21026,
+          "start": 659,
+          "end": 1932
+        },
+        {
+          "resource": "/_next/static/chunks/app/doha/page-aa5c394738c83eea.js",
+          "type": "script",
+          "bytes": 3664,
+          "start": 660,
+          "end": 1202
+        },
+        {
+          "resource": "/doha-hills/concept-overview-cover-1120.avif",
+          "type": "img",
+          "bytes": 72834,
+          "start": 660,
+          "end": 2954
+        },
+        {
+          "resource": "/doha-hills/concept-overview-mobile.webp",
+          "type": "img",
+          "bytes": 95600,
+          "start": 1928,
+          "end": 3637
+        },
+        {
+          "resource": "/ar",
+          "type": "fetch",
+          "bytes": 138,
+          "start": 2903,
+          "end": 3089
+        },
+        {
+          "resource": "/ar/projects",
+          "type": "fetch",
+          "bytes": 146,
+          "start": 2903,
+          "end": 3664
+        },
+        {
+          "resource": "/_next/static/chunks/3434.a3bb72ffb321d80a.js",
+          "type": "script",
+          "bytes": 19595,
+          "start": 2943,
+          "end": 3414
+        },
+        {
+          "resource": "/styles/liberty",
+          "type": "fetch",
+          "bytes": 0,
+          "start": 3431,
+          "end": 4109
+        },
+        {
+          "resource": "/_next/static/chunks/05f6971a.698db1e8d133163c.js",
+          "type": "script",
+          "bytes": 278289,
+          "start": 3435,
+          "end": 5110
+        },
+        {
+          "resource": "/planet",
+          "type": "fetch",
+          "bytes": 0,
+          "start": 5338,
+          "end": 5512
+        },
+        {
+          "resource": "/sprites/ofm_f384/ofm@2x.json",
+          "type": "fetch",
+          "bytes": 0,
+          "start": 5343,
+          "end": 5544
+        },
+        {
+          "resource": "/sprites/ofm_f384/ofm@2x.png",
+          "type": "fetch",
+          "bytes": 0,
+          "start": 5358,
+          "end": 6182
+        }
+      ]
+    },
+    {
+      "route": "/doha_pdf",
+      "lcp": {
+        "start": 2372,
+        "image": "/doha-hills/concept-overview-cover-1120.avif",
+        "tag": "IMG",
+        "load": 2355,
+        "render": 2372
+      },
+      "ttfb": 597,
+      "requests": [
+        {
+          "resource": "/_next/static/media/d63f2196ccd13592-s.p.woff2",
+          "type": "link",
+          "bytes": 126040,
+          "start": 629,
+          "end": 2615
+        },
+        {
+          "resource": "/_next/static/css/99e0923bf69d0a0a.css",
+          "type": "link",
+          "bytes": 7303,
+          "start": 640,
+          "end": 1188
+        },
+        {
+          "resource": "/_next/static/css/9a019e0252c3e6cc.css",
+          "type": "link",
+          "bytes": 16098,
+          "start": 640,
+          "end": 1359
+        },
+        {
+          "resource": "/_next/static/chunks/webpack-bf25df918a17a744.js",
+          "type": "link",
+          "bytes": 2128,
+          "start": 640,
+          "end": 940
+        },
+        {
+          "resource": "/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js",
+          "type": "script",
+          "bytes": 55797,
+          "start": 640,
+          "end": 2195
+        },
+        {
+          "resource": "/_next/static/chunks/app/layout-8556440d3ef7f63e.js",
+          "type": "script",
+          "bytes": 312,
+          "start": 641,
+          "end": 870
+        },
+        {
+          "resource": "/_next/static/chunks/main-app-d4131b56191477cd.js",
+          "type": "script",
+          "bytes": 229,
+          "start": 641,
+          "end": 870
+        },
+        {
+          "resource": "/_next/static/chunks/app/doha_pdf/page-34a5710215cd1c4d.js",
+          "type": "script",
+          "bytes": 172,
+          "start": 641,
+          "end": 892
+        },
+        {
+          "resource": "/_next/static/chunks/2619-04bc32f026a0d946.js",
+          "type": "script",
+          "bytes": 3575,
+          "start": 641,
+          "end": 1030
+        },
+        {
+          "resource": "/_next/static/chunks/1356-b1f982685cfcaf9f.js",
+          "type": "script",
+          "bytes": 5488,
+          "start": 641,
+          "end": 1093
+        },
+        {
+          "resource": "/_next/static/chunks/1937-6fca61e7a7fcf82e.js",
+          "type": "script",
+          "bytes": 5473,
+          "start": 641,
+          "end": 1093
+        },
+        {
+          "resource": "/_next/static/chunks/1255-d8a1861c775d9bcc.js",
+          "type": "script",
+          "bytes": 46653,
+          "start": 641,
+          "end": 2060
+        },
+        {
+          "resource": "/doha-hills/concept-overview-cover-1120.avif",
+          "type": "img",
+          "bytes": 72834,
+          "start": 641,
+          "end": 2345
+        },
+        {
+          "resource": "/doha-pdf/doha-hills-mark-web.webp",
+          "type": "img",
+          "bytes": 8358,
+          "start": 1561,
+          "end": 1928
+        },
+        {
+          "resource": "/doha",
+          "type": "fetch",
+          "bytes": 116,
+          "start": 2360,
+          "end": 2890
+        },
+        {
+          "resource": "/ar",
+          "type": "fetch",
+          "bytes": 141,
+          "start": 2360,
+          "end": 2938
+        },
+        {
+          "resource": "/ar/legal/privacy",
+          "type": "fetch",
+          "bytes": 158,
+          "start": 2360,
+          "end": 2545
+        }
+      ]
+    }
+  ]
+}
