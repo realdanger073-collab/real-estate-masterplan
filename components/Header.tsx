@@ -1,5 +1,4 @@
 "use client";
-import { SHOW_PUBLIC_MASTERPLAN } from "@/lib/public-navigation";
 
 import { useRef } from "react";
 import { usePathname } from "next/navigation";
@@ -15,7 +14,6 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const links = [
     { href: `/${locale}`, label: dict.nav.home },
     { href: `/${locale}/projects`, label: dict.nav.project },
-    ...(SHOW_PUBLIC_MASTERPLAN ? [{ href: `/${locale}/masterplan`, label: dict.nav.masterplan }] : []),
     { href: `/${locale}/services`, label: dict.nav.services },
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/gallery`, label: locale === "ar" ? "المعرض" : "Gallery" },
