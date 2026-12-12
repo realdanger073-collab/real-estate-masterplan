@@ -1,0 +1,52 @@
+[
+  {
+    "pathname": "/doha",
+    "status": 200,
+    "rendered": true,
+    "shapes": 2,
+    "canvasCount": 1,
+    "figures": 0,
+    "hasFallback": false,
+    "overflow": 0
+  },
+  {
+    "pathname": "/riwa1",
+    "status": 200,
+    "rendered": true,
+    "shapes": 2,
+    "canvasCount": 0,
+    "figures": 0,
+    "hasFallback": false,
+    "overflow": 0
+  },
+  {
+    "pathname": "/riwa2",
+    "status": 200,
+    "rendered": true,
+    "shapes": 2,
+    "canvasCount": 0,
+    "figures": 0,
+    "hasFallback": false,
+    "overflow": 0
+  },
+  {
+    "pathname": "/ar/stations/dhahban",
+    "status": 200,
+    "rendered": true,
+    "shapes": 1,
+    "canvasCount": 0,
+    "figures": 0,
+    "hasFallback": false,
+    "overflow": 0
+  },
+  {
+    "pathname": "/ar/masterplan",
+    "status": 200,
+    "rendered": true,
+    "shapes": 81,
+    "canvasCount": 0,
+    "figures": 4,
+    "hasFallback": false,
+    "overflow": 0
+  }
+]
