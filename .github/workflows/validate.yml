@@ -90,7 +90,7 @@ jobs:
             exit 1
           fi
 
-          SMOKE_BASE_URL=http://127.0.0.1:3000 npm run smoke:routes
+          SMOKE_BASE_URL=http://localhost:3000 npm run smoke:routes
 
       - name: Upload server log on failure
         if: failure()

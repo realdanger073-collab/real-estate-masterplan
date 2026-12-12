@@ -2,6 +2,11 @@ import { chromium, devices } from "playwright";
 
 const origin = process.argv[2];
 if (!origin) throw new Error("Pass the site origin to measure.");
+const destinations = [
+  { path: "/ar", action: "استكشف مشاريعنا" },
+  { path: "/doha", action: "استكشف المخطط" },
+  { path: "/doha_pdf", action: "استكشف المخطط" },
+];
 const browser = await chromium.launch();
 try {
   for (const [profile, options] of [
@@ -9,7 +14,7 @@ try {
     ["tablet", { ...devices["iPad Mini"] }],
     ["mobile", { ...devices["Pixel 7"] }],
   ]) {
-    for (const path of ["/ar", "/doha"]) {
+    for (const { path, action } of destinations) {
       const context = await browser.newContext({ ...options, reducedMotion: "reduce" });
       const page = await context.newPage();
       const cdp = await context.newCDPSession(page);
@@ -45,16 +50,18 @@ try {
       const response = await page.goto(origin + path, { waitUntil: "load", timeout: 60000 });
       await page.waitForTimeout(3000);
       if (!response?.ok()) throw new Error(path + " HTTP " + response?.status());
-      if (path === "/ar") await page.getByRole("button", { name: "تشغيل العرض" }).click();
-      else await page.getByRole("link", { name: "استكشف المخطط" }).click();
-      await page.waitForTimeout(1000);
-      const result = await page.evaluate(() => ({
-        ...window.measurements, ttfb: Math.round(performance.getEntriesByType("navigation")[0].responseStart),
+      const rendering = await page.evaluate(() => ({
+        lcp: window.measurements.lcp,
+        cls: window.measurements.cls,
+        ttfb: Math.round(performance.getEntriesByType("navigation")[0].responseStart),
         initialScriptRequests: performance.getEntriesByType("resource")
           .filter((item) => item.initiatorType === "script" && item.startTime < performance.getEntriesByType("navigation")[0].loadEventEnd).length,
         overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
       }));
-      console.log(JSON.stringify({ profile, path, ...result }));
+      await page.getByRole("link", { name: action, exact: true }).click({ timeout: 15000 });
+      await page.waitForTimeout(1000);
+      const interactionSampleMs = await page.evaluate(() => window.measurements?.interaction ?? null);
+      console.log(JSON.stringify({ profile, path, ...rendering, interactionSampleMs }));
       await context.close();
     }
   }
