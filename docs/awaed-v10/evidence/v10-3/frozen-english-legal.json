@@ -1,0 +1,122 @@
+[
+  {
+    "attempt": 1,
+    "dest": "legal/privacy",
+    "status": 200,
+    "milliseconds": 1183
+  },
+  {
+    "attempt": 1,
+    "dest": "legal/terms",
+    "status": 200,
+    "milliseconds": 571
+  },
+  {
+    "attempt": 1,
+    "dest": "legal/intellectual-property",
+    "status": 200,
+    "milliseconds": 593
+  },
+  {
+    "attempt": 1,
+    "dest": "complaints",
+    "status": 200,
+    "milliseconds": 576
+  },
+  {
+    "attempt": 1,
+    "dest": "advertisers",
+    "status": 200,
+    "milliseconds": 556
+  },
+  {
+    "attempt": 2,
+    "dest": "legal/privacy",
+    "status": 200,
+    "milliseconds": 547
+  },
+  {
+    "attempt": 2,
+    "dest": "legal/terms",
+    "status": 200,
+    "milliseconds": 607
+  },
+  {
+    "attempt": 2,
+    "dest": "legal/intellectual-property",
+    "status": 200,
+    "milliseconds": 572
+  },
+  {
+    "attempt": 2,
+    "dest": "complaints",
+    "status": 200,
+    "milliseconds": 789
+  },
+  {
+    "attempt": 2,
+    "dest": "advertisers",
+    "status": 200,
+    "milliseconds": 586
+  },
+  {
+    "attempt": 3,
+    "dest": "legal/privacy",
+    "status": 200,
+    "milliseconds": 671
+  },
+  {
+    "attempt": 3,
+    "dest": "legal/terms",
+    "status": 200,
+    "milliseconds": 483
+  },
+  {
+    "attempt": 3,
+    "dest": "legal/intellectual-property",
+    "status": 200,
+    "milliseconds": 434
+  },
+  {
+    "attempt": 3,
+    "dest": "complaints",
+    "status": 200,
+    "milliseconds": 739
+  },
+  {
+    "attempt": 3,
+    "dest": "advertisers",
+    "status": 200,
+    "milliseconds": 514
+  },
+  {
+    "attempt": 4,
+    "dest": "legal/privacy",
+    "status": 200,
+    "milliseconds": 613
+  },
+  {
+    "attempt": 4,
+    "dest": "legal/terms",
+    "status": 200,
+    "milliseconds": 522
+  },
+  {
+    "attempt": 4,
+    "dest": "legal/intellectual-property",
+    "status": 200,
+    "milliseconds": 591
+  },
+  {
+    "attempt": 4,
+    "dest": "complaints",
+    "status": 200,
+    "milliseconds": 581
+  },
+  {
+    "attempt": 4,
+    "dest": "advertisers",
+    "status": 200,
+    "milliseconds": 616
+  }
+]

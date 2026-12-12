@@ -1,0 +1,157 @@
+{
+  "environment": "local Next.js dev and loopback fixture; identical artificial response delay; warm requests",
+  "baseline": {
+    "delay": 2500,
+    "out": [
+      {
+        "route": "/ar",
+        "number": 1,
+        "status": 200,
+        "first": 2873,
+        "main": 2910,
+        "footer": 2910,
+        "privacy": 2910,
+        "profileRequests": 1,
+        "total": 2955,
+        "termsTitle": null
+      },
+      {
+        "route": "/ar",
+        "number": 2,
+        "status": 200,
+        "first": 2877,
+        "main": 2906,
+        "footer": 2906,
+        "privacy": 2906,
+        "profileRequests": 1,
+        "total": 3020,
+        "termsTitle": null
+      },
+      {
+        "route": "/en/legal/terms",
+        "number": 1,
+        "status": 200,
+        "first": 4303,
+        "main": 4328,
+        "footer": 4328,
+        "privacy": 4328,
+        "profileRequests": 1,
+        "total": 4369,
+        "termsTitle": true
+      },
+      {
+        "route": "/en/legal/terms",
+        "number": 2,
+        "status": 200,
+        "first": 3324,
+        "main": 3355,
+        "footer": 3355,
+        "privacy": 3355,
+        "profileRequests": 1,
+        "total": 3423,
+        "termsTitle": true
+      },
+      {
+        "route": "/doha",
+        "number": 1,
+        "status": 200,
+        "first": 3593,
+        "main": 3638,
+        "footer": 3643,
+        "privacy": 3643,
+        "profileRequests": 2,
+        "total": 3797,
+        "termsTitle": null
+      },
+      {
+        "route": "/doha",
+        "number": 2,
+        "status": 200,
+        "first": 3786,
+        "main": 3826,
+        "footer": 3828,
+        "privacy": 3828,
+        "profileRequests": 2,
+        "total": 4021,
+        "termsTitle": null
+      }
+    ]
+  },
+  "streaming": {
+    "delay": 2500,
+    "out": [
+      {
+        "route": "/ar",
+        "number": 1,
+        "status": 200,
+        "first": 450,
+        "main": 460,
+        "footer": 2918,
+        "privacy": 461,
+        "profileRequests": 1,
+        "total": 2920,
+        "termsTitle": null
+      },
+      {
+        "route": "/ar",
+        "number": 2,
+        "status": 200,
+        "first": 1128,
+        "main": 1139,
+        "footer": 2952,
+        "privacy": 1140,
+        "profileRequests": 1,
+        "total": 2954,
+        "termsTitle": null
+      },
+      {
+        "route": "/en/legal/terms",
+        "number": 1,
+        "status": 200,
+        "first": 306,
+        "main": 316,
+        "footer": 2766,
+        "privacy": 317,
+        "profileRequests": 1,
+        "total": 2769,
+        "termsTitle": true
+      },
+      {
+        "route": "/en/legal/terms",
+        "number": 2,
+        "status": 200,
+        "first": 376,
+        "main": 382,
+        "footer": 2774,
+        "privacy": 382,
+        "profileRequests": 1,
+        "total": 2777,
+        "termsTitle": true
+      },
+      {
+        "route": "/doha",
+        "number": 1,
+        "status": 200,
+        "first": 773,
+        "main": 787,
+        "footer": 3133,
+        "privacy": 787,
+        "profileRequests": 2,
+        "total": 3138,
+        "termsTitle": null
+      },
+      {
+        "route": "/doha",
+        "number": 2,
+        "status": 200,
+        "first": 543,
+        "main": 567,
+        "footer": 2957,
+        "privacy": 567,
+        "profileRequests": 2,
+        "total": 2960,
+        "termsTitle": null
+      }
+    ]
+  }
+}

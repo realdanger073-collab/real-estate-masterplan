@@ -1,0 +1,277 @@
+{
+  "strategy": "four pairs for each route, order reversed on successive trials, old served 0% of normal traffic, explicit version header on same-origin document and assets, checked distinct JS chunk fingerprints; routing disables browser cache",
+  "samples": [
+    {
+      "trial": 1,
+      "route": "/ar",
+      "version": "old",
+      "status": 200,
+      "lcp": {
+        "ms": 3308,
+        "load": 3093,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.000956726609173914,
+      "ttfb": 609,
+      "assetEnd": 2177,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 1,
+      "route": "/ar",
+      "version": "new",
+      "status": 200,
+      "lcp": {
+        "ms": 4268,
+        "load": 4065,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.000956726609173914,
+      "ttfb": 461,
+      "assetEnd": 2003,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 1,
+      "route": "/doha",
+      "version": "old",
+      "status": 200,
+      "lcp": {
+        "ms": 3712,
+        "load": 3607,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.0011465078764148055,
+      "ttfb": 464,
+      "assetEnd": 2225,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 1,
+      "route": "/doha",
+      "version": "new",
+      "status": 200,
+      "lcp": {
+        "ms": 4920,
+        "load": 4640,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.0011465078764148055,
+      "ttfb": 379,
+      "assetEnd": 2067,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 2,
+      "route": "/doha",
+      "version": "new",
+      "status": 200,
+      "lcp": {
+        "ms": 4220,
+        "load": 4036,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.0011465078764148055,
+      "ttfb": 594,
+      "assetEnd": 2409,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 2,
+      "route": "/doha",
+      "version": "old",
+      "status": 200,
+      "lcp": {
+        "ms": 3372,
+        "load": 3184,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.0011465078764148055,
+      "ttfb": 1454,
+      "assetEnd": 2402,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 2,
+      "route": "/ar",
+      "version": "new",
+      "status": 200,
+      "lcp": {
+        "ms": 3336,
+        "load": 3182,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.000956726609173914,
+      "ttfb": 1010,
+      "assetEnd": 2701,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 2,
+      "route": "/ar",
+      "version": "old",
+      "status": 200,
+      "lcp": {
+        "ms": 3452,
+        "load": 3112,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.000956726609173914,
+      "ttfb": 1084,
+      "assetEnd": 2070,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 3,
+      "route": "/ar",
+      "version": "old",
+      "status": 200,
+      "lcp": {
+        "ms": 3664,
+        "load": 3445,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.000956726609173914,
+      "ttfb": 963,
+      "assetEnd": 1936,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 3,
+      "route": "/ar",
+      "version": "new",
+      "status": 200,
+      "lcp": {
+        "ms": 3244,
+        "load": 3016,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.000956726609173914,
+      "ttfb": 834,
+      "assetEnd": 1911,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 3,
+      "route": "/doha",
+      "version": "old",
+      "status": 200,
+      "lcp": {
+        "ms": 3344,
+        "load": 3108,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.0011465078764148055,
+      "ttfb": 578,
+      "assetEnd": 1511,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 3,
+      "route": "/doha",
+      "version": "new",
+      "status": 200,
+      "lcp": {
+        "ms": 3152,
+        "load": 2948,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.0011465078764148055,
+      "ttfb": 469,
+      "assetEnd": 1425,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 4,
+      "route": "/doha",
+      "version": "new",
+      "status": 200,
+      "lcp": {
+        "ms": 3644,
+        "load": 3465,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.0011465078764148055,
+      "ttfb": 548,
+      "assetEnd": 2379,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 4,
+      "route": "/doha",
+      "version": "old",
+      "status": 200,
+      "lcp": {
+        "ms": 3320,
+        "load": 3139,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.0011465078764148055,
+      "ttfb": 948,
+      "assetEnd": 2031,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 4,
+      "route": "/ar",
+      "version": "new",
+      "status": 200,
+      "lcp": {
+        "ms": 2612,
+        "load": 2552,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.000956726609173914,
+      "ttfb": 427,
+      "assetEnd": 1871,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    },
+    {
+      "trial": 4,
+      "route": "/ar",
+      "version": "old",
+      "status": 200,
+      "lcp": {
+        "ms": 2804,
+        "load": 2742,
+        "asset": "/doha-hills/concept-overview-cover-896.avif"
+      },
+      "cls": 0.000956726609173914,
+      "ttfb": 437,
+      "assetEnd": 1898,
+      "identified": true,
+      "chosenAssets": true,
+      "errors": []
+    }
+  ]
+}

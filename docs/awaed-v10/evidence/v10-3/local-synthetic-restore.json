@@ -1,0 +1,10 @@
+{
+  "scope": "local PostgreSQL engine via PGlite, customer request migration only, synthetic data",
+  "restoredRows": 1,
+  "rls": true,
+  "policies": 2,
+  "elapsedMs": 423,
+  "backupBytes": 4468106,
+  "productionRestore": false,
+  "storageRestore": false
+}

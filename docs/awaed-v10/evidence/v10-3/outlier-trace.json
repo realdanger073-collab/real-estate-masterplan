@@ -1,0 +1,44 @@
+{
+  "source": {
+    "release": "b0a785f",
+    "samples": "../v10-2/release-perf-samples.json",
+    "file": "ar-trace.json (local archived Chromium trace)"
+  },
+  "navigation": "/ar",
+  "trial": 1,
+  "ttfbMs": 5269,
+  "candidatesMs": [
+    7227,
+    8479
+  ],
+  "browserMetricLcpMs": 8480,
+  "avif": {
+    "resource": "/doha-hills/concept-overview-cover-896.avif",
+    "bytes": 48398,
+    "startMs": 5849,
+    "endMs": 6662
+  },
+  "alexandria": {
+    "bytes": 74808,
+    "startMs": 6576,
+    "endMs": 7771
+  },
+  "afterWinningImageMs": 1818,
+  "mainThread66To85Ms": {
+    "runTaskTotalMs": 1296,
+    "layoutTotalMs": 630,
+    "paintTotalMs": 135
+  },
+  "mainThreadCounterNote": "Some events are nested. Do not add overlapping categories.",
+  "boundary": "Original trace does not contain per-service origin timings. Cannot attribute 5.269s to Supabase or Cloudflare in this particular sample.",
+  "v103BaselineSecondOutlier": {
+    "browserResourceStartMs": 3111,
+    "dnsStartMs": 2747,
+    "tlsEndMs": 3090,
+    "sendEndMs": 3104,
+    "responseHeadersStartMs": 3497,
+    "ttfbMs": 3508,
+    "lcpMs": 5556,
+    "firstServerByteAfterSendMs": 394
+  }
+}

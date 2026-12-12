@@ -1,0 +1,611 @@
+{
+  "baseline": [
+    {
+      "route": "/ar",
+      "status": 200,
+      "title": "نُسوّق الفرص ونصنع القيمة",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/projects",
+      "status": 200,
+      "title": "مشاريعنا العقارية",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/projects/doha-hills",
+      "status": 200,
+      "title": "الدوحة هيلز",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/masterplan",
+      "status": 200,
+      "title": "المخطط العام لمشاريع عوايد",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/services",
+      "status": 200,
+      "title": "خدماتنا العقارية",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/gallery",
+      "status": 200,
+      "title": "معرض المشاريع",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/about",
+      "status": 200,
+      "title": "من نحن",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/properties",
+      "status": 200,
+      "title": "الأراضي والعقارات",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/legal/privacy",
+      "status": 200,
+      "title": "سياسة الخصوصية",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/legal/terms",
+      "status": 200,
+      "title": "شروط استخدام المنصة",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/legal/intellectual-property",
+      "status": 200,
+      "title": "سياسة حقوق الملكية الفكرية",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/complaints",
+      "status": 200,
+      "title": "مركز الشكاوى",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/advertisers",
+      "status": 200,
+      "title": "تسجيل المعلنين",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/offers",
+      "status": 200,
+      "title": "العروض العقارية",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/favorites",
+      "status": 200,
+      "title": "المفضلة والمقارنة",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/stations/dhahban",
+      "status": 200,
+      "title": "محطة ذهبان",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/en",
+      "status": 200,
+      "title": "We market opportunities and create value.",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/projects",
+      "status": 200,
+      "title": "Our real estate projects",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/projects/doha-hills",
+      "status": 200,
+      "title": "Doha Hills",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/masterplan",
+      "status": 200,
+      "title": "Awaed projects masterplan",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/services",
+      "status": 200,
+      "title": "Our real estate services",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/gallery",
+      "status": 200,
+      "title": "Project gallery",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/about",
+      "status": 200,
+      "title": "About us",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/properties",
+      "status": 200,
+      "title": "Properties & land",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/legal/privacy",
+      "status": 200,
+      "title": "Privacy policy",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/legal/terms",
+      "status": 200,
+      "title": "Terms of use",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/legal/intellectual-property",
+      "status": 200,
+      "title": "Intellectual property policy",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/complaints",
+      "status": 200,
+      "title": "Complaints centre",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/advertisers",
+      "status": 200,
+      "title": "Advertiser registration",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/offers",
+      "status": 200,
+      "title": "Real estate offers",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/favorites",
+      "status": 200,
+      "title": "Favorites & comparison",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/stations/dhahban",
+      "status": 200,
+      "title": "Dhahban Station",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/riwa1",
+      "status": 200,
+      "title": "رواء 1",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/riwa2",
+      "status": 200,
+      "title": "رواء 2",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/doha",
+      "status": 200,
+      "title": "الدوحة هيلز",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/doha_pdf",
+      "status": 200,
+      "title": "الدوحة هيلز",
+      "dir": "rtl",
+      "overflow": 0
+    }
+  ],
+  "published": [
+    {
+      "route": "/ar",
+      "status": 200,
+      "title": "نُسوّق الفرص ونصنع القيمة",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/projects",
+      "status": 200,
+      "title": "مشاريعنا العقارية",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/projects/doha-hills",
+      "status": 200,
+      "title": "الدوحة هيلز",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/masterplan",
+      "status": 200,
+      "title": "المخطط العام لمشاريع عوايد",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/services",
+      "status": 200,
+      "title": "خدماتنا العقارية",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/gallery",
+      "status": 200,
+      "title": "معرض المشاريع",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/about",
+      "status": 200,
+      "title": "من نحن",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/properties",
+      "status": 200,
+      "title": "الأراضي والعقارات",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/legal/privacy",
+      "status": 200,
+      "title": "سياسة الخصوصية",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/legal/terms",
+      "status": 200,
+      "title": "شروط استخدام المنصة",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/legal/intellectual-property",
+      "status": 200,
+      "title": "سياسة حقوق الملكية الفكرية",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/complaints",
+      "status": 200,
+      "title": "مركز الشكاوى",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/advertisers",
+      "status": 200,
+      "title": "تسجيل المعلنين",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/offers",
+      "status": 200,
+      "title": "العروض العقارية",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/favorites",
+      "status": 200,
+      "title": "المفضلة والمقارنة",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/ar/stations/dhahban",
+      "status": 200,
+      "title": "محطة ذهبان",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/en",
+      "status": 200,
+      "title": "We market opportunities and create value.",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/projects",
+      "status": 200,
+      "title": "Our real estate projects",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/projects/doha-hills",
+      "status": 200,
+      "title": "Doha Hills",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/masterplan",
+      "status": 200,
+      "title": "Awaed projects masterplan",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/services",
+      "status": 200,
+      "title": "Our real estate services",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/gallery",
+      "status": 200,
+      "title": "Project gallery",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/about",
+      "status": 200,
+      "title": "About us",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/properties",
+      "status": 200,
+      "title": "Properties & land",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/legal/privacy",
+      "status": 200,
+      "title": "Privacy policy",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/legal/terms",
+      "status": 200,
+      "title": "Terms of use",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/legal/intellectual-property",
+      "status": 200,
+      "title": "Intellectual property policy",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/complaints",
+      "status": 200,
+      "title": "Complaints centre",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/advertisers",
+      "status": 200,
+      "title": "Advertiser registration",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/offers",
+      "status": 200,
+      "title": "Real estate offers",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/favorites",
+      "status": 200,
+      "title": "Favorites & comparison",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/en/stations/dhahban",
+      "status": 200,
+      "title": "Dhahban Station",
+      "dir": "ltr",
+      "overflow": 0
+    },
+    {
+      "route": "/riwa1",
+      "status": 200,
+      "title": "رواء 1",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/riwa2",
+      "status": 200,
+      "title": "رواء 2",
+      "dir": "rtl",
+      "overflow": 0
+    },
+    {
+      "route": "/doha",
+      "status": 200,
+      "title": "الدوحة هيلز",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0
+    },
+    {
+      "route": "/doha_pdf",
+      "status": 200,
+      "title": "الدوحة هيلز",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0
+    },
+    {
+      "route": "/ar/upcoming/riwa-1",
+      "status": 200,
+      "title": "رواء 1",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0
+    },
+    {
+      "route": "/en/upcoming/riwa-1",
+      "status": 200,
+      "title": "Riwa 1",
+      "dir": "ltr",
+      "width": 412,
+      "overflow": 0
+    },
+    {
+      "route": "/ar/upcoming/riwa-2",
+      "status": 200,
+      "title": "رواء 2",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0
+    },
+    {
+      "route": "/en/upcoming/riwa-2",
+      "status": 200,
+      "title": "Riwa 2",
+      "dir": "ltr",
+      "width": 412,
+      "overflow": 0
+    }
+  ],
+  "focusedWidths": [
+    {
+      "route": "/doha",
+      "status": 200,
+      "title": "الدوحة هيلز",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0
+    },
+    {
+      "route": "/doha",
+      "status": 200,
+      "title": "الدوحة هيلز",
+      "dir": "rtl",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "route": "/doha_pdf",
+      "status": 200,
+      "title": "الدوحة هيلز",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0
+    },
+    {
+      "route": "/doha_pdf",
+      "status": 200,
+      "title": "الدوحة هيلز",
+      "dir": "rtl",
+      "width": 1440,
+      "overflow": 0
+    },
+    {
+      "route": "/ar/upcoming/riwa-1",
+      "status": 200,
+      "title": "رواء 1",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0
+    },
+    {
+      "route": "/en/upcoming/riwa-1",
+      "status": 200,
+      "title": "Riwa 1",
+      "dir": "ltr",
+      "width": 412,
+      "overflow": 0
+    },
+    {
+      "route": "/ar/upcoming/riwa-2",
+      "status": 200,
+      "title": "رواء 2",
+      "dir": "rtl",
+      "width": 412,
+      "overflow": 0
+    },
+    {
+      "route": "/en/upcoming/riwa-2",
+      "status": 200,
+      "title": "Riwa 2",
+      "dir": "ltr",
+      "width": 412,
+      "overflow": 0
+    }
+  ],
+  "recaptured": "A Doha desktop screenshot timed out in the first sweep. The rerun started a fresh context and captured both original sizes."
+}

@@ -1,0 +1,45 @@
+{
+  "run": 49025992218,
+  "commit": "d673c1a414cca3f04b816ce371cdb9e199d7e988",
+  "workerVersion": "e833fec3-d70d-48a0-8331-2d4795f28135",
+  "percentage": 100,
+  "browserPassed": 463,
+  "dataAndWorkerPassed": 137,
+  "flaky": 0,
+  "skipped": 0,
+  "httpSmokePassed": 55,
+  "typecheck": "PASS",
+  "cloudflareBuild": "PASS",
+  "productionDependencyAuditReportedVulnerabilities": 0,
+  "previewSupabase": {
+    "status": "ACTIVE_HEALTHY",
+    "region": "eu-central-1",
+    "activeSalesMembers": 0,
+    "activeReviewerInvites": 0
+  },
+  "campaignStatus": 200,
+  "referencePdfStatus": 404,
+  "referenceDrive": {
+    "shareBefore": "anyone with link",
+    "shareAfter": "owner only",
+    "directAnonymousStatus": 401,
+    "checksumAndSizeEqual": true,
+    "originalImagesFolderRemainsPublic": true
+  },
+  "analyticsBrowser": {
+    "ga4QaDebugView": "waiting for events",
+    "gtmQaTagsDraft": true,
+    "gtmTagAssistantReceipt": false,
+    "snapTestReceipt": false,
+    "tiktokTestReceipt": false,
+    "googleAdsDiagnosticsAccessible": false
+  },
+  "freeze": {
+    "workerVersion": "a9f93cd1-47d6-439c-8a7e-233fa8bcbc2a",
+    "commit": "b0a785fb0806261bbf87748716ed8057757618f9",
+    "createdUtc": "2026-12-12T21:33:09.577292Z",
+    "percentage": 100,
+    "httpSmokePassedAfterRollback": 55,
+    "reason": "Paired Doha LCP median 3358 ms on V10.2 and 3932 ms on V10.3, three of four pairs slower with V10.3"
+  }
+}

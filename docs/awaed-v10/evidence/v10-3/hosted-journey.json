@@ -1,0 +1,32 @@
+[
+  {
+    "engine": "chromium",
+    "mobile": true,
+    "locale": "ar",
+    "homeToDoha": true,
+    "dohaToPlan": true,
+    "actualPlotSelection": true,
+    "interestForm": true,
+    "campaignToPlanWithUtm": true
+  },
+  {
+    "engine": "webkit",
+    "mobile": true,
+    "locale": "ar",
+    "homeToDoha": true,
+    "dohaToPlan": true,
+    "actualPlotSelection": true,
+    "interestForm": true,
+    "campaignToPlanWithUtm": true
+  },
+  {
+    "engine": "chromium",
+    "mobile": false,
+    "locale": "en",
+    "homeToDoha": true,
+    "dohaToPlan": true,
+    "actualPlotSelection": true,
+    "interestForm": true,
+    "campaignToPlanWithUtm": true
+  }
+]

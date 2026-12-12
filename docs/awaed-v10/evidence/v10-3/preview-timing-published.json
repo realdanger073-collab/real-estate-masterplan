@@ -1,0 +1,1990 @@
+[
+  {
+    "route": "/ar",
+    "trial": 1,
+    "mode": "cold",
+    "lcp": {
+      "ms": 8356,
+      "loaded": 8108,
+      "rendered": 8356,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0.0007495527341763845,
+    "long": [
+      {
+        "start": 5181,
+        "duration": 189
+      },
+      {
+        "start": 7535,
+        "duration": 74
+      },
+      {
+        "start": 8029,
+        "duration": 208
+      },
+      {
+        "start": 8291,
+        "duration": 143
+      },
+      {
+        "start": 8435,
+        "duration": 235
+      },
+      {
+        "start": 8802,
+        "duration": 113
+      },
+      {
+        "start": 9101,
+        "duration": 113
+      },
+      {
+        "start": 9233,
+        "duration": 130
+      },
+      {
+        "start": 9598,
+        "duration": 75
+      },
+      {
+        "start": 9682,
+        "duration": 51
+      }
+    ],
+    "ttfb": 3914,
+    "firstRequestStart": 3106,
+    "transferSize": 14379,
+    "serverTiming": [],
+    "externalRequestCount": 0,
+    "document": {
+      "type": "Document",
+      "path": "/ar",
+      "status": 200,
+      "protocol": "h2",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": 2731.724,
+        "dnsEnd": 2772.334,
+        "connectStart": 2772.894,
+        "connectEnd": 3088.07,
+        "sslStart": 2883.127,
+        "sslEnd": 3087.986,
+        "sendEnd": 3111.072,
+        "receiveHeadersStart": 3912.094,
+        "receiveHeadersEnd": 3943.197
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 4538,
+        "end": 4947,
+        "bytes": 16538,
+        "body": 16238,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 4552,
+        "end": 4871,
+        "bytes": 7706,
+        "body": 7406,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/4bde98e78c4273c5.css",
+        "start": 4559,
+        "end": 4847,
+        "bytes": 4536,
+        "body": 4236,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 4702,
+        "end": 5160,
+        "bytes": 48698,
+        "body": 48398,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 5824,
+        "end": 7031,
+        "bytes": 75108,
+        "body": 74808,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  },
+  {
+    "route": "/ar",
+    "trial": 1,
+    "mode": "warm",
+    "lcp": {
+      "ms": 1964,
+      "loaded": 1442,
+      "rendered": 1964,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0,
+    "long": [
+      {
+        "start": 1058,
+        "duration": 132
+      },
+      {
+        "start": 1941,
+        "duration": 60
+      },
+      {
+        "start": 3408,
+        "duration": 60
+      },
+      {
+        "start": 3806,
+        "duration": 259
+      },
+      {
+        "start": 4573,
+        "duration": 115
+      },
+      {
+        "start": 4887,
+        "duration": 156
+      },
+      {
+        "start": 5045,
+        "duration": 62
+      }
+    ],
+    "ttfb": 231,
+    "firstRequestStart": 20,
+    "transferSize": 70762,
+    "serverTiming": [
+      {
+        "name": "cfExtPri",
+        "duration": 0
+      }
+    ],
+    "externalRequestCount": 0,
+    "document": {
+      "type": "Document",
+      "path": "/ar",
+      "status": 200,
+      "protocol": "h3",
+      "fromDiskCache": false,
+      "fromServiceWorker": true,
+      "timing": {
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "sendEnd": 12.546,
+        "receiveHeadersStart": 222.996,
+        "receiveHeadersEnd": 222.996
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 637,
+        "end": 817,
+        "bytes": 300,
+        "body": 16238,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 644,
+        "end": 832,
+        "bytes": 300,
+        "body": 7406,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/css/4bde98e78c4273c5.css",
+        "start": 659,
+        "end": 834,
+        "bytes": 300,
+        "body": 4236,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 799,
+        "end": 967,
+        "bytes": 300,
+        "body": 48398,
+        "source": "img",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 1341,
+        "end": 1531,
+        "bytes": 300,
+        "body": 74808,
+        "source": "css",
+        "delivery": "cache"
+      }
+    ]
+  },
+  {
+    "route": "/doha",
+    "trial": 1,
+    "mode": "cold",
+    "lcp": {
+      "ms": 4204,
+      "loaded": 4010,
+      "rendered": 4204,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0.0011465078764148055,
+    "long": [
+      {
+        "start": 4023,
+        "duration": 58
+      },
+      {
+        "start": 4167,
+        "duration": 63
+      },
+      {
+        "start": 4517,
+        "duration": 821
+      },
+      {
+        "start": 5910,
+        "duration": 132
+      },
+      {
+        "start": 6140,
+        "duration": 55
+      },
+      {
+        "start": 6472,
+        "duration": 61
+      },
+      {
+        "start": 6828,
+        "duration": 62
+      },
+      {
+        "start": 8340,
+        "duration": 53
+      },
+      {
+        "start": 9657,
+        "duration": 105
+      },
+      {
+        "start": 10117,
+        "duration": 71
+      }
+    ],
+    "ttfb": 1385,
+    "firstRequestStart": 286,
+    "transferSize": 26830,
+    "serverTiming": [],
+    "externalRequestCount": 1,
+    "document": {
+      "type": "Document",
+      "path": "/doha",
+      "status": 200,
+      "protocol": "h2",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": 3.282,
+        "dnsEnd": 5.766,
+        "connectStart": 5.941,
+        "connectEnd": 283.53,
+        "sslStart": 166.605,
+        "sslEnd": 283.515,
+        "sendEnd": 284.528,
+        "receiveHeadersStart": 1383.439,
+        "receiveHeadersEnd": 1392.382
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 1597,
+        "end": 2532,
+        "bytes": 16538,
+        "body": 16238,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 1600,
+        "end": 1991,
+        "bytes": 7654,
+        "body": 7354,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/7dfd643b849ac952.css",
+        "start": 1609,
+        "end": 2008,
+        "bytes": 10368,
+        "body": 10068,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 1635,
+        "end": 3153,
+        "bytes": 48698,
+        "body": 48398,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 2702,
+        "end": 4934,
+        "bytes": 75108,
+        "body": 74808,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  },
+  {
+    "route": "/doha",
+    "trial": 1,
+    "mode": "warm",
+    "lcp": {
+      "ms": 1220,
+      "loaded": 1064,
+      "rendered": 1220,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0,
+    "long": [
+      {
+        "start": 594,
+        "duration": 98
+      },
+      {
+        "start": 1146,
+        "duration": 64
+      },
+      {
+        "start": 1404,
+        "duration": 104
+      },
+      {
+        "start": 1964,
+        "duration": 81
+      },
+      {
+        "start": 2208,
+        "duration": 54
+      }
+    ],
+    "ttfb": 314,
+    "firstRequestStart": 5,
+    "transferSize": 26862,
+    "serverTiming": [
+      {
+        "name": "cfExtPri",
+        "duration": 0
+      }
+    ],
+    "externalRequestCount": 1,
+    "document": {
+      "type": "Document",
+      "path": "/doha",
+      "status": 200,
+      "protocol": "h3",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "sendEnd": 4.149,
+        "receiveHeadersStart": 310.99,
+        "receiveHeadersEnd": 340.536
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 442,
+        "end": 635,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 443,
+        "end": 618,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/7dfd643b849ac952.css",
+        "start": 454,
+        "end": 636,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 568,
+        "end": 936,
+        "bytes": 300,
+        "body": 0,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 837,
+        "end": 1145,
+        "bytes": 300,
+        "body": 0,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  },
+  {
+    "route": "/ar",
+    "trial": 2,
+    "mode": "cold",
+    "lcp": {
+      "ms": 4836,
+      "loaded": 4718,
+      "rendered": 4836,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0.000956726609173914,
+    "long": [
+      {
+        "start": 4813,
+        "duration": 278
+      },
+      {
+        "start": 5314,
+        "duration": 339
+      },
+      {
+        "start": 5705,
+        "duration": 347
+      },
+      {
+        "start": 6130,
+        "duration": 54
+      },
+      {
+        "start": 6184,
+        "duration": 213
+      }
+    ],
+    "ttfb": 1298,
+    "firstRequestStart": 220,
+    "transferSize": 14395,
+    "serverTiming": [],
+    "externalRequestCount": 0,
+    "document": {
+      "type": "Document",
+      "path": "/ar",
+      "status": 200,
+      "protocol": "h2",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": 4.706,
+        "dnsEnd": 7.282,
+        "connectStart": 7.556,
+        "connectEnd": 217.235,
+        "sslStart": 93.515,
+        "sslEnd": 217.215,
+        "sendEnd": 218.424,
+        "receiveHeadersStart": 1295.699,
+        "receiveHeadersEnd": 1312.678
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 1435,
+        "end": 2168,
+        "bytes": 16588,
+        "body": 16288,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 1436,
+        "end": 2152,
+        "bytes": 7652,
+        "body": 7352,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/4bde98e78c4273c5.css",
+        "start": 1438,
+        "end": 2026,
+        "bytes": 4602,
+        "body": 4302,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 1450,
+        "end": 2669,
+        "bytes": 48698,
+        "body": 48398,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 2293,
+        "end": 5277,
+        "bytes": 75108,
+        "body": 74808,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  },
+  {
+    "route": "/ar",
+    "trial": 2,
+    "mode": "warm",
+    "lcp": {
+      "ms": 1504,
+      "loaded": 1417,
+      "rendered": 1504,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0,
+    "long": [
+      {
+        "start": 1561,
+        "duration": 187
+      }
+    ],
+    "ttfb": 284,
+    "firstRequestStart": 3,
+    "transferSize": 70719,
+    "serverTiming": [
+      {
+        "name": "cfExtPri",
+        "duration": 0
+      }
+    ],
+    "externalRequestCount": 0,
+    "document": {
+      "type": "Document",
+      "path": "/ar",
+      "status": 200,
+      "protocol": "h3",
+      "fromDiskCache": false,
+      "fromServiceWorker": true,
+      "timing": {
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "sendEnd": 1.467,
+        "receiveHeadersStart": 282.27,
+        "receiveHeadersEnd": 282.27
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 993,
+        "end": 1159,
+        "bytes": 300,
+        "body": 16288,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 993,
+        "end": 1199,
+        "bytes": 300,
+        "body": 7352,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/css/4bde98e78c4273c5.css",
+        "start": 994,
+        "end": 1173,
+        "bytes": 300,
+        "body": 4302,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 1004,
+        "end": 1194,
+        "bytes": 300,
+        "body": 48398,
+        "source": "img",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 1262,
+        "end": 1458,
+        "bytes": 300,
+        "body": 74808,
+        "source": "css",
+        "delivery": "cache"
+      }
+    ]
+  },
+  {
+    "route": "/doha",
+    "trial": 2,
+    "mode": "cold",
+    "lcp": {
+      "ms": 5684,
+      "loaded": 5561,
+      "rendered": 5684,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0.0011465078764148055,
+    "long": [
+      {
+        "start": 5953,
+        "duration": 680
+      },
+      {
+        "start": 7175,
+        "duration": 99
+      },
+      {
+        "start": 7277,
+        "duration": 133
+      },
+      {
+        "start": 7670,
+        "duration": 52
+      },
+      {
+        "start": 8595,
+        "duration": 92
+      },
+      {
+        "start": 8989,
+        "duration": 55
+      },
+      {
+        "start": 9638,
+        "duration": 51
+      },
+      {
+        "start": 9862,
+        "duration": 51
+      },
+      {
+        "start": 10288,
+        "duration": 186
+      },
+      {
+        "start": 10482,
+        "duration": 53
+      },
+      {
+        "start": 10570,
+        "duration": 211
+      }
+    ],
+    "ttfb": 475,
+    "firstRequestStart": 269,
+    "transferSize": 26910,
+    "serverTiming": [],
+    "externalRequestCount": 0,
+    "document": {
+      "type": "Document",
+      "path": "/doha",
+      "status": 200,
+      "protocol": "h2",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": 3.528,
+        "dnsEnd": 6.174,
+        "connectStart": 6.336,
+        "connectEnd": 266.362,
+        "sslStart": 120.881,
+        "sslEnd": 266.347,
+        "sendEnd": 267.346,
+        "receiveHeadersStart": 472.617,
+        "receiveHeadersEnd": 496.773
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 585,
+        "end": 1533,
+        "bytes": 16582,
+        "body": 16282,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 586,
+        "end": 1475,
+        "bytes": 7654,
+        "body": 7354,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/7dfd643b849ac952.css",
+        "start": 588,
+        "end": 1409,
+        "bytes": 10364,
+        "body": 10064,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 600,
+        "end": 2099,
+        "bytes": 48698,
+        "body": 48398,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 1673,
+        "end": 6486,
+        "bytes": 75108,
+        "body": 74808,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  },
+  {
+    "route": "/doha",
+    "trial": 2,
+    "mode": "warm",
+    "lcp": {
+      "ms": 1044,
+      "loaded": 967,
+      "rendered": 1044,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0,
+    "long": [
+      {
+        "start": 1042,
+        "duration": 77
+      },
+      {
+        "start": 1170,
+        "duration": 71
+      },
+      {
+        "start": 1499,
+        "duration": 302
+      },
+      {
+        "start": 1834,
+        "duration": 110
+      },
+      {
+        "start": 4053,
+        "duration": 50
+      }
+    ],
+    "ttfb": 305,
+    "firstRequestStart": 5,
+    "transferSize": 26895,
+    "serverTiming": [
+      {
+        "name": "cfExtPri",
+        "duration": 0
+      }
+    ],
+    "externalRequestCount": 1,
+    "document": {
+      "type": "Document",
+      "path": "/doha",
+      "status": 200,
+      "protocol": "h3",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "sendEnd": 2.616,
+        "receiveHeadersStart": 302.318,
+        "receiveHeadersEnd": 315.605
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 459,
+        "end": 655,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 459,
+        "end": 643,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/7dfd643b849ac952.css",
+        "start": 460,
+        "end": 662,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 519,
+        "end": 695,
+        "bytes": 300,
+        "body": 0,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 859,
+        "end": 1041,
+        "bytes": 300,
+        "body": 0,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  },
+  {
+    "route": "/ar",
+    "trial": 3,
+    "mode": "cold",
+    "lcp": {
+      "ms": 3232,
+      "loaded": 3031,
+      "rendered": 3232,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0.000956726609173914,
+    "long": [
+      {
+        "start": 3057,
+        "duration": 76
+      },
+      {
+        "start": 3245,
+        "duration": 382
+      },
+      {
+        "start": 4000,
+        "duration": 115
+      },
+      {
+        "start": 4164,
+        "duration": 62
+      },
+      {
+        "start": 4284,
+        "duration": 91
+      },
+      {
+        "start": 4408,
+        "duration": 83
+      }
+    ],
+    "ttfb": 1000,
+    "firstRequestStart": 346,
+    "transferSize": 14379,
+    "serverTiming": [],
+    "externalRequestCount": 0,
+    "document": {
+      "type": "Document",
+      "path": "/ar",
+      "status": 200,
+      "protocol": "h2",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": 5.169,
+        "dnsEnd": 7.886,
+        "connectStart": 8.036,
+        "connectEnd": 342.951,
+        "sslStart": 164.067,
+        "sslEnd": 342.943,
+        "sendEnd": 343.442,
+        "receiveHeadersStart": 997.378,
+        "receiveHeadersEnd": 1017.773
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 1134,
+        "end": 1920,
+        "bytes": 16538,
+        "body": 16238,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 1135,
+        "end": 1573,
+        "bytes": 7654,
+        "body": 7354,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/4bde98e78c4273c5.css",
+        "start": 1136,
+        "end": 1454,
+        "bytes": 4536,
+        "body": 4236,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 1162,
+        "end": 2453,
+        "bytes": 48698,
+        "body": 48398,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 2060,
+        "end": 3605,
+        "bytes": 75108,
+        "body": 74808,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  },
+  {
+    "route": "/ar",
+    "trial": 3,
+    "mode": "warm",
+    "lcp": {
+      "ms": 1284,
+      "loaded": 1154,
+      "rendered": 1284,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0,
+    "long": [
+      {
+        "start": 774,
+        "duration": 90
+      },
+      {
+        "start": 883,
+        "duration": 88
+      },
+      {
+        "start": 1373,
+        "duration": 1645
+      },
+      {
+        "start": 3479,
+        "duration": 570
+      },
+      {
+        "start": 4256,
+        "duration": 71
+      },
+      {
+        "start": 4979,
+        "duration": 114
+      },
+      {
+        "start": 5596,
+        "duration": 77
+      },
+      {
+        "start": 5690,
+        "duration": 56
+      },
+      {
+        "start": 5749,
+        "duration": 57
+      }
+    ],
+    "ttfb": 149,
+    "firstRequestStart": 3,
+    "transferSize": 70762,
+    "serverTiming": [
+      {
+        "name": "cfExtPri",
+        "duration": 0
+      }
+    ],
+    "externalRequestCount": 0,
+    "document": {
+      "type": "Document",
+      "path": "/ar",
+      "status": 200,
+      "protocol": "h3",
+      "fromDiskCache": false,
+      "fromServiceWorker": true,
+      "timing": {
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "sendEnd": 1.341,
+        "receiveHeadersStart": 147.778,
+        "receiveHeadersEnd": 147.778
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 708,
+        "end": 907,
+        "bytes": 300,
+        "body": 16238,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 709,
+        "end": 905,
+        "bytes": 300,
+        "body": 7354,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/css/4bde98e78c4273c5.css",
+        "start": 709,
+        "end": 889,
+        "bytes": 300,
+        "body": 4236,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 713,
+        "end": 922,
+        "bytes": 300,
+        "body": 48398,
+        "source": "img",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 1030,
+        "end": 1230,
+        "bytes": 300,
+        "body": 74808,
+        "source": "css",
+        "delivery": "cache"
+      }
+    ]
+  },
+  {
+    "route": "/doha",
+    "trial": 3,
+    "mode": "cold",
+    "lcp": {
+      "ms": 3400,
+      "loaded": 3206,
+      "rendered": 3400,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0.0011465078764148055,
+    "long": [
+      {
+        "start": 3225,
+        "duration": 81
+      },
+      {
+        "start": 3536,
+        "duration": 460
+      },
+      {
+        "start": 5760,
+        "duration": 64
+      },
+      {
+        "start": 5858,
+        "duration": 94
+      },
+      {
+        "start": 6282,
+        "duration": 76
+      },
+      {
+        "start": 6506,
+        "duration": 50
+      }
+    ],
+    "ttfb": 435,
+    "firstRequestStart": 284,
+    "transferSize": 26912,
+    "serverTiming": [],
+    "externalRequestCount": 1,
+    "document": {
+      "type": "Document",
+      "path": "/doha",
+      "status": 200,
+      "protocol": "h2",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": 4.011,
+        "dnsEnd": 7.136,
+        "connectStart": 7.311,
+        "connectEnd": 281.312,
+        "sslStart": 92.892,
+        "sslEnd": 281.298,
+        "sendEnd": 282.256,
+        "receiveHeadersStart": 432.256,
+        "receiveHeadersEnd": 450.7
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 706,
+        "end": 1554,
+        "bytes": 16582,
+        "body": 16282,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 710,
+        "end": 1223,
+        "bytes": 7654,
+        "body": 7354,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/7dfd643b849ac952.css",
+        "start": 711,
+        "end": 1246,
+        "bytes": 10364,
+        "body": 10064,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 734,
+        "end": 2201,
+        "bytes": 48698,
+        "body": 48398,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 1676,
+        "end": 4241,
+        "bytes": 75108,
+        "body": 74808,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  },
+  {
+    "route": "/doha",
+    "trial": 3,
+    "mode": "warm",
+    "lcp": {
+      "ms": 1764,
+      "loaded": 1659,
+      "rendered": 1764,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0,
+    "long": [
+      {
+        "start": 1225,
+        "duration": 78
+      },
+      {
+        "start": 1408,
+        "duration": 201
+      },
+      {
+        "start": 1820,
+        "duration": 56
+      },
+      {
+        "start": 2971,
+        "duration": 585
+      },
+      {
+        "start": 4380,
+        "duration": 54
+      },
+      {
+        "start": 4556,
+        "duration": 55
+      },
+      {
+        "start": 4615,
+        "duration": 52
+      },
+      {
+        "start": 4697,
+        "duration": 80
+      },
+      {
+        "start": 5006,
+        "duration": 94
+      },
+      {
+        "start": 5780,
+        "duration": 72
+      },
+      {
+        "start": 6636,
+        "duration": 176
+      },
+      {
+        "start": 7467,
+        "duration": 58
+      },
+      {
+        "start": 7759,
+        "duration": 65
+      },
+      {
+        "start": 7954,
+        "duration": 56
+      }
+    ],
+    "ttfb": 310,
+    "firstRequestStart": 4,
+    "transferSize": 26869,
+    "serverTiming": [
+      {
+        "name": "cfExtPri",
+        "duration": 0
+      }
+    ],
+    "externalRequestCount": 0,
+    "document": {
+      "type": "Document",
+      "path": "/doha",
+      "status": 200,
+      "protocol": "h3",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "sendEnd": 2.356,
+        "receiveHeadersStart": 308.139,
+        "receiveHeadersEnd": 320.525
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 1191,
+        "end": 1408,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 1192,
+        "end": 1378,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/7dfd643b849ac952.css",
+        "start": 1192,
+        "end": 1374,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 1196,
+        "end": 1391,
+        "bytes": 300,
+        "body": 0,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 1628,
+        "end": 1836,
+        "bytes": 300,
+        "body": 0,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  },
+  {
+    "route": "/ar",
+    "trial": 4,
+    "mode": "cold",
+    "lcp": {
+      "ms": 3312,
+      "loaded": 3113,
+      "rendered": 3312,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0.000956726609173914,
+    "long": [
+      {
+        "start": 3198,
+        "duration": 67
+      },
+      {
+        "start": 3323,
+        "duration": 398
+      },
+      {
+        "start": 3860,
+        "duration": 85
+      },
+      {
+        "start": 5955,
+        "duration": 108
+      },
+      {
+        "start": 6066,
+        "duration": 133
+      },
+      {
+        "start": 6322,
+        "duration": 65
+      },
+      {
+        "start": 6389,
+        "duration": 65
+      },
+      {
+        "start": 6563,
+        "duration": 151
+      },
+      {
+        "start": 6793,
+        "duration": 53
+      },
+      {
+        "start": 7093,
+        "duration": 63
+      },
+      {
+        "start": 7495,
+        "duration": 51
+      },
+      {
+        "start": 7576,
+        "duration": 163
+      },
+      {
+        "start": 7804,
+        "duration": 205
+      },
+      {
+        "start": 8117,
+        "duration": 73
+      },
+      {
+        "start": 8690,
+        "duration": 73
+      }
+    ],
+    "ttfb": 458,
+    "firstRequestStart": 218,
+    "transferSize": 14375,
+    "serverTiming": [],
+    "externalRequestCount": 0,
+    "document": {
+      "type": "Document",
+      "path": "/ar",
+      "status": 200,
+      "protocol": "h2",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": 4.52,
+        "dnsEnd": 7.125,
+        "connectStart": 7.272,
+        "connectEnd": 215.908,
+        "sslStart": 113.053,
+        "sslEnd": 215.892,
+        "sendEnd": 216.764,
+        "receiveHeadersStart": 456.05,
+        "receiveHeadersEnd": 464.566
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 684,
+        "end": 1364,
+        "bytes": 16538,
+        "body": 16238,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 690,
+        "end": 1080,
+        "bytes": 7654,
+        "body": 7354,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/4bde98e78c4273c5.css",
+        "start": 693,
+        "end": 995,
+        "bytes": 4536,
+        "body": 4236,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 711,
+        "end": 1902,
+        "bytes": 48698,
+        "body": 48398,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 1600,
+        "end": 3730,
+        "bytes": 75108,
+        "body": 74808,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  },
+  {
+    "route": "/ar",
+    "trial": 4,
+    "mode": "warm",
+    "lcp": {
+      "ms": 3272,
+      "loaded": 3131,
+      "rendered": 3272,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0,
+    "long": [
+      {
+        "start": 1096,
+        "duration": 162
+      },
+      {
+        "start": 3101,
+        "duration": 93
+      },
+      {
+        "start": 5138,
+        "duration": 79
+      },
+      {
+        "start": 5247,
+        "duration": 684
+      },
+      {
+        "start": 5932,
+        "duration": 123
+      },
+      {
+        "start": 6208,
+        "duration": 51
+      },
+      {
+        "start": 6400,
+        "duration": 66
+      }
+    ],
+    "ttfb": 210,
+    "firstRequestStart": 7,
+    "transferSize": 70762,
+    "serverTiming": [
+      {
+        "name": "cfExtPri",
+        "duration": 0
+      }
+    ],
+    "externalRequestCount": 0,
+    "document": {
+      "type": "Document",
+      "path": "/ar",
+      "status": 200,
+      "protocol": "h3",
+      "fromDiskCache": false,
+      "fromServiceWorker": true,
+      "timing": {
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "sendEnd": 6.059,
+        "receiveHeadersStart": 208.671,
+        "receiveHeadersEnd": 208.671
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 703,
+        "end": 889,
+        "bytes": 300,
+        "body": 16238,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 706,
+        "end": 874,
+        "bytes": 300,
+        "body": 7354,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/css/4bde98e78c4273c5.css",
+        "start": 708,
+        "end": 886,
+        "bytes": 300,
+        "body": 4236,
+        "source": "link",
+        "delivery": "cache"
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 755,
+        "end": 930,
+        "bytes": 300,
+        "body": 48398,
+        "source": "img",
+        "delivery": "cache"
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 1546,
+        "end": 1734,
+        "bytes": 300,
+        "body": 74808,
+        "source": "css",
+        "delivery": "cache"
+      }
+    ]
+  },
+  {
+    "route": "/doha",
+    "trial": 4,
+    "mode": "cold",
+    "lcp": {
+      "ms": 3412,
+      "loaded": 3214,
+      "rendered": 3412,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0.0011465078764148055,
+    "long": [
+      {
+        "start": 3542,
+        "duration": 204
+      },
+      {
+        "start": 4294,
+        "duration": 50
+      },
+      {
+        "start": 4344,
+        "duration": 55
+      },
+      {
+        "start": 6312,
+        "duration": 147
+      },
+      {
+        "start": 6513,
+        "duration": 52
+      },
+      {
+        "start": 7195,
+        "duration": 51
+      },
+      {
+        "start": 7407,
+        "duration": 59
+      },
+      {
+        "start": 7506,
+        "duration": 94
+      },
+      {
+        "start": 7908,
+        "duration": 57
+      }
+    ],
+    "ttfb": 678,
+    "firstRequestStart": 365,
+    "transferSize": 26922,
+    "serverTiming": [],
+    "externalRequestCount": 1,
+    "document": {
+      "type": "Document",
+      "path": "/doha",
+      "status": 200,
+      "protocol": "h2",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": 5.139,
+        "dnsEnd": 9.712,
+        "connectStart": 10.374,
+        "connectEnd": 362.423,
+        "sslStart": 192.949,
+        "sslEnd": 362.408,
+        "sendEnd": 363.082,
+        "receiveHeadersStart": 675.374,
+        "receiveHeadersEnd": 690.729
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 779,
+        "end": 1831,
+        "bytes": 16538,
+        "body": 16238,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 781,
+        "end": 1590,
+        "bytes": 7654,
+        "body": 7354,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/7dfd643b849ac952.css",
+        "start": 782,
+        "end": 1591,
+        "bytes": 10364,
+        "body": 10064,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 794,
+        "end": 2230,
+        "bytes": 48698,
+        "body": 48398,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 1965,
+        "end": 4132,
+        "bytes": 75108,
+        "body": 74808,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  },
+  {
+    "route": "/doha",
+    "trial": 4,
+    "mode": "warm",
+    "lcp": {
+      "ms": 1556,
+      "loaded": 1327,
+      "rendered": 1556,
+      "asset": "/doha-hills/concept-overview-cover-896.avif"
+    },
+    "cls": 0,
+    "long": [
+      {
+        "start": 1594,
+        "duration": 65
+      },
+      {
+        "start": 1747,
+        "duration": 104
+      },
+      {
+        "start": 2076,
+        "duration": 108
+      },
+      {
+        "start": 2577,
+        "duration": 58
+      },
+      {
+        "start": 3118,
+        "duration": 57
+      }
+    ],
+    "ttfb": 254,
+    "firstRequestStart": 4,
+    "transferSize": 26867,
+    "serverTiming": [
+      {
+        "name": "cfExtPri",
+        "duration": 0
+      }
+    ],
+    "externalRequestCount": 1,
+    "document": {
+      "type": "Document",
+      "path": "/doha",
+      "status": 200,
+      "protocol": "h3",
+      "fromDiskCache": false,
+      "fromServiceWorker": false,
+      "timing": {
+        "dnsStart": -1,
+        "dnsEnd": -1,
+        "connectStart": -1,
+        "connectEnd": -1,
+        "sslStart": -1,
+        "sslEnd": -1,
+        "sendEnd": 2.538,
+        "receiveHeadersStart": 251.927,
+        "receiveHeadersEnd": 270.2
+      },
+      "headers": {
+        "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "content-encoding": "zstd",
+        "server": "cloudflare",
+        "server-timing": "cfExtPri"
+      }
+    },
+    "criticalResources": [
+      {
+        "name": "/_next/static/css/5faffe304de6d8c3.css",
+        "start": 554,
+        "end": 721,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/faa2090f12947a0f.css",
+        "start": 554,
+        "end": 740,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/css/7dfd643b849ac952.css",
+        "start": 558,
+        "end": 741,
+        "bytes": 300,
+        "body": 0,
+        "source": "link",
+        "delivery": ""
+      },
+      {
+        "name": "/doha-hills/concept-overview-cover-896.avif",
+        "start": 714,
+        "end": 891,
+        "bytes": 300,
+        "body": 0,
+        "source": "img",
+        "delivery": ""
+      },
+      {
+        "name": "/_next/static/media/Alexandria-Core.dcb65090.woff2",
+        "start": 1193,
+        "end": 1377,
+        "bytes": 300,
+        "body": 0,
+        "source": "css",
+        "delivery": ""
+      }
+    ]
+  }
+]

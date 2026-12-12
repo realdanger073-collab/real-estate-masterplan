@@ -1,0 +1,215 @@
+{
+  "emulation": {
+    "device": "Pixel 7 Chromium",
+    "networkLatencyMs": 150,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 93750,
+    "cpuSlowdown": 4
+  },
+  "samples": [
+    {
+      "batch": "V10.2",
+      "path": "/ar",
+      "mode": "cold",
+      "n": 4,
+      "lcpMedianMs": 2236.0,
+      "lcpMinMs": 1992,
+      "lcpMaxMs": 5556,
+      "ttfbMedianMs": 805.5,
+      "clsMax": 0.000956726609173914,
+      "observedLongTaskBlockingMs": [
+        722,
+        531,
+        66,
+        495
+      ]
+    },
+    {
+      "batch": "V10.2",
+      "path": "/ar",
+      "mode": "warm",
+      "n": 4,
+      "lcpMedianMs": 692.0,
+      "lcpMinMs": 628,
+      "lcpMaxMs": 744,
+      "ttfbMedianMs": 254.0,
+      "clsMax": 0,
+      "observedLongTaskBlockingMs": [
+        85,
+        0,
+        0,
+        63
+      ]
+    },
+    {
+      "batch": "V10.2",
+      "path": "/doha",
+      "mode": "cold",
+      "n": 4,
+      "lcpMedianMs": 2600.0,
+      "lcpMinMs": 2236,
+      "lcpMaxMs": 3220,
+      "ttfbMedianMs": 832.5,
+      "clsMax": 0.002479323282747017,
+      "observedLongTaskBlockingMs": [
+        1762,
+        394,
+        1844,
+        2119
+      ]
+    },
+    {
+      "batch": "V10.2",
+      "path": "/doha",
+      "mode": "warm",
+      "n": 4,
+      "lcpMedianMs": 904.0,
+      "lcpMinMs": 684,
+      "lcpMaxMs": 1252,
+      "ttfbMedianMs": 369.0,
+      "clsMax": 0,
+      "observedLongTaskBlockingMs": [
+        1347,
+        1352,
+        1050,
+        878
+      ]
+    },
+    {
+      "batch": "V10.3 الأولى",
+      "path": "/ar",
+      "mode": "cold",
+      "n": 4,
+      "lcpMedianMs": 4074.0,
+      "lcpMinMs": 3232,
+      "lcpMaxMs": 8356,
+      "ttfbMedianMs": 1149.0,
+      "clsMax": 0.000956726609173914,
+      "observedLongTaskBlockingMs": [
+        831,
+        981,
+        509,
+        1003
+      ]
+    },
+    {
+      "batch": "V10.3 الأولى",
+      "path": "/ar",
+      "mode": "warm",
+      "n": 4,
+      "lcpMedianMs": 1734.0,
+      "lcpMinMs": 1284,
+      "lcpMaxMs": 3272,
+      "ttfbMedianMs": 220.5,
+      "clsMax": 0,
+      "observedLongTaskBlockingMs": [
+        494,
+        137,
+        2318,
+        908
+      ]
+    },
+    {
+      "batch": "V10.3 الأولى",
+      "path": "/doha",
+      "mode": "cold",
+      "n": 4,
+      "lcpMedianMs": 3808.0,
+      "lcpMinMs": 3400,
+      "lcpMaxMs": 5684,
+      "ttfbMedianMs": 576.5,
+      "clsMax": 0.0011465078764148055,
+      "observedLongTaskBlockingMs": [
+        981,
+        1113,
+        525,
+        319
+      ]
+    },
+    {
+      "batch": "V10.3 الأولى",
+      "path": "/doha",
+      "mode": "warm",
+      "n": 4,
+      "lcpMedianMs": 1388.0,
+      "lcpMinMs": 1044,
+      "lcpMaxMs": 1764,
+      "ttfbMedianMs": 307.5,
+      "clsMax": 0,
+      "observedLongTaskBlockingMs": [
+        151,
+        360,
+        982,
+        142
+      ]
+    },
+    {
+      "batch": "V10.3 التأكيد",
+      "path": "/ar",
+      "mode": "cold",
+      "n": 4,
+      "lcpMedianMs": 3912.0,
+      "lcpMinMs": 2584,
+      "lcpMaxMs": 4332,
+      "ttfbMedianMs": 1107.5,
+      "clsMax": 0.000956726609173914,
+      "observedLongTaskBlockingMs": [
+        1102,
+        533,
+        845,
+        857
+      ]
+    },
+    {
+      "batch": "V10.3 التأكيد",
+      "path": "/ar",
+      "mode": "warm",
+      "n": 4,
+      "lcpMedianMs": 1086.0,
+      "lcpMinMs": 688,
+      "lcpMaxMs": 1300,
+      "ttfbMedianMs": 222.0,
+      "clsMax": 0,
+      "observedLongTaskBlockingMs": [
+        187,
+        236,
+        22,
+        109
+      ]
+    },
+    {
+      "batch": "V10.3 التأكيد",
+      "path": "/doha",
+      "mode": "cold",
+      "n": 4,
+      "lcpMedianMs": 3226.0,
+      "lcpMinMs": 2928,
+      "lcpMaxMs": 3748,
+      "ttfbMedianMs": 530.5,
+      "clsMax": 0.0011465078764148055,
+      "observedLongTaskBlockingMs": [
+        224,
+        624,
+        170,
+        658
+      ]
+    },
+    {
+      "batch": "V10.3 التأكيد",
+      "path": "/doha",
+      "mode": "warm",
+      "n": 4,
+      "lcpMedianMs": 1028.0,
+      "lcpMinMs": 924,
+      "lcpMaxMs": 1676,
+      "ttfbMedianMs": 175.5,
+      "clsMax": 0,
+      "observedLongTaskBlockingMs": [
+        2292,
+        1630,
+        1539,
+        998
+      ]
+    }
+  ]
+}
