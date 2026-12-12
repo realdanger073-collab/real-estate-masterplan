@@ -67,9 +67,7 @@ jobs:
             public) npm run test:e2e -- --reporter=github,json ;;
             admin-*) npm run test:e2e:admin -- --project="$SUITE" --reporter=github,json ;;
             analytics) npx --no-install playwright test --config playwright.preview-analytics.config.ts --reporter=github,json ;;
-            webkit)
-              NEXT_PUBLIC_SITE_URL=https://qa.example.test npm run build
-              PLAYWRIGHT_WEBKIT=1 PLAYWRIGHT_USE_BUILD=1 npm run test:e2e -- --project=webkit-mobile --reporter=github,json tests/e2e/doha-campaign-landing.spec.ts ;;
+            webkit) PLAYWRIGHT_WEBKIT=1 npm run test:e2e -- --project=webkit-mobile --reporter=github,json tests/e2e/doha-campaign-landing.spec.ts ;;
             *) exit 1 ;;
           esac
       - name: Record browser outcomes

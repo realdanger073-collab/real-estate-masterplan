@@ -1,5 +1,12 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeAll(async ({ request, baseURL }) => {
+  if (!baseURL || new URL(baseURL).hostname !== "127.0.0.1") return;
+  // Compile the destination before the browser measures navigation on Next dev.
+  const response = await request.get("/doha");
+  expect(response.ok()).toBe(true);
+});
+
 test("Doha campaign landing offers readable controls at 320px without replacing the project", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   const response = await page.goto("/doha_pdf");
