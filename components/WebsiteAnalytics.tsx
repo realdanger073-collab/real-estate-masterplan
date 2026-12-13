@@ -11,10 +11,13 @@ type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknow
 type AnalyticsEvent = "awaed_generate_lead" | "awaed_whatsapp_click" | "awaed_phone_click";
 const denied = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
 const granted = {...denied, analytics_storage: "granted"};
+const snapChoice = "snap-v1";
+const analyticsAllowed = (value:string|null)=>value==="yes" || value===snapChoice;
+const withAds = {...granted, ad_storage:"granted", ad_user_data:"granted"};
 let enabledForSession = false;
 
 function consentGranted(){
-  try { return localStorage.getItem(KEY)==="yes"; } catch { return false; }
+  try { return analyticsAllowed(localStorage.getItem(KEY)); } catch { return false; }
 }
 function analyticsPayload(raw:string,referrer:string){
   const page=safeAnalyticsLocation(raw);
@@ -34,6 +37,7 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
   const search=useSearchParams().toString();
   const [allowed,setAllowed]=useState(false);
   const [choice,setChoice]=useState<string|null>(null);
+  const [editing,setEditing]=useState(false);
   const last=useRef<string|null>(null);
   const publicPage=isWebsiteAnalyticsPath(path??"");
   useEffect(()=>{
@@ -49,12 +53,12 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
     function syncConsent(){
       let next="unset";
       try{next=localStorage.getItem(KEY)??"unset";}catch{}
-      if(next!=="yes" && document.getElementById("awaed-gtm")){
+      if(next!==choice && document.getElementById("awaed-gtm")){
         (window as AnalyticsWindow).gtag?.("consent","update",denied);
         location.reload();
         return;
       }
-      setChoice(next==="yes"||next==="no"?next:"unset");
+      setChoice(analyticsAllowed(next)||next==="no"?next:"unset");
     }
     function onStorage(event:StorageEvent){
       if(event.key===KEY||event.key===null)syncConsent();
@@ -65,9 +69,9 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
       window.removeEventListener("storage",onStorage);
       window.removeEventListener("pageshow",syncConsent);
     };
-  },[allowed]);
+  },[allowed,choice]);
   useEffect(()=>{
-    if(!allowed||!publicPage||choice!=="yes"||!consentGranted())return;
+    if(!allowed||!publicPage||!analyticsAllowed(choice)||!consentGranted())return;
     const payload=analyticsPayload(location.href,last.current??document.referrer);
     if(!payload||last.current===payload.awaed_page_location)return;
     const w=window as AnalyticsWindow;
@@ -75,7 +79,7 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
     if(!document.getElementById("awaed-gtm")){
       w.gtag=function(){w.dataLayer!.push(arguments);};
       w.gtag("consent","default",denied);
-      w.gtag("consent","update",granted);
+      w.gtag("consent","update",choice===snapChoice ? withAds : granted);
       // Make sanitized URL available before container initialization. GTM must use these variables, not Page URL.
       w.dataLayer.push(payload);
       w.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});
@@ -116,7 +120,7 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
     if(document.getElementById("awaed-gtm"))location.reload();
   },[publicPage,path]);
   useEffect(()=>{
-    if(!allowed||!publicPage||choice!=="yes")return;
+    if(!allowed||!publicPage||!analyticsAllowed(choice))return;
     function click(event:MouseEvent){
       const anchor=event.target instanceof Element?event.target.closest("a[href]"):null;
       if(!anchor)return;
@@ -131,15 +135,21 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
   },[allowed,publicPage,choice]);
   function choose(value:string){
     try{localStorage.setItem(KEY,value);}catch{return;}
+    setEditing(false);
     setChoice(value);
-    if(value==="no"){
+    if(value!==choice && document.getElementById("awaed-gtm")){
       (window as AnalyticsWindow).gtag?.("consent","update",denied);
       location.reload();
     }
   }
-  if(!allowed||!publicPage||choice===null||new URLSearchParams(search).has("campaign_ref"))return null;
+  if(!allowed||!publicPage||choice===null)return null;
   const en=path?.startsWith("/en");
   return <aside className="fixed bottom-4 left-4 z-50 max-w-xs rounded-lg border bg-white p-3 text-sm text-black shadow" dir={en?"ltr":"rtl"}>
-    {choice==="unset"?<><p>{en?"Allow optional Google Analytics measurement?":"هل تسمح بإحصاءات Google Analytics الاختيارية؟"}</p><div className="mt-2 flex gap-3"><button type="button" onClick={()=>choose("yes")}>{en?"Accept":"موافقة"}</button><button type="button" onClick={()=>choose("no")}>{en?"Decline":"رفض"}</button></div></>:<button type="button" onClick={()=>{if(choice==="yes")choose("no");else setChoice("unset");}}>{en?"Analytics preferences":"تفضيلات الإحصاءات"}</button>}
+    {choice==="unset"||editing?<><p>{en?"Choose optional Google Analytics measurement or include Snapchat ad measurement. You can change this anytime.":"اختر إحصاءات Google فقط أو أضف قياس إعلانات سناب شات. تقدر تغيّر اختيارك في أي وقت."}</p>
+      <div className="mt-2 flex flex-wrap gap-3">
+        <button type="button" onClick={()=>choose("no")}>{en?"Decline":"رفض"}</button>
+        <button type="button" onClick={()=>choose("yes")}>{en?"Analytics only":"الإحصاءات فقط"}</button>
+        <button type="button" onClick={()=>choose(snapChoice)}>{en?"Analytics and ads":"الإحصاءات والإعلانات"}</button>
+      </div></>:<button type="button" onClick={()=>setEditing(true)}>{en?"Privacy preferences":"تفضيلات الخصوصية"}</button>}
   </aside>;
 }
