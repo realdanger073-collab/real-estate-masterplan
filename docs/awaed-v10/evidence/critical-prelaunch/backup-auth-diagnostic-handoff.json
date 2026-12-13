@@ -1,0 +1,33 @@
+{
+  "baseline": "63e9ba6",
+  "run": 49099355867,
+  "testedCommit": "56a9750db03fd10ff78ba7fb0d3355479ed251f3",
+  "runStatus": "in_progress",
+  "completedSuccess": [
+    "analytics",
+    "webkit"
+  ],
+  "remainingBrowserJobs": [
+    "admin-desktop",
+    "admin-mobile",
+    "admin-tablet",
+    "public"
+  ],
+  "priorRunBrowserGroupsPassed": 6,
+  "productionBackup": {
+    "encryptedFiles": 0,
+    "verificationFiles": 0,
+    "restoreVerified": false
+  },
+  "authentication": {
+    "source": "Supabase unified logs, default preceding 24 hours",
+    "supavisorPasswordAuthenticationFailures": 4,
+    "localReadOnlyPsqlCheck": "opened, awaiting local password/result",
+    "credentialsExposed": false,
+    "resetPerformed": false
+  },
+  "releaseDecision": "HOLD pending hosted preview, verified actual backup and restore, migrations and documented acceptance; no production change",
+  "productionChanged": false,
+  "campaignChanged": false,
+  "budgetChanged": false
+}
