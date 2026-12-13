@@ -1,0 +1,60 @@
+{
+  "baseline": "76fd792",
+  "officialBranch": "79ff978a4b59d8abc382e29be5c635157cb93e4e",
+  "testedRuntime": "caf349c17a84b84b3457546755cbcbe46f656f09",
+  "ciRun": 49065319975,
+  "ciSuccess": true,
+  "changesSinceCi": [
+    "docs/awaed-v10/evidence/critical-prelaunch/final-release-gate-qa-v5.json",
+    "docs/awaed-v10/evidence/critical-prelaunch/final-tracking-verification-caf349c.json",
+    "docs/awaed-v10/evidence/critical-prelaunch/snapchat-official-acceptance.json",
+    "docs/awaed-v10/final-release-completion.md"
+  ],
+  "codeUnchanged": true,
+  "migrations": [
+    {
+      "path": "supabase/migrations/20261210105231_rega_complaints_access_control.sql",
+      "sha256": "c96b6c481e9cd4101a8c6c12a8ff5c2ca6655713a1d669fa7835d38ed0320a4c",
+      "verified": true
+    },
+    {
+      "path": "supabase/migrations/20261210105726_rega_complaint_action_audit.sql",
+      "sha256": "83806e6409b831fe4e3ed03c5321d5a0e0e569a76b89ac2c7ab6783fc334bef3",
+      "verified": true
+    },
+    {
+      "path": "supabase/migrations/20261211102039_rega_remove_unapproved_complaint_target.sql",
+      "sha256": "e1b0809db37350d923dd63d13365313fdf882dfe4724de6975c9beae9e9f7e1f",
+      "verified": true
+    },
+    {
+      "path": "supabase/migrations/20261211140844_rega_v9_license_register_and_reviewer_access.sql",
+      "sha256": "292bd65bfa25fdcaf2f7255f7d4c3676ed464adac80d4a5314e631f9201a81dd",
+      "verified": true
+    },
+    {
+      "path": "supabase/migrations/20261211150122_rega_reviewer_exclude_privileged_accounts.sql",
+      "sha256": "e1bb20890d7db7b781f54ed437e6267a4984acd63a7a2d017d17a61bdc65a76e",
+      "verified": true
+    }
+  ],
+  "productionMigrationLedger": {
+    "allFiveExactVersionsAbsent": true
+  },
+  "productionSchema": {
+    "complaintsExists": false,
+    "licenseRegisterExists": false,
+    "reviewerAccessExists": false,
+    "isAdminExists": true,
+    "salesMembersExists": true
+  },
+  "localProtectedBackup": {
+    "encryptedExportCount": 0,
+    "actualProductionBackupVerified": false
+  },
+  "snapOfficialReceiptVerified": false,
+  "decision": "Continue preparation only; production deployment and migration require verified private backup and explicit owner approval. Existing live site and ad tracking configuration untouched.",
+  "productionChanged": false,
+  "campaignChanged": false,
+  "budgetChanged": false
+}
