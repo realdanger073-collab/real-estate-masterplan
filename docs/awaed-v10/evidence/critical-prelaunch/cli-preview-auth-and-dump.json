@@ -1,0 +1,50 @@
+{
+  "baseline": "c404f8e",
+  "previewDeployedCommit": "56a9750",
+  "cli": {
+    "version": "3.6.0",
+    "localLoginVerified": true,
+    "productionVisible": true,
+    "previewVisible": true,
+    "loginVerifiedUtc": "2026-12-13T11:33:22.9060047Z"
+  },
+  "previewChecks": {
+    "readOnlyQuery": {
+      "exitCode": 0,
+      "readOnlyConfirmed": true,
+      "checkedUtc": "2026-12-13T11:34:07.7667793Z"
+    },
+    "dumpDryRun": {
+      "exitCode": 0,
+      "checkedUtc": "2026-12-13T11:34:35.1443720Z"
+    },
+    "actualSchemaDump": {
+      "exitCode": 1,
+      "schemaBytes": 0,
+      "category": "CONTAINER_RUNTIME_REQUIRED",
+      "checkedUtc": "2026-12-13T11:34:57.2015707Z"
+    }
+  },
+  "localPostgresTools": {
+    "pg_dump": true,
+    "pg_restore": true,
+    "postgres": true,
+    "initdb": true
+  },
+  "productionBackup": {
+    "encryptedFilesBefore": 0,
+    "actualBackupVerified": false,
+    "restoreVerified": false
+  },
+  "nextOption": {
+    "method": "Supabase documented temporary login role API with native pg_dump, or official CLI with supported local container runtime",
+    "api": "https://supabase.com/docs/reference/api/v1-create-login-role",
+    "apiBeta": true,
+    "productionRoleChangesRequireApproval": true
+  },
+  "productionChanged": false,
+  "productionMigrationsApplied": false,
+  "productionDeployed": false,
+  "successfulBrowserTestsRepeated": false,
+  "credentialsExposed": false
+}
