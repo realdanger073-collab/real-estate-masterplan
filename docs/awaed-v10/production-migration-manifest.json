@@ -1,0 +1,37 @@
+{
+  "productionBaseline": "6079ab131e04c50ecd9f791e47eb5356728113ec",
+  "candidateRuntime": "d51719f",
+  "preflight": {
+    "isAdmin": true,
+    "salesMembers": true,
+    "salesUserUuid": true,
+    "salesActiveBoolean": true,
+    "authUsers": true,
+    "authUid": true,
+    "authJwt": true,
+    "existingRegaTables": false
+  },
+  "authorization": "not granted; read-only checks only",
+  "orderedMigrations": [
+    {
+      "path": "supabase/migrations/20261210105231_rega_complaints_access_control.sql",
+      "sha256": "c96b6c481e9cd4101a8c6c12a8ff5c2ca6655713a1d669fa7835d38ed0320a4c"
+    },
+    {
+      "path": "supabase/migrations/20261210105726_rega_complaint_action_audit.sql",
+      "sha256": "83806e6409b831fe4e3ed03c5321d5a0e0e569a76b89ac2c7ab6783fc334bef3"
+    },
+    {
+      "path": "supabase/migrations/20261211102039_rega_remove_unapproved_complaint_target.sql",
+      "sha256": "e1b0809db37350d923dd63d13365313fdf882dfe4724de6975c9beae9e9f7e1f"
+    },
+    {
+      "path": "supabase/migrations/20261211140844_rega_v9_license_register_and_reviewer_access.sql",
+      "sha256": "292bd65bfa25fdcaf2f7255f7d4c3676ed464adac80d4a5314e631f9201a81dd"
+    },
+    {
+      "path": "supabase/migrations/20261211150122_rega_reviewer_exclude_privileged_accounts.sql",
+      "sha256": "e1bb20890d7db7b781f54ed437e6267a4984acd63a7a2d017d17a61bdc65a76e"
+    }
+  ]
+}

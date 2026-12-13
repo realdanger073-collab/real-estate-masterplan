@@ -146,3 +146,7 @@ See [current hosted acceptance](docs/awaed-v10/d51719f-hosted-acceptance.md). Th
 ## Workers Paid follow-up (2026-12-13)
 
 Owner confirmed plan upgrade. Post-upgrade 55/55 route checks and 45/45 bounded load passed; 98 logged successful executions, no exceededCpu observed in the query window. See [adoption evidence and constraints](docs/awaed-v10/workers-paid-adoption.md). Not a production release authorization.
+
+## Launch acceptance follow-up (2026-12-13)
+
+CRM fixture passed; hosted 55/55 routes and 6/6 map checks passed; 201 observed ok Worker outcomes without exceededCpu; restricted median LCP passes with significant first-home outlier. Production schema prerequisites confirmed read-only. Provider receipt and release gates remain open. [Handover and evidence](docs/awaed-v10/final-launch-acceptance.md).

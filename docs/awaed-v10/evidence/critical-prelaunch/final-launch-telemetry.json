@@ -1,0 +1,19 @@
+{
+  "queryWindowUtc": [
+    "2026-12-13T01:12:00Z",
+    "2026-12-13T01:23:00Z"
+  ],
+  "outcomeOk": 201,
+  "statusCounts": {
+    "0": 2,
+    "200": 173,
+    "204": 1,
+    "307": 16,
+    "404": 9
+  },
+  "observedExceededCpu": 0,
+  "observed5xx": 0,
+  "http200CpuP95Ms": 120,
+  "http200CpuMaxMs": 455,
+  "scope": "observed aggregate; overlaps prior evidence"
+}

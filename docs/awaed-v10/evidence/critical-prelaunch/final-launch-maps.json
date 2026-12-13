@@ -1,0 +1,60 @@
+[
+  {
+    "mode": "normal",
+    "path": "/doha",
+    "status": 200,
+    "modeDefault": "engineering",
+    "plotNumbers": 71,
+    "satelliteZoom": true,
+    "overflow": false,
+    "pass": true
+  },
+  {
+    "mode": "no-webgl",
+    "path": "/doha",
+    "status": 200,
+    "fallbackPlots": 71,
+    "fallbackSelection": true,
+    "overflow": false,
+    "pass": true
+  },
+  {
+    "mode": "riwa1",
+    "path": "/en/upcoming/riwa-1",
+    "status": 200,
+    "modeDefault": "engineering",
+    "zoom": true,
+    "featureSelection": true,
+    "overflow": false,
+    "pass": true
+  },
+  {
+    "mode": "riwa2",
+    "path": "/en/upcoming/riwa-2",
+    "status": 200,
+    "modeDefault": "engineering",
+    "zoom": true,
+    "featureSelection": true,
+    "overflow": false,
+    "pass": true
+  },
+  {
+    "mode": "dhahban",
+    "path": "/en/stations/dhahban",
+    "status": 200,
+    "modeDefault": "engineering",
+    "zoom": true,
+    "featureSelection": true,
+    "overflow": false,
+    "pass": true
+  },
+  {
+    "mode": "masterplan",
+    "path": "/en/masterplan",
+    "status": 200,
+    "projects": 4,
+    "bashayerHidden": true,
+    "overflow": false,
+    "pass": true
+  }
+]

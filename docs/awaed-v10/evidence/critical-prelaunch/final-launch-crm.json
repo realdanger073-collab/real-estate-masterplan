@@ -1,0 +1,17 @@
+{
+  "test": "tests/admin/sales-journey.spec.ts",
+  "fixture": "isolated loopback",
+  "passed": 1,
+  "failed": 0,
+  "exit": 0,
+  "duration": "2.6m",
+  "verified": [
+    "customer request",
+    "search",
+    "quote",
+    "calculation",
+    "PDF",
+    "CSV"
+  ],
+  "source": "local Playwright output"
+}

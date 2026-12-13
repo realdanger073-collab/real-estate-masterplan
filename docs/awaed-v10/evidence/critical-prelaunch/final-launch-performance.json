@@ -1,0 +1,83 @@
+[
+  {
+    "path": "/ar",
+    "trial": 1,
+    "status": 200,
+    "lcp": 8520,
+    "cls": 0.000956726609173914,
+    "ttfb": 3358,
+    "overflow": false
+  },
+  {
+    "path": "/doha",
+    "trial": 1,
+    "status": 200,
+    "lcp": 2736,
+    "cls": 0.0011465078764148055,
+    "ttfb": 882,
+    "overflow": false
+  },
+  {
+    "path": "/doha_pdf",
+    "trial": 1,
+    "status": 200,
+    "lcp": 2052,
+    "cls": 0.0038503556182930554,
+    "ttfb": 780,
+    "overflow": false
+  },
+  {
+    "path": "/ar",
+    "trial": 2,
+    "status": 200,
+    "lcp": 1848,
+    "cls": 0.000956726609173914,
+    "ttfb": 421,
+    "overflow": false
+  },
+  {
+    "path": "/doha",
+    "trial": 2,
+    "status": 200,
+    "lcp": 2388,
+    "cls": 0.0011465078764148055,
+    "ttfb": 421,
+    "overflow": false
+  },
+  {
+    "path": "/doha_pdf",
+    "trial": 2,
+    "status": 200,
+    "lcp": 1684,
+    "cls": 0.0038503556182930554,
+    "ttfb": 358,
+    "overflow": false
+  },
+  {
+    "path": "/ar",
+    "trial": 3,
+    "status": 200,
+    "lcp": 1984,
+    "cls": 0.000956726609173914,
+    "ttfb": 347,
+    "overflow": false
+  },
+  {
+    "path": "/doha",
+    "trial": 3,
+    "status": 200,
+    "lcp": 2388,
+    "cls": 0.0011465078764148055,
+    "ttfb": 419,
+    "overflow": false
+  },
+  {
+    "path": "/doha_pdf",
+    "trial": 3,
+    "status": 200,
+    "lcp": 1756,
+    "cls": 0.0038503556182930554,
+    "ttfb": 362,
+    "overflow": false
+  }
+]
