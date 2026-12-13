@@ -102,7 +102,9 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
   const lang = ar ? 0 : 1;
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<PlanRegion["kind"] | "all">("all");
-  const [active, setActive] = useState<PlanRegion>();
+  // Retain selection by drawing index rather than the identity of a server-provided object.
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const active = plan.regions[activeIndex];
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [interestOpen, setInterestOpen] = useState(false);
   const [sourceVisible, setSourceVisible] = useState(false);
@@ -154,7 +156,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
   }, [plan.view, geographic]);
 
   function select(region: PlanRegion) {
-    setActive(region);
+    setActiveIndex(plan.regions.indexOf(region));
     setInterestOpen(false);
     setDetailsOpen(true);
   }
@@ -169,7 +171,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
       <GeographicDrawing
         plan={geographic} locale={locale}
         matching={plan.regions.flatMap((region, index) => matching.has(region) ? [index] : [])}
-        active={active ? plan.regions.indexOf(active) : -1}
+        active={activeIndex}
         onSelect={index => select(plan.regions[index])}
         onUnavailable={() => setMapUnavailable(true)}
         fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} sidewalkVisible={sidewalkVisible} showBlocks={kind==="block" || Boolean(term)} />
@@ -280,7 +282,7 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
     </details><dialog ref={dialog} onClose={() => setDetailsOpen(false)} aria-labelledby={detailHeading}
       className="fixed inset-0 m-auto max-h-[76dvh] w-[calc(100vw-1.5rem)] max-w-[22rem] overflow-y-auto overscroll-contain rounded-2xl border border-[#DCE5EC] bg-white p-4 text-ink shadow-xl backdrop:bg-ink/35">
       {active && <>
-        <header className="flex items-center justify-between gap-2 border-b border-stone pb-2"><h3 id={detailHeading} className="text-base font-bold">{active.label[lang]}</h3><button type="button" aria-label={ar ? "إغلاق" : "Close"} className="grid size-10 place-items-center rounded-lg border border-stone text-xl" onClick={() => dialog.current?.close()}>×</button></header>
+        <header className="flex items-center justify-between gap-2 border-b border-stone pb-2"><h3 id={detailHeading} className="text-base font-bold">{active.label[lang]}</h3><button type="button" aria-label={ar ? "إغلاق" : "Close"} className="grid size-10 place-items-center rounded-lg border border-stone text-xl" onClick={() => { setDetailsOpen(false); dialog.current?.close(); }}>×</button></header>
         <dl className="my-3 grid grid-cols-2 gap-2 text-sm">
           <div><dt className="font-semibold">{ar ? "نوع العنصر" : "Feature type"}</dt><dd>{terminology[active.kind][lang]}</dd></div>
           {active.areaM2 !== undefined && <div><dt className="font-semibold">{interestProject && (active.kind === "plot" || active.kind === "block" || (plan.cadSource && active.kind === "facility")) ? (ar ? "المساحة حسب المخطط" : "Area on source plan") : (ar ? "المساحة التقديرية" : "Estimated area")}</dt>
