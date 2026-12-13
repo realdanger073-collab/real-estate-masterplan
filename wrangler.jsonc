@@ -35,12 +35,14 @@
       "durable_objects": {
         "bindings": [
           { "name": "PREVIEW_RATE_LIMITER", "class_name": "PreviewRateLimiter" },
-          { "name": "PREVIEW_PROPERTY_INTEREST", "class_name": "PreviewPropertyInterest" }
+          { "name": "PREVIEW_PROPERTY_INTEREST", "class_name": "PreviewPropertyInterest" },
+          { "name": "PREVIEW_LANDING_METRICS", "class_name": "PreviewLandingCounter" }
         ]
       },
       "migrations": [
         { "tag": "preview-rate-limiter-v1", "new_sqlite_classes": ["PreviewRateLimiter"] },
-        { "tag": "preview-property-interest-v1", "new_sqlite_classes": ["PreviewPropertyInterest"] }
+        { "tag": "preview-property-interest-v1", "new_sqlite_classes": ["PreviewPropertyInterest"] },
+        { "tag": "preview-landing-counter-v1", "new_sqlite_classes": ["PreviewLandingCounter"] }
       ],
       "secrets": {
         "required": [

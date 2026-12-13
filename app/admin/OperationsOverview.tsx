@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPreviewLandingMetrics } from "@/lib/landing-metrics";
 import type { requireAdmin } from "@/lib/supabase/admin";
 
 type AdminClient = Awaited<ReturnType<typeof requireAdmin>>["supabase"];
@@ -8,6 +9,7 @@ export function riyadhDate() {
 }
 
 export async function OperationsOverview({ supabase }: { supabase: AdminClient }) {
+  const landingCountsPromise=getPreviewLandingMetrics();
   const today = riyadhDate();
   const dayStart=new Date(today+"T00:00:00+03:00").toISOString();
   const [dailyInterest,dailyInquiry,dailyPartnership]=await Promise.all([
@@ -26,6 +28,8 @@ export async function OperationsOverview({ supabase }: { supabase: AdminClient }
     supabase.from("customer_requests").select("id,category").is("read_at", null).order("created_at", { ascending: false }).limit(6),
   ]);
 
+  const landingCounts=await landingCountsPromise;
+  const dohaHits=landingCounts?.filter(row=>row.route==="doha"&&row.outcome==="ok").reduce((total,row)=>total+row.hits,0);
   return (
     <section aria-label="متابعة العملاء والطلبات" className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-bold">متابعة العملاء والطلبات</h2><span className="text-xs text-ink-soft">توقيت السعودية</span></div>
@@ -46,6 +50,7 @@ export async function OperationsOverview({ supabase }: { supabase: AdminClient }
           </Link>
         ))}
       </div>
+      {landingCounts!==null&&<div className="rounded-xl border border-stone bg-white p-4"><h3 className="font-bold">وصول صفحة الدوحة — المعاينة</h3><strong className="block text-2xl tabular-nums">{dohaHits?.toLocaleString("ar-SA")}</strong><p className="text-xs text-ink-soft">طلبات مستند ناجحة خلال 7 أيام بتوقيت الرياض؛ ليست جلسات أو زوارًا فريدين. لا نحفظ معرّفات الزوار أو روابطهم الكاملة.</p></div>}
       {!!latest.data?.length && <ul className="space-y-2 rounded-xl border bg-white p-4">
         {latest.data.map(({ id, category }, index) => <li key={id}>
           <Link className="underline" href={`/admin/${category === "interest" ? "purchase-interest" : "partnerships"}?id=${id}`}>
