@@ -1,0 +1,29 @@
+{
+  "baseline": "51e0653",
+  "target": "preview only",
+  "runner": "scripts/test-preview-native-token-backup.ps1",
+  "officialEndpoint": "POST /v1/projects/{ref}/cli/login-role",
+  "roleReadOnly": true,
+  "requiredPermissions": [
+    "database_write",
+    "database_pooling_config_read"
+  ],
+  "preflight": {
+    "powershellParse": "pass",
+    "previewHardcoded": true,
+    "productionRefAbsent": true,
+    "tlsVerifyFull": true,
+    "schemaOnly": true,
+    "secureInput": true,
+    "cipherVerification": true,
+    "recoveryHash": true
+  },
+  "runtimeTested": false,
+  "roleIssued": false,
+  "actualBackupCreated": false,
+  "restoreTested": false,
+  "remaining": "User creates short-lived preview-only scoped PAT and downloads preview CA certificate; enter locally in prepared script. No existing CLI token extraction. Revoke scoped PAT after use; temporary role expires according to returned TTL. No bulk role deletion.",
+  "productionChanged": false,
+  "productionRoleCreated": false,
+  "credentialsExposed": false
+}
