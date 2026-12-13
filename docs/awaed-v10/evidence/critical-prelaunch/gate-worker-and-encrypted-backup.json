@@ -1,0 +1,20 @@
+{
+  "worker": {
+    "runId": 49052264660,
+    "sha": "78a586a3088517c7607c921e2d053c664ed15c70",
+    "conclusion": "success",
+    "tests": 149,
+    "workerRuntimeChecks": 9,
+    "failed": 0,
+    "deployed": false
+  },
+  "backup": {
+    "algorithm": "AES-256-GCM",
+    "kdf": "scrypt",
+    "unitTestsPassed": 6,
+    "cliChecksPassed": 8,
+    "syntheticOnly": true,
+    "productionExportCreated": false,
+    "actualProductionRecoveryVerified": false
+  }
+}

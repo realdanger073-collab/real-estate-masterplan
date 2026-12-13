@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {seal,unseal} from "../../scripts/private-backup.mjs";
+const pass="synthetic-only-test-passphrase-0001",data=Buffer.from("synthetic backup; no customer data");
+test("authenticated backup round-trip",()=>assert.deepEqual(unseal(seal(data,pass),pass),data));
+test("independent backups have distinct salt and nonce",()=>assert.notDeepEqual(seal(data,pass),seal(data,pass)));
+test("wrong passphrase rejected",()=>assert.throws(()=>unseal(seal(data,pass),"incorrect-synthetic-passphrase")));
+test("modified ciphertext and header rejected",()=>{for(const index of [10,40]){const x=seal(data,pass);x[index]^=1;assert.throws(()=>unseal(x,pass));}});
+test("truncated backup rejected",()=>assert.throws(()=>unseal(seal(data,pass).subarray(0,-1),pass)));
+test("short password and empty export rejected",()=>{assert.throws(()=>seal(data,"short"));assert.throws(()=>seal(Buffer.alloc(0),pass));});
