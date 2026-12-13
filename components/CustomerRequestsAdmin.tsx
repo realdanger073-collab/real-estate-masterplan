@@ -2,6 +2,7 @@ import { ADMIN_PAGE_SIZE, adminPage, adminPageLink, adminSearch, adminSearchFilt
 import { AdminWorkspace } from "@/components/AdminWorkspace";
 import { AdminSubmitButton } from "@/components/AdminActionButtons";
 import { requireSales } from "@/lib/supabase/sales-auth";
+import { requireAdmin,hasAdminAal2 } from "@/lib/supabase/admin";
 import { demandProjects, partnershipTypes, type DemandProject, type PartnershipType } from "@/lib/lead-options";
 import { uuidPattern } from "@/lib/customer-records";
 import { revalidatePath } from "next/cache";
@@ -45,6 +46,16 @@ async function updateCustomerRequest(form: FormData) {
   revalidatePath("/admin/purchase-interest");
 }
 
+async function classifyInterest(form:FormData){
+  "use server";
+  const {supabase,user}=await requireAdmin();
+  const id=String(form.get("id")??""),kind=String(form.get("kind")??"");
+  if(!leadTouchEnabled()||!uuidPattern.test(id)||!["public","internal","test"].includes(kind)||!await hasAdminAal2(supabase,user.id))throw new Error("Not authorized");
+  const result=await supabase.rpc("awaed_classify_interest",{request_id:id,kind});
+  if(result.error||result.data!==true)throw new Error("Classification failed");
+  revalidatePath("/admin/purchase-interest");revalidatePath("/admin");
+}
+
 export async function CustomerRequestsAdmin({ category, project, id, q, status, unread, page: pageParam }: {
   category: "interest" | "partnership"; project?: string; id?: string; q?: string; status?: string; unread?: string; page?: string;
 }) {
@@ -67,9 +78,9 @@ export async function CustomerRequestsAdmin({ category, project, id, q, status, 
     supabase.from("sales_members").select("user_id,name,active").order("name"),
   ]);
 
-  const resolved = new Map<string,{source:string|null;campaign:string|null;source_confidence:string|null}>();
+  const resolved = new Map<string,{source:string|null;campaign:string|null;source_confidence:string|null;duplicate_within_24h:boolean|null;submission_kind:string|null}>();
   if(leadTouchEnabled()&&data?.length){
-    const extended=await supabase.from("customer_requests").select("id,source,campaign,source_confidence").in("id",data.map(x=>x.id));
+    const extended=await supabase.from("customer_requests").select("id,source,campaign,source_confidence,duplicate_within_24h,submission_kind").in("id",data.map(x=>x.id));
     if(!extended.error)for(const row of extended.data??[])resolved.set(row.id,row);
   }
   const showMarketing=isAdmin && campaignPreviewEnabled();
@@ -104,6 +115,9 @@ export async function CustomerRequestsAdmin({ category, project, id, q, status, 
             {!showMarketing && <p className="text-sm">مصدر الزيارة (UTM): {leadAttributionLabel(item) ?? "غير محدد"}</p>}
             {showMarketing&&<p className="text-sm">المؤثر / الحملة: {attribution===null?"تعذر التحقق":attribution.get(item.id)??"غير منسوب"}</p>}
             {resolved.get(item.id)?.source && <p className="text-sm break-words">مصدر الاكتساب: <b dir="ltr">{resolved.get(item.id)?.source}</b>{resolved.get(item.id)?.campaign?" / "+resolved.get(item.id)?.campaign:""} · مستوى الثقة: {resolved.get(item.id)?.source_confidence==="high"?"مرتفع":resolved.get(item.id)?.source_confidence==="medium"?"متوسط":"منخفض"}</p>}
+            {resolved.get(item.id)?.duplicate_within_24h===true&&<p className="rounded bg-amber-50 p-2 text-sm font-semibold text-amber-900">رقم مكرر خلال 24 ساعة — الطلب محفوظ</p>}
+            {resolved.get(item.id)?.submission_kind==="internal"&&<p className="text-sm font-semibold">طلب داخلي</p>}
+            {resolved.get(item.id)?.submission_kind==="test"&&<p className="text-sm font-semibold">طلب تجريبي</p>}
             <div className="flex flex-wrap gap-3 text-sm">
               <a href={`tel:${item.phone}`} dir="ltr" className="underline">{item.phone}</a>
               {item.email && <a href={`mailto:${item.email}`} dir="ltr" className="break-all underline">{item.email}</a>}
@@ -114,6 +128,7 @@ export async function CustomerRequestsAdmin({ category, project, id, q, status, 
             {item.plot_id && <a className="underline" href={`/admin?section=plots&id=${item.plot_id}`}>القطعة المرتبطة</a>}
             {item.notes && <p className="whitespace-pre-wrap break-words">{item.notes}</p>}
             <p className="text-sm">{new Date(item.created_at).toLocaleDateString("ar-SA", { timeZone: "Asia/Riyadh", calendar: "gregory" })}</p>
+            {isAdmin&&interest&&leadTouchEnabled()&&resolved.has(item.id)&&<form action={classifyInterest} className="flex flex-wrap items-end gap-2"><input type="hidden" name="id" value={item.id}/><label>تصنيف الطلب<select name="kind" defaultValue={resolved.get(item.id)?.submission_kind??"public"} className="block rounded border p-2"><option value="public">طلب عميل</option><option value="internal">داخلي</option><option value="test">تجريبي</option></select></label><AdminSubmitButton label="حفظ التصنيف" pendingLabel="جارٍ الحفظ…" className="rounded border px-3 py-2"/></form>}
             <form action={updateCustomerRequest} className="flex flex-wrap items-end gap-2">
               <input type="hidden" name="id" value={item.id} />
               <input type="hidden" name="readVersion" value={item.read_at ?? ""} />

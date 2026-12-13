@@ -20,3 +20,63 @@ grant select (id,category,project,name,phone,email,land_location,land_area,partn
 comment on column public.customer_requests.source is 'Consented and inferred acquisition label; not verified platform attribution. NULL means unspecified, not direct.';
 comment on column public.customer_requests.click_id is 'Restricted pseudonymous identifier for approved conversion matching; not exported to sales or analytics.';
 comment on column public.customer_requests.event_id is 'Stable lead event identity equal to the existing submission UUID; historical rows must never be replayed.';
+
+-- Lead quality: historical rows remain NULL, new rows are classified without deleting any request.
+alter table public.customer_requests
+ add column duplicate_within_24h boolean,
+ add column submission_kind text check(submission_kind in ('public','internal','test'));
+alter table public.customer_requests alter column submission_kind set default 'public';
+grant select(duplicate_within_24h,submission_kind) on public.customer_requests to authenticated;
+
+create function public.awaed_normalized_lead_phone(raw text) returns text
+language sql immutable strict set search_path='' as $$
+ select case
+ when n ~ '^05[0-9]{8}$' then '+966'||substr(n,2)
+ when n ~ '^9665[0-9]{8}$' then '+'||n
+ when n ~ '^00[1-9][0-9]{7,14}$' then '+'||substr(n,3)
+ when n ~ '^\+[1-9][0-9]{7,14}$' then n
+ else null end
+ from (select regexp_replace(translate(raw,'٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789'),'[[:space:]()-]','','g') as n) s;
+$$;
+revoke all on function public.awaed_normalized_lead_phone(text) from public,anon,authenticated;
+grant execute on function public.awaed_normalized_lead_phone(text) to service_role;
+create index customer_requests_interest_normalized_phone_created_idx
+ on public.customer_requests(public.awaed_normalized_lead_phone(phone),created_at desc)
+ where category='interest';
+create function public.awaed_flag_duplicate_interest() returns trigger
+language plpgsql security definer set search_path='' as $$
+declare canonical text;
+begin
+ new.duplicate_within_24h:=null;
+ if new.category <> 'interest' then return new; end if;
+ canonical:=public.awaed_normalized_lead_phone(new.phone);
+ if canonical is null then return new; end if;
+ -- Serialize requests for the same canonical number; no extra stored phone or identifying hash.
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(canonical,82613));
+ new.duplicate_within_24h:=exists(
+  select 1 from public.customer_requests r
+  where r.category='interest' and r.id<>new.id and public.awaed_normalized_lead_phone(r.phone)=canonical
+    and r.created_at >= statement_timestamp()-interval '24 hours'
+    and r.created_at <= statement_timestamp() and coalesce(r.submission_kind,'public')='public'
+ );
+ return new;
+end;
+$$;
+revoke all on function public.awaed_flag_duplicate_interest() from public,anon,authenticated;
+create trigger awaed_flag_duplicate_interest before insert on public.customer_requests
+ for each row execute function public.awaed_flag_duplicate_interest();
+
+-- Only a verified admin with MFA may classify an existing request.
+create function public.awaed_classify_interest(request_id uuid, kind text) returns boolean
+language plpgsql security definer set search_path='' as $$
+begin
+ if auth.uid() is null or not coalesce(public.is_admin(),false) or coalesce(auth.jwt()->>'aal','')<>'aal2' then
+  raise exception 'not authorized' using errcode='42501';
+ end if;
+ if kind is null or kind not in ('public','internal','test') then raise exception 'invalid kind' using errcode='22023'; end if;
+ update public.customer_requests set submission_kind=kind where id=request_id and category='interest';
+ return found;
+end;
+$$;
+revoke all on function public.awaed_classify_interest(uuid,text) from public,anon,authenticated;
+grant execute on function public.awaed_classify_interest(uuid,text) to authenticated;
