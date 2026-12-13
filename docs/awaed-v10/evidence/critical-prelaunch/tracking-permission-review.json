@@ -1,0 +1,68 @@
+{
+  "baseline": "6e6174a",
+  "scope": "read-only GTM and existing aggregate reporting; isolated synthetic Google QA only; no production writes",
+  "authorization": {
+    "gtmConnected": true,
+    "googleAdsConnected": false,
+    "ga4ProductionConnected": true,
+    "ga4QaPropertyConnected": false,
+    "snapchatApprovedAdvertiserOnly": true,
+    "tiktokConnected": true
+  },
+  "qaWorkspace": {
+    "tags": 13,
+    "triggers": 7,
+    "googleTags": 5,
+    "snapTags": 4,
+    "tiktokTags": 4,
+    "googleSeparateDestination": true,
+    "googleBlockingTriggerForNonCleanHarness": true
+  },
+  "publishedScriptLiteralChecks": {
+    "qa": {
+      "http": 200,
+      "googleQaDestinationFound": false,
+      "snapQaFound": true,
+      "tiktokQaFound": true
+    },
+    "production": {
+      "http": 200,
+      "googleProductionFound": true,
+      "snapProductionFound": true,
+      "tiktokLiteralOrLoaderFound": false
+    },
+    "limitation": "Literal absence alone cannot establish absence of dynamically resolved tags."
+  },
+  "googleIsolatedRun": {
+    "collectionRequests": 0,
+    "snapAndTikTokNetworkBlocked": true,
+    "consentRevoked": true,
+    "productionCollectionSent": false,
+    "providerReceiptVerified": false
+  },
+  "officialWorkspace": {
+    "googleConfigurationTags": 3,
+    "duplicateInitializationTags": 2,
+    "googleLeadAndContactTagsPresent": true,
+    "snapTags": 4,
+    "tiktokTags": 0,
+    "requiresLiveVersionReview": true
+  },
+  "existingReports": {
+    "ga4ObservedEvents": [
+      "page_view",
+      "generate_lead",
+      "whatsapp_click"
+    ],
+    "cacheAgeSeconds": 17170,
+    "phoneEventNotReturned": true,
+    "snapAdReportRows": 0,
+    "tiktokAdReportRows": 0,
+    "window": "2026-12-10 through 2026-12-13",
+    "limitation": "Ad attribution reporting does not establish test pixel reception. Private commercial counts omitted from public repo."
+  },
+  "decision": "NO-GO for paid campaign tracking acceptance; review QA version, verify isolated destinations and official provider test receipts, inspect production duplication and TikTok mapping; separate approval for any production changes.",
+  "productionChanged": false,
+  "campaignChanged": false,
+  "budgetChanged": false
+}
