@@ -1,0 +1,143 @@
+{
+  "candidate": "caf349c17a84b84b3457546755cbcbe46f656f09",
+  "officialBranch": "79ff978a4b59d8abc382e29be5c635157cb93e4e",
+  "typecheck": {
+    "exit": 0
+  },
+  "candidateCI": {
+    "run": 49065319975,
+    "statusAtObservation": "queued",
+    "deployment": false
+  },
+  "googleQa": {
+    "scope": "Published GTM QA, isolated Google destination only, synthetic events; no real customer data",
+    "requests": [],
+    "blocked": [
+      {
+        "host": "sc-static.net",
+        "path": "/scevent.min.js"
+      },
+      {
+        "host": "analytics.tiktok.com",
+        "path": "/i18n/pixel/events.js"
+      }
+    ],
+    "errors": [],
+    "revoked": true,
+    "diagnostic": {
+      "console": [],
+      "security": [
+        {
+          "directive": "script-src-elem",
+          "blocked": "inline",
+          "disposition": "report"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "report"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "report"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "report"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "report"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "report"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "report"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "enforce"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval",
+          "disposition": "report"
+        }
+      ],
+      "requests": [],
+      "errors": [],
+      "scriptPolicy": " script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://sc-static.net https://tr.snapchat.com https://analytics.tiktok.com https://anlytics-ipv6.tiktokw.us",
+      "events": [
+        "gtm.js",
+        "awaed_analytics_ready",
+        "awaed_page_view",
+        "gtm.dom",
+        "gtm.load"
+      ]
+    },
+    "conclusion": "No QA collection requests observed. Enforced CSP blocked eval; custom JavaScript variable 27 is a likely cause. Replace with CSP-compatible explicit gate, retain session, origin, consent and destination isolation; validate before publishing QA. Do not relax CSP."
+  },
+  "officialSnap": {
+    "pixel": "fc293884-3598-417c-87ab-9adeb18fc337",
+    "priorBrowserSdkAndConfigHttp200": true,
+    "priorCollectionAttemptsIntercepted": true,
+    "currentEventsManagerReceiptVerified": false,
+    "reason": "Authenticated dashboard unavailable in current browser context; Windsor exposes no pixel diagnostic fields. No synthetic conversions sent to official pixel."
+  },
+  "officialTikTok": {
+    "pixel": "DCF0T9BC77U4IHGH7LMG",
+    "previousConversationReportedReceipt": [
+      "PageView",
+      "SubmitForm",
+      "Contact"
+    ],
+    "newDashboardReceiptVerified": false
+  },
+  "officialGoogle": {
+    "priorAggregateEventsVerified": true,
+    "newDashboardReceiptVerified": false
+  },
+  "productionModified": false,
+  "campaignsModified": false,
+  "budgetModified": false,
+  "decision": "Hold release pending CI result and actual vendor acceptance."
+}
