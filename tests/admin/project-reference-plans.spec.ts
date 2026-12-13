@@ -42,7 +42,7 @@ for (const project of projects) {
     await feature.last().click();
     const dialog = plan.getByRole("dialog");
     await expect(dialog.getByRole("heading", { name: project.feature, exact: true })).toBeVisible();
-    if ("detail" in project) await expect(dialog.getByText(project.detail)).toBeVisible();
+    if ("detail" in project) { await dialog.getByText(ar ? "تفاصيل إضافية" : "Additional details",{exact:true}).click(); await expect(dialog.getByText(project.detail)).toBeVisible(); }
     await dialog.getByRole("button", { name: ar ? "إغلاق" : "Close" }).click();
     await expect(dialog).toBeHidden();
 

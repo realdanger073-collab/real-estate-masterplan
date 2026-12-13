@@ -13,6 +13,8 @@ for (const [project,count] of [[1,278],[2,404]] as const) {
    await plan.getByRole("button",{name:new RegExp("plot "+count+"$","i")}).last().click();
    const dialog=plan.getByRole("dialog");
    await expect(dialog.getByText("Area on source plan")).toBeVisible();
+   await expect(dialog.locator("details")).not.toHaveAttribute("open","");
+   await dialog.getByText("Additional details",{exact:true}).click();
    await expect(dialog.getByText(/Street width:/)).toBeVisible();
    await expect(dialog.getByText(/frontage lengths:/)).toBeVisible();
    await expect(dialog.getByText(/Block \d+;/)).toBeVisible();
@@ -55,7 +57,7 @@ for (const project of [1,2]) test("Georeferenced engineering map is default for 
  await expect(map).toHaveAttribute("data-matched-count",String(project===1?278:404));
 });
 
-for(const [project,count] of [[1,9],[2,6]] as const)test("Named KML facilities for Riwa "+project,async({page})=>{await page.goto("/en/riwa"+project);const plan=page.getByRole("region",{name:"Interactive plan",exact:true});if(!(await plan.getByRole("combobox",{name:"Feature type"}).isVisible())) await plan.locator("summary").filter({hasText:"Search and filters"}).click(); await plan.getByRole("combobox",{name:"Feature type"}).selectOption("facility");await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-matched-count",String(count));await plan.getByRole("button",{name:"Mosque",exact:true}).first().click();await expect(plan.getByRole("dialog").getByText("Area on source plan")).toBeVisible();await expect(plan.getByRole("dialog").getByText("Source KML facility layer")).toBeVisible();});
+for(const [project,count] of [[1,9],[2,6]] as const)test("Named KML facilities for Riwa "+project,async({page})=>{await page.goto("/en/riwa"+project);const plan=page.getByRole("region",{name:"Interactive plan",exact:true});if(!(await plan.getByRole("combobox",{name:"Feature type"}).isVisible())) await plan.locator("summary").filter({hasText:"Search and filters"}).click(); await plan.getByRole("combobox",{name:"Feature type"}).selectOption("facility");await expect(plan.getByTestId("unified-plan-map")).toHaveAttribute("data-matched-count",String(count));await plan.getByRole("button",{name:"Mosque",exact:true}).first().click();await expect(plan.getByRole("dialog").getByText("Area on source plan")).toBeVisible();await plan.getByRole("dialog").getByText("Additional details",{exact:true}).click();await expect(plan.getByRole("dialog").getByText("Source KML facility layer")).toBeVisible();});
 
 for(const [project,count,plots] of [[1,19,278],[2,36,404]] as const)test("Optional screened sidewalk layer for Riwa "+project,async({page})=>{
  await page.goto("/en/riwa"+project);
