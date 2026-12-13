@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   check-browser:
-    if: ${{ (github.ref == 'refs/heads/integration/awaed-unified-preview' || github.ref == 'refs/heads/integration/awaed-v10-master-launch') && github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true }}
+    if: ${{ (github.ref == 'refs/heads/integration/awaed-unified-preview' || github.ref == 'refs/heads/integration/awaed-v10-master-launch' || github.ref == 'refs/heads/integration/awaed-production-candidate-20261213') && github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -79,7 +79,7 @@ jobs:
           if-no-files-found: error
 
   deploy:
-    if: ${{ (github.ref == 'refs/heads/integration/awaed-unified-preview' || github.ref == 'refs/heads/integration/awaed-v10-master-launch') && github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true }}
+    if: ${{ (github.ref == 'refs/heads/integration/awaed-unified-preview' || github.ref == 'refs/heads/integration/awaed-v10-master-launch' || github.ref == 'refs/heads/integration/awaed-production-candidate-20261213') && github.event_name == 'workflow_dispatch' && inputs.confirm_preview_deployment == true }}
     needs: check-browser
     runs-on: ubuntu-24.04
     timeout-minutes: 20

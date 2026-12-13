@@ -22,6 +22,7 @@ const plex = localFont({
 });
 
 export const metadata: Metadata = {
+  other: { "domain-verification": "2d7161440ac38b230de377049a918218bab145757295d7b2223e88b6183cd8c0" },
   title: { default: "عوايد العقارية | Awaed Real Estate", template: "%s | عوايد العقارية" },
   description: "منصة عوايد العقارية",
   ...(!isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED) ? { robots: { index: false, follow: false } } : {}),
