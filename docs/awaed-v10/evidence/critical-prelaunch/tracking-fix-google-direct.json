@@ -1,0 +1,20 @@
+{
+  "scope": "Direct Google destination diagnostic independent of GTM; isolated QA only; no PII",
+  "requests": [
+    {
+      "host": "www.google-analytics.com",
+      "status": 204,
+      "event": "page_view",
+      "destination": "G-GJV2BL742K"
+    },
+    {
+      "host": "www.google-analytics.com",
+      "status": 204,
+      "event": "page_view",
+      "destination": "G-GJV2BL742K"
+    }
+  ],
+  "blocked": [],
+  "errors": [],
+  "revoked": true
+}

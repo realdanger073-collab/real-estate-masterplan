@@ -1,0 +1,39 @@
+{
+  "baseline": "cb4b75c",
+  "qaWorkspace": {
+    "container": "GTM-TPVF7CTZ",
+    "workspace": "4",
+    "reviewedTags": 13,
+    "reviewedTriggers": 7,
+    "createVersionAttempted": true,
+    "createVersionRejected": true,
+    "error": "Tag Manager could not create a version from workspace 4: the workspace has errors. Fix them in Tag Manager, then try again.",
+    "newVersionPublished": false,
+    "compilerDetailsAvailable": false
+  },
+  "google": {
+    "directDiagnostic": true,
+    "gtmIntentionallyBypassed": true,
+    "requests": 2,
+    "httpStatus": 204,
+    "event": "page_view",
+    "qaDestinationOnly": true,
+    "debugViewVerified": false,
+    "duplicateDiagnosticRequests": true
+  },
+  "snapchat": {
+    "testReceiptVerified": false,
+    "officialVendorTestSessionUnavailable": true
+  },
+  "tiktok": {
+    "testReceiptVerified": false,
+    "officialVendorTestSessionUnavailable": true,
+    "officialPixelSourceLookupRows": 0
+  },
+  "productionReviewPrepared": true,
+  "officialContainerChanged": false,
+  "productionChanged": false,
+  "campaignChanged": false,
+  "budgetChanged": false,
+  "decision": "NO-GO for paid conversion tracking acceptance"
+}

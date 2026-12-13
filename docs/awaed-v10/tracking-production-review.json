@@ -1,0 +1,56 @@
+{
+  "scope": "review-only proposal; no official GTM mutations",
+  "container": "GTM-M92HQPB5",
+  "workspace": "6",
+  "google": {
+    "pauseAfterApproval": [
+      {
+        "tagId": "20",
+        "fingerprint": "1796748061594"
+      },
+      {
+        "tagId": "18",
+        "fingerprint": "1796747472365"
+      }
+    ],
+    "retain": {
+      "tagId": "3",
+      "fingerprint": "1796517302052",
+      "trigger": "6",
+      "requiredConsent": "analytics_storage",
+      "send_page_view": false
+    },
+    "verify": "Compare live version before applying; one configuration and one explicit page_view per navigation, consent denied before opt-in, safe URL/referrer, no admin tracking."
+  },
+  "tiktok": {
+    "officialPixelId": null,
+    "qaPixelMustNotBeReused": "DCCAV3JC77U78T2B0C10",
+    "events": [
+      {
+        "site": "awaed_ads_ready",
+        "vendor": "PageView"
+      },
+      {
+        "site": "awaed_generate_lead",
+        "vendor": "SubmitForm"
+      },
+      {
+        "site": "awaed_whatsapp_click",
+        "vendor": "Contact"
+      },
+      {
+        "site": "awaed_phone_click",
+        "vendor": "Contact"
+      }
+    ],
+    "requiredConsent": [
+      "ad_storage",
+      "ad_user_data",
+      "ad_personalization"
+    ],
+    "prerequisites": "Confirm official pixel ownership in approved TikTok account, official CSP and origin scope, no PII or enhanced matching by default, review tag sequencing and revoke behavior, isolated test receipts. Never publish until approved."
+  },
+  "snapchat": {
+    "review": "Ensure every conversion tag has explicit advertising consent; page view and contact/lead mapping, inspect live version and test event receipt."
+  }
+}
