@@ -1,0 +1,22 @@
+{
+  "scope": "Read-only migration ledger and information_schema/to_regclass probes; no business records queried",
+  "production": {
+    "complaints_exists": false,
+    "license_register_exists": false,
+    "reviewer_access_exists": false,
+    "complaint_action_summary": false
+  },
+  "preview": {
+    "complaints_exists": true,
+    "license_register_exists": true,
+    "reviewer_access_exists": true,
+    "complaint_action_summary": true
+  },
+  "missingProductionMigrationVersions": [
+    "20261210105231",
+    "20261210105726",
+    "20261211102039",
+    "20261211140844",
+    "20261211150122"
+  ]
+}
