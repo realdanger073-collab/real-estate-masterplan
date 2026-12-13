@@ -1,0 +1,27 @@
+{
+  "baseline": "a37ddc4",
+  "date": "2026-12-13",
+  "scope": "Official Snap Events Manager acceptance only",
+  "pixel": "fc293884-3598-417c-87ab-9adeb18fc337",
+  "advertiser": "50c0445c-4017-4829-a2ea-9a8e2d14b8ad",
+  "advertiserName": "مسوق عقاري Self Service",
+  "otherAccountsExcluded": true,
+  "priorEvidence": "final-release-gate-qa-v5.json",
+  "authenticatedBrowserAccess": "unavailable: originating browser context required",
+  "connectorDiagnosticCapability": "no direct Events Manager test receipt action available",
+  "officialReceiptVerified": false,
+  "newTestEventsSent": false,
+  "priorSuccessfulTestsRepeated": false,
+  "productionChanged": false,
+  "campaignChanged": false,
+  "budgetChanged": false,
+  "acceptance": "BLOCKED; obtain actual test event rows for exact official pixel",
+  "officialProcedure": {
+    "test": "https://businesshelp.snapchat.com/s/article/pixel-test-event-tool?language=en_US",
+    "review": "https://businesshelp.snapchat.com/s/article/review-test-event?language=en_US",
+    "target": "https://awaedreal.sa/doha",
+    "expectedSource": "Web",
+    "expectedMethod": "Snap Pixel SDK",
+    "requiredEvidence": "Selected account and exact pixel, timestamp, event type, validation status; test mode only; no customer data or synthetic production conversions."
+  }
+}
