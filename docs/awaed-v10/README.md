@@ -43,3 +43,7 @@
 ## Hosted acceptance after prelaunch fixes
 
 [d51719f validation and raw evidence](d51719f-hosted-acceptance.md). Technical internal CONDITIONAL GO; commercial release NO-GO.
+
+## Workers Paid follow-up (2026-12-13)
+
+Owner confirmed plan upgrade. Post-upgrade 55/55 route checks and 45/45 bounded load passed; 98 logged successful executions, no exceededCpu observed in the query window. See [adoption evidence and constraints](workers-paid-adoption.md). Not a production release authorization.

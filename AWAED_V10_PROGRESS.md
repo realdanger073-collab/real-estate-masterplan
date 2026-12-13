@@ -65,3 +65,7 @@
 - Resume: targeted public-render optimizations, consistent Doha building copy, 146 local tests and TypeScript passed. Hosted CPU stability remains unverified; see critical-prelaunch report.
 
 - Hosted acceptance of d51719f: CI 49040215681 passed, Preview Worker 82d8c4ef-5914-4da4-97e9-7d2001d7dbc6. Bounded 45/45 and concurrent browser 4/4 + 8/8 probes passed with no observed 5xx. Three customer journeys, map checks, nine performance samples verified. Median LCP 1896/2276/1620 ms under restricted laboratory conditions. Technical internal CONDITIONAL GO; official release NO-GO. See [hosted acceptance](docs/awaed-v10/d51719f-hosted-acceptance.md).
+
+## Workers Paid follow-up (2026-12-13)
+
+Owner confirmed plan upgrade. Post-upgrade 55/55 route checks and 45/45 bounded load passed; 98 logged successful executions, no exceededCpu observed in the query window. See [adoption evidence and constraints](docs/awaed-v10/workers-paid-adoption.md). Not a production release authorization.

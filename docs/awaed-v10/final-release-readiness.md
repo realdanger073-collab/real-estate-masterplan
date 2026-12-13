@@ -18,3 +18,7 @@ Corporate website scope approved as recorded in [corporate operational roadmap](
 - Preserve production workflow, independent campaign Worker and production settings; no merge or deployment to production until explicitly approved.
 
 Official release remains NO-GO / technically incomplete despite new passing smoke and local migration tests. No production changes, customer/plot edits, ad actions, new paid services or plan changes.
+
+## Workers Paid follow-up (2026-12-13)
+
+Owner confirmed plan upgrade. Post-upgrade 55/55 route checks and 45/45 bounded load passed; 98 logged successful executions, no exceededCpu observed in the query window. See [adoption evidence and constraints](workers-paid-adoption.md). Not a production release authorization.

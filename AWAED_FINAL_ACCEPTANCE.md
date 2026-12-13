@@ -142,3 +142,7 @@ See [current hosted acceptance](docs/awaed-v10/d51719f-hosted-acceptance.md). Th
 ## تحديث القبول التشغيلي
 
 تكررت 503 في الفحص الموسع بعد نجاح الحمل المحدود. ثبتت فجوة الترحيلات الخمسة بين المعاينة والإنتاج. لا نشر رسمي قبل معالجة الاستقرار واعتماد خطة الترحيلات والالتزامات الحالية.
+
+## Workers Paid follow-up (2026-12-13)
+
+Owner confirmed plan upgrade. Post-upgrade 55/55 route checks and 45/45 bounded load passed; 98 logged successful executions, no exceededCpu observed in the query window. See [adoption evidence and constraints](docs/awaed-v10/workers-paid-adoption.md). Not a production release authorization.

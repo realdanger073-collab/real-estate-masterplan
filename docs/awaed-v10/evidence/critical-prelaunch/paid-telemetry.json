@@ -1,0 +1,29 @@
+{
+  "source": "Cloudflare aggregate dry read-only query",
+  "requestedFrom": "2026-12-13T01:12:00Z",
+  "requestedTo": "2026-12-13T01:20:00Z",
+  "note": "Collected shortly after 01:14 UTC; only observed records",
+  "outcomes": [
+    {
+      "status": 200,
+      "outcome": "ok",
+      "count": 84,
+      "p95CpuMs": 176,
+      "maxCpuMs": 455
+    },
+    {
+      "status": 307,
+      "outcome": "ok",
+      "count": 8,
+      "p95CpuMs": 22,
+      "maxCpuMs": 22
+    },
+    {
+      "status": 404,
+      "outcome": "ok",
+      "count": 6,
+      "p95CpuMs": 22,
+      "maxCpuMs": 22
+    }
+  ]
+}
