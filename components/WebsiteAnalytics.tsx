@@ -11,8 +11,8 @@ type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknow
 type AnalyticsEvent = "awaed_generate_lead" | "awaed_whatsapp_click" | "awaed_phone_click";
 const denied = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
 const granted = {...denied, analytics_storage: "granted"};
-const snapChoice = "snap-v1";
-const analyticsAllowed = (value:string|null)=>value==="yes" || value===snapChoice;
+const adsChoice = "snap-tiktok-v1";
+const analyticsAllowed = (value:string|null)=>value==="yes" || value===adsChoice;
 const withAds = {...granted, ad_storage:"granted", ad_user_data:"granted"};
 let enabledForSession = false;
 
@@ -79,7 +79,7 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
     if(!document.getElementById("awaed-gtm")){
       w.gtag=function(){w.dataLayer!.push(arguments);};
       w.gtag("consent","default",denied);
-      w.gtag("consent","update",choice===snapChoice ? withAds : granted);
+      w.gtag("consent","update",choice===adsChoice ? withAds : granted);
       // Make sanitized URL available before container initialization. GTM must use these variables, not Page URL.
       w.dataLayer.push(payload);
       w.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});
@@ -145,11 +145,11 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
   if(!allowed||!publicPage||choice===null)return null;
   const en=path?.startsWith("/en");
   return <aside className="fixed bottom-4 left-4 z-50 max-w-xs rounded-lg border bg-white p-3 text-sm text-black shadow" dir={en?"ltr":"rtl"}>
-    {choice==="unset"||editing?<><p>{en?"Choose optional Google Analytics measurement or include Snapchat ad measurement. You can change this anytime.":"اختر إحصاءات Google فقط أو أضف قياس إعلانات سناب شات. تقدر تغيّر اختيارك في أي وقت."}</p>
+    {choice==="unset"||editing?<><p>{en?"Choose optional Google Analytics measurement or include ad measurement by Snapchat and TikTok. You can change this anytime.":"اختر إحصاءات Google فقط أو أضف قياس إعلانات سناب شات وتيك توك. تقدر تغيّر اختيارك في أي وقت."}</p>
       <div className="mt-2 flex flex-wrap gap-3">
         <button type="button" onClick={()=>choose("no")}>{en?"Decline":"رفض"}</button>
         <button type="button" onClick={()=>choose("yes")}>{en?"Analytics only":"الإحصاءات فقط"}</button>
-        <button type="button" onClick={()=>choose(snapChoice)}>{en?"Analytics and ads":"الإحصاءات والإعلانات"}</button>
+        <button type="button" onClick={()=>choose(adsChoice)}>{en?"Analytics and ads":"الإحصاءات والإعلانات"}</button>
       </div></>:<button type="button" onClick={()=>setEditing(true)}>{en?"Privacy preferences":"تفضيلات الخصوصية"}</button>}
   </aside>;
 }

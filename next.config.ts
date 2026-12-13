@@ -46,8 +46,8 @@ const nextConfig: NextConfig = {
       ...(siteOrigin === "https://awaedreal.sa" ? ["/doha", "/riwa1", "/riwa2", ...["ar","en"].flatMap(lang=>["","/projects","/projects/:project","/upcoming/:project","/stations/:project","/riwa1","/riwa2","/properties","/properties/:id","/masterplan","/about","/services","/offers","/gallery"].map(path=>"/"+lang+path))].map(source=>({
         source,
         headers: [
-          {key:"Content-Security-Policy",value: httpsEnforcedCsp.replace("https://www.googletagmanager.com;", "https://www.googletagmanager.com https://sc-static.net;")},
-          {key:"Content-Security-Policy-Report-Only",value: httpsReportOnlyCsp.replace("https://www.googletagmanager.com;", "https://www.googletagmanager.com https://sc-static.net;")},
+          {key:"Content-Security-Policy",value: httpsEnforcedCsp.replace("https://www.googletagmanager.com;", "https://www.googletagmanager.com https://sc-static.net https://analytics.tiktok.com;")},
+          {key:"Content-Security-Policy-Report-Only",value: httpsReportOnlyCsp.replace("https://www.googletagmanager.com;", "https://www.googletagmanager.com https://sc-static.net https://analytics.tiktok.com;")},
         ],
       })) : []),
       {
