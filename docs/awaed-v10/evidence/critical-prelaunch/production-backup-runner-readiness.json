@@ -1,0 +1,27 @@
+{
+  "baseline": "35d8f13",
+  "project": "vactyvjgpemngcjnzadr",
+  "backupDirectory": {
+    "exists": true,
+    "protectedAcl": true,
+    "accessRuleCount": 2,
+    "encryptedFiles": 0
+  },
+  "nativeTools": {
+    "pg_dump": false,
+    "pg_dumpall": false,
+    "pg_restore": false,
+    "psql": false,
+    "supabaseCli": false,
+    "docker": false
+  },
+  "directConnectionCredentialsAvailable": false,
+  "runner": "scripts/export-production-backup.ps1",
+  "runnerSyntaxChecked": true,
+  "runnerRuntimeTested": false,
+  "actualProductionDumpCreated": false,
+  "actualEncryptedBackupVerified": false,
+  "actualRestoreTested": false,
+  "scope": "Prepared local read-only export runner; no customer data retrieved, no credentials printed, no production mutations or additional purchases.",
+  "remaining": "Install official PostgreSQL client tools, retrieve CA and session pooler host from project dashboard, enter existing password and independent passphrase locally, execute and verify export; perform isolated full restore."
+}
