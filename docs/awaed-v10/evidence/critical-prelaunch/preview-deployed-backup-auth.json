@@ -1,0 +1,43 @@
+{
+  "baseline": "e27fffe",
+  "preview": {
+    "run": 49099355867,
+    "commit": "56a9750db03fd10ff78ba7fb0d3355479ed251f3",
+    "browserGroupsPassed": 6,
+    "deployJob": "success",
+    "deploymentId": "44cf8c6d-026e-4ec5-8fed-e5b1aef7a860",
+    "workerVersion": "1305c76b-bb17-4090-95a2-ea6912cf0f31",
+    "trafficPercentage": 100,
+    "deployedUtc": "2026-12-13T10:51:25.283113Z"
+  },
+  "production": {
+    "workerVersion": "35da3946-9aba-47a7-a5e9-b2fe97bb4bbf",
+    "changed": false
+  },
+  "backup": {
+    "lastVerifiedEncryptedCount": 0,
+    "actualRestoreVerified": false,
+    "sessionPoolerAuthenticationFailed": true,
+    "directIPv6Reachable": false,
+    "projectStatus": "ACTIVE_HEALTHY",
+    "postgresLoginEnabled": true,
+    "postgresLoginNotExpired": true,
+    "logWindowUtc": [
+      "2026-12-13T09:30:00Z",
+      "2026-12-13T10:51:00Z"
+    ],
+    "supavisorFailures": 5,
+    "firstFailureUtc": "2026-12-13T10:04:35.058385Z",
+    "lastFailureUtc": "2026-12-13T10:43:06.020249Z",
+    "resolution": "Not resolved. Use official support or an authorized IPv6-capable network, no password guessing or third-party data exports. Free-tier dashboard backups unavailable as a general feature.",
+    "references": [
+      "https://supabase.com/kb/troubleshooting/supavisor-error-password-authentication-failed-after-password-rotation",
+      "https://supabase.com/docs/guides/platform/backups"
+    ]
+  },
+  "manualTestsRepeated": false,
+  "productionMigrationsApplied": false,
+  "productionDataChanged": false,
+  "purchases": false,
+  "decision": "Preview deployed. Hold production until verified backup and isolated restore, migrations and remaining acceptance."
+}
