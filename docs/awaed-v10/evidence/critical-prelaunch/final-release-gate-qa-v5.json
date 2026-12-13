@@ -1,0 +1,152 @@
+{
+  "baseline": "3ce6cb6",
+  "candidateTested": "caf349c17a84b84b3457546755cbcbe46f656f09",
+  "officialBranch": "79ff978a4b59d8abc382e29be5c635157cb93e4e",
+  "ci": {
+    "run": 49065319975,
+    "status": "in_progress",
+    "conclusion": "",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-node@v5",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run npm install --global npm@10.8.2",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run npm ci --no-audit --no-fund",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify local source and release guards",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build default Worker configuration without deployment",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run isolated Worker runtime smoke",
+        "status": "in_progress",
+        "conclusion": ""
+      },
+      {
+        "name": "Post Run actions/setup-node@v5",
+        "status": "pending",
+        "conclusion": ""
+      },
+      {
+        "name": "Post Run actions/checkout@v5",
+        "status": "pending",
+        "conclusion": ""
+      }
+    ]
+  },
+  "qaGtm": {
+    "container": "326780989",
+    "version": "5",
+    "published": true,
+    "variable": "27",
+    "variableType": "u",
+    "trigger": "21",
+    "policy": "Native full URL comparison; first-party harness retains session, consent, origin and fragment gate. No CSP relaxation.",
+    "receipt": {
+      "scope": "Published GTM QA v5 only, no production traffic, synthetic events",
+      "version": 5,
+      "checks": [
+        {
+          "mode": "clean-approved",
+          "ga": [
+            {
+              "status": 204,
+              "event": "page_view",
+              "destination": "G-GJV2BL742K"
+            },
+            {
+              "status": 204,
+              "event": "user_engagement",
+              "destination": "G-GJV2BL742K"
+            },
+            {
+              "status": 204,
+              "event": "generate_lead",
+              "destination": "G-GJV2BL742K"
+            }
+          ],
+          "blocked": [
+            {
+              "host": "sc-static.net",
+              "path": "/scevent.min.js"
+            },
+            {
+              "host": "analytics.tiktok.com",
+              "path": "/i18n/pixel/events.js"
+            }
+          ],
+          "evalViolations": [],
+          "events": [
+            "gtm.js",
+            "awaed_analytics_ready",
+            "awaed_page_view",
+            "gtm.dom",
+            "gtm.load",
+            "awaed_ads_ready",
+            "awaed_generate_lead",
+            "awaed_whatsapp_click",
+            "awaed_phone_click"
+          ],
+          "http": 200,
+          "gtmLoaded": true,
+          "revoked": true
+        },
+        {
+          "mode": "clean-unapproved",
+          "ga": [],
+          "blocked": [],
+          "evalViolations": [],
+          "events": [],
+          "http": 200,
+          "gtmLoaded": false
+        },
+        {
+          "mode": "query-unapproved",
+          "ga": [],
+          "blocked": [],
+          "evalViolations": [],
+          "events": [],
+          "http": 404
+        }
+      ],
+      "errors": []
+    },
+    "debugViewVerified": false,
+    "individualWhatsAppAndPhoneReceiptNotConfirmed": true
+  },
+  "snap": {
+    "officialPixel": "fc293884-3598-417c-87ab-9adeb18fc337",
+    "approvedAdvertiserOnly": true,
+    "eventsManagerReceiptVerified": false,
+    "reason": "Browser session access unavailable; no evidence of new pixel receipt in related conversations. Previous observed HTTP traffic and SDK loading not evidence of ingestion."
+  },
+  "productionModified": false,
+  "campaignModified": false,
+  "budgetModified": false,
+  "decision": "QA CSP repair verified; hold release until full CI result and official Snap receipt."
+}
