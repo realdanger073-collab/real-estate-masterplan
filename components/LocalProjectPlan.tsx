@@ -278,22 +278,23 @@ function PlanDrawingView({ locale, plan, interestProject }: { locale: Locale; pl
     </>}
     {!matching.size && <p role="status">{ar ? "لا توجد نتائج مطابقة." : "No matching features."}</p>}
     </details><dialog ref={dialog} onClose={() => setDetailsOpen(false)} aria-labelledby={detailHeading}
-      className="fixed inset-0 m-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-[34rem] overflow-y-auto overscroll-contain rounded-xl bg-white p-4 text-ink backdrop:bg-ink/60 sm:p-6">
+      className="fixed inset-0 m-auto max-h-[76dvh] w-[calc(100vw-1.5rem)] max-w-[22rem] overflow-y-auto overscroll-contain rounded-2xl border border-[#DCE5EC] bg-white p-4 text-ink shadow-xl backdrop:bg-ink/35">
       {active && <>
-        <h3 id={detailHeading} className="text-xl font-bold">{active.label[lang]}</h3>
-        <dl className="my-4 grid gap-2 text-sm">
+        <header className="flex items-center justify-between gap-2 border-b border-stone pb-2"><h3 id={detailHeading} className="text-base font-bold">{active.label[lang]}</h3><button type="button" aria-label={ar ? "إغلاق" : "Close"} className="grid size-10 place-items-center rounded-lg border border-stone text-xl" onClick={() => dialog.current?.close()}>×</button></header>
+        <dl className="my-3 grid grid-cols-2 gap-2 text-sm">
           <div><dt className="font-semibold">{ar ? "نوع العنصر" : "Feature type"}</dt><dd>{terminology[active.kind][lang]}</dd></div>
           {active.areaM2 !== undefined && <div><dt className="font-semibold">{interestProject && (active.kind === "plot" || active.kind === "block" || (plan.cadSource && active.kind === "facility")) ? (ar ? "المساحة حسب المخطط" : "Area on source plan") : (ar ? "المساحة التقديرية" : "Estimated area")}</dt>
             <dd>{new Intl.NumberFormat(locale, { maximumFractionDigits: 4 }).format(active.areaM2)} {ar ? "م²" : "m²"}</dd></div>}
+        </dl><details className="mb-3 text-sm"><summary className="cursor-pointer font-semibold">{ar ? "تفاصيل إضافية" : "Additional details"}</summary><dl className="mt-2 grid gap-2">
           {active.dimensions && <div><dt className="font-semibold">{ar ? "الأبعاد" : "Dimensions"}</dt><dd>{active.dimensions[lang]}</dd></div>}
           {active.source && <div><dt className="font-semibold">{ar ? "المصدر" : "Source"}</dt><dd>{active.source[lang]}</dd></div>}
           {active.description && <div><dt className="font-semibold">{ar ? "التفاصيل" : "Details"}</dt><dd>{active.description[lang]}</dd></div>}
-        </dl>
-        {interestProject && (active.kind === "block" || active.kind === "plot") && <div className="mb-5">
+        </dl></details>
+        {interestProject && (active.kind === "block" || active.kind === "plot") && <div className="mb-3">
           {!interestOpen ? <button type="button" className={button} onClick={() => setInterestOpen(true)}>{ar ? "\u0633\u062c\u0644 \u0631\u063a\u0628\u0629 \u0627\u0644\u0634\u0631\u0627\u0621" : "Register interest in this feature"}</button>
             : <CustomerRequestForm key={active.id ?? active.label[1]} locale={locale} project={interestProject} featureLabel={active.blockNumber && active.kind === "plot" ? active.label[lang] + " · " + (ar ? "بلوك " : "Block ") + active.blockNumber : active.label[lang]} />}
         </div>}
-        <button type="button" className={button} onClick={() => dialog.current?.close()}>{ar ? "إغلاق" : "Close"}</button>
+
       </>}
     </dialog>
   </section>;

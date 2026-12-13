@@ -1,7 +1,7 @@
 import { ADMIN_PAGE_SIZE, adminPage, adminPageLink, adminSearch, adminSearchFilter } from "@/lib/admin-pagination";
 import { AdminWorkspace } from "@/components/AdminWorkspace";
 import { AdminSubmitButton } from "@/components/AdminActionButtons";
-import { requireAdmin } from "@/lib/supabase/admin";
+import { requireSales } from "@/lib/supabase/sales-auth";
 import { demandProjects, partnershipTypes, type DemandProject, type PartnershipType } from "@/lib/lead-options";
 import { uuidPattern } from "@/lib/customer-records";
 import { revalidatePath } from "next/cache";
@@ -13,7 +13,7 @@ const statuses = { new: "جديد", contacted: "تم التواصل", closed: "�
 
 async function updateCustomerRequest(form: FormData) {
   "use server";
-  const { supabase } = await requireAdmin();
+  const { supabase, user, isAdmin } = await requireSales();
   const id = String(form.get("id") ?? "");
   const status = String(form.get("status") ?? "");
   const assigned = String(form.get("assigned_to") ?? "");
@@ -26,6 +26,7 @@ async function updateCustomerRequest(form: FormData) {
   const version = String(form.get("readVersion") ?? "");
   const previous = await supabase.from("customer_requests").select("assigned_to,read_at").eq("id", id).maybeSingle();
   if (previous.error || !previous.data || (previous.data.read_at ?? "") !== version) throw new Error("Request changed. Reload before saving.");
+  if (!isAdmin && (previous.data.assigned_to !== user.id || form.has("assigned_to"))) throw new Error("Not authorized to assign this request");
   const assignee = form.has("assigned_to") ? assigned : previous.data.assigned_to ?? "";
   if (assignee && assignee !== previous.data.assigned_to) {
     if (!uuidPattern.test(assignee)) throw new Error("Invalid staff assignment");
@@ -45,10 +46,11 @@ async function updateCustomerRequest(form: FormData) {
 export async function CustomerRequestsAdmin({ category, project, id, q, status, unread, page: pageParam }: {
   category: "interest" | "partnership"; project?: string; id?: string; q?: string; status?: string; unread?: string; page?: string;
 }) {
-  const { user, supabase } = await requireAdmin();
+  const { user, supabase, isAdmin } = await requireSales();
   const interest = category === "interest";
   const query = supabase.from("customer_requests").select("id,project,name,phone,email,land_location,land_area,partnership_type,notes,status,created_at,plot_id,assigned_to,followup_on,internal_notes,read_at", { count: "exact" })
     .eq("category", category);
+  if (!isAdmin) query.eq("assigned_to", user.id);
   const search = adminSearch(q);
   const page = adminPage(pageParam);
   const path = interest ? "/admin/purchase-interest" : "/admin/partnerships";
@@ -63,10 +65,10 @@ export async function CustomerRequestsAdmin({ category, project, id, q, status, 
     supabase.from("sales_members").select("user_id,name,active").order("name"),
   ]);
 
-  const showMarketing=campaignPreviewEnabled();
+  const showMarketing=isAdmin && campaignPreviewEnabled();
   const attribution=showMarketing?await marketingSourceNames(supabase,"customer_requests",(data??[]).map(x=>x.id)).catch(()=>null):new Map<string,string>();
   return (
-    <AdminWorkspace section={interest ? "purchaseInterest" : "partnerships"} email={user.email} signOut={signOut}>
+    <AdminWorkspace section={interest ? "purchaseInterest" : "partnerships"} email={user.email} signOut={signOut} isAdmin={isAdmin}>
       <form className="mb-5 flex flex-wrap items-end gap-3">
         {interest && <label>المشروع<select name="project" defaultValue={project ?? ""} className="block rounded border p-2">
           <option value="">كل المشاريع</option>
@@ -109,11 +111,11 @@ export async function CustomerRequestsAdmin({ category, project, id, q, status, 
               <label>الحالة<select name="status" defaultValue={item.status} className="block rounded border p-2">
                 {Object.entries(statuses).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
               </select></label>
-              <label>الموظف المسؤول<select name="assigned_to" defaultValue={item.assigned_to ?? ""} className="block rounded border p-2">
+              {isAdmin && <label>الموظف المسؤول<select name="assigned_to" defaultValue={item.assigned_to ?? ""} className="block rounded border p-2">
                 <option value="">غير معيّن</option>
                 {staff?.filter((member) => member.active || member.user_id === item.assigned_to).map((member) =>
                   <option key={member.user_id} value={member.user_id} disabled={!member.active}>{member.name}{member.active ? "" : " (غير نشط)"}</option>)}
-              </select></label>
+              </select></label>}
               <label>موعد المتابعة<input type="date" name="followup_on" defaultValue={item.followup_on ?? ""} className="block rounded border p-2" /></label>
               <label className="w-full">ملاحظات المتابعة<textarea name="internal_notes" maxLength={2000} defaultValue={item.internal_notes} className="block w-full rounded border p-2" /></label>
               <AdminSubmitButton label="حفظ الحالة" pendingLabel="جارٍ الحفظ…" className="rounded border px-3 py-2" />

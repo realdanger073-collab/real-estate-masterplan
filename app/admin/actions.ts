@@ -152,7 +152,7 @@ export async function signIn(formData: FormData) {
   const profile = await supabase.from("profiles").select("role").eq("id", result.data.user.id).maybeSingle();
   if (!profile.error && profile.data?.role !== "admin") {
     const member = await supabase.from("sales_members").select("active").eq("user_id", result.data.user.id).maybeSingle();
-    if (!member.error && member.data?.active) redirect("/admin/sales");
+    if (!member.error && member.data?.active) redirect("/admin?section=inquiries");
   }
   if (profile.error || profile.data?.role !== "admin") {
     await supabase.auth.signOut({ scope: "local" });

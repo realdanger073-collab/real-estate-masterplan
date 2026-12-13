@@ -161,19 +161,19 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       </button>
     )}
     <dialog ref={details} aria-labelledby="doha-plot-details-title" onClose={() => setDetailsOpen(false)}
-      className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-1.5rem)] max-w-lg overflow-auto overscroll-contain rounded-2xl border border-[#042A46]/15 bg-white text-[#042A46] shadow-xl backdrop:bg-[#031F35]/65">
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b-2 border-[#F7CE1C] bg-[#042A46] px-4 py-3 text-white">
-        <h2 id="doha-plot-details-title" className="text-lg font-bold">{t("تفاصيل القطع", "Plot details")}</h2>
+      className="fixed inset-0 m-auto max-h-[76dvh] w-[calc(100%-1.5rem)] max-w-[23rem] overflow-auto overscroll-contain rounded-2xl border border-[#042A46]/15 bg-white text-[#042A46] shadow-xl backdrop:bg-[#031F35]/35">
+      <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b-2 border-[#F7CE1C] bg-[#042A46] px-3 py-2 text-white">
+        <h2 id="doha-plot-details-title" className="text-base font-bold">{t("تفاصيل القطع", "Plot details")}</h2>
         <button type="button" autoFocus aria-label={t("إغلاق تفاصيل القطع", "Close plot details")} onClick={() => setDetailsOpen(false)} className="grid size-11 place-items-center rounded-full border border-white/40 text-2xl hover:bg-white/15">×</button>
       </header>
-      <div className="space-y-3 p-3 sm:p-4">
+      <div className="space-y-2 p-3">
       <div className="grid gap-3">{selection.map((row) => <article key={row.number} className="rounded-xl border border-stone bg-[#F6F8FA] p-3">
         {detailsOpen && <PropertyView id={dohaDraftId(row.number)} />}
-        <h3 className="font-bold">{t("القطعة", "Plot")} {row.number} · {t("البلوك", "Block")} {row.block}</h3>
-        <p>{t("المساحة المدونة", "Recorded area")} {fmt(row.area)} {t("م²", "m²")}</p>
-        {(() => { const source = gisPlots.get(row.number)?.properties; return source?.source_street_width_m !== undefined && source.source_frontage_length_m !== undefined ? <dl className="grid gap-1 text-sm"><div><dt className="inline font-semibold">{t("عرض الشارع حسب المصدر", "Source street width")}: </dt><dd className="inline">{fmt(source.source_street_width_m)} {t("م", "m")}</dd></div><div><dt className="inline font-semibold">{t("طول الواجهة حسب المصدر", "Source frontage length")}: </dt><dd className="inline">{fmt(source.source_frontage_length_m)} {t("م", "m")}</dd></div><p className="text-xs text-ink-soft">{t("طول الواجهة قيمة المصدر وقد تشمل أكثر من واجهة أو قطعة؛ ليست قياسًا مستقلاً لكل ضلع.", "Frontage is the supplied source value and may cover multiple edges or plots; not an independent edge measurement.")}</p></dl> : null; })()}
-        <p>{fmt(row.rate)} {t("ر.س/م²", "SAR/m²")} · {t("الفئة", "Tier")} {row.tier}</p>
-        <p className="font-semibold"><span className="block text-sm text-ink-soft">{t("السعر", "Price")}</span><span className="block break-words text-2xl font-bold tabular-nums text-sea">{fmt(row.priceHalalas / 100)} {t("ر.س", "SAR")}</span></p>
+        <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-sm font-bold">{t("القطعة", "Plot")} {row.number} · {t("البلوك", "Block")} {row.block}</h3><span className="inline-flex items-center gap-1.5 rounded-full border border-stone bg-white px-2 py-1 text-xs font-semibold"><span aria-hidden="true" className="size-2 rounded-full" style={{background: parcelStatuses[statusFor(row)].color}} />{parcelStatuses[statusFor(row)][locale]}</span></div>
+        <p className="text-sm">{t("المساحة المدونة", "Recorded area")} {fmt(row.area)} {t("م²", "m²")}</p>
+        <details className="mt-1 text-sm"><summary className="cursor-pointer font-semibold">{t("الأبعاد والمصدر", "Dimensions and source")}</summary>{(() => { const source = gisPlots.get(row.number)?.properties; return source?.source_street_width_m !== undefined && source.source_frontage_length_m !== undefined ? <dl className="grid gap-1 text-sm"><div><dt className="inline font-semibold">{t("عرض الشارع حسب المصدر", "Source street width")}: </dt><dd className="inline">{fmt(source.source_street_width_m)} {t("م", "m")}</dd></div><div><dt className="inline font-semibold">{t("طول الواجهة حسب المصدر", "Source frontage length")}: </dt><dd className="inline">{fmt(source.source_frontage_length_m)} {t("م", "m")}</dd></div><p className="text-xs text-ink-soft">{t("طول الواجهة قيمة المصدر وقد تشمل أكثر من واجهة أو قطعة؛ ليست قياسًا مستقلاً لكل ضلع.", "Frontage is the supplied source value and may cover multiple edges or plots; not an independent edge measurement.")}</p></dl> : null; })()}</details>
+        <p className="text-sm">{fmt(row.rate)} {t("ر.س/م²", "SAR/m²")} · {t("الفئة", "Tier")} {row.tier}</p>
+        <p className="font-semibold"><span className="block text-sm text-ink-soft">{t("السعر", "Price")}</span><span className="block break-words text-xl font-bold tabular-nums text-sea">{fmt(row.priceHalalas / 100)} {t("ر.س", "SAR")}</span></p>
         <div className="my-3 flex flex-wrap gap-2">
           <button type="button" className="rounded-lg bg-[#042A46] px-3 py-2 text-sm font-semibold text-white" onClick={() => setInquiry(row.number)}>{t("استفسر عن القطعة", "Enquire about this plot")}</button>
           {salesPhone && <SalesWhatsApp locale={locale} phone={salesPhone} message={sharePlots([row])} plotId={listing(row)?.id} label={t("واتساب", "WhatsApp")} className="rounded-lg border border-[#042A46] px-3 py-2 text-sm font-semibold text-[#042A46]" onSaved={() => record(dohaDraftId(row.number), "whatsapp")} />}
@@ -183,7 +183,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
           <InquiryForm key={row.number} labels={inquiryLabels} locale={locale} plotId={listing(row)?.id} initialMessage={inquiryMessage(row.number)} />
         </details>}
         <a className="underline" href={"/" + locale + "/projects/doha-hills?plot=" + row.number + "#project-plan"}>{t("رابط القطعة", "Plot permalink")}</a>
-        {(() => {
+        <details className="mt-2 text-sm"><summary className="cursor-pointer font-semibold">{t("المزيد عن القطعة", "More about this plot")}</summary>{(() => {
           const record = listing(row);
           return record ? <div className="mt-2 space-y-2">
             {record.cover_image_url && <img src={record.cover_image_url} alt={record.title ?? row.number.toString()} className="max-h-36 rounded" loading="lazy" />}
@@ -196,7 +196,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
             <Link className="block underline" href={"/" + locale + "/properties/" + record.id}>{t("التفاصيل والقطع المشابهة", "Details and similar listings")}</Link>
             <Link className="block underline" href={"/" + locale + "/properties/" + record.id + "/sheet"}>{t("بطاقة PDF ورمز QR", "PDF fact sheet and QR")}</Link>
           </div> : <p className="text-sm">{t("حالة البيع والأبعاد النظامية غير معتمدة.", "Sale status and official dimensions are unverified.")}</p>;
-        })()}
+        })()}</details>
         <details><summary>{t("الحاسبة التقديرية", "Estimate calculator")}</summary><PropertyCostCalculator ar={ar} price={row.priceHalalas / 100} /></details>
         <button type="button" className="mt-2 underline" onClick={() => removePlot(row.number)}>{t("إزالة من المقارنة", "Remove from comparison")}</button>
       </article>)}</div>

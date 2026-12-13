@@ -83,21 +83,21 @@ export function ParcelExplorer({ parcels, locale, whatsapp, origin, unavailable,
           {filtered.map(parcel => <li key={parcel.id}><button type="button" onClick={() => select(parcel)} aria-pressed={parcel.id === active?.id} className="flex w-full items-center justify-between gap-2 rounded-xl border border-stone px-3 py-3 text-start text-sm hover:bg-stone aria-pressed:border-[#A17D19] aria-pressed:bg-[#FFF7D9]"><span className="font-semibold">{ar ? `قطعة ${parcel.plot_number} · بلك ${parcel.block_number}` : `Plot ${parcel.plot_number} · Block ${parcel.block_number}`}</span><span className="text-xs text-ink-soft">{parcelStatuses[parcel.status]?.[locale]}</span></button></li>)}
         </ul> : <p className="text-sm text-ink-soft">{ar ? "لا توجد قطع تطابق عوامل التصفية." : "No parcels match these filters."}</p>}
       </div></>}
-      <dialog ref={dialog} aria-labelledby="selected-parcel-title" onClose={() => setDetailsOpen(false)} className="m-auto max-h-[88dvh] w-[min(94vw,40rem)] overflow-y-auto rounded-2xl bg-white p-5 text-ink shadow-2xl backdrop:bg-ink/60 sm:p-7">
+      <dialog ref={dialog} aria-labelledby="selected-parcel-title" onClose={() => setDetailsOpen(false)} className="m-auto max-h-[76dvh] w-[min(92vw,22rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#DCE5EC] bg-white p-4 text-ink shadow-xl backdrop:bg-ink/35">
         {active && <>
-          <header className="mb-4 flex items-center justify-between gap-3">
-            <h2 id="selected-parcel-title" className="text-xl font-bold">{ar ? `تفاصيل القطعة ${active.plot_number}` : `Plot ${active.plot_number} details`}</h2>
+          <header className="mb-3 flex items-center justify-between gap-2 border-b border-stone pb-2">
+            <h2 id="selected-parcel-title" className="text-base font-bold">{ar ? `تفاصيل القطعة ${active.plot_number}` : `Plot ${active.plot_number} details`}</h2>
             <button type="button" onClick={() => dialog.current?.close()} className="rounded-full border border-stone px-4 py-2 text-sm">{ar ? "إغلاق" : "Close"}</button>
           </header>
-          <ParcelFacts parcel={active} locale={locale} />
-          {active.description && <p className="mt-4 whitespace-pre-line text-sm leading-7 text-ink-soft">{active.description}</p>}
+          <ParcelFacts parcel={active} locale={locale} compact />
+          <details className="mt-3 border-t border-stone pt-2 text-sm"><summary className="cursor-pointer font-semibold">{ar ? "مزيد من التفاصيل والصور" : "More details and photos"}</summary><ParcelFacts parcel={active} locale={locale} extra />{active.description && <p className="mt-4 whitespace-pre-line text-sm leading-7 text-ink-soft">{active.description}</p>}
           {[...new Set([active.cover_image_url, ...(active.gallery_images ?? [])].filter((url): url is string => typeof url === "string" && /^https:\/\//.test(url)))].slice(0, 4).map(url =>
             // eslint-disable-next-line @next/next/no-img-element
             <img key={url} src={url} alt={ar ? `صورة القطعة ${active.plot_number}` : `Plot ${active.plot_number} photo`} loading="lazy" className="mt-3 max-h-52 w-full rounded-xl object-cover" />
           )}
-          <div className="mt-5 flex flex-wrap gap-3">
+          </details><div className="mt-3 flex flex-wrap items-center gap-2">
             <ParcelSales parcel={active} locale={locale} whatsapp={whatsapp} origin={origin} />
-            <Link href={`/${locale}/properties/${active.id}`} className="rounded-full border border-stone px-5 py-3 text-sm font-semibold">{ar ? "رابط القطعة" : "Plot link"}</Link>
+            <Link href={`/${locale}/properties/${active.id}`} className="rounded-lg border border-stone px-3 py-2 text-xs font-semibold">{ar ? "رابط القطعة" : "Plot link"}</Link>
           </div>
         </>}
       </dialog>

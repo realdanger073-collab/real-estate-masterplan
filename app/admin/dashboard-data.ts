@@ -81,12 +81,13 @@ async function paged<T extends QueryPage>(page: number, fetchPage: (first: numbe
   return { ...result, page };
 }
 
-export function getPlots(supabase: AdminClient, filters: TableFilters, section: "plots" | "media" | "masterplan") {
+export function getPlots(supabase: AdminClient, filters: TableFilters, section: "plots" | "media" | "masterplan", salesOnly = false) {
   const query = supabase.from("plots").select(
     "id,project_key,plot_number,block_number,title,area_m2,price,status,is_demo,is_published,cover_image_url,gallery_images,geometry_version,updated_at",
     { count: "exact" },
   );
-  if (section !== "plots") query.eq("is_demo", false);
+  if (section !== "plots" || salesOnly) query.eq("is_demo", false);
+  if (salesOnly) query.eq("is_published", true);
   if (filters.status !== "all") query.eq("status", filters.status);
   if (filters.q) query.or(["plot_number", "block_number", "title"].map((column) => `${column}.ilike.${pattern(filters.q)}`).join(","));
   switch (filters.sort) {

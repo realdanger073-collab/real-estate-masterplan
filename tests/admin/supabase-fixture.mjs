@@ -3,6 +3,7 @@ import { createHash, createHmac, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 const dohaReference = JSON.parse(readFileSync(new URL("../../data/doha-residential-plan.json", import.meta.url), "utf8"));
 
+const workspaceSalesId = "8b0a26e8-3f6d-4f02-8c60-f4c32fa8a301";
 const userId = "5b0a26e8-3f6d-4f02-8c60-f4c32fa8a301";
 const plotId = "ccddd250-e2f7-46b1-87dd-8ac31b26df01";
 const demoId = "ccddd250-e2f7-46b1-87dd-8ac31b26df02";
@@ -120,10 +121,24 @@ const server = createServer(async (request, response) => {
     return json(200, {});
   }
 
+  if (pathname === "/__fixture/sales-workspace") {
+    db.profiles.push({id:workspaceSalesId,role:"viewer"});
+    db.sales_members.push({user_id:workspaceSalesId,name:"QA Sales",email:"workspace-sales@example.test",active:true});
+    db.customer_requests.push({id:randomUUID(),category:"interest",project:"doha-hills",name:"Assigned QA lead",phone:"0500000011",status:"new",notes:"",created_at:now,assigned_to:workspaceSalesId,read_at:null,internal_notes:""});
+    db.customer_requests.push({id:randomUUID(),category:"interest",project:"doha-hills",name:"Unassigned QA lead",phone:"0500000012",status:"new",notes:"",created_at:now,assigned_to:null,read_at:null,internal_notes:""});
+    return json(200,{});
+  }
+  if (pathname === "/__fixture/sales-workspace-disable") {
+    const member=db.sales_members.find(m=>m.user_id===workspaceSalesId);
+    if(member) member.active=false;
+    return json(200,{});
+  }
+  const isWorkspaceSales = request.headers.authorization === "Bearer mock-workspace-sales";
   const isViewer = request.headers.authorization === "Bearer mock-viewer";
   const isMfaAdmin = [aal1Token, aal2Token].some((token) => request.headers.authorization === "Bearer " + token);
   const email = isViewer ? "viewer@example.test" : "admin@example.test";
   const user = { id: userId, email, aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: now };
+  const workspaceUser = {...user,id:workspaceSalesId,email:"workspace-sales@example.test"};
   const mfaUser = { ...user, email: mfaEmail, factors: mfaFactors };
   const session = (token, account) => ({ access_token: token, refresh_token: "test-refresh", expires_in: 3600, token_type: "bearer", user: account });
   if (pathname === "/auth/v1/recover" && method === "POST") {
@@ -141,6 +156,7 @@ const server = createServer(async (request, response) => {
   }
   if (pathname === "/auth/v1/token") {
     if (body.email === mfaEmail) return json(200, session(aal1Token, mfaUser));
+    if(body.email === workspaceUser.email) return json(200, session("mock-workspace-sales", workspaceUser));
     return json(200, session(body.email === "viewer@example.test" ? "mock-viewer" : "mock-admin", user));
   }
   if (pathname === "/auth/v1/factors" && method === "POST" && isMfaAdmin) {
@@ -189,7 +205,7 @@ const server = createServer(async (request, response) => {
     if (request.headers.authorization !== "Bearer mock-sales" || !body.password) return json(403, {});
     return json(200, { ...user, id: db.sales_members[0].user_id, email: db.sales_members[0].email });
   }
-  if (pathname === "/auth/v1/user") return json(200, isMfaAdmin ? mfaUser : user);
+  if (pathname === "/auth/v1/user") return json(200, isMfaAdmin ? mfaUser : isWorkspaceSales ? workspaceUser : user);
   if (pathname === "/auth/v1/logout") return json(200, {});
   if (pathname === "/rest/v1/rpc/read_guest_invitation") {
     const invitations = db.guest_invitations.filter(row => row.token === body.invite_token &&
@@ -243,9 +259,13 @@ const server = createServer(async (request, response) => {
   const asAdmin = request.headers.authorization === "Bearer mock-admin" || isMfaAdmin;
   const asService=request.headers.authorization==="Bearer local-sales-service-key";
   if (["marketing_campaigns","marketing_visits"].includes(table)&&!asAdmin&&!asService)return json(403,{});
-  if (table === "customer_requests" && (method === "POST" ? request.headers.authorization !== "Bearer local-sales-service-key" : !asAdmin)) return json(403, {});
-  if (table === "inquiries" && method !== "POST" && !asAdmin) return json(403, {});
+  const asWorkspaceSales = isWorkspaceSales && db.sales_members.some(m=>m.user_id===workspaceSalesId&&m.active);
+  if (table === "customer_requests" && (method === "POST" ? !asService : !asAdmin && !asWorkspaceSales)) return json(403, {});
+  if (table === "inquiries" && method !== "POST" && !asAdmin && !(asWorkspaceSales && ["GET","HEAD"].includes(method))) return json(403, {});
   const rows = table === "profiles" && isViewer ? [{ ...db.profiles[0], role: "viewer" }] :
+    table === "profiles" && isWorkspaceSales ? db.profiles.filter(row=>row.id===workspaceSalesId) :
+    table === "sales_members" && isWorkspaceSales ? db.sales_members.filter(row=>row.user_id===workspaceSalesId) :
+    table === "customer_requests" && asWorkspaceSales ? db.customer_requests.filter(row=>row.assigned_to===workspaceSalesId) :
     table === "project_content" && !asAdmin && method === "GET" ? db[table].filter((row) => row.key === "site_profile" || row.value.published === true) : db[table];
   const matching = filterRows(rows, searchParams);
   if (method === "GET" || method === "HEAD") {

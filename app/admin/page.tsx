@@ -15,8 +15,10 @@ import { PreliminaryPricing } from "@/components/PreliminaryPricing";
 import { CadReview } from "@/components/CadReview";
 import { AdminPlanImport } from "@/components/AdminPlanImport";
 import { getDictionary } from "@/lib/dictionaries";
-import { getAdminSection, type AdminSection } from "@/lib/admin-navigation";
+import { canOpenSalesSection, getAdminSection, type AdminSection } from "@/lib/admin-navigation";
 import { requireAdmin } from "@/lib/supabase/admin";
+import { requireSales } from "@/lib/supabase/sales-auth";
+import { redirect } from "next/navigation";
 import { bulkUpdateInquiryStatus, signOut, updateInquiryStatus } from "./actions";
 import { contentSorts, getContent, getInquiries, getMetrics, getPlots, inquirySorts, inquiryStatuses, pageSize, parameter, plotId, plotSorts, plotStatuses, tableFilters, type DashboardParams, type InquiryRow, type OfferRow, type PlotRow, type ServiceRow, type TableFilters } from "./dashboard-data";
 import { button, ContentForm, Field, GeometryForm, input, MediaForm, PlotForm, secondary } from "./management-forms";
@@ -117,14 +119,14 @@ async function Overview({ supabase }: { supabase: Awaited<ReturnType<typeof requ
 
 type AdminClient = Awaited<ReturnType<typeof requireAdmin>>["supabase"];
 
-async function PlotSection({ supabase, section, params }: { supabase: AdminClient; section: "plots" | "masterplan" | "media"; params: DashboardParams }) {
+async function PlotSection({ supabase, section, params, isAdmin = true }: { supabase: AdminClient; section: "plots" | "masterplan" | "media"; params: DashboardParams; isAdmin?: boolean }) {
   const filters = tableFilters(params, section);
-  const id = plotId(params);
+  const id = isAdmin ? plotId(params) : undefined;
   const historyQuery = id && section === "masterplan"
     ? supabase.from("plot_geometry_versions").select("version,changed_at,geometry").eq("plot_id", id).order("version", { ascending: false }).limit(20)
     : null;
   const [result, selection, history] = await Promise.all([
-    getPlots(supabase, filters, section),
+    getPlots(supabase, filters, section, !isAdmin),
     id ? supabase.from("plots").select("*").eq("id", id).maybeSingle() : null,
     historyQuery,
   ]);
@@ -133,7 +135,7 @@ async function PlotSection({ supabase, section, params }: { supabase: AdminClien
   const currentFilters = { ...filters, page: result.page };
   return (
     <div className="space-y-4">
-      {section === "plots" && <div className="flex justify-end"><Link className={button} href={href(section, currentFilters, { mode: "new" })}>إضافة عقار</Link></div>}
+      {isAdmin && section === "plots" && <div className="flex justify-end"><Link className={button} href={href(section, currentFilters, { mode: "new" })}>إضافة عقار</Link></div>}
       {section === "masterplan" && <><AdminPlanImport /><CadReview /></>}
       {section === "masterplan" && (
         <details className="rounded-2xl border border-stone bg-white p-4">
@@ -141,7 +143,7 @@ async function PlotSection({ supabase, section, params }: { supabase: AdminClien
           <div className="mt-4"><MasterplanViewer locale="ar" dict={getDictionary("ar")} /></div>
         </details>
       )}
-      {section === "plots" && parameter(params, "mode") === "new" && <PlotForm />}
+      {isAdmin && section === "plots" && parameter(params, "mode") === "new" && <PlotForm />}
       {selection?.error && <QueryError label="بيانات العقار المحدد" />}
       {id && !selection?.error && !chosen && <Empty>العقار المحدد غير متاح.</Empty>}
       {chosen?.is_demo && <Empty>القطعة {chosen.plot_number} سجل تجريبي محمي من التعديل والحذف.</Empty>}
@@ -175,7 +177,7 @@ async function PlotSection({ supabase, section, params }: { supabase: AdminClien
               <td className={cell}>{section === "masterplan" ? number.format(plot.geometry_version) : section === "media" ? number.format((plot.gallery_images?.length ?? 0) + Number(Boolean(plot.cover_image_url))) : (
                 <><p>{plot.price === null ? "عند الطلب" : number.format(plot.price) + " ر.س"}</p><p className="text-xs text-ink-soft">{number.format(plot.area_m2)} م²</p></>
               )}</td>
-              <td className={cell}>{plot.is_demo ? <span className="text-xs text-ink-soft">للقراءة فقط</span> :
+              <td className={cell}>{!isAdmin ? <span className="text-xs text-ink-soft">للاطلاع فقط</span> : plot.is_demo ? <span className="text-xs text-ink-soft">للقراءة فقط</span> :
                 <Link className={secondary} href={href(section, currentFilters, { id: plot.id })}>{section === "media" ? "إدارة الصور" : section === "masterplan" ? "إدارة الحدود" : "تعديل العقار"}</Link>}</td>
             </tr>
           ))}
@@ -190,7 +192,7 @@ function InquiryOptions() {
   return Object.entries(inquiryStatuses).map(([value, label]) => <option key={value} value={value}>{label}</option>);
 }
 
-async function Inquiries({ supabase, params }: { supabase: AdminClient; params: DashboardParams }) {
+async function Inquiries({ supabase, params, isAdmin = true }: { supabase: AdminClient; params: DashboardParams; isAdmin?: boolean }) {
   const filters = tableFilters(params, "inquiries");
   const result = await getInquiries(supabase, filters);
   const rows = (result.data ?? []) as InquiryRow[];
@@ -198,28 +200,28 @@ async function Inquiries({ supabase, params }: { supabase: AdminClient; params: 
   return <div className="space-y-4">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p className="text-sm text-ink-soft">بيانات العملاء من الاستفسارات الواردة.</p>
-      <a href={exportUrl} className={secondary}>تصدير CSV حسب الحالة</a>
+      {isAdmin && <a href={exportUrl} className={secondary}>تصدير CSV حسب الحالة</a>}
     </div>
     <Filters section="inquiries" filters={filters} statuses={inquiryStatuses} sorts={inquirySorts} />
     {result.error ? <QueryError label="الاستفسارات" /> : rows.length === 0 ? <Empty>لا توجد استفسارات تطابق عوامل التصفية.</Empty> : (
       <>
-        <AdminMutationForm action={bulkUpdateInquiryStatus} id="bulk-inquiry-status" className="flex flex-wrap items-end gap-3 rounded-xl border border-stone bg-white p-4">
+        {isAdmin && <AdminMutationForm action={bulkUpdateInquiryStatus} id="bulk-inquiry-status" className="flex flex-wrap items-end gap-3 rounded-xl border border-stone bg-white p-4">
           <Field label="حالة الطلبات المحددة"><select name="bulk_status" defaultValue="contacted" className={input}><InquiryOptions /></select></Field>
           <AdminSubmitButton label="تحديث المحدد" className={button} />
-        </AdminMutationForm>
-        <Table label="الاستفسارات والعملاء" headers={["تحديد", "العميل والتواصل", "التاريخ", "الحالة", "الرسالة والإجراء"]}>
+        </AdminMutationForm>}
+        <Table label="الاستفسارات والعملاء" headers={[...(isAdmin ? ["تحديد"] : []), "العميل والتواصل", "التاريخ", "الحالة", "الرسالة والإجراء"]}>
           {rows.map((row) => <tr key={row.id}>
-            <td className={cell}><input type="checkbox" form="bulk-inquiry-status" name="inquiry_ids" value={row.id} aria-label={`تحديد استفسار ${row.name}`} /></td>
+            {isAdmin && <td className={cell}><input type="checkbox" form="bulk-inquiry-status" name="inquiry_ids" value={row.id} aria-label={`تحديد استفسار ${row.name}`} /></td>}
             <td className={cell}><strong>{row.name}</strong><div className="mt-2 grid gap-1">{row.email && <><a dir="ltr" className="break-all underline" href={"mailto:" + row.email + "?subject=" + encodeURIComponent("استفسار مخطط عوايد العقارية")}>{row.email}</a><CopyValueButton label="البريد" value={row.email} /></>}{row.phone && <><a dir="ltr" className="underline" href={"tel:" + row.phone}>{row.phone}</a><CopyValueButton label="رقم الجوال" value={row.phone} /></>}</div></td>
             <td className={cell}><time dateTime={row.created_at}>{date.format(new Date(row.created_at))}</time></td>
             <td className={cell}><span className={statusClass + " " + inquiryBadge[row.status]}>{inquiryStatuses[row.status]}</span></td>
             <td className={cell}>
               <details className="min-w-40"><summary className="cursor-pointer font-semibold">عرض التفاصيل</summary><p className="my-2 max-w-md whitespace-pre-wrap break-all text-ink-soft">{row.message}</p>
-                <AdminMutationForm action={updateInquiryStatus} className="space-y-2">
+                {isAdmin && <AdminMutationForm action={updateInquiryStatus} className="space-y-2">
                   <input type="hidden" name="id" value={row.id} />
                   <Field label="حالة الطلب"><select name="status" defaultValue={row.status} className={input}><InquiryOptions /></select></Field>
                   <AdminSubmitButton label="تحديث الحالة" className={secondary} />
-                </AdminMutationForm>
+                </AdminMutationForm>}
               </details>
             </td>
           </tr>)}
@@ -284,19 +286,23 @@ async function Audit({ supabase }: { supabase: AdminClient }) {
 }
 
 export default async function AdminDashboard({ searchParams }: { searchParams: Promise<DashboardParams> }) {
-  const [params, { supabase, user }] = await Promise.all([searchParams, requireAdmin()]);
+  const [params, { supabase, user, isAdmin }] = await Promise.all([searchParams, requireSales()]);
   const legacySection = parameter(params, "plot_q") || parameter(params, "plot_status") || parameter(params, "plot_page") ? "plots"
     : parameter(params, "inquiry_q") || parameter(params, "inquiry_status") || parameter(params, "inquiry_page") ? "inquiries" : "";
   const section = getAdminSection(parameter(params, "section") || legacySection);
+  if (!isAdmin && !canOpenSalesSection(section)) redirect("/admin?section=inquiries");
+  if (section === "quotes") redirect("/admin/sales");
+  if (section === "purchaseInterest") redirect("/admin/purchase-interest");
+  if (section === "partnerships") redirect("/admin/partnerships");
   return (
-    <AdminWorkspace section={section} email={user.email} signOut={signOut}>
+    <AdminWorkspace section={section} email={user.email} signOut={signOut} isAdmin={isAdmin}>
       <Suspense key={JSON.stringify(params)} fallback={<p role="status" className="animate-pulse rounded-xl bg-white p-5 font-semibold">جارٍ تحميل بيانات القسم…</p>}>
       {section === "overview" && <Overview supabase={supabase} />}
       {section === "pricing" && <div className="space-y-4">{isAwaedPreview() ? <DohaResidentialAudit locale="ar" admin plots={await getDohaPreviewEstimates()} /> : <PreliminaryPricing />}<TierDrafts supabase={supabase} /><PublishedInventoryValue supabase={supabase} /></div>}
       {section === "projects" && <ProjectCatalog supabase={supabase} />}
       {section === "interest" && <><DohaInterestMap days={[7,14,30].includes(Number(parameter(params,"days"))) ? Number(parameter(params,"days")) : 30} /><PropertyInterestReport supabase={supabase} /></>}
-      {(section === "plots" || section === "masterplan" || section === "media") && <PlotSection supabase={supabase} section={section} params={params} />}
-      {section === "inquiries" && <Inquiries supabase={supabase} params={params} />}
+      {(section === "plots" || section === "masterplan" || section === "media") && <PlotSection supabase={supabase} section={section} params={params} isAdmin={isAdmin} />}
+      {section === "inquiries" && <Inquiries supabase={supabase} params={params} isAdmin={isAdmin} />}
       {section === "content" && <Content supabase={supabase} params={params} />}
       {section === "settings" && <div className="space-y-6"><DigitalServices /><Settings supabase={supabase} /></div>}
       {section === "audit" && <Audit supabase={supabase} />}
