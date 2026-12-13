@@ -56,3 +56,5 @@ Local TypeScript check exit 0. Isolated candidate build dispatched as run 490653
 ## QA version 5 and release gate
 
 Published isolated QA GTM version 5 with native URL variable 27 and exact clean harness blocker 21, retaining first-party opt-in/session checks and all GA consent conditions. No CSP change. Actual QA collection returned HTTP 204 for page_view, user_engagement and generate_lead; zero eval violations. Unapproved clean session loaded no GTM and invalid query returned 404. Consent revoked successfully. DebugView and individual contact-event receipts not proven. Official Snap Events Manager remains inaccessible; no new official pixel receipt established. Candidate CI 49065319975 passed source and Worker build; runtime smoke was in progress at observation. Production branch unchanged. [Evidence](evidence/critical-prelaunch/final-release-gate-qa-v5.json).
+
+CI follow-up: run 49065319975 completed successfully at caf349c, including source guards, Worker build and isolated runtime smoke. The later commits are evidence/documentation only. Official Snap receipt remains outstanding. No deployment performed.

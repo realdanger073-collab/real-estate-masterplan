@@ -4,8 +4,9 @@
   "officialBranch": "79ff978a4b59d8abc382e29be5c635157cb93e4e",
   "ci": {
     "run": 49065319975,
-    "status": "in_progress",
-    "conclusion": "",
+    "status": "completed",
+    "conclusion": "success",
+    "testedSha": "caf349c17a84b84b3457546755cbcbe46f656f09",
     "steps": [
       {
         "name": "Set up job",
@@ -44,18 +45,23 @@
       },
       {
         "name": "Run isolated Worker runtime smoke",
-        "status": "in_progress",
-        "conclusion": ""
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Post Run actions/setup-node@v5",
-        "status": "pending",
-        "conclusion": ""
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "name": "Post Run actions/checkout@v5",
-        "status": "pending",
-        "conclusion": ""
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
       }
     ]
   },
@@ -148,5 +154,5 @@
   "productionModified": false,
   "campaignModified": false,
   "budgetModified": false,
-  "decision": "QA CSP repair verified; hold release until full CI result and official Snap receipt."
+  "decision": "Candidate source, Worker build and isolated runtime smoke passed; QA CSP repair verified. Official Snap receipt and other production release approvals remain outstanding."
 }
