@@ -18,3 +18,11 @@ Base cfecc62. New isolated branch integration/awaed-production-candidate-2026121
 
 ## Release gates
 Linux production-target build and integration smoke, actual isolated vendor receipt, licensed content/current compliance classification and operational/physical device acceptance, verify actual backup retention/restore plan, production migration approval. Corporate scope and future Saudi hosting/Nafath/integration roadmap unchanged. No production approval implied. Do not deploy, merge to production, migrate, modify customers/plot status/campaigns or purchase services.
+
+## Release gate closure follow-up (2026-12-13)
+
+- Linux build run 49051668288 on f1b1405 completed successfully. 149 tests passed; OpenNext Worker saved and build complete. No deployment. [Evidence](evidence/critical-prelaunch/gate-linux-build.json).
+- Locally built Next.js running on loopback with synthetic invalid database endpoint: 9/9 read-only security and indexing checks passed, exit 0. [Evidence](evidence/critical-prelaunch/gate-local-production.json). Not a proof of live inventory or actual Cloudflare runtime. Added reusable loopback-only smoke script and separate local Wrangler runtime step to existing candidate CI; its new run must be verified.
+- Actual production Supabase organization Free; healthy PG17, backup inventory not exposed by connector. No verified current production backup. [Evidence](evidence/critical-prelaunch/gate-backup-status.json). Updated private backup runbook; no production data read or export created.
+- Browser connector still requires originating browser context; connector inventory still lacks isolated GA4 property and GTM account. Test Events UI not accessible. Prior QA harness/identifier evidence remains valid but receipt unverified. No real event sent. No campaign or account changes.
+- Remaining: new Worker runtime result, verifiable private production backup and migration approval, isolated provider receipt, current compliance evidence and real device/sales acceptance. No production authorization implied.

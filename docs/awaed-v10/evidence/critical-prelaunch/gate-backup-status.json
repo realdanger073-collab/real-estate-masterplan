@@ -1,0 +1,15 @@
+{
+  "source": "read-only Supabase project and organization metadata",
+  "productionStatus": "ACTIVE_HEALTHY",
+  "postgresMajor": 17,
+  "organizationPlan": "free",
+  "providerDailyBackupsGuaranteed": false,
+  "actualBackupInventoryVerified": false,
+  "actualProductionBackupCreated": false,
+  "syntheticRestorePreviouslyPassed": true,
+  "reason": "Connector does not expose backup listing or a secure database dump; no verified production backup record in reviewed runbook. Free plan documentation recommends manual off-site backup.",
+  "references": [
+    "https://supabase.com/docs/guides/platform/backups",
+    "https://supabase.com/kb/faqs/platform/free-plan-backups"
+  ]
+}

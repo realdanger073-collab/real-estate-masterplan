@@ -20,3 +20,7 @@
 - Do not assume a Git commit backs up Supabase data or storage objects.
 - Keep storage object backup/restore separate from Postgres database backups.
 - Test restore capability periodically; an untested backup is not a verified recovery plan.
+
+## 2026-12-13 production gate follow-up
+
+Read-only organization metadata confirms Free plan. Supabase does not promise automatic daily backups for Free. Do not mark this gate complete based on Cloudflare Paid or the synthetic restore. Actual production backup timestamp and retention remain unverified. Before authorized migration, the owner or authorized database operator must verify a private encrypted logical dump (roles/schema/data) using approved Supabase CLI access, record timestamp/checksum/retention without exposing data or credentials, and rehearse isolated restoration. Include separate Storage objects inventory and protected copies where applicable. Never store data dumps or secrets in the public GitHub repository, CI artifacts, or logs. No live dump or restore was performed in this read-only gate session. See https://supabase.com/docs/guides/platform/backups .

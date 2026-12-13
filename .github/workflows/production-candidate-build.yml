@@ -43,3 +43,25 @@ jobs:
           npx --no-install opennextjs-cloudflare build
           test -s .open-next/worker.js
           test -d .open-next/server-functions/default
+      - name: Run isolated Worker runtime smoke
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          npx --no-install wrangler dev --local --ip 127.0.0.1 --port 13283 \
+            --var NEXT_PUBLIC_SITE_URL:https://awaedreal.sa \
+            --var NEXT_PUBLIC_SUPABASE_URL:https://example.invalid \
+            --var NEXT_PUBLIC_SUPABASE_ANON_KEY:synthetic-isolated-build-only \
+            --var AWAED_INDEXING_ENABLED:1 --var AWAED_REQUIRE_ADMIN_MFA:1 \
+            --var AWAED_GA4_ENABLED:1 --var AWAED_PREVIEW_GTM_QA:0 \
+            --var AWAED_PREVIEW_PIXEL_CSP:0 --var AWAED_PREVIEW_QA_HARNESS:0 > /tmp/awaed-worker-smoke.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; tail -n 40 /tmp/awaed-worker-smoke.log' EXIT
+          ready=0
+          for attempt in $(seq 1 45); do
+            if curl --silent --fail --max-time 3 http://127.0.0.1:13283/api/health >/dev/null; then ready=1; break; fi
+            kill -0 "$pid" || break
+            sleep 2
+          done
+          test "$ready" = 1
+          node scripts/smoke-production-isolated.mjs http://127.0.0.1:13283

@@ -1,0 +1,59 @@
+{
+  "scope": "Local production Next.js build with non-routable synthetic database; not a production Worker simulation; no writes or browser vendor requests",
+  "checks": [
+    {
+      "name": "health",
+      "path": "/api/health",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "name": "QA harness disabled",
+      "path": "/api/qa/tracking",
+      "status": 404,
+      "pass": true
+    },
+    {
+      "name": "reviewer workspace inaccessible",
+      "path": "/en/regulator-review/workspace",
+      "status": 404,
+      "pass": true
+    },
+    {
+      "name": "guest CSV denied",
+      "path": "/admin/inquiries/export",
+      "status": 307,
+      "pass": true
+    },
+    {
+      "name": "admin login private noindex",
+      "path": "/admin/login",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "name": "public policy secure headers",
+      "path": "/en/legal/privacy",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "name": "hidden project fail closed",
+      "path": "/ar/stations/al-bashayer",
+      "status": 404,
+      "pass": true
+    },
+    {
+      "name": "production robots enabled",
+      "path": "/robots.txt",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "name": "official sitemap excludes QA",
+      "path": "/sitemap.xml",
+      "status": 200,
+      "pass": true
+    }
+  ]
+}

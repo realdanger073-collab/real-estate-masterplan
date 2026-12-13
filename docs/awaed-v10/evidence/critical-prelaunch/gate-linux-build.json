@@ -1,0 +1,14 @@
+{
+  "runId": 49051668288,
+  "jobId": 150881946519,
+  "sha": "f1b1405d7558cccb839334856f23b7bcfd52a99a",
+  "status": "completed",
+  "conclusion": "success",
+  "tests": 149,
+  "passed": 149,
+  "failed": 0,
+  "openNextBuildComplete": true,
+  "workerSaved": ".open-next/worker.js",
+  "deployment": false,
+  "source": "gh run view JSON and job logs"
+}
