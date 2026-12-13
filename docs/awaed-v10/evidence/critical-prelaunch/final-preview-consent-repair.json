@@ -1,0 +1,54 @@
+{
+  "baseline": "fdb7158",
+  "priorPreviewRun": 49095153311,
+  "priorRunConclusion": "failure",
+  "priorGroups": {
+    "public": "success",
+    "analytics": "success",
+    "webkit": "success",
+    "adminDesktop": {
+      "passed": 76,
+      "failed": 1
+    },
+    "adminMobile": {
+      "passed": 76,
+      "failed": 1
+    },
+    "adminTablet": {
+      "passed": 76,
+      "failed": 1
+    }
+  },
+  "rootCause": "Stale test expected ad_personalization granted after measurement consent, whereas approved official policy denies personalization.",
+  "change": "Test only; assert denied personalization, exact saved consent, and all observed updates deny personalization. No runtime consent changes.",
+  "targetedTests": {
+    "passed": 3,
+    "failed": 0,
+    "exit": 0,
+    "devices": [
+      "admin-desktop",
+      "admin-mobile",
+      "admin-tablet"
+    ],
+    "localFixtureOnly": true
+  },
+  "live": {
+    "previewVersion": "82d8c4ef-5914-4da4-97e9-7d2001d7dbc6",
+    "productionVersion": "35da3946-9aba-47a7-a5e9-b2fe97bb4bbf",
+    "campaignVersion": "bb27110e-e273-4785-8789-bc346d188a80",
+    "officialBranch": "79ff978a4b59d8abc382e29be5c635157cb93e4e",
+    "publishedDohaPlots": 71,
+    "requiredNewTablesPresent": false
+  },
+  "backup": {
+    "encryptedFiles": 0,
+    "verificationFiles": 0,
+    "actualRestoreVerified": false,
+    "previousPasswordAuthenticationFailed": true
+  },
+  "snapOfficialReceiptVerified": false,
+  "productionChanged": false,
+  "campaignChanged": false,
+  "budgetChanged": false,
+  "decision": "Run guarded exact-revision preview deployment. No production deployment or migration before all acceptance conditions, actual encrypted backup and isolated recovery."
+}

@@ -140,7 +140,10 @@ test("advertising opt-in, analytics-only, and withdrawal",async({context,page})=
  await page.getByRole("button",{name:"Privacy preferences",exact:true}).click();
  await page.getByRole("button",{name:"Analytics and advertising",exact:true}).click();
  await expect.poll(()=>events(page,"awaed_ads_ready")).toHaveLength(1);
- await expect.poll(updates).toContainEqual({analytics_storage:"granted",ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted"});
+ // Official measurement consent does not authorize personalized advertising.
+ await expect.poll(updates).toContainEqual({analytics_storage:"granted",ad_storage:"granted",ad_user_data:"granted",ad_personalization:"denied"});
+ expect(await page.evaluate(()=>localStorage.getItem("awaed-analytics-consent"))).toBe("snap-tiktok-v1");
+ expect((await updates()).every(update=>(update as {ad_personalization?:string}).ad_personalization==="denied")).toBe(true);
  expect(await events(page,"awaed_page_view")).toHaveLength(1);
  expect(count()).toBe(1);
  await page.getByRole("button",{name:"Privacy preferences",exact:true}).click();
