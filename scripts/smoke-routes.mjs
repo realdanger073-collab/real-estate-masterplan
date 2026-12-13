@@ -54,7 +54,13 @@ const routes = [
 ];
 
 const requestTimeoutMs = 30000;
-const fetchRoute = (url) => fetch(url, { redirect: "manual", signal: AbortSignal.timeout(requestTimeoutMs) });
+// Complete streamed responses before starting the next route; headers alone are not completion.
+const fetchRoute = async (url) => {
+  const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(requestTimeoutMs) });
+  const body = await response.arrayBuffer();
+  const text = () => Promise.resolve(new TextDecoder().decode(body));
+  return { status: response.status, headers: response.headers, text, json: async () => JSON.parse(await text()) };
+};
 
 let failed = false;
 

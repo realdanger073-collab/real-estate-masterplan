@@ -1,0 +1,35 @@
+{
+  "source": "Cloudflare observability dry aggregate query",
+  "version": "82d8c4ef-5914-4da4-97e9-7d2001d7dbc6",
+  "window": {
+    "from": "2026-12-12T23:40:00Z",
+    "requestedTo": "2026-12-13T03:00:00Z"
+  },
+  "outcomes": {
+    "ok": 228,
+    "exceededCpu": 35
+  },
+  "cpuExceededHttp503": 34,
+  "cpuExceededNoHttpStatus": 1,
+  "http503CpuMaxMs": 10,
+  "http503CpuP95Ms": 10,
+  "okMaxCpuMs": 486,
+  "colos": [
+    {
+      "colo": "MRS",
+      "ok": 170,
+      "exceededCpu": 35
+    },
+    {
+      "colo": "IAD",
+      "ok": 57,
+      "exceededCpu": 0
+    },
+    {
+      "colo": "SJC",
+      "ok": 1,
+      "exceededCpu": 0
+    }
+  ],
+  "note": "Aggregate observation, not unique customers. Cloudflare documents free-tier 10ms and CPU rollover. Account subscription/limit read unavailable; no definitive account-plan conclusion and no change to billing."
+}

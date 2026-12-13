@@ -1,0 +1,83 @@
+{
+  "engine": "PGlite 0.6.3 isolated in-memory PostgreSQL; synthetic prerequisite functions/roles; no live data",
+  "migrations": [
+    {
+      "version": "20261210105231_rega_complaints_access_control",
+      "pass": true
+    },
+    {
+      "version": "20261210105726_rega_complaint_action_audit",
+      "pass": true
+    },
+    {
+      "version": "20261211102039_rega_remove_unapproved_complaint_target",
+      "pass": true
+    },
+    {
+      "version": "20261211140844_rega_v9_license_register_and_reviewer_access",
+      "pass": true
+    },
+    {
+      "version": "20261211150122_rega_reviewer_exclude_privileged_accounts",
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "all three tables RLS enabled",
+      "pass": true
+    },
+    {
+      "name": "complaint due date nullable without default",
+      "pass": true
+    },
+    {
+      "name": "service role creates synthetic complaint",
+      "pass": true
+    },
+    {
+      "name": "anon cannot read complaints, licenses or reviewer list",
+      "pass": true
+    },
+    {
+      "name": "non-admin cannot see complaint or license records",
+      "pass": true
+    },
+    {
+      "name": "admin without MFA cannot see complaint or license",
+      "pass": true
+    },
+    {
+      "name": "MFA admin can read safe complaint columns, not token_hash",
+      "pass": true
+    },
+    {
+      "name": "invalid complaint transitions and summary-only edits rejected",
+      "pass": true
+    },
+    {
+      "name": "legal transition appends actor and summary audit",
+      "pass": true
+    },
+    {
+      "name": "MFA admin license insert and document check constraint",
+      "pass": true
+    },
+    {
+      "name": "reviewer self access",
+      "pass": true
+    },
+    {
+      "name": "admin excluded from reviewer",
+      "pass": true
+    },
+    {
+      "name": "sales excluded from reviewer",
+      "pass": true
+    },
+    {
+      "name": "revoked reviewer denied",
+      "pass": true
+    }
+  ]
+}
