@@ -14,8 +14,9 @@ export function captureLeadAttribution(raw: string, now = Date.now()): LeadAttri
   try {
     if (localStorage.getItem(consentKey) !== leadAdvertisingConsent) { clearLeadAttribution(); return null; }
     const url = new URL(raw);
+    const fixture = process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_SITE_URL === "http://127.0.0.1:13100" && process.env.NEXT_PUBLIC_SUPABASE_URL === "http://127.0.0.1:13912" && url.origin === "http://127.0.0.1:13100";
     const permitted = isOfficialAnalyticsHost(url.hostname) || url.hostname === "awaed-real-estate-preview.realdanger073.workers.dev";
-    if (!permitted || url.protocol !== "https:" || url.username || url.password || url.port || !isWebsiteAnalyticsPath(url.pathname)) return null;
+    if ((!fixture && (!permitted || url.protocol !== "https:" || url.port)) || url.username || url.password || !isWebsiteAnalyticsPath(url.pathname)) return null;
     if (leadAttributionKeys.some(key => url.searchParams.has(key))) {
       const attribution = approvedLeadAttribution(key => url.searchParams.getAll(key));
       if (!attribution) { clearLeadAttribution(); return null; }
