@@ -82,7 +82,7 @@ export async function submitInquiry(
       phone: phone || null,
       message,
       plot_id: verifiedPlotId,
-      ...(mode === "private" ? await marketingLeadFields() : {}),
+      ...(mode === "private" ? await marketingLeadFields(formData) : {}),
     });
 
     if (error) {

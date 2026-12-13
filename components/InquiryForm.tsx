@@ -1,5 +1,7 @@
 "use client";
 
+import { attachLeadAttribution } from "@/lib/lead-attribution-client";
+
 import { useActionState, useEffect, useRef, useState } from "react";
 import {
   submitInquiry,
@@ -25,7 +27,7 @@ type InquiryLabels = {
 
 export function InquiryForm({ labels, locale, plotId = "", initialMessage = "" }: { labels: InquiryLabels; locale: "ar" | "en"; plotId?: string; initialMessage?: string }) {
   const [state, formAction, pending] = useActionState(
-    submitInquiry,
+    async (previous: Parameters<typeof submitInquiry>[0], form: FormData) => { attachLeadAttribution(form); return submitInquiry(previous, form); },
     initialInquiryState,
   );
   const formRef = useRef<HTMLFormElement>(null);

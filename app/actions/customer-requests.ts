@@ -50,7 +50,7 @@ export async function createCustomerRequest(
         .eq("id", plotId).eq("project_key", row.project).eq("is_published", true).eq("is_demo", false).maybeSingle();
       if (error || !data) return "error";
     }
-    const { error } = await salesService().from("customer_requests").insert({...row,...await marketingLeadFields()});
+    const { error } = await salesService().from("customer_requests").insert({...row,...await marketingLeadFields(form)});
     if (error && !(error.code === "23505" && error.message.includes("customer_requests_pkey"))) return "error";
     if (form.get("channel") === "whatsapp") await markCampaignContact("whatsapp").catch(()=>{});
     revalidatePath("/admin");

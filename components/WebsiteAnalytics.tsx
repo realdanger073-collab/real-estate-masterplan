@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { trackCampaignContact } from "@/components/MarketingContactTracker";
+import { captureLeadAttribution, clearLeadAttribution } from "@/lib/lead-attribution-client";
 import { isOfficialAnalyticsHost, isWebsiteAnalyticsPath, safeAnalyticsLocation, safeAnalyticsReferrer } from "@/lib/website-analytics";
 
 const ID = "GTM-M92HQPB5";
@@ -43,6 +44,8 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
   useEffect(()=>{
     enabledForSession=enabled;
     setAllowed(enabled&&isOfficialAnalyticsHost(location.hostname));
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if(nav?.type==="navigate"&&(!document.referrer||new URL(document.referrer).origin!==location.origin))clearLeadAttribution();
     try{setChoice(localStorage.getItem(KEY)??"unset");}catch{setChoice("unset");}
     return ()=>{enabledForSession=false;};
   },[enabled]);
@@ -53,6 +56,7 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
     function syncConsent(){
       let next="unset";
       try{next=localStorage.getItem(KEY)??"unset";}catch{}
+      if(next!==adsChoice)clearLeadAttribution();
       if(next!==choice && document.getElementById("awaed-gtm")){
         (window as AnalyticsWindow).gtag?.("consent","update",denied);
         location.reload();
@@ -94,6 +98,7 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
     w.dataLayer.push({event:"awaed_page_view",...payload});
     last.current=payload.awaed_page_location;
   },[allowed,publicPage,choice,path,search]);
+  useEffect(()=>{ if(publicPage)captureLeadAttribution(location.href); },[publicPage,path,search,choice]);
   // A loaded third-party script cannot be removed reliably in-place.
   // Use a new document for ordinary links leaving the public allowlist.
   // The layout-effect reload is a fallback for programmatic/history transitions,
@@ -135,6 +140,7 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
   },[allowed,publicPage,choice]);
   function choose(value:string){
     try{localStorage.setItem(KEY,value);}catch{return;}
+    if(value!==adsChoice)clearLeadAttribution();
     setEditing(false);
     setChoice(value);
     if(value!==choice && document.getElementById("awaed-gtm")){
@@ -145,7 +151,7 @@ export function WebsiteAnalytics({enabled}:{enabled:boolean}) {
   if(!allowed||!publicPage||choice===null)return null;
   const en=path?.startsWith("/en");
   return <aside className="fixed bottom-4 left-4 z-50 max-w-xs rounded-lg border bg-white p-3 text-sm text-black shadow" dir={en?"ltr":"rtl"}>
-    {choice==="unset"||editing?<><p>{en?"Choose optional Google Analytics measurement or include ad measurement by Snapchat and TikTok. You can change this anytime.":"اختر إحصاءات Google فقط أو أضف قياس إعلانات سناب شات وتيك توك. تقدر تغيّر اختيارك في أي وقت."}</p>
+    {choice==="unset"||editing?<><p>{en?"Choose optional Google Analytics measurement or include ad measurement by Snapchat and TikTok. If you include ad measurement, the campaign source and creative may be saved with a submitted request. You can change this anytime.":"اختر إحصاءات Google فقط أو أضف قياس إعلانات سناب شات وتيك توك. عند الموافقة على قياس الإعلانات، قد يُحفظ مصدر الحملة والمقطع مع طلبك المرسل. تقدر تغيّر اختيارك في أي وقت."}</p>
       <div className="mt-2 flex flex-wrap gap-3">
         <button type="button" onClick={()=>choose("no")}>{en?"Decline":"رفض"}</button>
         <button type="button" onClick={()=>choose("yes")}>{en?"Analytics only":"الإحصاءات فقط"}</button>
