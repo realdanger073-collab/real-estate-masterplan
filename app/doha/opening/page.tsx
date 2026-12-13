@@ -1,10 +1,11 @@
 import { redirect } from "next/navigation";
+import { appendPublicQuery } from "@/lib/public-query";
 
 export default async function DohaOpeningPage({
   searchParams,
 }: {
-  searchParams: Promise<{ lang?: string }>;
+  searchParams: Promise<Record<string,string|string[]|undefined>>;
 }) {
-  const { lang } = await searchParams;
-  redirect(lang === "en" ? "/en/projects/doha-hills" : "/doha");
+  const query = await searchParams;
+  redirect(appendPublicQuery(query.lang === "en" ? "/en/projects/doha-hills" : "/doha", query));
 }

@@ -6,6 +6,7 @@ import { createPublicClient } from "@/lib/supabase/server";
 import { uuidPattern } from "@/lib/customer-records";
 import { salesService } from "@/lib/supabase/sales-service";
 import { marketingLeadFields,markCampaignContact } from "@/lib/marketing-server";
+import { leadTouchFields } from "@/lib/lead-touch-server";
 import { demandProjects, partnershipTypes } from "@/lib/lead-options";
 
 export async function createCustomerRequest(
@@ -50,7 +51,7 @@ export async function createCustomerRequest(
         .eq("id", plotId).eq("project_key", row.project).eq("is_published", true).eq("is_demo", false).maybeSingle();
       if (error || !data) return "error";
     }
-    const { error } = await salesService().from("customer_requests").insert({...row,...await marketingLeadFields(form)});
+    const { error } = await salesService().from("customer_requests").insert({...row,...await marketingLeadFields(form),...(category==="interest"?leadTouchFields(form):{})});
     if (error && !(error.code === "23505" && error.message.includes("customer_requests_pkey"))) return "error";
     if (form.get("channel") === "whatsapp") await markCampaignContact("whatsapp").catch(()=>{});
     revalidatePath("/admin");

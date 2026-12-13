@@ -8,6 +8,7 @@ import { revalidatePath } from "next/cache";
 import { signOut } from "@/app/admin/actions";
 import {marketingSourceNames} from "@/lib/marketing-report";
 import { leadAttributionLabel } from "@/lib/website-analytics";
+import { leadTouchEnabled } from "@/lib/lead-touch-server";
 import {campaignPreviewEnabled} from "@/lib/marketing-server";
 
 const statuses = { new: "جديد", contacted: "تم التواصل", closed: "مغلق" };
@@ -66,6 +67,11 @@ export async function CustomerRequestsAdmin({ category, project, id, q, status, 
     supabase.from("sales_members").select("user_id,name,active").order("name"),
   ]);
 
+  const resolved = new Map<string,{source:string|null;campaign:string|null;source_confidence:string|null}>();
+  if(leadTouchEnabled()&&data?.length){
+    const extended=await supabase.from("customer_requests").select("id,source,campaign,source_confidence").in("id",data.map(x=>x.id));
+    if(!extended.error)for(const row of extended.data??[])resolved.set(row.id,row);
+  }
   const showMarketing=isAdmin && campaignPreviewEnabled();
   const attribution=showMarketing?await marketingSourceNames(supabase,"customer_requests",(data??[]).map(x=>x.id)).catch(()=>null):new Map<string,string>();
   return (
@@ -97,6 +103,7 @@ export async function CustomerRequestsAdmin({ category, project, id, q, status, 
             <h2 className="text-lg font-bold">{item.name}</h2>
             {!showMarketing && <p className="text-sm">مصدر الزيارة (UTM): {leadAttributionLabel(item) ?? "غير محدد"}</p>}
             {showMarketing&&<p className="text-sm">المؤثر / الحملة: {attribution===null?"تعذر التحقق":attribution.get(item.id)??"غير منسوب"}</p>}
+            {resolved.get(item.id)?.source && <p className="text-sm break-words">مصدر الاكتساب: <b dir="ltr">{resolved.get(item.id)?.source}</b>{resolved.get(item.id)?.campaign?" / "+resolved.get(item.id)?.campaign:""} · مستوى الثقة: {resolved.get(item.id)?.source_confidence==="high"?"مرتفع":resolved.get(item.id)?.source_confidence==="medium"?"متوسط":"منخفض"}</p>}
             <div className="flex flex-wrap gap-3 text-sm">
               <a href={`tel:${item.phone}`} dir="ltr" className="underline">{item.phone}</a>
               {item.email && <a href={`mailto:${item.email}`} dir="ltr" className="break-all underline">{item.email}</a>}

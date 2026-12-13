@@ -33,7 +33,7 @@ export function approvedLeadAttribution(readValues: (key: string) => readonly st
   return {utm_source, utm_medium, utm_campaign, utm_content: query.get("utm_content")};
 }
 export const leadAttributionKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
-export const leadAdvertisingConsent = "snap-tiktok-v1";
+export const leadAdvertisingConsent = process.env.NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2 === "1" ? "snap-tiktok-v2" : "snap-tiktok-v1";
 export function leadAttributionFromForm(form: FormData): LeadAttribution | null {
   if (form.getAll("marketing_attribution_consent").length !== 1 || form.get("marketing_attribution_consent") !== leadAdvertisingConsent) return null;
   return approvedLeadAttribution(key => form.getAll(key).map(value => typeof value === "string" ? value : ""));

@@ -2,6 +2,7 @@
 
 import { createPortal } from "react-dom";
 import { captureLeadAttribution, clearLeadAttribution } from "@/lib/lead-attribution-client";
+import { captureLeadTouch, clearLeadTouch } from "@/lib/lead-touch-client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { trackCampaignContact } from "@/components/MarketingContactTracker";
@@ -16,7 +17,7 @@ type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknow
 type AnalyticsEvent = "awaed_generate_lead" | "awaed_whatsapp_click" | "awaed_phone_click";
 const denied = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
 const granted = {...denied, analytics_storage: "granted"};
-const adsChoice = "snap-tiktok-v1";
+const adsChoice = process.env.NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2 === "1" ? "snap-tiktok-v2" : "snap-tiktok-v1";
 function advertisingAllowed(value:string|null,qa=false){return value===(qa?"all":adsChoice);}
 function analyticsAllowed(value:string|null,qa=false){return value==="yes"||advertisingAllowed(value,qa);}
 function consentState(value:string|null,qa=false){return advertisingAllowed(value,qa)?{...granted,ad_storage:"granted",ad_user_data:"granted",ad_personalization:qa?"granted":"denied"}:value==="yes"?granted:denied;}
@@ -49,12 +50,15 @@ function analyticsPayload(raw:string,referrer:string){
   return page?{awaed_page_location:page,awaed_page_referrer:previewForSession?"":safeAnalyticsReferrer(referrer)}:null;
 }
 type LeadKind = "purchase_interest" | "partnership" | "inquiry" | "whatsapp_inquiry";
-export function trackAwaedEvent(event: AnalyticsEvent, leadKind?: LeadKind, campaignContact=true) {
+export function trackAwaedEvent(event: AnalyticsEvent, leadKind?: LeadKind, campaignContact=true, eventId?:string) {
   if(campaignContact&&event==="awaed_whatsapp_click")trackCampaignContact("whatsapp");
   else if(campaignContact&&event==="awaed_phone_click")trackCampaignContact("phone");
   if(!enabledForSession || !consentGranted() || !document.getElementById("awaed-gtm"))return;
   const payload=analyticsPayload(location.href,document.referrer);
-  if(payload)(window as AnalyticsWindow).dataLayer?.push({event,...payload,...(event==="awaed_generate_lead" && leadKind ? {awaed_lead_type:leadKind}: {})});
+  const dedupeKey=event==="awaed_generate_lead"&&eventId&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(eventId)?"awaed-lead-event:"+eventId:null;
+  try{if(payload&&dedupeKey&&sessionStorage.getItem(dedupeKey))return;}catch{}
+  if(payload)(window as AnalyticsWindow).dataLayer?.push({event,...payload,...(event==="awaed_generate_lead" && leadKind ? {awaed_lead_type:leadKind}: {}),...(event==="awaed_generate_lead"&&eventId&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(eventId)?{event_id:eventId,awaed_event_id:eventId}:{})});
+  if(payload&&dedupeKey){try{sessionStorage.setItem(dedupeKey,"1");}catch{}}
 }
 
 export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean;previewEnabled?:boolean}) {
@@ -75,7 +79,8 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
     previewForSession=isolated;
     enabledForSession=official||isolated;
     setQa(isolated);
-    setAllowed(official||isolated);
+    const touchPreview=process.env.NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2==="1" && location.origin==="https://awaed-real-estate-preview.realdanger073.workers.dev";
+    setAllowed(official||isolated||touchPreview);
     if(official&&document.referrer&&new URL(document.referrer).origin!==location.origin)clearCampaignSession();
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     if(navigation?.type === "navigate" && (!document.referrer || new URL(document.referrer).origin !== location.origin)) clearLeadAttribution();
@@ -90,7 +95,7 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
       let next="unset";
       try{next=localStorage.getItem(KEY)??"unset";}catch{}
       if(!analyticsAllowed(next,qa))clearCampaignSession();
-      if(!advertisingAllowed(next,qa))clearLeadAttribution();
+      if(!advertisingAllowed(next,qa)){clearLeadAttribution();clearLeadTouch();}
       if((!analyticsAllowed(next,qa)||(adsActive.current&&!advertisingAllowed(next,qa))) && document.getElementById("awaed-gtm")){
         (window as AnalyticsWindow).gtag?.("consent","update",consentState(next,qa));
         location.reload();
@@ -112,7 +117,7 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
     };
   },[allowed,qa]);
   useEffect(()=>{
-    if(!allowed||!publicPage||!analyticsAllowed(choice,qa)||!consentGranted())return;
+    if(!enabledForSession||!allowed||!publicPage||!analyticsAllowed(choice,qa)||!consentGranted())return;
     if(qa&&document.referrer&&!previewQaLocation(document.referrer))return;
     const payload=analyticsPayload(location.href,last.current??document.referrer);
     if(!payload)return;
@@ -145,7 +150,7 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
   },[allowed,publicPage,choice,path,search,qa]);
   // Consent-aware first-party attribution, independent of pixel delivery.
   useEffect(()=>{
-    if (isWebsiteAnalyticsPath(path??"")) captureLeadAttribution(location.href);
+    if (isWebsiteAnalyticsPath(path??"")) {captureLeadAttribution(location.href);captureLeadTouch();}
   },[path,search,choice]);
   // A loaded third-party script cannot be removed reliably in-place.
   // Use a new document for ordinary links leaving the public allowlist.
@@ -190,7 +195,7 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
   function choose(value:string){
     try{localStorage.setItem(KEY,value);}catch{return;}
     if(!analyticsAllowed(value,qa))clearCampaignSession();
-    if(!advertisingAllowed(value,qa))clearLeadAttribution();
+    if(!advertisingAllowed(value,qa)){clearLeadAttribution();clearLeadTouch();}
     setEditing(false);
     setChoice(value);
     if(value==="no"||(adsActive.current&&!advertisingAllowed(value,qa))){
@@ -205,6 +210,6 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
     return target?createPortal(<button type="button" className="text-start text-sm underline" onClick={()=>setEditing(true)}>{en?"Privacy preferences":"تفضيلات الخصوصية"}</button>,target):null;
   }
   return <aside className="fixed bottom-4 left-4 z-50 max-w-xs rounded-lg border bg-white p-3 text-sm text-black shadow" dir={en?"ltr":"rtl"}>
-    {choice==="unset"||editing?<><p>{en?"Optional privacy preferences":"تفضيلات الخصوصية الاختيارية"}</p><p className="mt-1 text-xs">{en?"Analytics measures website use. Advertising measures campaign conversions through Snapchat and TikTok. You can decline or change your choice anytime.":"تساعدنا الإحصاءات على قياس استخدام الموقع، ويساعد التتبع الإعلاني على قياس الحملات وقد يخصص الإعلانات عبر Google وسناب وتيك توك. يمكنك الرفض أو تعديل اختيارك في أي وقت."}</p><div className="mt-2 flex flex-wrap gap-3"><button type="button" onClick={()=>choose("yes")}>{en?"Analytics only":"الإحصاءات فقط"}</button><button type="button" onClick={()=>choose(qa?"all":adsChoice)}>{en?"Analytics and advertising":"الإحصاءات والإعلانات"}</button><button type="button" onClick={()=>choose("no")}>{en?"Decline":"رفض الكل"}</button></div></>:<button type="button" onClick={()=>setEditing(true)}>{en?"Privacy preferences":"تفضيلات الخصوصية"}</button>}
+    {choice==="unset"||editing?<><p>{en?"Optional privacy preferences":"تفضيلات الخصوصية الاختيارية"}</p><p className="mt-1 text-xs">{en?"Analytics measures website use. Advertising measures campaign conversions through Snapchat and TikTok. You can decline or change your choice anytime.":"تساعدنا الإحصاءات على قياس استخدام الموقع، ويساعد التتبع الإعلاني على قياس الحملات وقد يخصص الإعلانات عبر Google وسناب وتيك توك. يمكنك الرفض أو تعديل اختيارك في أي وقت."}</p>{adsChoice==="snap-tiktok-v2"&&!qa&&<p className="mt-1 text-xs">{en?"Advertising consent also permits first/last campaign attribution, click identifiers and a 90-day first-party cookie. It does not authorize contact-data sharing with ad platforms.":"تشمل موافقة الإعلانات أيضًا حفظ مصدر الزيارة الأول والأخير ومعرّفات النقرات وملف ارتباط لمدة 90 يومًا. ولا تشمل مشاركة بيانات التواصل مع منصات الإعلانات."}</p>}<div className="mt-2 flex flex-wrap gap-3"><button type="button" onClick={()=>choose("yes")}>{en?"Analytics only":"الإحصاءات فقط"}</button><button type="button" onClick={()=>choose(qa?"all":adsChoice)}>{en?"Analytics and advertising":"الإحصاءات والإعلانات"}</button><button type="button" onClick={()=>choose("no")}>{en?"Decline":"رفض الكل"}</button></div></>:<button type="button" onClick={()=>setEditing(true)}>{en?"Privacy preferences":"تفضيلات الخصوصية"}</button>}
   </aside>;
 }

@@ -1,6 +1,9 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname,useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+import { appendPublicQuery } from "@/lib/public-query";
+import { isWebsiteAnalyticsPath } from "@/lib/website-analytics";
 import type { Locale } from "@/lib/i18n";
 
 export function LanguageSwitcher({
@@ -21,6 +24,15 @@ export function LanguageSwitcher({
     : target === "ar" && /^\/riwa[12]$/.test(projectPath) ? projectPath
     : `/${target}${projectPath}`;
 
+  const props={href,target,label,ariaLabel};
+  return isWebsiteAnalyticsPath(pathname)?<Suspense fallback={<LanguageLink {...props}/>}><QueryLanguageLink {...props}/></Suspense>:<LanguageLink {...props}/>;
+}
+type LinkProps={href:string;target:Locale;label:string;ariaLabel:string};
+function QueryLanguageLink(props:LinkProps){
+  const search=useSearchParams();
+  return <LanguageLink {...props} href={appendPublicQuery(props.href,new URLSearchParams(search.toString()))}/>;
+}
+function LanguageLink({href,target,label,ariaLabel}:LinkProps){
   return (
     <a
       href={href}

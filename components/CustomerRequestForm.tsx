@@ -1,6 +1,7 @@
 "use client";
 
 import { attachLeadAttribution } from "@/lib/lead-attribution-client";
+import { attachLeadTouch } from "@/lib/lead-touch-client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { createCustomerRequest } from "@/app/actions/customer-requests";
@@ -39,26 +40,27 @@ export function CustomerRequestForm({ locale, project, plotId, plotNumber, featu
           (ar ? "المساحة: " : "Area: ") + String(form.get("area") ?? "") + " m²",
           (ar ? "نوع الشراكة: " : "Partnership type: ") + (partnershipTypes[type]?.[locale] ?? "")].join("\n");
     attachLeadAttribution(form);
+    attachLeadTouch(form);
     const next = await createCustomerRequest(previous, form);
     if (next === "success" || next === "success_whatsapp") setSavedMessage(context + "\n\n" + savedNotes);
     return next;
   }, "idle");
+  const [submissionId, setSubmissionId] = useState("");
   const tracked = useRef(false);
   const saved = result === "success" || result === "success_whatsapp";
   const whatsappUrl = salesWhatsAppUrl(primarySalesPhone, savedMessage);
   useEffect(() => {
     if (saved && !tracked.current) {
       tracked.current = true;
-      trackAwaedEvent("awaed_generate_lead", project ? "purchase_interest" : "partnership");
+      trackAwaedEvent("awaed_generate_lead", project ? "purchase_interest" : "partnership",true,submissionId);
     }
-  }, [project, saved]);
+  }, [project, saved, submissionId]);
   useEffect(() => {
     if (result === "success_whatsapp" && savedMessage) {
       trackAwaedEvent("awaed_whatsapp_click");
       window.location.assign(whatsappUrl);
     }
   }, [result, whatsappUrl, savedMessage]);
-  const [submissionId, setSubmissionId] = useState("");
   useEffect(() => setSubmissionId((id) => id || crypto.randomUUID()), []);
   return (
     <form action={action} className="mt-5 grid gap-4 sm:grid-cols-2"><p className="text-xs text-ink-soft sm:col-span-2">{ar?"تُستخدم بياناتك لمعالجة طلبك.":"Your data is used to process your request."} <a href={`/${locale}/legal/privacy`} className="underline">{ar?"سياسة الخصوصية":"Privacy policy"}</a></p>
