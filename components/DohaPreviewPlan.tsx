@@ -4,10 +4,11 @@ import { getSiteUrl } from "@/lib/site-url";
 import { getPublicPlan, getSalesWhatsapp } from "@/lib/public-plan";
 import { DohaResidentialExplorer } from "@/components/DohaResidentialExplorer";
 import { DohaResidentialAudit } from "@/components/DohaResidentialAudit";
-import { getDohaPreviewEstimates } from "@/lib/doha-preview-estimates";
+import { estimatesFromInventory } from "@/lib/doha-preview-estimates";
 
 export async function DohaPreviewPlan({ locale, initialPlot, deferGeographic = false }: { locale: "ar" | "en"; initialPlot?: string; deferGeographic?: boolean }) {
-  const [{ parcels }, whatsapp, plots] = await Promise.all([getPublicPlan(DOHA_PROJECT), getSalesWhatsapp(), getDohaPreviewEstimates()]);
+  const [{ parcels, unavailable }, whatsapp] = await Promise.all([getPublicPlan(DOHA_PROJECT), getSalesWhatsapp()]);
+  const plots = unavailable ? null : estimatesFromInventory(parcels);
 
   return <section aria-label={locale === "ar" ? "المخطط الهندسي" : "Engineering plan"} className="space-y-5">
 
