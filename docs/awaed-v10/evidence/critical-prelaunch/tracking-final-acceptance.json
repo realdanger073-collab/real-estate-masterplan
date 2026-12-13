@@ -1,0 +1,35 @@
+{
+  "baseline": "710aedb",
+  "qa": {
+    "container": "326780989",
+    "workspace": "4",
+    "draftVariable": "27",
+    "draftBlockingTrigger": "21",
+    "change": "Explicit fail-closed clean harness origin, path, session and consent gate in place of implicit Page URL reference.",
+    "createVersion": "rejected: workspace has errors; connector does not expose compiler diagnostics",
+    "published": false,
+    "draftRetained": true
+  },
+  "google": {
+    "previousDirectHttp204": "retained evidence; no repeat",
+    "gtmReceiptVerified": false
+  },
+  "snapchat": {
+    "receiptVerified": false,
+    "officialTestSessionUnavailable": true
+  },
+  "tiktok": {
+    "receiptVerified": false,
+    "officialPixelIdVerified": false,
+    "trackedSourceSearch": "only QA pixel identified",
+    "providerEmailSearchMatches": 0,
+    "priorApprovedAdvertiserEventSourceLookupRows": 0
+  },
+  "productionBranch": "6079ab131e04c50ecd9f791e47eb5356728113ec",
+  "productionChanged": false,
+  "campaignChanged": false,
+  "budgetChanged": false,
+  "excludedFahad": true,
+  "decision": "NO-GO for paid conversion tracking acceptance",
+  "next": "Inspect actual GTM validation errors in authenticated QA workspace; do not publish until successful. Obtain provider-issued test sessions and confirmed official TikTok pixel ownership."
+}
