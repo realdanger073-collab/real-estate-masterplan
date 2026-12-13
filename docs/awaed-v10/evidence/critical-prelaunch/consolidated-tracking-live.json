@@ -1,0 +1,119 @@
+{
+  "scope": "read-only live route, SDK retrieval and intercepted collection; no real tracking events delivered",
+  "checks": [
+    {
+      "mode": "yes",
+      "status": 200,
+      "state": {
+        "consent": "yes",
+        "snap": false,
+        "tiktok": false,
+        "events": [
+          "gtm.js",
+          "awaed_analytics_ready",
+          "awaed_page_view",
+          "gtm.dom",
+          "gtm.load"
+        ]
+      },
+      "sdk": [
+        {
+          "host": "www.googletagmanager.com",
+          "path": "/gtm.js",
+          "status": 200
+        }
+      ],
+      "exactSnapCsp": true,
+      "cspErrors": [
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://"
+      ]
+    },
+    {
+      "mode": "snap-tiktok-v1",
+      "status": 200,
+      "state": {
+        "consent": "snap-tiktok-v1",
+        "snap": true,
+        "tiktok": true,
+        "events": [
+          "gtm.js",
+          "awaed_analytics_ready",
+          "awaed_page_view",
+          "gtm.dom",
+          "gtm.load"
+        ]
+      },
+      "sdk": [
+        {
+          "host": "www.googletagmanager.com",
+          "path": "/gtm.js",
+          "status": 200
+        },
+        {
+          "host": "sc-static.net",
+          "path": "/scevent.min.js",
+          "status": 200
+        },
+        {
+          "host": "analytics.tiktok.com",
+          "path": "/i18n/pixel/events.js",
+          "status": 200
+        },
+        {
+          "host": "tr.snapchat.com",
+          "path": "/config/sa/fc293884-3598-417c-87ab-9adeb18fc337.js",
+          "status": 200
+        }
+      ],
+      "exactSnapCsp": true,
+      "cspErrors": [
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://"
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "mode": "yes",
+      "host": "www.google-analytics.com",
+      "path": "/g/collect",
+      "method": "POST"
+    },
+    {
+      "mode": "snap-tiktok-v1",
+      "host": "www.google-analytics.com",
+      "path": "/g/collect",
+      "method": "POST"
+    },
+    {
+      "mode": "snap-tiktok-v1",
+      "host": "analytics.tiktok.com",
+      "path": "/i18n/pixel/static/main.MWMwZGVhOGMzMA.js",
+      "method": "GET"
+    },
+    {
+      "mode": "snap-tiktok-v1",
+      "host": "tr.snapchat.com",
+      "path": "/cm/i",
+      "method": "GET"
+    },
+    {
+      "mode": "snap-tiktok-v1",
+      "host": "tr.snapchat.com",
+      "path": "/p",
+      "method": "POST"
+    },
+    {
+      "mode": "snap-tiktok-v1",
+      "host": "tr6.snapchat.com",
+      "path": "/p",
+      "method": "POST"
+    },
+    {
+      "mode": "snap-tiktok-v1",
+      "host": "tr.snapchat.com",
+      "path": "/p",
+      "method": "POST"
+    }
+  ],
+  "errors": []
+}

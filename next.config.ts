@@ -8,6 +8,12 @@ const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 // HTTP loopback dev/test servers still enforce framing, plugin, base-uri and form-action protections without blocking loopback fixtures.
 const isHttpsSite = siteOrigin?.startsWith("https://") ?? false;
 const index = isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED);
+// Only the production pixel's configuration script, never the full tracking origin.
+const snapConfigScript = "https://tr.snapchat.com/config/sa/fc293884-3598-417c-87ab-9adeb18fc337.js";
+function publicPixelPolicy(policy: string) {
+  const gtm = "https://www.googletagmanager.com";
+  return policy.replace(gtm+";", [gtm, "https://sc-static.net", "https://analytics.tiktok.com", snapConfigScript].join(" ")+";");
+}
 const baselineCsp = "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
 const httpsEnforcedCsp = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; media-src 'self' https: blob:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests";
 const httpsReportOnlyCsp = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; media-src 'self' https: blob:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
@@ -56,6 +62,13 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: previewPixelCsp(httpsEnforcedCsp, siteOrigin, "1", source) },
           { key: "Content-Security-Policy-Report-Only", value: previewPixelCsp(httpsReportOnlyCsp, siteOrigin, "1", source) },
           ...(source === "/api/qa/tracking" ? [{ key: "Referrer-Policy", value: "no-referrer" }] : []),
+        ],
+      })) : []),
+      ...(siteOrigin === "https://awaedreal.sa" ? ["/doha", "/riwa1", "/riwa2", ...["ar","en"].flatMap(lang=>["","/projects","/projects/:project","/upcoming/:project","/stations/:project","/riwa1","/riwa2","/properties","/properties/:id","/masterplan","/about","/services","/offers","/gallery"].map(path=>"/"+lang+path))].map(source=>({
+        source,
+        headers: [
+          {key:"Content-Security-Policy",value: publicPixelPolicy(httpsEnforcedCsp)},
+          {key:"Content-Security-Policy-Report-Only",value: publicPixelPolicy(httpsReportOnlyCsp)},
         ],
       })) : []),
       {

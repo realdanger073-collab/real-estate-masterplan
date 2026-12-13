@@ -1,0 +1,58 @@
+{
+  "baseline": "c2e520b",
+  "productionObserved": "79ff978",
+  "integratedProductionChanges": [
+    "59c1bd2",
+    "810b667",
+    "79ff978"
+  ],
+  "scope": "Targeted reconciliation, not blind branch merge",
+  "qaContainer": {
+    "workspace": 5,
+    "publishedGoogleDestination": true,
+    "publishedSnapQa": true,
+    "publishedTikTokQa": true,
+    "productionIdsAbsent": true
+  },
+  "officialContainer": {
+    "workspace": 9,
+    "duplicateGoogleTagsPaused": true,
+    "newSnapPixel": "fc293884-3598-417c-87ab-9adeb18fc337",
+    "newTikTokPixel": "DCF0T9BC77U4IHGH7LMG",
+    "publishedScriptIncludesBoth": true,
+    "oldSnapIdAbsent": true
+  },
+  "runtime": {
+    "livePublicRoute": "/doha",
+    "analyticsOnlyAdSdksAbsent": true,
+    "combinedConsentBothInitialized": true,
+    "googleCollectionAttemptIntercepted": true,
+    "snapCollectionAttemptsIntercepted": true,
+    "snapConfigHttp200": true,
+    "eventsDeliveredByThisCheck": false,
+    "tiktokDownstreamSdkBlockedByTest": true,
+    "unrelatedCloudflareBeaconCspWarning": true
+  },
+  "previousConversationReported": {
+    "ga4": "working",
+    "tiktok": "PageView, SubmitForm, Contact received",
+    "snap": "new pixel receipt not confirmed"
+  },
+  "sourceReconciliation": {
+    "candidateRetainsV10Work": true,
+    "finalReviewNoUnmatchedCherryPicks": true,
+    "previewOnlyScbcProofCommits": [
+      "9a753d8",
+      "c426834"
+    ],
+    "scbcProofNotMerged": "separate domain verification purpose; no new authorization to republish proof",
+    "otherCampaignAssets": "not merged into site"
+  },
+  "newTargetedTests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "productionChangedByThisTask": false,
+  "productionDeployment": false,
+  "remaining": "Verify actual new Snap pixel receipt in approved Events Manager; verify GA4/TikTok receipt against current published configuration. Candidate build and deployment require approval."
+}
