@@ -1,5 +1,7 @@
 "use client";
 
+import { attachLeadAttribution } from "@/lib/lead-attribution-client";
+
 import { useActionState, useEffect, useRef, useState, useId } from "react";
 import { submitInquiry } from "@/app/actions/inquiries";
 import { useLeadMessage } from "@/lib/use-lead-message";
@@ -18,7 +20,7 @@ export function SalesWhatsApp({locale, phone = primarySalesPhone, message, plotI
   const [visible, setVisible] = useState(false);
   const [mobile, setMobile] = useState("");
   const [phoneMissing, setPhoneMissing] = useState(false);
-  const [state, action, pending] = useActionState(submitInquiry, initial);
+  const [state, action, pending] = useActionState(async (previous: Parameters<typeof submitInquiry>[0], form: FormData) => { attachLeadAttribution(form); return submitInquiry(previous, form); }, initial);
   const phoneError = phoneMissing ? (ar ? "فضلاً أدخل رقم الجوال." : "Please enter your mobile number.") : state.fieldErrors?.phone;
   const opened = useRef(false);
   const titleId = useId();

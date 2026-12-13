@@ -7,6 +7,7 @@ import { uuidPattern } from "@/lib/customer-records";
 import { revalidatePath } from "next/cache";
 import { signOut } from "@/app/admin/actions";
 import {marketingSourceNames} from "@/lib/marketing-report";
+import { leadAttributionLabel } from "@/lib/website-analytics";
 import {campaignPreviewEnabled} from "@/lib/marketing-server";
 
 const statuses = { new: "جديد", contacted: "تم التواصل", closed: "مغلق" };
@@ -48,7 +49,7 @@ export async function CustomerRequestsAdmin({ category, project, id, q, status, 
 }) {
   const { user, supabase, isAdmin } = await requireSales();
   const interest = category === "interest";
-  const query = supabase.from("customer_requests").select("id,project,name,phone,email,land_location,land_area,partnership_type,notes,status,created_at,plot_id,assigned_to,followup_on,internal_notes,read_at", { count: "exact" })
+  const query = supabase.from("customer_requests").select("id,project,name,phone,email,land_location,land_area,partnership_type,notes,status,created_at,plot_id,assigned_to,followup_on,internal_notes,read_at,utm_source,utm_medium,utm_campaign,utm_content", { count: "exact" })
     .eq("category", category);
   if (!isAdmin) query.eq("assigned_to", user.id);
   const search = adminSearch(q);
@@ -94,6 +95,7 @@ export async function CustomerRequestsAdmin({ category, project, id, q, status, 
         {data?.map((item) => (
           <article key={item.id} className="min-w-0 space-y-3 rounded border bg-white p-5">
             <h2 className="text-lg font-bold">{item.name}</h2>
+            {!showMarketing && <p className="text-sm">مصدر الزيارة (UTM): {leadAttributionLabel(item) ?? "غير محدد"}</p>}
             {showMarketing&&<p className="text-sm">المؤثر / الحملة: {attribution===null?"تعذر التحقق":attribution.get(item.id)??"غير منسوب"}</p>}
             <div className="flex flex-wrap gap-3 text-sm">
               <a href={`tel:${item.phone}`} dir="ltr" className="underline">{item.phone}</a>

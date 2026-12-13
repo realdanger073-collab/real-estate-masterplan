@@ -25,6 +25,9 @@ import { button, ContentForm, Field, GeometryForm, input, MediaForm, PlotForm, s
 import { OperationsOverview } from "./OperationsOverview";
 import { SettingsForm } from "./settings-form";
 import { DigitalServices } from "./DigitalServices";
+import { leadAttributionLabel } from "@/lib/website-analytics";
+import { marketingSourceNames } from "@/lib/marketing-report";
+import { campaignPreviewEnabled } from "@/lib/marketing-server";
 
 export const dynamic = "force-dynamic";
 
@@ -196,6 +199,7 @@ async function Inquiries({ supabase, params, isAdmin = true }: { supabase: Admin
   const filters = tableFilters(params, "inquiries");
   const result = await getInquiries(supabase, filters);
   const rows = (result.data ?? []) as InquiryRow[];
+  const attribution = isAdmin && campaignPreviewEnabled() ? await marketingSourceNames(supabase,"inquiries",rows.map(row=>row.id)).catch(()=>null) : null;
   const exportUrl = "/admin/inquiries/export" + (filters.status !== "all" ? "?status=" + filters.status : "");
   return <div className="space-y-4">
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -212,7 +216,7 @@ async function Inquiries({ supabase, params, isAdmin = true }: { supabase: Admin
         <Table label="الاستفسارات والعملاء" headers={[...(isAdmin ? ["تحديد"] : []), "العميل والتواصل", "التاريخ", "الحالة", "الرسالة والإجراء"]}>
           {rows.map((row) => <tr key={row.id}>
             {isAdmin && <td className={cell}><input type="checkbox" form="bulk-inquiry-status" name="inquiry_ids" value={row.id} aria-label={`تحديد استفسار ${row.name}`} /></td>}
-            <td className={cell}><strong>{row.name}</strong><div className="mt-2 grid gap-1">{row.email && <><a dir="ltr" className="break-all underline" href={"mailto:" + row.email + "?subject=" + encodeURIComponent("استفسار مخطط عوايد العقارية")}>{row.email}</a><CopyValueButton label="البريد" value={row.email} /></>}{row.phone && <><a dir="ltr" className="underline" href={"tel:" + row.phone}>{row.phone}</a><CopyValueButton label="رقم الجوال" value={row.phone} /></>}</div></td>
+            <td className={cell}><strong>{row.name}</strong><p className="mt-1 break-words text-xs text-ink-soft">المصدر: {attribution?.get(row.id) ?? leadAttributionLabel(row) ?? "غير محدد"}</p><div className="mt-2 grid gap-1">{row.email && <><a dir="ltr" className="break-all underline" href={"mailto:" + row.email + "?subject=" + encodeURIComponent("استفسار مخطط عوايد العقارية")}>{row.email}</a><CopyValueButton label="البريد" value={row.email} /></>}{row.phone && <><a dir="ltr" className="underline" href={"tel:" + row.phone}>{row.phone}</a><CopyValueButton label="رقم الجوال" value={row.phone} /></>}</div></td>
             <td className={cell}><time dateTime={row.created_at}>{date.format(new Date(row.created_at))}</time></td>
             <td className={cell}><span className={statusClass + " " + inquiryBadge[row.status]}>{inquiryStatuses[row.status]}</span></td>
             <td className={cell}>

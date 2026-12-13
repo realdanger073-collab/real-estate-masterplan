@@ -20,6 +20,7 @@ export type PlotRow = {
 export type InquiryRow = {
   id: string; name: string; email: string | null; phone: string | null; message: string;
   status: keyof typeof inquiryStatuses; created_at: string;
+  utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; utm_content: string | null;
 };
 export type ServiceRow = { id: string; title: string; description: string; sort_order: number; is_published: boolean };
 export type OfferRow = {
@@ -101,7 +102,7 @@ export function getPlots(supabase: AdminClient, filters: TableFilters, section: 
 }
 
 export function getInquiries(supabase: AdminClient, filters: TableFilters) {
-  const query = supabase.from("inquiries").select("id,name,email,phone,message,status,created_at", { count: "exact" });
+  const query = supabase.from("inquiries").select("id,name,email,phone,message,status,created_at,utm_source,utm_medium,utm_campaign,utm_content", { count: "exact" });
   if (filters.status !== "all") query.eq("status", filters.status);
   if (filters.q) query.or(["name", "email", "phone", "message"].map((column) => `${column}.ilike.${pattern(filters.q)}`).join(","));
   if (filters.sort === "name") query.order("name");

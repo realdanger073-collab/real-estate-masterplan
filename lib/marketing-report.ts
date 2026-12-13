@@ -1,4 +1,5 @@
 import "server-only";
+import { leadAttributionLabel } from "@/lib/website-analytics";
 import type {requireAdmin} from "@/lib/supabase/admin";
 import {campaignPreviewEnabled} from "@/lib/marketing-server";
 import {platforms} from "@/lib/marketing-policy";
@@ -17,8 +18,9 @@ export async function getCampaignReport(db:Client):Promise<CampaignReport[]>{
 }
 export async function marketingSourceNames(db:Client,table:"inquiries"|"customer_requests",ids:string[]){
  const output=new Map<string,string>();if(!campaignPreviewEnabled()||!ids.length)return output;
- const {data:leads,error}=await db.from(table).select("id,marketing_visit_id").in("id",ids);
+ const {data:leads,error}=await db.from(table).select("id,marketing_visit_id,utm_source,utm_medium,utm_campaign,utm_content").in("id",ids);
  if(error)throw new Error("Attribution lookup failed");
+ for(const lead of leads??[]){const label=leadAttributionLabel(lead);if(label)output.set(lead.id,"UTM: "+label);}
  const visitIds=[...new Set((leads??[]).map(x=>x.marketing_visit_id).filter(Boolean))];
  if(!visitIds.length)return output;
  const {data:visits,error:ve}=await db.from("marketing_visits").select("id,campaign_id").in("id",visitIds);
@@ -29,6 +31,6 @@ export async function marketingSourceNames(db:Client,table:"inquiries"|"customer
  if(ce)throw new Error("Attribution lookup failed");
  const byCampaign=new Map((campaigns??[]).map(x=>[x.id,x.influencer+" · "+(platforms[x.platform as keyof typeof platforms]??x.platform)]));
  const byVisit=new Map((visits??[]).map(x=>[x.id,byCampaign.get(x.campaign_id)]));
- for(const l of leads??[]){const label=byVisit.get(l.marketing_visit_id);if(label)output.set(l.id,label);}
+ for(const l of leads??[]){const label=byVisit.get(l.marketing_visit_id);if(label){const utm=output.get(l.id);output.set(l.id,utm?utm+" | "+label:label);}}
  return output;
 }

@@ -1,4 +1,7 @@
 import { requireAdmin } from "@/lib/supabase/admin";
+import { leadAttributionLabel } from "@/lib/website-analytics";
+import { marketingSourceNames } from "@/lib/marketing-report";
+import { campaignPreviewEnabled } from "@/lib/marketing-server";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +18,7 @@ export async function GET(request: Request) {
   const { supabase } = await requireAdmin();
   let query = supabase
     .from("inquiries")
-    .select("created_at,name,email,phone,message,status")
+    .select("id,created_at,name,email,phone,message,status,utm_source,utm_medium,utm_campaign,utm_content")
     .order("created_at", { ascending: false });
   if (status) query = query.eq("status", status);
   const { data: resultData, error: resultError } = await query.limit(1000);
@@ -28,6 +31,8 @@ export async function GET(request: Request) {
   }
 
   const headers = ["تاريخ الإرسال", "الاسم", "البريد الإلكتروني", "الجوال", "الرسالة", "الحالة"];
+  headers.push("مصدر الزيارة / الحملة / المقطع");
+  const attribution = campaignPreviewEnabled() ? await marketingSourceNames(supabase,"inquiries",(resultData??[]).map(item=>item.id)).catch(()=>null) : null;
   const rows = (resultData ?? []).map((item) => [
     item.created_at,
     item.name,
@@ -35,6 +40,7 @@ export async function GET(request: Request) {
     item.phone,
     item.message,
     item.status === "new" ? "جديد" : item.status === "contacted" ? "تم التواصل" : "مغلق",
+    attribution?.get(item.id) ?? leadAttributionLabel(item) ?? null,
   ]);
   const csv = [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
   const body = "\uFEFF" + csv;

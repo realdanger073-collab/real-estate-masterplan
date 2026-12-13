@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { leadAttributionFromForm } from "@/lib/website-analytics";
 import { randomUUID } from "node:crypto";
 import { salesService,salesServiceKey } from "@/lib/supabase/sales-service";
 import { attributionSeconds,campaignCookie,campaignConsentMarker,campaignCode,createAttribution,readAttribution,visitorKey,validDestination,marketingEnabled } from "@/lib/marketing-policy";
@@ -33,9 +34,10 @@ export async function marketingVisitId():Promise<string|null>{
  if(!campaignPreviewEnabled())return null;
  try{return readAttribution(secret(),(await cookies()).get(campaignCookie)?.value)?.visit??null;}catch{return null;}
 }
-export async function marketingLeadFields(){
+export async function marketingLeadFields(form?: FormData){
  const id=await marketingVisitId();
- return id?{marketing_visit_id:id}:{};
+ const attribution = form && (isCampaignFixture() || marketingEnabled(process.env.NEXT_PUBLIC_SITE_URL,process.env.NEXT_PUBLIC_SUPABASE_URL)) ? leadAttributionFromForm(form) : null;
+ return {...(id ? {marketing_visit_id:id} : {}), ...(attribution ?? {})};
 }
 export async function markCampaignContact(kind:"whatsapp"|"phone"){
  const id=await marketingVisitId();if(!id)return;

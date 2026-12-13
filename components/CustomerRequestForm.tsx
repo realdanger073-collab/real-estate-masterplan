@@ -1,5 +1,7 @@
 "use client";
 
+import { attachLeadAttribution } from "@/lib/lead-attribution-client";
+
 import { useActionState, useEffect, useRef, useState } from "react";
 import { createCustomerRequest } from "@/app/actions/customer-requests";
 import { demandProjects, partnershipTypes, type DemandProject } from "@/lib/lead-options";
@@ -36,6 +38,7 @@ export function CustomerRequestForm({ locale, project, plotId, plotNumber, featu
           (ar ? "موقع الأرض: " : "Land location: ") + String(form.get("location") ?? ""),
           (ar ? "المساحة: " : "Area: ") + String(form.get("area") ?? "") + " m²",
           (ar ? "نوع الشراكة: " : "Partnership type: ") + (partnershipTypes[type]?.[locale] ?? "")].join("\n");
+    attachLeadAttribution(form);
     const next = await createCustomerRequest(previous, form);
     if (next === "success" || next === "success_whatsapp") setSavedMessage(context + "\n\n" + savedNotes);
     return next;

@@ -1,6 +1,7 @@
 "use client";
 
 import { createPortal } from "react-dom";
+import { captureLeadAttribution, clearLeadAttribution } from "@/lib/lead-attribution-client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { trackCampaignContact } from "@/components/MarketingContactTracker";
@@ -26,6 +27,7 @@ function consentGranted(){
   try { return analyticsAllowed(localStorage.getItem(KEY),previewForSession); } catch { return false; }
 }
 function clearCampaignSession(){
+  clearLeadAttribution();
   try { sessionStorage.removeItem(campaignSessionKey); } catch {}
 }
 function sessionCampaignLocation(raw:string){
@@ -75,6 +77,8 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
     setQa(isolated);
     setAllowed(official||isolated);
     if(official&&document.referrer&&new URL(document.referrer).origin!==location.origin)clearCampaignSession();
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if(navigation?.type === "navigate" && (!document.referrer || new URL(document.referrer).origin !== location.origin)) clearLeadAttribution();
     try{const saved=localStorage.getItem(KEY);setChoice(analyticsAllowed(saved,isolated)||saved==="no"?saved:"unset");}catch{setChoice("unset");}
     return ()=>{enabledForSession=false;previewForSession=false;};
   },[enabled,previewEnabled]);
@@ -86,6 +90,7 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
       let next="unset";
       try{next=localStorage.getItem(KEY)??"unset";}catch{}
       if(!analyticsAllowed(next,qa))clearCampaignSession();
+      if(!advertisingAllowed(next,qa))clearLeadAttribution();
       if((!analyticsAllowed(next,qa)||(adsActive.current&&!advertisingAllowed(next,qa))) && document.getElementById("awaed-gtm")){
         (window as AnalyticsWindow).gtag?.("consent","update",consentState(next,qa));
         location.reload();
@@ -138,6 +143,10 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
       last.current=payload.awaed_page_location;
     }
   },[allowed,publicPage,choice,path,search,qa]);
+  // Consent-aware first-party attribution, independent of pixel delivery.
+  useEffect(()=>{
+    if (isWebsiteAnalyticsPath(path??"")) captureLeadAttribution(location.href);
+  },[path,search,choice]);
   // A loaded third-party script cannot be removed reliably in-place.
   // Use a new document for ordinary links leaving the public allowlist.
   // The layout-effect reload is a fallback for programmatic/history transitions,
@@ -181,6 +190,7 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
   function choose(value:string){
     try{localStorage.setItem(KEY,value);}catch{return;}
     if(!analyticsAllowed(value,qa))clearCampaignSession();
+    if(!advertisingAllowed(value,qa))clearLeadAttribution();
     setEditing(false);
     setChoice(value);
     if(value==="no"||(adsActive.current&&!advertisingAllowed(value,qa))){
