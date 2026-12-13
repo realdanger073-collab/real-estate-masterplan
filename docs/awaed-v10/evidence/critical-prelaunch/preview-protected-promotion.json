@@ -1,0 +1,44 @@
+{
+  "testedCommit": "56a9750db03fd10ff78ba7fb0d3355479ed251f3",
+  "priorRun": 49098306081,
+  "browserGroups": {
+    "public": "success",
+    "analytics": "success",
+    "webkit": "success",
+    "adminDesktop": "success",
+    "adminMobile": "success",
+    "adminTablet": "success"
+  },
+  "deployment": {
+    "conclusion": "failure",
+    "jobId": 151033182940,
+    "stepsStarted": 0,
+    "reason": "Branch integration/awaed-production-candidate-20261213 is not allowed to deploy to cloudflare-preview due to environment protection rules."
+  },
+  "resolution": {
+    "method": "Normal fast-forward promotion of exact tested commit to existing authorized preview release branch integration/awaed-v10-master-launch",
+    "previousPreviewBranch": "cfecc62acbb16dfc6000f76e5d710e3c5457cadc",
+    "promotedCommit": "56a9750db03fd10ff78ba7fb0d3355479ed251f3",
+    "environmentRulesChanged": false,
+    "forcePush": false,
+    "newRun": 49099355867,
+    "manualSuccessfulTestsRepeated": false
+  },
+  "backup": {
+    "encryptedFiles": 0,
+    "verificationFiles": 0,
+    "actualRestoreVerified": false,
+    "lastKnownBlocker": "PostgreSQL password authentication failed; owner must complete local authentication."
+  },
+  "remaining": [
+    "Verify hosted preview deployment and smoke",
+    "Actual encrypted production backup and isolated restore",
+    "Production migrations and remaining acceptance",
+    "Official Snapchat receipt and documented regulatory/operational acceptance"
+  ],
+  "productionBranch": "79ff978a4b59d8abc382e29be5c635157cb93e4e",
+  "productionChanged": false,
+  "campaignChanged": false,
+  "budgetChanged": false,
+  "decision": "Continue guarded preview release only. No production deployment or migration until user-defined readiness conditions are satisfied."
+}
