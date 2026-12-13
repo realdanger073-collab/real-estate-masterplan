@@ -1,7 +1,7 @@
 import { SalesLink } from "./PropertyInterest";
 import { parcelSalesLink, parcelStatuses, projectName, type Parcel } from "@/lib/parcel-plan";
 
-export function ParcelFacts({ parcel, locale, compact = false, extra = false }: { parcel: Parcel; locale: "ar" | "en"; compact?: boolean; extra?: boolean }) {
+export function ParcelFacts({ parcel, locale, compact = false, extra = false, hideStatus = false }: { parcel: Parcel; locale: "ar" | "en"; compact?: boolean; extra?: boolean; hideStatus?: boolean }) {
   const ar = locale === "ar";
   const fields: Array<[string, string | number | undefined | null]> = [
     [ar ? "المشروع" : "Project", projectName(parcel, locale)],
@@ -10,7 +10,7 @@ export function ParcelFacts({ parcel, locale, compact = false, extra = false }: 
     [ar ? "المساحة" : "Area", parcel.area_m2 > 0 ? `${parcel.area_m2.toLocaleString(locale)} ${ar ? "م²" : "m²"}` : null],
     [ar ? "سعر المتر" : "Price per m²", parcel.price !== null && parcel.area_m2 > 0 ? (parcel.price / parcel.area_m2).toLocaleString(locale, { style: "currency", currency: "SAR" }) : null],
     [ar ? "السعر الإجمالي" : "Total price", parcel.price?.toLocaleString(locale, { style: "currency", currency: "SAR" })],
-    [ar ? "الحالة" : "Status", parcelStatuses[parcel.status]?.[locale]],
+    [ar ? "الحالة" : "Status", hideStatus ? null : parcelStatuses[parcel.status]?.[locale]],
     [ar ? "الاستخدام" : "Land use", parcel.metadata.land_use],
     [ar ? "الواجهة" : "Frontage", parcel.metadata.frontage],
     [ar ? "عرض الشارع" : "Street width", parcel.metadata.street_width_m ? `${parcel.metadata.street_width_m} ${ar ? "م" : "m"}` : null],

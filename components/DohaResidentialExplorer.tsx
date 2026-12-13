@@ -187,7 +187,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
           const record = listing(row);
           return record ? <div className="mt-2 space-y-2">
             {record.cover_image_url && <img src={record.cover_image_url} alt={record.title ?? row.number.toString()} className="max-h-36 rounded" loading="lazy" />}
-            <ParcelFacts parcel={record} locale={locale} />
+            <ParcelFacts parcel={record} locale={locale} hideStatus />
             <PropertyFavorite id={record.id} ar={ar} />
             {!demo && record.status === "available" && <details>
               <summary className="cursor-pointer font-semibold">{t("رغبة شراء لهذه القطعة", "Purchase interest for this plot")}</summary>
