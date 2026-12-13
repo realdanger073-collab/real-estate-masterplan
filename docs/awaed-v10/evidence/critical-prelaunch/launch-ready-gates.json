@@ -1,0 +1,28 @@
+{
+  "baseline": "dc31bfb",
+  "decision": "NO-GO pending external acceptance",
+  "verified": {
+    "productionBranch": "6079ab131e04c50ecd9f791e47eb5356728113ec",
+    "priorBuildRun": 49052264660,
+    "priorBuildConclusion": "success",
+    "backupDirectory": {
+      "created": true,
+      "aclInheritanceDisabled": true,
+      "accessRules": 2,
+      "encryptedFiles": 0
+    },
+    "databaseMetadata": {
+      "bytes": 12990131,
+      "publicTableCount": 14,
+      "readOnly": true
+    }
+  },
+  "blocked": {
+    "providerReceipt": "Authenticated test dashboards unavailable in this session; browser connector requires originating browser context; laptop UI Automation window unavailable. No vendor events sent.",
+    "productionBackup": "No verified current export, no approved direct DB connection or pg_dump/Supabase CLI available on PATH; WSL not installed. Encryption utility and private directory ready, no actual production export or restore.",
+    "acceptance": "Current license/privacy classification and sales/physical device acceptance require documented owner/operator verification; five migrations remain unapplied to production."
+  },
+  "noProductionChanges": true,
+  "noNewCosts": true,
+  "noRepeatOfSuccessfulTests": true
+}
