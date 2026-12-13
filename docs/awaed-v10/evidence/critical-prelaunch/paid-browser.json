@@ -1,0 +1,32 @@
+[
+  {
+    "engine": "chromium-mobile",
+    "lang": "ar",
+    "homeToDoha": true,
+    "plotSelection": true,
+    "formOpened": true,
+    "utmPreserved": true,
+    "http5xx": [],
+    "pass": true
+  },
+  {
+    "engine": "webkit-mobile",
+    "lang": "ar",
+    "homeToDoha": true,
+    "plotSelection": true,
+    "formOpened": true,
+    "utmPreserved": true,
+    "http5xx": [],
+    "pass": true
+  },
+  {
+    "engine": "chromium-desktop",
+    "lang": "en",
+    "homeToDoha": true,
+    "plotSelection": true,
+    "formOpened": true,
+    "utmPreserved": true,
+    "http5xx": [],
+    "pass": true
+  }
+]

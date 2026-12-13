@@ -1,0 +1,19 @@
+{
+  "externalVendorsBlocked": true,
+  "syntheticOnly": true,
+  "containers": [
+    "GTM-TPVF7CTZ"
+  ],
+  "status": 200,
+  "unapprovedBlocked": true,
+  "events": [
+    "awaed_analytics_ready",
+    "awaed_page_view",
+    "awaed_ads_ready",
+    "awaed_generate_lead",
+    "awaed_whatsapp_click",
+    "awaed_phone_click"
+  ],
+  "revoked": true,
+  "pass": true
+}

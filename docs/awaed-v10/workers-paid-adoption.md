@@ -25,3 +25,9 @@ References: https://developers.cloudflare.com/workers/platform/pricing/ ; https:
 
 ## Acceptance
 Post-upgrade bounded stability gate passed this round. Continue telemetry, full hosted browser/CRM acceptance and production-specific migration procedure before promotion. Existing current compliance and ad QA receipt gates remain open; future Saudi hosting/Nafath/integration/platform project scope remains as approved in corporate-operational-roadmap.md. No production release authorized.
+
+## Further post-upgrade validation
+
+Three hosted Chromium/WebKit customer journeys passed, with two mobile sessions run concurrently: plot selection, interest form opening, and campaign UTM preservation. No customer submissions or vendor requests. The isolated hosted QA tracking harness passed six unique dataLayer events, QA-only GTM container, blocked unapproved session, and consent revocation; vendor network intercepted, so provider receipt remains open. [Browser evidence](evidence/critical-prelaunch/paid-browser.json) and [tracking evidence](evidence/critical-prelaunch/paid-tracking.json).
+
+Cloudflare usage alert setup offered: 8M requests per billing period (80% of included 10M). Account showed one existing budget alert and no existing request usage alert. Activation requires owner click in Cloudflare alert card; not claimed active. Request alert does not cover CPU or other billed products. No hard spending cap or new product enabled.
