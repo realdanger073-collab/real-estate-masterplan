@@ -1,0 +1,18 @@
+{
+  "productionBranch": "6079ab131e04c50ecd9f791e47eb5356728113ec",
+  "previewBaseline": "d51719f",
+  "productionWorker": {
+    "name": "awaed-real-estate",
+    "version": "fc054893-46d9-4329-b1cc-fc6b9a769065"
+  },
+  "previewWorker": {
+    "name": "awaed-real-estate-preview",
+    "version": "82d8c4ef-5914-4da4-97e9-7d2001d7dbc6"
+  },
+  "campaignWorker": {
+    "name": "awaed-doha-landing",
+    "version": "bb27110e-e273-4785-8789-bc346d188a80",
+    "route": "awaedreal.sa/doha_pdf*"
+  },
+  "scope": "read-only Cloudflare deployment and route observations"
+}

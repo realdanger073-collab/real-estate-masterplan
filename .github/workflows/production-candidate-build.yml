@@ -1,0 +1,45 @@
+name: Isolated production candidate build
+on:
+  push:
+    branches: [integration/awaed-production-candidate-20261213]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: awaed-production-candidate-validation
+  cancel-in-progress: true
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/integration/awaed-production-candidate-20261213'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SITE_URL: https://awaedreal.sa
+      NEXT_PUBLIC_SUPABASE_URL: https://example.invalid
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: synthetic-isolated-build-only
+      NEXT_TELEMETRY_DISABLED: '1'
+      AWAED_INDEXING_ENABLED: '1'
+      AWAED_REQUIRE_ADMIN_MFA: '1'
+      AWAED_GA4_ENABLED: '1'
+      AWAED_PREVIEW_GTM_QA: '0'
+      AWAED_PREVIEW_PIXEL_CSP: '0'
+      AWAED_PREVIEW_QA_HARNESS: '0'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install --global npm@10.8.2
+      - run: npm ci --no-audit --no-fund
+      - name: Verify local source and release guards
+        run: |
+          npm run typecheck
+          node --test tests/data/*.test.mjs tests/workers/*.test.mjs
+      - name: Build default Worker configuration without deployment
+        run: |
+          npx --no-install opennextjs-cloudflare build
+          test -s .open-next/worker.js
+          test -d .open-next/server-functions/default

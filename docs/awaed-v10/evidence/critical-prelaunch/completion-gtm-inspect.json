@@ -1,0 +1,14 @@
+{
+  "readOnlyScriptFetch": true,
+  "container": "GTM-TPVF7CTZ",
+  "status": 200,
+  "bytes": 372226,
+  "googleIdentifiers": [
+    "GTM-TPVF7CTZ"
+  ],
+  "knownProductionGA4": false,
+  "knownProductionSnap": false,
+  "knownQaSnap": true,
+  "knownQaTikTok": true,
+  "note": "Literal checks of public published container JS only. Absence of literal is not proof of absence of a destination. No event sent."
+}

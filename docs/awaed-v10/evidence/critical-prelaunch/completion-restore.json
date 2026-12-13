@@ -1,0 +1,48 @@
+{
+  "engine": "PGlite 0.6.3 physical data-directory backup/restore, local synthetic fixture only",
+  "checks": [
+    {
+      "name": "backup restores complaint and actor audit",
+      "pass": true
+    },
+    {
+      "name": "backup preserves license and both fixture inventory statuses",
+      "pass": true
+    },
+    {
+      "name": "restored REGA tables retain RLS",
+      "pass": true
+    },
+    {
+      "name": "restored anon cannot read complaints",
+      "pass": true
+    },
+    {
+      "name": "restored admin without MFA denied",
+      "pass": true
+    },
+    {
+      "name": "restored MFA admin can read permitted columns only",
+      "pass": true
+    },
+    {
+      "name": "restored reviewer self access",
+      "pass": true
+    },
+    {
+      "name": "restored sales cannot use reviewer access",
+      "pass": true
+    }
+  ],
+  "migrations": [
+    "20261210105231_rega_complaints_access_control",
+    "20261210105726_rega_complaint_action_audit",
+    "20261211102039_rega_remove_unapproved_complaint_target",
+    "20261211140844_rega_v9_license_register_and_reviewer_access",
+    "20261211150122_rega_reviewer_exclude_privileged_accounts"
+  ],
+  "backup": {
+    "bytes": 4533245,
+    "sha256": "e977c887ebc9d299e323f91df7e156036913a4a6e095467fe1c8b1753fb8a8d6"
+  }
+}

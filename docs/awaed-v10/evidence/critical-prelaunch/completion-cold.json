@@ -1,0 +1,35 @@
+[
+  {
+    "trial": 1,
+    "path": "/ar",
+    "forcedDocumentCacheBypass": true,
+    "status": 200,
+    "cache": null,
+    "lcp": 2748,
+    "cls": 0.000956726609173914,
+    "ttfb": 841,
+    "overflow": false
+  },
+  {
+    "trial": 2,
+    "path": "/ar",
+    "forcedDocumentCacheBypass": true,
+    "status": 200,
+    "cache": null,
+    "lcp": 2340,
+    "cls": 0.000956726609173914,
+    "ttfb": 836,
+    "overflow": false
+  },
+  {
+    "trial": 3,
+    "path": "/ar",
+    "forcedDocumentCacheBypass": true,
+    "status": 200,
+    "cache": null,
+    "lcp": 2420,
+    "cls": 0.000956726609173914,
+    "ttfb": 840,
+    "overflow": false
+  }
+]
