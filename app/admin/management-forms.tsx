@@ -1,4 +1,5 @@
 import { AdminMutationForm, AdminSubmitButton, ConfirmSubmitButton } from "@/components/AdminActionButtons";
+import { PlotPricingFields } from "./PlotPricingFields";
 import { ConfirmPublishCheckbox } from "@/components/ConfirmPublishCheckbox";
 import { dohaReferenceNumber } from "@/lib/doha-draft-id";
 import { createOffer, createPlot, createService, deleteOffer, deletePlot, deleteService, removePropertyImage, updateOffer, updatePlot, updatePlotGeometry, updatePlotMedia, updateService } from "./actions";
@@ -35,8 +36,7 @@ export function PlotForm({ plot }: { plot?: PlotRow }) {
         <Field label="معرّف المشروع"><input name="project_key" readOnly={reference} maxLength={64} pattern="[a-z0-9]+(-[a-z0-9]+)*" required dir="ltr" className={input} defaultValue={plot?.project_key ?? "doha-hills"} /></Field>
         <Field label="رقم القطعة"><input name="plot_number" readOnly={reference} maxLength={40} required className={input} defaultValue={plot?.plot_number} /></Field>
         <Field label="رقم البلوك"><input name="block_number" readOnly={reference} maxLength={40} required className={input} defaultValue={plot?.block_number} /></Field>
-        <Field label="المساحة بالمتر المربع"><input name="area_m2" type="number" min="0.01" max="1000000" step="0.01" required className={input} defaultValue={plot?.area_m2} /></Field>
-        <Field label="السعر بالريال السعودي"><input name="price" type="number" min="0" max="999999999999.99" step="0.01" className={input} defaultValue={plot?.price ?? ""} /></Field>
+        <PlotPricingFields key={plot?.updated_at ?? "new"} initialArea={plot?.area_m2} initialPrice={plot?.price} inputClass={input} />
         <Field label="الحالة"><select name="status" className={input} defaultValue={plot?.status ?? "available"}>{Object.entries(plotStatuses).filter(([value]) => !reference || plot?.is_published || value === "not_offered").map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></Field>
         <Field label="عنوان العقار"><input name="title" minLength={3} maxLength={160} className={input} defaultValue={plot?.title ?? ""} /></Field>
         <Field label="الموقع الوصفي"><input name="location_label" maxLength={240} className={input} defaultValue={plot?.location_label ?? ""} /></Field>
