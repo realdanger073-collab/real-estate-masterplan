@@ -238,7 +238,7 @@
 .lab-gallery-page .lab-gallery-controls .lab-gallery-filter-title{font-weight:650;color:var(--sig-muted)}
 .awaed-public .awaed-site-footer{border-top:3px solid var(--sig-gold)}
 .awaed-public .lab-footer-grid{padding-block:clamp(36px,4vw,62px)}
-.awaed-public .lab-footer-grid>div:first-child img{height:76px;width:auto;padding:6px;object-fit:contain}
+.awaed-public .lab-footer-grid>div:first-child img{width:auto;object-fit:contain}
 .awaed-public .lab-footer-grid h2{font-size:15px}
 .awaed-public .lab-footer-grid details{border-radius:3px}
 .awaed-public .lab-footer-grid details summary{border-radius:3px}
@@ -273,7 +273,7 @@
 .lab-interior .lab-page-heading-copy{padding:25px 20px 32px}
 .lab-gallery-page .lab-gallery-controls{padding:12px}
 .lab-service-page .lab-expertise-card{min-height:138px}
-.awaed-public .lab-footer-grid>div:first-child img{height:66px}
+
 }
 @media(min-width:1920px){.lab-home-v3 .lab-masthead{min-height:clamp(650px,70svh,1100px)}.lab-home-v3 .lab-masthead-copy{padding-inline:clamp(72px,6vw,160px)}.lab-home-v3 .lab-masthead h1{font-size:clamp(5rem,4.1vw,8rem)}.lab-home-v3 .lab-masthead-lead{font-size:clamp(1.25rem,1.15vw,2rem)}.lab-home-v3 .lab-section:not(.lab-final),.lab-interior-shell{max-width:1720px}.lab-project-page>.awaed-photo-hero{min-height:clamp(620px,64svh,980px)}}
 @media(prefers-reduced-motion:reduce){.awaed-public :is(.lab-action,.lab-interior-button,.lab-header-contact,.lab-project-card,.lab-catalog-card,.lab-card-end>span,.lab-catalog-action>span){transition:none!important}}

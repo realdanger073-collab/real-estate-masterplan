@@ -26,9 +26,9 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <header onKeyDown={(event) => { if (event.key === "Escape" && menu.current?.open) { menu.current.open = false; menu.current.querySelector("summary")?.focus(); } }} className="awaed-site-header sticky top-0 z-40">
-      <div className="mx-auto flex w-full min-w-0 max-w-[1600px] items-center justify-between gap-3 px-5 py-2 sm:px-8 2xl:px-12">
+      <div className="awaed-header-inner mx-auto flex w-full min-w-0 items-center justify-between gap-3 px-5 py-2 sm:px-8 2xl:px-12">
         <Link prefetch={false} href={`/${locale}`} aria-label={locale === "ar" ? "عوايد العقارية - الرئيسية" : "Awaed Real Estate - Home"} className="flex min-w-11 shrink-0 items-center">
-          <Image src="/awaed-logo-header.webp" alt={locale === "ar" ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={142} height={180} unoptimized loading="eager" className="h-[48px] sm:h-[60px] w-auto object-contain" />
+          <Image src="/awaed-logo-header.webp" alt={locale === "ar" ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={142} height={180} unoptimized loading="eager" className="awaed-header-logo w-auto object-contain" />
         </Link>
 
         <nav aria-label={dict.nav.label} className="lab-main-nav hidden items-center gap-7 2xl:gap-9 whitespace-nowrap text-[15px] 2xl:text-[17px] font-medium text-[#294B63] lg:flex">
@@ -39,7 +39,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="awaed-header-actions flex items-center gap-3">
           <Link href={`/${locale}/about#contact`} className="lab-header-contact !hidden lg:!inline-flex" prefetch={false}>{locale==="ar"?"تواصل معنا":"Contact us"}</Link>
           <LanguageSwitcher locale={locale} label={dict.lang.switchTo} ariaLabel={dict.lang.switchLabel} />
           <details key={pathname} ref={menu} className="group lg:hidden">

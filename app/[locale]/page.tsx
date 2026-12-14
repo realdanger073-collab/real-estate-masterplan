@@ -10,6 +10,7 @@ import { getDictionary } from "@/lib/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { getSiteUrl } from "@/lib/site-url";
 import "./home-lab.css";
+import "../home-stacked.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -65,11 +66,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   };
 
   const identity = companyIdentity[locale];
-  const [featured, ...otherProjects] = portfolio;
+  const [featured] = portfolio;
   const arrow = ar ? "←" : "→";
   const dohaHref = portfolioHref(locale, featured);
   return (
-    <main id="main-content" tabIndex={-1} className="lab-home-v2 lab-home-v3 signature02-home" data-design-revision="editorial-07">
+    <main id="main-content" tabIndex={-1} className="lab-home-v2 lab-home-v3 signature02-home awaed-home-stacked" data-design-revision="editorial-07">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <section className="lab-masthead" aria-label={identity.name}>
         <div className="lab-masthead-copy">
@@ -81,17 +82,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Link prefetch={false} href={`/${locale}/about#contact`} className="lab-action lab-action-outline">{ar ? "تواصل مع المبيعات" : "Contact sales"}</Link>
           </div>
         </div>
-        <Link href={dohaHref} prefetch={false} className="lab-masthead-visual">
-          <HeroPhoto image={projectImages["doha-hills"]} priority sizes="(min-width: 900px) 58vw, 100vw"/>
+      </section>
+      <section className="awaed-home-featured" aria-labelledby="awaed-featured-title">
+        <Link href={dohaHref} prefetch={false} className="lab-masthead-visual" aria-label={featured.name[locale]}>
+          <HeroPhoto image={projectImages["doha-hills"]} priority sizes="(min-width: 3200px) 2880px, 100vw"/>
           <div className="lab-visual-tag">{ar ? "تصوّر مستقبلي" : "Future concept"}</div>
-          <div className="lab-visual-caption"><div><p>{ar ? "حي قباء · شمال جدة" : "QUBA DISTRICT · NORTH JEDDAH"}</p><h2>{featured.name[locale]}</h2></div><span className="lab-visual-cta">{ar?"تفاصيل المشروع":"Project details"} <span aria-hidden="true">{arrow}</span></span></div>
+          <div className="lab-visual-caption"><div><p>{ar ? "حي قباء · شمال جدة" : "QUBA DISTRICT · NORTH JEDDAH"}</p><h2 id="awaed-featured-title">{featured.name[locale]}</h2></div><span className="lab-visual-cta">{ar?"تفاصيل المشروع":"Project details"} <span aria-hidden="true">{arrow}</span></span></div>
         </Link>
       </section>
 
       <section id="projects" className="lab-section lab-projects">
         <div className="lab-section-head"><h2>{ar ? "اكتشف مشاريعنا" : "Discover our projects"}</h2><Link prefetch={false} href={`/${locale}/projects`} className="lab-text-action">{ar ? "جميع المشاريع" : "All projects"} <span aria-hidden="true">{arrow}</span></Link></div>
         <div className="lab-project-grid lab-compact-grid">
-          {otherProjects.map(project => project.key === "al-bashayer"
+          {portfolio.map(project => project.key === "al-bashayer"
             ? <Suspense key={project.key} fallback={null}><OptionalHomeProject locale={locale} project={project} /></Suspense>
             : <HomeProjectCard key={project.key} locale={locale} project={project} />)}
         </div>
@@ -119,12 +122,11 @@ function HomeProjectCard({ project, locale }: { project: HomeProject; locale: Lo
   const type = project.kind === "upcoming" ? (ar ? "رغبات الشراء" : "Purchase interest")
     : project.kind === "lease" ? (ar ? "للتأجير" : "For lease")
     : (ar ? "فرصة عقارية" : "Real estate opportunity");
-  const mobileSize = project.kind === "upcoming" ? "45vw" : "90vw";
   return (
     <article className="lab-project-card">
       <Link href={portfolioHref(locale, project)} prefetch={false}>
         <div className="lab-project-image">
-          <ViewportHeroPhoto image={projectImages[project.key]} sizes={`(min-width: 900px) 30vw, ${mobileSize}`} />
+          <ViewportHeroPhoto image={projectImages[project.key]} sizes="(min-width: 1100px) 22vw, (min-width: 351px) 48vw, 90vw" />
           <span>{ar ? "تصوّر مستقبلي" : "Future concept"}</span>
         </div>
         <div className="lab-project-body">

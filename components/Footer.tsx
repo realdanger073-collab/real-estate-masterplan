@@ -35,7 +35,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
     <footer className="awaed-site-footer border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">
       <div className={`awaed-shell awaed-footer-grid lab-footer-grid grid gap-8 py-12 md:grid-cols-2 [&>*]:min-w-0 ${socials.length > 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         <div>
-          <Image src="/awaed-logo-header.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={142} height={180} unoptimized className="mb-3 h-[64px] w-auto rounded-sm bg-white p-1.5 object-contain" />
+          <Image src="/awaed-logo-header.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={142} height={180} unoptimized className="awaed-footer-logo mb-3 w-auto rounded-sm bg-white object-contain" />
           <p className="text-lg font-bold">{companyName}</p><p className="mt-2 text-xs text-white/70">{ar?"الاسم المسجل: شركة عوايد العقاريه":"Registered legal name: شركة عوايد العقاريه"} · <bdi>7052575896</bdi></p>
           {about && <p className="mt-3 max-w-md text-base leading-8 text-white/70">{about}</p>}
           <a href={companyOffice.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 block max-w-md text-sm leading-7 text-white/85 underline underline-offset-4 hover:text-[#F7CE1C]">{address}<span className="block font-semibold text-[#F7CE1C]">{ar ? "موقع مقر عوايد على الخريطة" : "View Awaed office on Google Maps"}</span></a>
@@ -76,9 +76,9 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
           </div>
         )}
       </div>
-      <nav aria-label={ar?"السياسات والشكاوى":"Policies and complaints"} className="awaed-shell flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 py-4 text-sm text-white/85">{[["legal/privacy",ar?"سياسة الخصوصية":"Privacy policy"],["legal/terms",ar?"شروط الاستخدام":"Terms of use"],["legal/intellectual-property",ar?"حقوق الملكية الفكرية":"Intellectual property"],["complaints",ar?"مركز الشكاوى":"Complaints"],["advertisers",ar?"تسجيل المعلنين":"Advertiser registration"]].map(([p,l])=><Link key={p} href={`/${locale}/${p}`} prefetch={false} className="hover:underline">{l}</Link>)}</nav>
+      <nav aria-label={ar?"السياسات والشكاوى":"Policies and complaints"} className="awaed-footer-policies awaed-shell flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 py-4 text-sm text-white/85">{[["legal/privacy",ar?"سياسة الخصوصية":"Privacy policy"],["legal/terms",ar?"شروط الاستخدام":"Terms of use"],["legal/intellectual-property",ar?"حقوق الملكية الفكرية":"Intellectual property"],["complaints",ar?"مركز الشكاوى":"Complaints"],["advertisers",ar?"تسجيل المعلنين":"Advertiser registration"]].map(([p,l])=><Link key={p} href={`/${locale}/${p}`} prefetch={false} className="hover:underline">{l}</Link>)}</nav>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-2 px-5 py-4 text-sm text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
+        <div className="awaed-footer-bottom mx-auto flex flex-col gap-2 px-5 py-4 text-sm text-white/55 sm:flex-row sm:justify-between sm:px-8 lg:px-12">
           <p>© {new Date().getFullYear()} {dict.footer.rights}</p>
           <div className="lab-footer-legal"><p>{dict.footer.demoNote}</p><Link prefetch={false} href={`/${locale}/about#company-credentials-heading`}>{ar?"التراخيص والاعتمادات":"Licenses and registration"}</Link></div><div className="text-sm"><span>{ar ? "إعدادات الخصوصية" : "Privacy settings"}</span><div id="awaed-privacy-controls" className="mt-2 grid gap-2" /></div>
         </div>

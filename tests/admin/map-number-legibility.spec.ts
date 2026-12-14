@@ -28,5 +28,5 @@ test("Doha number labels render without remote fonts", async ({page,request})=>{
   await page.goto("/en/projects/doha-hills");
   await page.getByRole("region",{name:"Residential plan"}).scrollIntoViewIfNeeded();
   const host=page.locator("[data-plan-mode] [role=region]").first();
-  await expect.poll(async()=>Number(await host.getAttribute("data-plot-numbers-rendered")), {timeout:30000}).toBeGreaterThan(0);
+  await expect.poll(async()=>Number(await host.getAttribute("data-plot-numbers-rendered")), {timeout:30000}).toBe(71);
 });

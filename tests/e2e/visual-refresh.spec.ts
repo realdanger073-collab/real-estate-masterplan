@@ -107,9 +107,9 @@ test("reduced motion disables automatic hero cycling but keeps manual navigation
 });
 
 
-test("editorial home has three sections and routes to the dedicated contact page", async ({page}) => {
+test("editorial home has four sections and routes to the dedicated contact page", async ({page}) => {
   await page.goto("/ar");
-  await expect(page.locator("main[data-design-revision=editorial-07] > section")).toHaveCount(3);
+  await expect(page.locator("main[data-design-revision=editorial-07] > section")).toHaveCount(4);
   await expect(page.locator(".lab-masthead-visual img")).toBeVisible();
   await expect(page.locator(".lab-masthead-actions a[href='#projects']")).toBeVisible();
   await page.locator(".lab-masthead-actions a[href='/ar/about#contact']").click();

@@ -1,0 +1,53 @@
+
+/* The corporate introduction and Doha spotlight are separate full-width rows. */
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-masthead {
+  display:block; min-height:0; width:100%; max-width:var(--awaed-frame);
+  margin-inline:auto; background:var(--awaed-navy);
+}
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-masthead-copy {
+  align-items:center; text-align:center; justify-content:center;
+  padding:clamp(32px,4.5vw,100px) var(--awaed-gutter);
+  min-height:clamp(280px,32svh,420px);
+}
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-masthead h1,
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-masthead h1 em {
+  font-size:clamp(2rem,3.8vw,5.5rem); line-height:1.22; color:white;
+}
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-masthead-lead {
+  max-width:65ch; margin:clamp(12px,1.5vw,24px) auto;
+}
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-masthead-actions {
+  flex-direction:row; justify-content:center; align-items:center; flex-wrap:wrap;
+}
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .awaed-home-featured {
+  width:100%; max-width:var(--awaed-frame); margin-inline:auto;
+}
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .awaed-home-featured .lab-masthead-visual {
+  display:block; min-height:0; height:clamp(340px,37vw,680px); aspect-ratio:auto;
+}
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-section.lab-projects {
+  width:100%; max-width:var(--awaed-frame); padding-inline:var(--awaed-gutter);
+}
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-project-grid {
+  grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--awaed-public-gap);
+}
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-project-card:nth-child(n) { grid-column:auto; }
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-project-card:nth-child(n) .lab-project-image { aspect-ratio:1.5; }
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-project-card > a { display:flex; flex-direction:column; align-items:stretch; }
+.awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-project-body { flex:1; min-width:0; }
+@media(max-width:1099px) {
+  .awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:740px) {
+  .awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-masthead-copy { min-height:0; padding-block:32px; }
+  .awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-masthead h1,
+  .awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-masthead h1 em { font-size:clamp(1.9rem,7.6vw,3.2rem); }
+  .awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .awaed-home-featured .lab-masthead-visual { height:clamp(235px,59vw,420px); }
+  .awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-project-grid { gap:18px 12px; }
+  .awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-project-body { padding-block:10px; }
+}
+@media(max-width:350px) {
+  .awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-project-grid { grid-template-columns:minmax(0,1fr); }
+  .awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-masthead-actions { flex-direction:column; width:100%; }
+  .awaed-public .lab-home-v2.lab-home-v3.awaed-home-stacked .lab-masthead-actions>a { width:100%; justify-content:center; }
+}
