@@ -157,7 +157,7 @@ jobs:
         env:
           AWAED_PREVIEW_PIXEL_CSP: "1"
           AWAED_PREVIEW_GTM_QA: "1"
-        NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2: "1"
+          NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2: "1"
         run: npm run build:cloudflare
 
       - name: Deploy isolated preview Worker
