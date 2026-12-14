@@ -30,7 +30,23 @@ test("deployment still verifies inventory and refuses unreviewed code",()=>{
 test("production release requires database preflight, approved rates and matching build/runtime consent flag",()=>{
  assert.match(workflow,/confirm_database_preflight:[\s\S]*?default: false/);
  assert.match(workflow,/inputs\.confirm_database_preflight == true/);
- assert.match(workflow,/n>=26&&n<=37\?4000:n===55\|\|n===56\?4500/);
+ const expression=workflow.match(/const n=Number\(r\.plot_number\),rate=([^;]+);/);
+ assert.ok(expression,"Production inventory gate must have an explicit rate rule");
+ const rate=Function("n","return ("+expression[1]+")");
+ const groups=[
+  [4500,[1,2,26,27,28,29,34,35,36,37,55,56]],
+  [4000,[30,31,32,33]],
+  [3100,[3,4,5,6,7,8,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,57,58,59,60,61,62,63,64,65]],
+  [2900,[10,11,12,13,14,15,16,17]],
+  [2800,[18,19,20,21,22,23,24,70,71]],
+  [2500,[9,25,66,67,68,69]]
+ ];
+ const checked=new Set();
+ for(const [expected,plots] of groups) for(const n of plots){
+  assert.ok(!checked.has(n),"Duplicate expected plot "+n);checked.add(n);
+  assert.equal(rate(n),expected,"Plot "+n);
+ }
+ assert.equal(checked.size,71);
  assert.match(workflow,/NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2: '1'/);
  assert.match(workflow,/--var NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2:1/);
 });
