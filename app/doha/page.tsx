@@ -37,7 +37,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
       <a href="#main-content" className="sr-only z-50 bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:start-4 focus:top-4">تجاوز إلى المحتوى</a>
       <Header locale="ar" dict={dictionary} />
       <ScrollReveal />
-      <main id="main-content" tabIndex={-1} className="awaed-doha-page lab-project-page bg-white text-ink" data-lab-page="doha">
+      <main id="main-content" tabIndex={-1} className="awaed-doha-page lab-project-page signature02-doha bg-white text-ink" data-lab-page="doha">
       <PublicHero images={getProjectHeroImages("doha-hills")} title="الدوحة هيلز" lead="حي قباء – شمال جدة">
         <a href="#project-plan" className="awaed-button awaed-button-gold">استكشف المخطط</a>
         <a href="#contact" className="awaed-button awaed-button-glass">سجّل اهتمامك</a>
@@ -56,7 +56,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
           <DohaOverview fallback={dictionary.home.overviewText} />
         </Suspense>
       </section>
-      <div id="project-gallery"><DohaMediaGallery locale="ar" /><ProjectGallery locale="ar" project="doha" projectName="الدوحة هيلز" /></div>
+      <div id="project-gallery" className="signature02-gallery"><DohaMediaGallery locale="ar" /><ProjectGallery locale="ar" project="doha" projectName="الدوحة هيلز" /></div>
       <section className="mx-auto max-w-[1600px] px-6 py-10">
         <h2 className="text-3xl font-bold">مرافق المشروع المخططة</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -64,7 +64,7 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
         </ul>
       </section>
       <ProjectLocation locale="ar" />
-      <section className="mx-auto max-w-[1600px] px-4 py-10 sm:px-6 [content-visibility:auto] [contain-intrinsic-block-size:auto_760px]">
+      <section className="signature02-landmarks mx-auto max-w-[1600px] px-4 py-10 sm:px-6 [content-visibility:auto] [contain-intrinsic-block-size:auto_760px]">
         <h2 className="mb-5 text-3xl font-bold">معالم شمال جدة</h2>
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#071c32] text-white">
           <Image src="/doha-hills/site-overview.webp" alt="" fill unoptimized loading="lazy" decoding="async" className="-z-20 object-cover opacity-35" />

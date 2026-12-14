@@ -3,7 +3,7 @@ import { ProjectGallery } from "@/components/ProjectGallery";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
 import { PublicHero } from "@/components/PublicHero";
 import { getFutureProjectImage, getProjectHeroImages } from "@/lib/project-imagery";
-import { DohaProjectIntro } from "@/components/DohaProjectIntro";
+import { DohaProjectIntro, DohaProjectOverview } from "@/components/DohaProjectIntro";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -51,7 +51,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const { plot } = await searchParams;
   const initialPlot = typeof plot === "string" && /^(?:[1-9]|[1-6][0-9]|7[01])$/.test(plot) ? plot : undefined;
   const Preview = preview ? (await import("@/components/DohaPreviewPlan")).DohaPreviewPlan : null;
-  return <main id="main-content" tabIndex={-1} className="lab-project-page" data-lab-page="project">
+  return <main id="main-content" tabIndex={-1} className={`lab-project-page${key===DOHA_PROJECT?" signature02-doha":""}`} data-lab-page="project">
     {key === DOHA_PROJECT ? <DohaProjectIntro locale={locale} name={name} location={ar ? "حي قباء – شمال جدة" : "Quba District — North Jeddah"} description={project?.[`description_${locale}`] ?? ""} /> :
     <>
       <PublicHero images={getProjectHeroImages(key)} title={name} lead={project?.[`location_${locale}`]}>
@@ -69,7 +69,8 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
       <h2 className="text-3xl font-bold">{ar ? "المخطط التفاعلي" : "Interactive masterplan"}</h2>
       {Preview ? <Preview locale={locale} initialPlot={initialPlot} /> : <PublicPlan locale={locale} project={key} />}
     </section>
-    {key === DOHA_PROJECT && <div id="project-gallery"><DohaMediaGallery locale={locale} /><ProjectGallery locale={locale} project="doha" projectName={name} /></div>}
+    {key === DOHA_PROJECT && <DohaProjectOverview locale={locale} name={name} location={ar ? "حي قباء – شمال جدة" : "Quba District — North Jeddah"} description={project?.[`description_${locale}`] ?? ""} />}
+    {key === DOHA_PROJECT && <div id="project-gallery" className="signature02-gallery"><DohaMediaGallery locale={locale} /><ProjectGallery locale={locale} project="doha" projectName={name} /></div>}
       <section id="contact"><div className="lab-contact-frame">
         <h2 className="text-3xl font-bold">{station ? contactLabel : (ar ? "تسجيل رغبة شراء في "+name : "Register purchase interest in "+name)}</h2>
         {Object.hasOwn(demandProjects,key) ? <CustomerRequestForm locale={locale} project={key as DemandProject} /> : <InquiryForm labels={getDictionary(locale).home.inquiryForm} locale={locale} initialMessage={station?.inquiry ?? ((ar ? "أرغب في الاستفسار عن مشروع " : "I would like to enquire about ")+name)} />}

@@ -69,7 +69,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const arrow = ar ? "←" : "→";
   const dohaHref = portfolioHref(locale, featured);
   return (
-    <main id="main-content" tabIndex={-1} className="lab-home-v2 lab-home-v3" data-design-revision="editorial-07">
+    <main id="main-content" tabIndex={-1} className="lab-home-v2 lab-home-v3 signature02-home" data-design-revision="editorial-07">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <section className="lab-masthead" aria-label={identity.name}>
         <div className="lab-masthead-copy">

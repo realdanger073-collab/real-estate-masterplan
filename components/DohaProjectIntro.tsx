@@ -10,6 +10,10 @@ export function DohaProjectIntro({ locale, name, location, description }: { loca
       <a href="#contact" className="awaed-button awaed-button-glass">{ar ? "سجّل اهتمامك" : "Register your interest"}</a>
       <a href={companyOffice.mapUrl} target="_blank" rel="noopener noreferrer" className="awaed-button awaed-button-glass">{ar ? "موقع المخطط والاتجاهات" : "Location and directions"}</a>
     </PublicHero>
-    <section id="overview" className="lab-project-overview"><div><p className="lab-page-kicker"><span/>{ar?"عن المشروع":"ABOUT THE PROJECT"}</p><h2>{name}</h2></div><p className="lab-overview-text whitespace-pre-line">{description||location}<br/><strong>{ar ? "نظام البناء أربعة أدوار وملحق" : "Building configuration: four floors and an annex"}</strong></p></section>
   </>;
+}
+
+export function DohaProjectOverview({locale,name,location,description}:{locale:"ar"|"en";name:string;location?:string;description?:string}) {
+  const ar=locale==="ar";
+  return <section id="overview" className="lab-project-overview"><div><p className="lab-page-kicker"><span/>{ar?"عن المشروع":"ABOUT THE PROJECT"}</p><h2>{name}</h2></div><p className="lab-overview-text whitespace-pre-line">{description||location}<br/><strong>{ar ? "نظام البناء أربعة أدوار وملحق" : "Building configuration: four floors and an annex"}</strong></p></section>;
 }
