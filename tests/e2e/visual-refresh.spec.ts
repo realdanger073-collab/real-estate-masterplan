@@ -111,6 +111,15 @@ test("editorial home has four sections and routes to the dedicated contact page"
   await page.goto("/ar");
   await expect(page.locator("main[data-design-revision=editorial-07] > section")).toHaveCount(4);
   await expect(page.locator(".lab-masthead-visual img")).toBeVisible();
+  const headline = page.locator(".lab-masthead h1");
+  await expect(headline).toHaveCSS("color", "rgb(247, 206, 28)");
+  expect(await headline.evaluate(async element => {
+    await document.fonts.ready;
+    const text = document.createRange();
+    text.selectNodeContents(element);
+    return new Set(Array.from(text.getClientRects(), rect => rect.top)).size;
+  })).toBe(1);
+  await expect(page.locator("#projects h3").filter({ hasText: "الدوحة هيلز" })).toBeVisible();
   await expect(page.locator(".lab-masthead-actions a[href='#projects']")).toBeVisible();
   await page.locator(".lab-masthead-actions a[href='/ar/about#contact']").click();
   await expect(page.locator("#contact form")).toBeVisible();

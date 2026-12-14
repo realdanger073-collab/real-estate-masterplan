@@ -43,11 +43,11 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <Link href={`/${locale}/about#contact`} className="lab-header-contact !hidden lg:!inline-flex" prefetch={false}>{locale==="ar"?"تواصل معنا":"Contact us"}</Link>
           <LanguageSwitcher locale={locale} label={dict.lang.switchTo} ariaLabel={dict.lang.switchLabel} />
           <details key={pathname} ref={menu} className="group lg:hidden">
-            <summary aria-label={locale === "ar" ? "القائمة" : "Menu"} className="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-[#042A46]/20 [&::-webkit-details-marker]:hidden">
+            <summary aria-label={locale === "ar" ? "القائمة" : "Menu"} className="awaed-menu-toggle flex size-11 cursor-pointer list-none items-center justify-center border border-[#042A46]/20 [&::-webkit-details-marker]:hidden">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 group-open:hidden" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
               <svg aria-hidden="true" viewBox="0 0 24 24" className="hidden size-5 group-open:block" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
             </summary>
-            <nav aria-label={dict.nav.label} className="absolute inset-x-0 top-full hidden max-h-[75svh] group-open:block overflow-y-auto border-t border-[#042A46]/10 bg-white/95 backdrop-blur-xl px-6 py-5 shadow-xl">
+            <nav aria-label={dict.nav.label} className="awaed-mobile-nav absolute inset-x-0 top-full hidden group-open:block overflow-y-auto overscroll-contain border-b border-[#042A46]/15 bg-white px-6 py-3 shadow-md">
               {links.map(l => <Link key={l.href} href={l.href} prefetch={false} aria-current={activeSection(l.href) ? (pathname === l.href ? "page" : "location") : undefined} className="block border-b border-[#042A46]/10 py-3.5 text-lg text-[#042A46] hover:bg-white/60 aria-[current]:bg-[#F7F2E5] aria-[current]:font-semibold">{l.label}</Link>)}
               <div className="lab-mobile-secondary"><Link href={`/${locale}/properties`} prefetch={false}>{dict.nav.properties}</Link><Link href={`/${locale}/offers`} prefetch={false}>{dict.nav.offers}</Link><Link className="lab-header-contact" href={`/${locale}/about#contact`} prefetch={false} onClick={()=>{if(menu.current)menu.current.open=false}}>{locale==="ar"?"تواصل مع المبيعات":"Contact sales"}</Link></div>
             </nav>

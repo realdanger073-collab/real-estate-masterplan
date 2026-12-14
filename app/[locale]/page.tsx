@@ -74,18 +74,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <section className="lab-masthead" aria-label={identity.name}>
         <div className="lab-masthead-copy">
-          <p className="lab-kicker"><span/> {ar ? "عوايد العقارية" : "AWAED REAL ESTATE"}</p>
-          <h1>{ar ? <>نُسوّق الفرص<br/> <em>ونصنع القيمة</em></> : <>We market opportunities<br/> <em>and create value.</em></>}</h1>
-          <p className="lab-masthead-lead">{ar ? "نسوّق العقارات، ونطوّر الأراضي، ونبني الشراكات." : "Real estate marketing, land development and partnerships."}</p>
+          <div className="lab-masthead-identity">
+            <p className="lab-kicker">{ar ? "عوايد العقارية" : "AWAED REAL ESTATE"}</p>
+            <h1>{ar ? "نُسوّق الفرص ونصنع القيمة" : "We market opportunities and create value."}</h1>
+            <p className="lab-masthead-lead">{ar ? "نسوّق العقارات، ونطوّر الأراضي، ونبني الشراكات." : "Real estate marketing, land development and partnerships."}</p>
+          </div>
           <div className="lab-masthead-actions">
             <a href="#projects" className="lab-action lab-action-gold">{ar ? "استكشف مشاريعنا" : "Explore our projects"} <span aria-hidden="true">{arrow}</span></a>
-            <Link prefetch={false} href={`/${locale}/about#contact`} className="lab-action lab-action-outline">{ar ? "تواصل مع المبيعات" : "Contact sales"}</Link>
+            <Link prefetch={false} href={`/${locale}/about#contact`} className="lab-action lab-action-outline">{ar ? "تواصل مع المبيعات" : "Contact sales"} <span aria-hidden="true">{arrow}</span></Link>
           </div>
         </div>
       </section>
       <section className="awaed-home-featured" aria-labelledby="awaed-featured-title">
         <Link href={dohaHref} prefetch={false} className="lab-masthead-visual">
-          <HeroPhoto image={projectImages["doha-hills"]} priority sizes="(min-width: 3200px) 2880px, 100vw"/>
+          <HeroPhoto image={projectImages["doha-hills"]} priority sizes="100vw"/>
           <div className="lab-visual-tag">{ar ? "تصوّر مستقبلي" : "Future concept"}</div>
           <div className="lab-visual-caption"><div><p>{ar ? "حي قباء · شمال جدة" : "QUBA DISTRICT · NORTH JEDDAH"}</p><h2 id="awaed-featured-title">{featured.name[locale]}</h2></div><span className="lab-visual-cta">{ar?"تفاصيل المشروع":"Project details"} <span aria-hidden="true">{arrow}</span></span></div>
         </Link>
@@ -119,14 +121,16 @@ async function OptionalHomeProject({ project, locale }: { project: HomeProject; 
 
 function HomeProjectCard({ project, locale }: { project: HomeProject; locale: Locale }) {
   const ar = locale === "ar";
-  const type = project.kind === "upcoming" ? (ar ? "رغبات الشراء" : "Purchase interest")
+  const image = projectImages[project.key];
+  const type = project.key === "doha-hills" ? (ar ? "أراضٍ سكنية" : "Residential land")
+    : project.kind === "upcoming" ? (ar ? "رغبات الشراء" : "Purchase interest")
     : project.kind === "lease" ? (ar ? "للتأجير" : "For lease")
     : (ar ? "فرصة عقارية" : "Real estate opportunity");
   return (
     <article className="lab-project-card">
       <Link href={portfolioHref(locale, project)} prefetch={false}>
         <div className="lab-project-image">
-          <ViewportHeroPhoto image={projectImages[project.key]} sizes="(min-width: 1100px) 22vw, (min-width: 351px) 48vw, 90vw" />
+          <ViewportHeroPhoto image={image} sizes="(min-width: 1100px) 23vw, (min-width: 600px) 46vw, 39vw" />
           <span>{ar ? "تصوّر مستقبلي" : "Future concept"}</span>
         </div>
         <div className="lab-project-body">

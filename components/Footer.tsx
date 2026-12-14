@@ -32,7 +32,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
   const socials = companySocialLinks({ ...profile, snapchat: profile.snapchat || "https://www.snapchat.com/add/awaedreal", tiktok: profile.tiktok || "https://www.tiktok.com/@awaedreal" });
 
   return (
-    <footer className="awaed-site-footer border-t border-[#F7CE1C]/40 bg-[#031F35] text-white">
+    <footer className="awaed-site-footer bg-[#031F35] text-white">
       <div className={`awaed-shell awaed-footer-grid lab-footer-grid grid gap-8 py-12 md:grid-cols-2 [&>*]:min-w-0 ${socials.length > 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         <div>
           <Image src="/awaed-logo-header.webp" alt={ar ? "شعار عوايد العقارية" : "Awaed Real Estate logo"} width={142} height={180} unoptimized className="awaed-footer-logo mb-3 w-auto rounded-sm bg-white object-contain" />
@@ -42,7 +42,7 @@ export async function Footer({ dict, locale }: { dict: Dictionary; locale: "ar" 
         </div>
         <div>
           <h2>
-            <a href={`/${locale}/about#contact`} className="inline-flex min-h-11 items-center rounded-lg bg-[#F7CE1C] px-4 text-sm font-bold text-[#042A46] hover:bg-white">
+            <a href={`/${locale}/about#contact`} className="awaed-footer-contact inline-flex min-h-11 items-center px-4 font-semibold text-white hover:text-[#F7CE1C]">
               {ar ? "تواصل معنا" : "Contact us"}
             </a>
           </h2>

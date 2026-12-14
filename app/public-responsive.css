@@ -1,24 +1,27 @@
 /* Unified public-site grid. Scope to public pages; preserve admin, print, and map geometry. */
 .awaed-public {
-  --awaed-frame: clamp(1360px, 90vw, 2880px);
-  --awaed-gutter: clamp(16px, 3.1vw, 88px);
-  --awaed-header-logo: clamp(66px, calc(54px + 2vw), 110px);
-  --awaed-footer-logo: clamp(84px, calc(66px + 2vw), 128px);
-  --awaed-public-gap: clamp(18px, 2.2vw, 54px);
+  --awaed-frame: min(100%, 200rem);
+  --awaed-gutter: clamp(16px, 3.4vw, 96px);
+  --awaed-header-logo: clamp(54px, calc(48px + 1.05vw), 80px);
+  --awaed-footer-logo: clamp(62px, calc(54px + 1.1vw), 94px);
+  --awaed-public-gap: clamp(18px, 2.15vw, 48px);
 }
 .awaed-public .awaed-site-header > .awaed-header-inner,
 .awaed-public .awaed-site-footer > .awaed-shell,
 .awaed-public .awaed-site-footer .awaed-footer-bottom,
 .awaed-public main .awaed-shell,
-.awaed-public .lab-interior .lab-interior-shell {
+.awaed-public .lab-interior .lab-interior-shell,
+.awaed-public .lab-interior .lab-page-heading-copy,
+.awaed-public .signature02-doha > .awaed-photo-hero .awaed-photo-hero__content,
+.awaed-public .signature02-doha .lab-project-overview {
   width: 100%;
   max-width: var(--awaed-frame);
   margin-inline: auto;
   padding-inline: var(--awaed-gutter);
 }
 .awaed-public .awaed-site-header > .awaed-header-inner {
-  min-height: calc(var(--awaed-header-logo) + 16px);
-  padding-block: 8px;
+  min-height: calc(var(--awaed-header-logo) + 12px);
+  padding-block: 6px;
   gap: clamp(8px, 1.3vw, 24px);
 }
 .awaed-public .awaed-site-header .awaed-header-logo {
@@ -37,6 +40,16 @@
   font-size: clamp(13px, 1vw, 18px);
   padding-inline: clamp(10px, 1.15vw, 22px);
 }
+.awaed-public .awaed-site-header .awaed-language-link {
+  gap: 7px;
+  border-radius: var(--s02-radius);
+}
+.awaed-public .awaed-site-header .awaed-menu-toggle { border-radius: var(--s02-radius); }
+.awaed-public .awaed-site-header .awaed-mobile-nav {
+  padding-inline: var(--awaed-gutter);
+  max-height: min(72vh, 30rem);
+  max-height: min(72dvh, 30rem);
+}
 .awaed-public main section[id] { scroll-margin-top: calc(var(--awaed-header-logo) + 32px); }
 @media (min-width:1024px) {
   .awaed-public .awaed-site-header > .awaed-header-inner {
@@ -52,12 +65,12 @@
 .awaed-public .awaed-site-footer .lab-footer-grid {
   display:grid; grid-template-columns: minmax(0,1fr);
   align-items:start; gap:var(--awaed-public-gap);
-  padding-block:clamp(30px,3.6vw,78px);
+  padding-block:clamp(30px,3.4vw,72px);
 }
 .awaed-public .awaed-site-footer .lab-footer-grid > * { min-width:0; }
 .awaed-public .awaed-site-footer .awaed-footer-logo {
   height:var(--awaed-footer-logo); width:auto;
-  object-fit:contain; padding:7px;
+  object-fit:contain; padding:4px;
 }
 .awaed-public .awaed-site-footer .lab-footer-grid h2 {
   font-size:clamp(15px,1.05vw,21px); line-height:1.5;
@@ -84,6 +97,12 @@
 }
 .awaed-public .awaed-site-footer .awaed-footer-bottom > * { min-width:0; }
 .awaed-public .awaed-site-footer .lab-footer-legal { gap:4px 16px; }
+.awaed-public .awaed-site-footer .awaed-footer-contact {
+  border: 1px solid rgb(255 255 255 / 36%);
+  border-radius: var(--s02-radius);
+}
+.awaed-public .awaed-site-footer .awaed-footer-contact:hover { border-color: var(--s02-gold); }
+.awaed-public .awaed-site-footer .lab-footer-links a { line-height: 1.45; }
 @media(min-width:680px) {
   .awaed-public .awaed-site-footer .lab-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .awaed-public .awaed-site-footer .awaed-footer-bottom { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -100,20 +119,6 @@
 @media(max-width:679px) {
   .awaed-public .awaed-site-footer .lab-footer-grid > * + * { border-block-start:1px solid #ffffff20; padding-block-start:20px; }
   .awaed-public .awaed-site-footer .awaed-footer-policies { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 12px; }
-}
-.awaed-public .signature02-home .lab-masthead {
-  width:100%; max-width:var(--awaed-frame); margin-inline:auto;
-  min-height:clamp(440px,62svh,780px);
-}
-.awaed-public .signature02-home .lab-masthead .lab-masthead-copy {
-  padding:clamp(24px,4vw,96px) var(--awaed-gutter);
-}
-.awaed-public .signature02-home .lab-masthead h1,
-.awaed-public .signature02-home .lab-masthead h1 em {
-  font-size:clamp(2.15rem,3.6vw,6rem); line-height:1.25;
-}
-.awaed-public .signature02-home .lab-masthead-lead {
-  font-size:clamp(1rem,1.08vw,1.45rem);
 }
 .awaed-public .signature02-home .lab-section.lab-projects {
   max-width:var(--awaed-frame); width:100%; padding-inline:var(--awaed-gutter);
@@ -133,21 +138,17 @@
 .awaed-public .signature02-home .lab-final-link { min-height:clamp(66px,5vw,98px); }
 .awaed-public .signature02-home .lab-final-about > p:not(.lab-kicker) { font-size:clamp(15px,1.02vw,20px); }
 @media(max-width:900px) {
-  .awaed-public .signature02-home .lab-masthead { grid-template-columns:minmax(0,1fr); min-height:0; }
-  .awaed-public .signature02-home .lab-masthead h1,
-  .awaed-public .signature02-home .lab-masthead h1 em { font-size:clamp(2rem,6.6vw,3.5rem); }
-  .awaed-public .signature02-home .lab-masthead-visual { min-height:230px; aspect-ratio:1.65; }
   .awaed-public .signature02-home .lab-final { grid-template-columns:minmax(0,1fr); }
 }
-@media(min-width:741px) and (max-width:1023px) {
-  .awaed-public .signature02-home .lab-project-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+
+.awaed-public .awaed-plan-frame .maplibregl-ctrl-group {
+  box-shadow: 0 0 0 1px rgb(4 42 70 / 18%);
+  border-radius: var(--s02-radius);
 }
-@media(max-width:740px) {
-  .awaed-public .signature02-home .lab-project-grid { grid-template-columns:minmax(0,1fr); gap:20px; }
-  .awaed-public .signature02-home .lab-project-card > a { gap:12px; }
-  .awaed-public .signature02-home .lab-masthead-actions { align-items:stretch; }
+.awaed-public .awaed-plan-frame .maplibregl-ctrl-group button {
+  width: 44px;
+  height: 44px;
 }
-@media(max-width:360px) {
-  .awaed-public .signature02-home .lab-masthead-actions { flex-direction:column; }
-  .awaed-public .signature02-home .lab-masthead-actions > a { width:100%; justify-content:center; }
+.awaed-public .awaed-plan-frame .maplibregl-ctrl-group button:focus-visible {
+  outline-offset: -3px;
 }

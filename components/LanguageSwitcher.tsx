@@ -39,8 +39,13 @@ function LanguageLink({href,target,label,ariaLabel}:LinkProps){
       hrefLang={target}
       lang={target}
       aria-label={ariaLabel + " — " + label}
-      className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-4 text-base font-medium transition-colors hover:bg-ink hover:text-paper"
+      className="awaed-language-link inline-flex min-h-11 items-center rounded-full border border-ink/25 px-4 text-base font-medium transition-colors hover:bg-ink hover:text-paper"
     >
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="hidden size-4 shrink-0 sm:block">
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3 12h18" />
+      </svg>
       {label}
     </a>
   );
