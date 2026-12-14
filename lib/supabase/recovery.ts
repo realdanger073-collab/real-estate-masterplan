@@ -41,8 +41,9 @@ export async function hasValidRecoveryProof(client?: Awaited<ReturnType<typeof c
 }
 
 export async function requireRecoveryIdentity() {
+  // Reject missing or invalid recovery proof before initializing the Auth client.
+  if (!await hasValidRecoveryProof()) redirect("/admin/forgot-password?error=invalid-link");
   const supabase = await createClient();
-  if (!await hasValidRecoveryProof(supabase)) redirect("/admin/forgot-password?error=invalid-link");
   const {data:{user},error}=await supabase.auth.getUser();
   if(error||!user) redirect("/admin/forgot-password?error=invalid-link");
   const profile=await supabase.from("profiles").select("role").eq("id",user.id).maybeSingle();
