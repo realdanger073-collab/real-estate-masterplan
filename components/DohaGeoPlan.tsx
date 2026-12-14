@@ -39,9 +39,9 @@ function data(items:Item[]):GeoJSON.FeatureCollection{
  return [{type:"Feature",properties,geometry:exact.geometry},{type:"Feature",properties,geometry:{type:"Point",coordinates:exact.properties.label}}];
  })};
 }
-export function DohaGeoPlan({ items, onSelect, ar, fullscreen, toggleFullscreen, onUnavailable }: {
+export function DohaGeoPlan({ items, onSelect, ar, fullscreen, toggleFullscreen, onUnavailable, presentation = false }: {
  items: Item[]; onSelect: (n: number) => void; ar: boolean; fullscreen: boolean;
- toggleFullscreen: () => void; onUnavailable: () => void;
+ toggleFullscreen: () => void; onUnavailable: () => void; presentation?: boolean;
 }){
  const host=useRef<HTMLDivElement>(null),map=useRef<MapInstance|null>(null),latest=useRef({items,onSelect,onUnavailable});
  latest.current={items,onSelect,onUnavailable};
@@ -57,7 +57,7 @@ export function DohaGeoPlan({ items, onSelect, ar, fullscreen, toggleFullscreen,
  Promise.all([import("maplibre-gl"), style]).then(async ([{Map,NavigationControl,setRTLTextPlugin,getRTLTextPluginStatus}, baseStyle])=>{
  if(ar && getRTLTextPluginStatus()==="unavailable") void setRTLTextPlugin("/vendor/mapbox-gl-rtl-text.js",true).catch(()=>{}); if(disposed||!host.current)return;
  const m=new Map({container:host.current,style:baseStyle,bounds:[[corners[3][0],corners[3][1]],[corners[1][0],corners[1][1]]],fitBoundsOptions:{padding:{top:64,bottom:24,left:20,right:40},maxZoom:18},pitchWithRotate:false,dragRotate:false,cooperativeGestures:false,renderWorldCopies:false,locale:ar?{"NavigationControl.ZoomIn":"تكبير","NavigationControl.ZoomOut":"تصغير","Map.Title":"المخطط الهندسي"}:{"Map.Title":"Engineering plan"}});
- map.current=m;m.touchZoomRotate.disableRotation();m.addControl(new NavigationControl({showCompass:false}),"top-right");
+ map.current=m;m.touchZoomRotate.disableRotation();if(!presentation)m.addControl(new NavigationControl({showCompass:false}),"top-right");
  m.on("load",()=>{ styleEngineeringBasemap(m);
  m.addSource("cad",{type:"geojson",data:{type:"FeatureCollection",features:cad.features.filter(f=>!["GRD","Garden","Mosques","Services"].includes(f.layer)&&f.points.every(p=>p[0]>=0&&p[0]<=1600&&p[1]>=0&&p[1]<=1558)).map((f):GeoJSON.Feature=>({type:"Feature",properties:{layer:f.layer},geometry:{type:"LineString",coordinates:f.points.map(position)}}))}}); m.addSource("cad-facilities",{type:"geojson",data:{type:"FeatureCollection",features:gisFacilities.map((f):GeoJSON.Feature=>{const style=styleForFacility(f);return {type:"Feature",properties:{layer:style.layer,label:ar?style.ar:style.en,color:style.color},geometry:f.geometry}})}}); m.addLayer({id:"cad-road-casing",type:"line",source:"cad",filter:["==",["get","layer"],"Sidewalks"],layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":"#BAA47B","line-width":["interpolate",["linear"],["zoom"],15,3,19,6]}}); m.addLayer({id:"cad-road-bed",type:"line",source:"cad",filter:["==",["get","layer"],"Sidewalks"],layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":"#FFFDF7","line-width":["interpolate",["linear"],["zoom"],15,1.8,19,4]}}); m.addLayer({id:"cad-facility-fill",type:"fill",source:"cad-facilities",paint:{"fill-color":["get","color"],"fill-opacity":1}}); for(const [name,draw] of Object.entries({Garden:"M16 3 L6 17 H11 L4 25 H14 V30 H18 V25 H28 L21 17 H26 Z",Mosques:"M5 29 V17 H9 V12 H12 V17 H14 V13 Q16 6 21 13 V17 H24 V5 H27 V29 Z M17 29 V22 H21 V29 Z",Kindergarten:"M4 5 H28 V29 H4 Z M9 10 H13 V14 H9 Z M19 10 H23 V14 H19 Z M9 19 H13 V23 H9 Z M19 19 H23 V23 H19 Z",Commercial:"M3 9 H29 L26 3 H6 Z M5 12 H27 V29 H5 Z M10 17 H22 V29 H10 Z"})){const canvas=document.createElement("canvas");canvas.width=64;canvas.height=64;const ctx=canvas.getContext("2d");if(ctx){ctx.scale(2,2);ctx.fillStyle="#FFFFFF";ctx.fill(new Path2D(draw),"evenodd");m.addImage("facility-"+name,ctx.getImageData(0,0,64,64),{pixelRatio:2});}} m.addLayer({id:"gis-facility-outline",type:"line",source:"cad-facilities",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":["match",["get","layer"],"Garden","#54896A","Mosques","#A66D86","#658C9D"],"line-width":["interpolate",["linear"],["zoom"],15,0.8,19,1.5]}}); m.addLayer({id:"cad-facility-label",type:"symbol",source:"cad-facilities",minzoom:14,layout:{"icon-image":["concat","facility-",["get","layer"]],"icon-size":["interpolate",["linear"],["zoom"],14,0.55,17,0.75,19,0.9],"text-anchor":"top","text-offset":[0,1.2],"text-field":["step",["zoom"],"",16.5,["get","label"]],"text-font":["Noto Sans Bold"],"text-size":["interpolate",["linear"],["zoom"],16,9,19,14],"text-allow-overlap":false,"icon-allow-overlap":true,"text-optional":true},paint:{"text-color":"#FFFFFF","text-halo-color":"#53675D","text-halo-width":0.6}}); m.addLayer({id:"cad-details",type:"line",source:"cad",filter:["!",["in",["get","layer"],["literal",["parking lane","Marking","Sidewalks"]]]],layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":["match",["get","layer"],"Garden","#54896A","Mosques","#A66D86","Services","#658C9D","Sidewalks","#B49B62","parking lane","#D6CBB4","Marking","#FFFFFF","new lane","#B49B62","#B49B62"],"line-width":["interpolate",["linear"],["zoom"],15,0.8,19,1.5]}}); m.addLayer({id:"cad-parking-detail",type:"line",source:"cad",minzoom:19,filter:["in",["get","layer"],["literal",["parking lane","Marking"]]],paint:{"line-color":"#D6CBB4","line-width":0.7}}); m.addSource("doha", {type:"geojson",data:data(latest.current.items)});
  m.addLayer({id:"doha-fill",type:"fill",source:"doha",filter:["==",["geometry-type"],"Polygon"],paint:{"fill-color":["get","color"],"fill-opacity":["get","opacity"]}});
@@ -75,7 +75,7 @@ export function DohaGeoPlan({ items, onSelect, ar, fullscreen, toggleFullscreen,
  });
  }).catch(()=>{if(!disposed)latest.current.onUnavailable();});
  return()=>{disposed=true;controller.abort();map.current?.remove();map.current=null;};
- },[ar]);
+ },[ar,presentation]);
  useEffect(()=>{(map.current?.getSource("doha") as GeoJSONSource|undefined)?.setData(data(items));},[items]);
  useEffect(() => {
    const current = map.current;
@@ -86,10 +86,10 @@ export function DohaGeoPlan({ items, onSelect, ar, fullscreen, toggleFullscreen,
 
  return <div className="awaed-plan-frame relative isolate overflow-hidden bg-[#F7F3E9]" data-plan-mode={satellite ? "satellite" : "engineering"} data-map-ready={drawn} aria-busy={!drawn}>
    <div ref={host} role="region" aria-label={ar ? "خريطة القطع الجغرافية" : "Geographic plot map"} dir="ltr"
-     className={fullscreen ? "h-[calc(100dvh-3rem)] w-full" : "h-[calc(100dvh-5rem)] min-h-96 w-full"} />
+     className={presentation ? "aspect-square w-full" : fullscreen ? "h-[calc(100dvh-3rem)] w-full" : "h-[calc(100dvh-5rem)] min-h-96 w-full"} />
    {!drawn && <div role="status" className="pointer-events-none absolute inset-0 z-10 grid place-items-center bg-[#F7F3E9] text-sm font-semibold text-[#042A46]"><span>{ar ? "جارٍ تحميل المخطط..." : "Loading masterplan..."}</span></div>}
-   <PlanMapControls arabic={ar} satellite={satellite} toggleSatellite={() => setSatellite(value => !value)} ready={ready}
-     fullscreen={fullscreen} toggleFullscreen={toggleFullscreen} />
+   {!presentation && <PlanMapControls arabic={ar} satellite={satellite} toggleSatellite={() => setSatellite(value => !value)} ready={ready}
+     fullscreen={fullscreen} toggleFullscreen={toggleFullscreen} />}
    {satellite && <SatelliteCredit image={satelliteImage} />}
  </div>;
 }

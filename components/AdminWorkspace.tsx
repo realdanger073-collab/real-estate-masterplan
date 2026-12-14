@@ -135,6 +135,8 @@ export function AdminWorkspace({ section, email, signOut, children, isAdmin = tr
             <div className="flex w-full min-w-0 flex-wrap items-center gap-2 text-sm sm:w-auto sm:gap-3">
               {email && <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-[#DCE5EC] bg-[#F8FAFC] px-2.5 py-1.5"><span aria-hidden="true" className="grid size-7 shrink-0 place-items-center sm:size-8 rounded-lg bg-[#042A46] text-sm font-bold text-white">{email.slice(0,1).toUpperCase()}</span><div className="min-w-0"><span className="block text-[10px] font-semibold text-ink-soft">{isAdmin ? "مشرف النظام" : "موظف المبيعات"}</span><span dir="ltr" title={email} className="block max-w-[12rem] truncate text-xs font-medium sm:max-w-none">{email}</span></div></div>}
               {isAdmin && <Link href="/admin/mfa" className="rounded-lg border border-stone px-3 py-2 font-semibold hover:bg-stone">التحقق بخطوتين</Link>}
+              <Link href="/admin/opening" className="rounded-lg border border-stone px-3 py-2 font-semibold">تسجيل زوار الافتتاح</Link>
+              {isAdmin&&<Link href="/admin/activity" className="rounded-lg border border-stone px-3 py-2 font-semibold">نشاط الفريق</Link>}
               <form action={signOut}><button className="rounded-lg border border-stone px-3 py-2 font-semibold hover:bg-stone">تسجيل الخروج</button></form>
             </div>
           </div>
