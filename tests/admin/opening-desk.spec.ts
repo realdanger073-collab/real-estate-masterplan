@@ -1,0 +1,42 @@
+import {expect,test} from "@playwright/test";
+const fixture="http://127.0.0.1:13912";
+test.use({serviceWorkers:"block"});
+test("opening desk persists incomplete drafts and submits one internal lead",async({page,request,context},info)=>{
+ await request.post(fixture+"/__fixture/reset");
+ await request.post(fixture+"/__fixture/sales-workspace");
+ await request.post(fixture+"/__fixture/doha-published");
+ await context.route("**/*",route=>new URL(route.request().url()).hostname==="127.0.0.1"?route.continue():route.abort());
+ try{
+ await page.goto("/admin/opening");await expect(page).toHaveURL(/\/admin\/login/);
+ await page.locator("[name=email]").fill("workspace-sales@example.test");
+ await page.locator("[name=password]").fill("local-test-password");
+ await page.locator("form").filter({has:page.locator("[name=password]")}).locator("button[type=submit],button:not([type])").first().click();
+ await expect(page).toHaveURL(/section=inquiries/);
+ await page.goto("/admin/opening");
+ const state=async()=>await (await request.get(fixture+"/__fixture/state")).json();
+ const fields=page.locator("fieldset article");
+ await expect(fields).toHaveCount(1);
+ await fields.nth(0).locator("input").nth(0).fill("QA opening customer");
+ await fields.nth(0).locator("input[type=tel]").fill("050");
+ await fields.nth(0).locator("textarea").fill("QA opening note");
+ await expect(fields.nth(0).getByRole("alert")).toBeVisible();
+ await expect.poll(async()=> (await state()).opening_desk_drafts[0]?.notes).toBe("QA opening note");
+ await page.reload();
+ await expect(fields.nth(0).locator("input[type=tel]")).toHaveValue("050");
+ await fields.nth(0).locator("input[type=tel]").fill("0500000000");
+ await page.getByRole("button",{name:"+ إضافة عميل آخر",exact:true}).click();
+ await fields.nth(1).locator("input").nth(0).fill("QA incomplete");
+ await fields.nth(1).locator("input[type=tel]").fill("051");
+ await expect.poll(async()=> (await state()).opening_desk_drafts.filter((r:{phone:string})=>["0500000000","051"].includes(r.phone)).length).toBe(2);
+ await page.getByRole("button",{name:"إرسال إلى إدارة العملاء",exact:true}).click();
+ await expect.poll(async()=> (await state()).customer_requests.filter((r:{name:string})=>r.name==="QA opening customer").length).toBe(1);
+ await expect(fields).toHaveCount(1);
+ const s=await state();const lead=s.customer_requests.find((r:{name:string})=>r.name==="QA opening customer");
+ expect(lead).toMatchObject({phone:"0500000000",notes:"QA opening note",submission_kind:"internal",project:"doha-hills"});
+ expect(s.staff_activity_events.filter((r:{record_ref:string})=>r.record_ref===lead.id)).toHaveLength(1);
+ expect(s.customer_requests.some((r:{name:string})=>r.name==="QA incomplete")).toBeFalsy();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBeTruthy();
+ await page.screenshot({path:info.outputPath("opening-desk.png"),fullPage:true,animations:"disabled"});
+ await request.post(fixture+"/__fixture/sales-workspace-disable");await page.goto("/admin/opening");await expect(page).toHaveURL(/error=not-authorized/);
+ }finally{await request.post(fixture+"/__fixture/reset");}
+});

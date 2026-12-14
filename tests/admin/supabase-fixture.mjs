@@ -33,7 +33,7 @@ function reset() {
       created_at: new Date(Date.UTC(2026, 0, 1, 0, index)).toISOString(),
     })),
     profiles: [{ id: userId, role: "admin" }],
-    services: [], offers: [], sales_members: [], guest_invitations: [], customer_requests: [], project_content: [], plot_geometry_versions: [],
+    services: [], offers: [], sales_members: [], guest_invitations: [], customer_requests: [], opening_desk_drafts: [], staff_activity_events: [], project_content: [], plot_geometry_versions: [],
     marketing_campaigns: [], marketing_visits: [],
     recovery: null, passwordUpdated: false,
     admin_audit_logs: [{ id: 1, table_name: "plots", record_id: plotId, changed_fields: { status: { old: "reserved", new: "available" } }, created_at: now }],
@@ -207,6 +207,29 @@ const server = createServer(async (request, response) => {
   }
   if (pathname === "/auth/v1/user") return json(200, isMfaAdmin ? mfaUser : isWorkspaceSales ? workspaceUser : user);
   if (pathname === "/auth/v1/logout") return json(200, {});
+  if (pathname === "/rest/v1/rpc/save_opening_draft" || pathname === "/rest/v1/rpc/submit_opening_draft") {
+    const permitted = request.headers.authorization === "Bearer local-sales-service-key";
+    if (!permitted) return json(403,{});
+    const staff=db.sales_members.find(r=>r.user_id===body.p_owner&&r.active);
+    if(!staff&&!db.profiles.some(r=>r.id===body.p_owner&&r.role==="admin"))return json(403,{});
+    const d=db.opening_desk_drafts.find(r=>r.id===body.p_id);
+    if(d&&d.owner_id!==body.p_owner)return json(200,"unavailable");
+    if(d?.submitted_at)return json(200,"submitted");
+    if(pathname.endsWith("save_opening_draft")){
+      const row={id:body.p_id,owner_id:body.p_owner,name:body.p_name,phone:body.p_phone,notes:body.p_notes,revision:body.p_revision,updated_at:new Date().toISOString(),submitted_at:null};
+      if(d&&d.revision>row.revision)return json(200,"stale");
+      if(d&&d.revision===row.revision&&(d.name!==row.name||d.phone!==row.phone||d.notes!==row.notes))return json(200,"stale");
+      if(d)Object.assign(d,row);else db.opening_desk_drafts.push(row);
+      return json(200,"saved");
+    }
+    if(!d)return json(200,"unavailable");
+    if(d.revision!==body.p_revision)return json(200,"stale");
+    const phone=d.phone.replace(/[^0-9+]/g,"");
+    if(d.name.trim().length<2||!/^[+]?[0-9]{10,15}$/.test(phone))return json(200,"invalid");
+    db.customer_requests.push({id:d.id,name:d.name.trim(),phone,notes:d.notes,project:"doha-hills",category:"interest",status:"new",submission_kind:"internal",assigned_to:staff?.user_id??null,created_at:new Date().toISOString()});
+    db.staff_activity_events.push({id:db.staff_activity_events.length+1,actor_id:d.owner_id,table_name:"customer_requests",record_ref:d.id,action:"INSERT",created_at:new Date().toISOString()});
+    Object.assign(d,{name:"",phone:"",notes:"",submitted_at:new Date().toISOString()});return json(200,"submitted");
+  }
   if (pathname === "/rest/v1/rpc/read_guest_invitation") {
     const invitations = db.guest_invitations.filter(row => row.token === body.invite_token &&
       !row.revoked_at && Date.parse(row.expires_at) > Date.now());
@@ -258,6 +281,8 @@ const server = createServer(async (request, response) => {
   if (table === failingTable) return json(500, { code: "fixture-unavailable", message: "Test outage" });
   const asAdmin = request.headers.authorization === "Bearer mock-admin" || isMfaAdmin;
   const asService=request.headers.authorization==="Bearer local-sales-service-key";
+  if (table==="opening_desk_drafts"&&!asService)return json(403,{});
+  if (table==="staff_activity_events"&&!asAdmin&&!asService)return json(403,{});
   if (["marketing_campaigns","marketing_visits"].includes(table)&&!asAdmin&&!asService)return json(403,{});
   const asWorkspaceSales = isWorkspaceSales && db.sales_members.some(m=>m.user_id===workspaceSalesId&&m.active);
   if (table === "customer_requests" && (method === "POST" ? !asService : !asAdmin && !asWorkspaceSales)) return json(403, {});
