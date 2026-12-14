@@ -8,7 +8,7 @@ import dhahbanArchitecturalPlan from "@/data/dhahban-architectural-plan.json";
 import riwaCadDrawings from "@/data/riwa-cad-drawings.json";
 import riwaLocations from "@/data/riwa-cad-location-candidate.json";
 import riwaSidewalks from "@/data/riwa-cad-sidewalk-reference.json";
-import dohaImagery from "@/data/doha-map-imagery.json";
+import { dohaMapImagery as dohaImagery } from "@/lib/doha-grid-preview";
 
 const projects = new Set(["dhahban", "al-bashayer", "riwa-1", "riwa-2"]);
 const kinds = new Set(["boundary", "facility", "shop", "parking", "access", "component", "block", "plot"]);

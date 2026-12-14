@@ -1,5 +1,5 @@
 import source from "@/data/doha-gis-722.json";
-import imagery from "@/data/doha-map-imagery.json";
+import { dohaMapImagery as imagery, engineerGridPreviewEnabled, translateDohaPosition } from "@/lib/doha-grid-preview";
 
 export type GISPosition = [number, number];
 type LandUse = "residential" | "garden" | "mosque" | "kindergarten" | "commercial";
@@ -9,7 +9,7 @@ type GISFeature = {
   properties: { land_use: LandUse; plot_number?: number; source_area_m2: number; label: GISPosition; source_crs: string; approval_status: string; source_block_number?: number; source_street_width_m?: number; source_frontage_length_m?: number };
   geometry: { type: "Polygon"; coordinates: GISPosition[][] };
 };
-const features = source.features as GISFeature[];
+const features = (source.features as GISFeature[]).map((feature): GISFeature => engineerGridPreviewEnabled ? ({ ...feature, properties: { ...feature.properties, label: translateDohaPosition(feature.properties.label) }, geometry: { ...feature.geometry, coordinates: feature.geometry.coordinates.map(ring => ring.map(translateDohaPosition)) } }) : feature);
 export const gisPlots = new Map(features.filter(f => f.properties.land_use === "residential").map(f => [f.properties.plot_number!, f]));
 export const gisFacilities = features.filter(f => f.properties.land_use !== "residential");
 export const facilityStyle = {

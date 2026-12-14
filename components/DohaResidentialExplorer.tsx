@@ -18,6 +18,7 @@ import { usePlanFullscreen } from "./usePlanFullscreen";
 import { DeferredPlanMap } from "./DeferredPlanMap";
 import { DohaRoadLayout, DohaFacilityLayout } from "./DohaRoadLayout";
 import { gisPlots, toPlanPixel } from "@/lib/doha-gis";
+import { engineerGridPreviewEnabled, engineerRecordedArea } from "@/lib/doha-grid-preview";
 import { CustomerRequestForm } from "./CustomerRequestForm";
 import { InquiryForm } from "./InquiryForm";
 import type { getDictionary } from "@/lib/dictionaries";
@@ -111,7 +112,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} onUnavailable={() => setGeo(false)}
       items={plots.map(plot => ({ plot, enabled: visible.has(plot.number), picked: selected.includes(plot.number),
         color: mode === "tier" ? tierColors[plot.tier - 1] : parcelStatuses[statusFor(plot)].color }))} /></DeferredPlanMap>
-      <p className="px-2 py-1 text-xs text-ink-soft">{t("إسناد الشوارع والأبعاد تقريبي.", "Road and dimension alignment is approximate.")}</p></> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-none"}`}
+      <p className="px-2 py-1 text-xs text-ink-soft">{t("إسناد الشوارع والأبعاد تقريبي.", "Road and dimension alignment is approximate.")}</p>{engineerGridPreviewEnabled && <p className="px-2 py-1 text-xs text-ink-soft">{t("معاينة إحداثيات كروكي المهندس — 14 ديسمبر 2026. المساحات الهندسية مرجعية والإسناد الجغرافي تجريبي غير معتمد مساحيًا.", "Engineer plan coordinate preview — 14 December 2026. Engineering areas are reference values; geographic alignment is provisional and not a certified survey.")}</p>}</> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-none"}`}
       {...svgProps}>
       {referenceMode ? <><image href="/doha-residential-reference.webp" width="1600" height="1558" /><DohaFacilityLayout ar={ar} /></> : <DohaRoadLayout ar={ar} />}
       {plots.map((row) => {
@@ -171,6 +172,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
         {detailsOpen && <PropertyView id={dohaDraftId(row.number)} />}
         <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-sm font-bold">{t("القطعة", "Plot")} {row.number} · {t("البلوك", "Block")} {row.block}</h3><span className="inline-flex items-center gap-1.5 rounded-full border border-stone bg-white px-2 py-1 text-xs font-semibold"><span aria-hidden="true" className="size-2 rounded-full" style={{background: parcelStatuses[statusFor(row)].color}} />{parcelStatuses[statusFor(row)][locale]}</span></div>
         <p className="text-sm">{t("المساحة المدونة", "Recorded area")} {fmt(row.area)} {t("م²", "m²")} · {fmt(row.rate)} {t("ر.س/م²", "SAR/m²")}</p>
+        {(() => { const area = engineerRecordedArea(row.number); return area !== undefined && Math.abs(area - row.area) > 0.005 ? <p className="text-xs text-ink-soft">{t("مساحة كروكي المهندس (مرجعية)", "Engineer plan area (reference)")}: {fmt(area)} {t("م²", "m²")}</p> : null; })()}
         <p className="flex flex-wrap items-baseline justify-between gap-x-2 font-semibold"><span className="text-xs text-ink-soft">{t("السعر", "Price")}</span><span className="break-words text-lg font-bold tabular-nums text-[#042A46]">{fmt(row.priceHalalas / 100)} {t("ر.س", "SAR")}</span></p>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="min-h-11 flex-1 rounded-lg bg-[#042A46] px-2 py-2 text-sm font-semibold text-white" onClick={() => setInquiry(row.number)}>{t("استفسر عن القطعة", "Enquire about this plot")}</button>

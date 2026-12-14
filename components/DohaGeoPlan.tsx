@@ -4,7 +4,7 @@ import {useEffect,useRef,useState} from "react";
 import type {Map as MapInstance, GeoJSONSource} from "maplibre-gl";
 import type {DohaPlot} from "@/lib/doha-residential";
 import { PlanMapControls, SatelliteCredit, showSatellite, addPlotNumberImages, plotNumberLayout, engineeringBasemap, engineeringPaper, styleEngineeringBasemap, type SatelliteImage } from "./PlanMapControls";
-import imagery from "@/data/doha-map-imagery.json";
+import { dohaMapImagery as imagery, engineerRecordedArea } from "@/lib/doha-grid-preview";
 import cad from "@/data/doha-cad-geometry.json";
 import labels from "@/data/doha-cad-labels.json";
 import { gisPlots, gisFacilities, styleForFacility } from "@/lib/doha-gis";
@@ -35,7 +35,7 @@ function position(p:number[]):[number,number]{
 function data(items:Item[]):GeoJSON.FeatureCollection{
  return {type:"FeatureCollection",features:items.flatMap(({plot,color,enabled,picked}):GeoJSON.Feature[]=>{
  const exact=gisPlots.get(plot.number); if(!exact) return [];
- const properties={number:plot.number,area:plot.area,color,opacity:enabled?1:.18,enabled,picked};
+ const properties={number:plot.number,area:engineerRecordedArea(plot.number) ?? plot.area,color,opacity:enabled?1:.18,enabled,picked};
  return [{type:"Feature",properties,geometry:exact.geometry},{type:"Feature",properties,geometry:{type:"Point",coordinates:exact.properties.label}}];
  })};
 }
