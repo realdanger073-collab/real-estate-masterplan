@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export function DeferredPlanMap({ children, rootMargin = "240px", threshold = 0 }: { children: ReactNode; rootMargin?: string; threshold?: number }) {
+export function DeferredPlanMap({ children, rootMargin = "240px", threshold = 0, eager = false }: { children: ReactNode; rootMargin?: string; threshold?: number; eager?: boolean }) {
   const frame = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(eager);
 
   useEffect(() => {
-    if (!frame.current || !("IntersectionObserver" in window)) {
+    if (eager || !frame.current || !("IntersectionObserver" in window)) {
       setVisible(true);
       return;
     }
@@ -20,7 +20,7 @@ export function DeferredPlanMap({ children, rootMargin = "240px", threshold = 0 
     }, { rootMargin, threshold });
     observer.observe(frame.current);
     return () => { observer.disconnect(); cancelAnimationFrame(task); };
-  }, [rootMargin, threshold]);
+  }, [rootMargin, threshold, eager]);
 
   return <div ref={frame}>{visible ? children : <div aria-hidden="true" className="h-[calc(100dvh-5rem)] min-h-96 bg-[#F7F3E9]" />}</div>;
 }
