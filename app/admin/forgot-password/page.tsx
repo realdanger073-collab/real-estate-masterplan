@@ -15,7 +15,7 @@ export default async function ForgotPasswordPage({ searchParams }: {
   const { error, sent } = await searchParams;
   return (
     <AdminAuthCard title="استعادة كلمة المرور">
-      <p className="mt-2 text-sm text-ink-soft">أدخل بريد حساب الإدارة. افتح الرابط الذي يصلك في المتصفح نفسه.</p>
+      <p className="mt-2 text-sm text-ink-soft">أدخل بريد حساب الإدارة أو المبيعات. افتح الرابط الذي يصلك في المتصفح نفسه.</p>
       {sent === "1" && <p role="status" className="mt-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">إذا كان البريد مرتبطًا بحساب، فسيصلك رابط الاستعادة.</p>}
       {error && errors[error] && <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-800">{errors[error]}</p>}
       <form action={requestAdminPasswordReset} className="mt-6 space-y-4">
