@@ -197,6 +197,12 @@ const server = createServer(async (request, response) => {
     return json(200, { access_token: "mock-sales", refresh_token: "test-refresh", expires_in: 3600,
       token_type: "bearer", user: { ...user, id: member.user_id, email: member.email } });
   }
+  const defaultInviteToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjQxMDI0NDQ4MDB9.Zml4dHVyZQ";
+  const defaultInviteSession = request.headers.authorization === "Bearer " + defaultInviteToken;
+  if(defaultInviteSession && pathname === "/auth/v1/user" && db.sales_members[0]){
+    if(method==="PUT"){if(!body.password)return json(400,{});db.passwordUpdated=true;}
+    return json(200,{...user,id:db.sales_members[0].user_id,email:db.sales_members[0].email});
+  }
   if (pathname === "/auth/v1/user" && method === "PUT") {
     if (request.headers.authorization === "Bearer mock-admin" && body.password) {
       db.passwordUpdated = true;
