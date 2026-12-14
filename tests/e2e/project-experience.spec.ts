@@ -30,7 +30,7 @@ test("station pages present separate commercial enquiries and alternate language
     ["dhahban", "Dhahban Station", "buying the Dhahban Station project"],
   ]) {
     await page.goto(`/ar/stations/${slug}`);
-    await page.getByRole("link", { name: "التبديل إلى الإنجليزية" }).click();
+    await page.getByRole("link", { name: "التبديل إلى الإنجليزية — English", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
     await expect(page.locator('#contact textarea[name="message"]')).toHaveValue(new RegExp(message));
     await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`/en/stations/${slug}$`));

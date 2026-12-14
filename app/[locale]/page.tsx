@@ -81,7 +81,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <Link prefetch={false} href={`/${locale}/about#contact`} className="lab-action lab-action-outline">{ar ? "تواصل مع المبيعات" : "Contact sales"}</Link>
           </div>
         </div>
-        <Link href={dohaHref} prefetch={false} className="lab-masthead-visual" aria-label={featured.name[locale]}>
+        <Link href={dohaHref} prefetch={false} className="lab-masthead-visual">
           <HeroPhoto image={projectImages["doha-hills"]} priority sizes="(min-width: 900px) 58vw, 100vw"/>
           <div className="lab-visual-tag">{ar ? "تصوّر مستقبلي" : "Future concept"}</div>
           <div className="lab-visual-caption"><div><p>{ar ? "حي قباء · شمال جدة" : "QUBA DISTRICT · NORTH JEDDAH"}</p><h2>{featured.name[locale]}</h2></div><span className="lab-visual-cta">{ar?"تفاصيل المشروع":"Project details"} <span aria-hidden="true">{arrow}</span></span></div>

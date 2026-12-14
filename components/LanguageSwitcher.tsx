@@ -38,7 +38,7 @@ function LanguageLink({href,target,label,ariaLabel}:LinkProps){
       href={href}
       hrefLang={target}
       lang={target}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel + " — " + label}
       className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-4 text-base font-medium transition-colors hover:bg-ink hover:text-paper"
     >
       {label}
