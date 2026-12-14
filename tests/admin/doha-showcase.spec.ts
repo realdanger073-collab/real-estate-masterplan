@@ -44,7 +44,7 @@ test("Doha is featured and its review geometry stays separate from published inv
   });
   await expect(preliminaryPrice.getByText("3,145,030 SAR", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Enquire about this plot" }).click();
-  await expect(page.locator("textarea[name='message']")).toHaveValue(/I would like to enquire about plot 1 at Doha Hills\./);
+  await expect(plotDetails.locator("article details[open] form[aria-busy] textarea[name='message']")).toHaveValue(/I would like to enquire about plot 1 at Doha Hills\./);
   await page.keyboard.press("Escape");
   await expect(plotDetails).toBeHidden();
   await page.getByRole("button", { name: "Plot 2 · Block 1", exact: true }).click();
@@ -98,7 +98,7 @@ test("Doha is featured and its review geometry stays separate from published inv
     return [row?.area_m2, row?.price, row?.is_published, row?.status];
   }).toEqual([899.01, 3150000, true, "reserved"]);
   await page.goto("/doha?plot=1");
-  await expect(page.getByRole("dialog").getByText("محجوزة", { exact: true })).toBeVisible();
+  await expect(page.getByRole("dialog").locator("article > div:first-of-type").getByText("محجوزة", { exact: true })).toBeVisible();
   await page.goto("/en/projects/doha-hills");
   await residentialPlan.scrollIntoViewIfNeeded();
   await expect(map.locator("canvas")).toBeVisible({ timeout: 30000 });
@@ -108,9 +108,10 @@ test("Doha is featured and its review geometry stays separate from published inv
   await expect(residentialPlan.getByRole("button", { name: "Exit full screen", exact: true })).toBeVisible();
   await residentialPlan.getByRole("button", { name: "Exit full screen", exact: true }).click();
   await page.goto("/en/projects/doha-hills?plot=1");
-  await expect(page.getByText("Recorded area 899.01 m²")).toBeVisible();
+  await expect(plotDetails.getByText(/Recorded area 899\.01 m²/)).toBeVisible();
   await expect(preliminaryPrice.getByText("3,150,000 SAR", { exact: true })).toBeVisible();
-  await page.getByText("Estimate calculator", { exact: true }).click();
+  await plotDetails.getByText("More details and options", { exact: true }).click();
+  await plotDetails.getByText("Estimate calculator", { exact: true }).click();
   const calculator = plotDetails.locator("section").filter({ has: page.getByRole("heading", { name: "Purchase cost calculator", exact: true }) });
   await expect(calculator).toBeVisible();
   for (const [label, amount] of [
