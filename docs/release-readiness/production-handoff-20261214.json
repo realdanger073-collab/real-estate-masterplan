@@ -1,0 +1,18 @@
+{
+    "preview":  "88bac916f6d72c44f39510d462b1179c72f6c2d3",
+    "production":  "79ff978a4b59d8abc382e29be5c635157cb93e4e",
+    "rollbackVersion":  "35da3946-9aba-47a7-a5e9-b2fe97bb4bbf",
+    "productionChanged":  false,
+    "migrationHashes":  {
+                            "20261210105231_rega_complaints_access_control.sql":  "42D2EA895D861BD6573357C8D8963F14B085C3B36C06D3B96E53F37F326C8438",
+                            "20261210105726_rega_complaint_action_audit.sql":  "11B4BFBA28C59EB91DF7012AE04518C9E7D0CFA870B678BE868364178886B6A2",
+                            "20261211102039_rega_remove_unapproved_complaint_target.sql":  "A7DB80011252BCC1DDEF7E1720528A212A7F3E3CE62D78AA7D7D08596DD37AA6",
+                            "20261211140844_rega_v9_license_register_and_reviewer_access.sql":  "75975E61595BFE84C38F4AA40F4305DAE7719CFB6A43B33A531C0013B1C10085",
+                            "20261211150122_rega_reviewer_exclude_privileged_accounts.sql":  "89136C5B730B2403E1793C340ACC1443FB03CD18C859721E827E924B2C430EF5",
+                            "20261213224631_sales_workspace_access.sql":  "C0805AE780C436B1D190BC1E43F1D0BCD5ADE0408509FFA12D9E1D49F531DD46",
+                            "20261213230540_lead_utm_attribution.sql":  "81FDAB8435A154AFD22CBD62BE19F278D5CE98DBE7B621072BBA93FECC439FA0",
+                            "20261213235845_consented_lead_touch.sql":  "0C844E0A977C98E059DBFB7F9D13D38522F0557D1E26F735D1E846F3423FBDE0"
+                        },
+    "priceRehearsalHash":  "B89461492EA0DD3F71D1A8DDA8FDCC87776EEDED3B9566636B0A3A13C730F00E",
+    "databaseFullAdditionalRehearsal":  "pending"
+}

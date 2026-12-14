@@ -26,3 +26,11 @@ test("deployment still verifies inventory and refuses unreviewed code",()=>{
  assert.match(workflow,/SMOKE_EXPECT_NOINDEX: '0'/);
  assert.match(workflow,/AWAED_REQUIRE_ADMIN_MFA: '1'/);
 });
+
+test("production release requires database preflight, approved rates and matching build/runtime consent flag",()=>{
+ assert.match(workflow,/confirm_database_preflight:[\s\S]*?default: false/);
+ assert.match(workflow,/inputs\.confirm_database_preflight == true/);
+ assert.match(workflow,/n>=26&&n<=37\?4000:n===55\|\|n===56\?4500/);
+ assert.match(workflow,/NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2: '1'/);
+ assert.match(workflow,/--var NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2:1/);
+});

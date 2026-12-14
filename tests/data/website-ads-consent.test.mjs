@@ -16,3 +16,17 @@ test("Official ads require a new explicit consent; QA retains its separate choic
  assert.equal(c.analyticsAllowed("snap-tiktok-v1",true),false);
  assert.equal(c.consentState("all",true).ad_personalization,"granted");
 });
+
+test("V2 requires renewed explicit permission and keeps QA isolated",async()=>{
+ const v2=policy.replaceAll("process.env.NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2",JSON.stringify("1"));
+ const c2=await import("data:text/javascript;base64,"+Buffer.from(stripTypeScriptTypes(v2+"\nexport {analyticsAllowed,advertisingAllowed,consentState,adsChoice};")).toString("base64"));
+ assert.equal(c2.adsChoice,"snap-tiktok-v2");
+ assert.equal(c2.analyticsAllowed("snap-tiktok-v1"),false);
+ assert.equal(c2.advertisingAllowed("snap-tiktok-v1"),false);
+ assert.equal(c2.analyticsAllowed("yes"),true);
+ assert.equal(c2.consentState("yes").ad_storage,"denied");
+ assert.equal(c2.advertisingAllowed("snap-tiktok-v2"),true);
+ assert.equal(c2.consentState("snap-tiktok-v2").ad_personalization,"denied");
+ assert.equal(c2.advertisingAllowed("snap-tiktok-v2",true),false);
+ assert.equal(c2.advertisingAllowed("all",true),true);
+});
