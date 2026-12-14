@@ -15,7 +15,7 @@ test("Riwa project routes use the correct language and purchase form", async ({ 
 test("retired opening links lead to the project in the requested language", async ({ page }) => {
   for (const [locale, oldPath, target] of [
     ["ar", "/doha/opening", "/doha"],
-    ["en", "/doha/opening?lang=en", "/en/projects/doha-hills"],
+    ["en", "/doha/opening?lang=en", "/en/projects/doha-hills?lang=en"],
   ]) {
     await page.goto(`/${locale}`);
     await expect(page.locator('main a[href*="/doha/opening"]')).toHaveCount(0);

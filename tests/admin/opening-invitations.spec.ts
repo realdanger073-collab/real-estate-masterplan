@@ -11,7 +11,7 @@ test("cancelled public opening redirects while admin can share a personalized on
   // even when old event settings remain stored for the admin invitation editor.
   for (const [legacy, destination] of [
     ["/doha/opening", "/doha"],
-    ["/doha/opening?lang=en", "/en/projects/doha-hills"],
+    ["/doha/opening?lang=en", "/en/projects/doha-hills?lang=en"],
   ]) {
     await page.goto(legacy);
     await expect(page).toHaveURL(new URL(destination, "http://127.0.0.1:13100").href);
