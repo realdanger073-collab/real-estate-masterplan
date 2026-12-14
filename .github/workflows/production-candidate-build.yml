@@ -1,7 +1,7 @@
 name: Isolated production candidate build
 on:
   push:
-    branches: [integration/awaed-production-candidate-20261213, candidate/awaed-production-ready-20261214]
+    branches: [integration/awaed-production-candidate-20261213, candidate/awaed-production-ready-20261214, candidate/awaed-launch-rc1-20261214]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    if: github.ref == 'refs/heads/integration/awaed-production-candidate-20261213' || github.ref == 'refs/heads/candidate/awaed-production-ready-20261214'
+    if: github.ref == 'refs/heads/integration/awaed-production-candidate-20261213' || github.ref == 'refs/heads/candidate/awaed-production-ready-20261214' || github.ref == 'refs/heads/candidate/awaed-launch-rc1-20261214'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
