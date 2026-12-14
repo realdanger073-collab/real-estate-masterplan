@@ -4,7 +4,7 @@ import {useEffect,useRef,useState} from "react";
 import type {Map as MapInstance, GeoJSONSource} from "maplibre-gl";
 import type {DohaPlot} from "@/lib/doha-residential";
 import { PlanMapControls, SatelliteCredit, showSatellite, addPlotNumberImages, plotNumberLayout, engineeringBasemap, engineeringPaper, styleEngineeringBasemap, type SatelliteImage } from "./PlanMapControls";
-import imagery from "@/data/doha-map-imagery.json";
+import { dohaMapImagery as imagery } from "@/lib/doha-grid-preview";
 import cad from "@/data/doha-cad-geometry.json";
 import labels from "@/data/doha-cad-labels.json";
 import { gisPlots, gisFacilities, styleForFacility } from "@/lib/doha-gis";

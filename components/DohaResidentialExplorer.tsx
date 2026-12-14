@@ -18,6 +18,7 @@ import { usePlanFullscreen } from "./usePlanFullscreen";
 import { DeferredPlanMap } from "./DeferredPlanMap";
 import { DohaRoadLayout, DohaFacilityLayout } from "./DohaRoadLayout";
 import { gisPlots, toPlanPixel } from "@/lib/doha-gis";
+import { engineerGridPreviewEnabled } from "@/lib/doha-grid-preview";
 import { CustomerRequestForm } from "./CustomerRequestForm";
 import { InquiryForm } from "./InquiryForm";
 import type { getDictionary } from "@/lib/dictionaries";
@@ -111,7 +112,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       fullscreen={fullscreen} toggleFullscreen={() => void toggleFullscreen()} onUnavailable={() => setGeo(false)}
       items={plots.map(plot => ({ plot, enabled: visible.has(plot.number), picked: selected.includes(plot.number),
         color: mode === "tier" ? tierColors[plot.tier - 1] : parcelStatuses[statusFor(plot)].color }))} /></DeferredPlanMap>
-      <p className="px-2 py-1 text-xs text-ink-soft">{t("إسناد الشوارع والأبعاد تقريبي.", "Road and dimension alignment is approximate.")}</p></> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-none"}`}
+      <p className="px-2 py-1 text-xs text-ink-soft">{t("إسناد الشوارع والأبعاد تقريبي.", "Road and dimension alignment is approximate.")}</p>{engineerGridPreviewEnabled && <p className="px-2 py-1 text-xs text-ink-soft">{t("\u0627\u0644\u0625\u0633\u0646\u0627\u062f \u0627\u0644\u062c\u063a\u0631\u0627\u0641\u064a \u0644\u0644\u0643\u0631\u0648\u0643\u064a \u062a\u0642\u0631\u064a\u0628\u064a\u060c \u0648\u0644\u0627 \u064a\u064f\u063a\u0646\u064a \u0639\u0646 \u0627\u0644\u0631\u0641\u0639 \u0627\u0644\u0645\u0633\u0627\u062d\u064a.", "The plan overlay is approximately georeferenced and does not replace a certified survey.")}</p>}</> : <svg aria-label={t("حدود القطع السكنية المرجعية", "Reference residential plot boundaries")} className={`aspect-[1600/1558] h-auto max-h-[80dvh] w-full rounded-xl border bg-slate-50 ${zoom > 1 ? "cursor-grab touch-none active:cursor-grabbing" : "touch-none"}`}
       {...svgProps}>
       {referenceMode ? <><image href="/doha-residential-reference.webp" width="1600" height="1558" /><DohaFacilityLayout ar={ar} /></> : <DohaRoadLayout ar={ar} />}
       {plots.map((row) => {
