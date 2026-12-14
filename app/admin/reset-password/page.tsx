@@ -1,12 +1,12 @@
 import { AdminAuthCard, adminAuthButtonClass, adminAuthInputClass } from "@/components/AdminAuthCard";
 import { AdminSubmitButton } from "@/components/AdminActionButtons";
-import { requireRecoveryAdmin } from "@/lib/supabase/recovery";
+import { requireRecoveryIdentity } from "@/lib/supabase/recovery";
 import { updateAdminPassword } from "../recovery-actions";
 
 export default async function ResetPasswordPage({ searchParams }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  await requireRecoveryAdmin();
+  await requireRecoveryIdentity();
   const { error } = await searchParams;
   return (
     <AdminAuthCard title="تعيين كلمة مرور جديدة">
