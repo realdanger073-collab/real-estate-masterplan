@@ -162,7 +162,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       </button>
     )}
     <dialog ref={details} aria-labelledby="doha-plot-details-title" onClose={() => setDetailsOpen(false)}
-      className="fixed inset-0 m-auto max-h-[70dvh] w-[calc(100%-2rem)] max-w-[20rem] sm:max-w-[24rem] overflow-auto overscroll-contain rounded-2xl border border-[#042A46]/15 bg-white text-[#042A46] shadow-xl backdrop:bg-[#031F35]/35">
+      className="fixed inset-0 m-auto max-h-[70dvh] w-[calc(100%-2rem)] max-w-[20rem] sm:max-w-[23rem] overflow-auto overscroll-contain rounded-2xl border border-[#042A46]/15 bg-white text-[#042A46] shadow-xl backdrop:bg-[#031F35]/35">
       <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[#E0E7EC] bg-white px-3 py-1 text-[#042A46]">
         <h2 id="doha-plot-details-title" className="text-base font-bold">{t("تفاصيل القطع", "Plot details")}</h2>
         <button type="button" autoFocus aria-label={t("إغلاق تفاصيل القطع", "Close plot details")} onClick={() => setDetailsOpen(false)} className="grid size-11 shrink-0 place-items-center rounded-lg text-xl hover:bg-[#F1F5F8] focus-visible:outline-2">×</button>

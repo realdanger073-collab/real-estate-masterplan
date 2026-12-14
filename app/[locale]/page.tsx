@@ -84,7 +84,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
       <section className="awaed-home-featured" aria-labelledby="awaed-featured-title">
-        <Link href={dohaHref} prefetch={false} className="lab-masthead-visual" aria-label={featured.name[locale]}>
+        <Link href={dohaHref} prefetch={false} className="lab-masthead-visual">
           <HeroPhoto image={projectImages["doha-hills"]} priority sizes="(min-width: 3200px) 2880px, 100vw"/>
           <div className="lab-visual-tag">{ar ? "تصوّر مستقبلي" : "Future concept"}</div>
           <div className="lab-visual-caption"><div><p>{ar ? "حي قباء · شمال جدة" : "QUBA DISTRICT · NORTH JEDDAH"}</p><h2 id="awaed-featured-title">{featured.name[locale]}</h2></div><span className="lab-visual-cta">{ar?"تفاصيل المشروع":"Project details"} <span aria-hidden="true">{arrow}</span></span></div>

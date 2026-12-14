@@ -61,7 +61,7 @@ jobs:
           const response = await fetch(process.env.NEXT_PUBLIC_SUPABASE_URL + '/rest/v1/plots?select=plot_number,price,area_m2&project_key=eq.doha-hills&is_published=eq.true&is_demo=eq.false',{headers:{apikey:process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}});
           if (!response.ok) throw Error('Production inventory HTTP '+response.status);
           const rows=await response.json();
-          if(rows.length!==71 || new Set(rows.map(r=>r.plot_number)).size!==71 || rows.some(r=>{const n=Number(r.plot_number),rate=n>=26&&n<=37?4000:n===55||n===56?4500:(n>=18&&n<=25)||n>=69?2800:n>=10&&n<=17?3000:n>=38&&n<=46?3200:3500;return !Number.isInteger(n)||n<1||n>71||r.price==null||r.area_m2==null||!Number.isFinite(Number(r.price))||!Number.isFinite(Number(r.area_m2))||Number(r.area_m2)<=0||Math.abs(Number(r.price)-Number(r.area_m2)*rate)>.011;}))throw Error('Inventory mismatch');
+          if(rows.length!==71 || new Set(rows.map(r=>r.plot_number)).size!==71 || rows.some(r=>{const n=Number(r.plot_number),rate=n===1||n===2||(n>=26&&n<=29)||(n>=34&&n<=37)||n===55||n===56?4500:n>=30&&n<=33?4000:(n>=3&&n<=8)||(n>=38&&n<=54)||(n>=57&&n<=65)?3100:n>=10&&n<=17?2900:(n>=18&&n<=24)||n>=70?2800:2500;return !Number.isInteger(n)||n<1||n>71||r.price==null||r.area_m2==null||!Number.isFinite(Number(r.price))||!Number.isFinite(Number(r.area_m2))||Number(r.area_m2)<=0||Math.abs(Number(r.price)-Number(r.area_m2)*rate)>.011;}))throw Error('Inventory mismatch');
           JS
       - run: npm run typecheck
       - run: node --test tests/data/*.test.mjs tests/workers/*.test.mjs
