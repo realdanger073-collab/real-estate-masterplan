@@ -12,7 +12,7 @@ const index = isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AW
 const snapConfigScript = "https://tr.snapchat.com/config/sa/fc293884-3598-417c-87ab-9adeb18fc337.js";
 function publicPixelPolicy(policy: string) {
   const gtm = "https://www.googletagmanager.com";
-  return policy.replace(gtm+";", [gtm, "https://sc-static.net", "https://analytics.tiktok.com", snapConfigScript].join(" ")+";");
+  return policy.replace(gtm+";", [gtm, "https://www.googleadservices.com", "https://www.google.com", "https://sc-static.net", "https://analytics.tiktok.com", snapConfigScript].join(" ")+";");
 }
 const baselineCsp = "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
 const httpsEnforcedCsp = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; media-src 'self' https: blob:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests";

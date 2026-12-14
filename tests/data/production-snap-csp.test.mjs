@@ -31,3 +31,20 @@ test("Snap configuration is confined to public production headers and the approv
   for(const url of ["https://preview.example","http://localhost:3000"])
     assert.ok(!JSON.stringify(await headers(url)).includes("tr.snapchat.com"));
 });
+
+
+test("Google Ads scripts are allowed only on existing public production routes", async () => {
+  const origins = ["https://www.googleadservices.com", "https://www.google.com"];
+  for (const origin of ["https://awaedreal.sa", "https://preview.example", "http://localhost:3000"]) {
+    const rows = await headers(origin);
+    for (const row of rows) {
+      const publicProduction = origin === "https://awaedreal.sa" && row.source !== "/:path*" && /^\/(doha|riwa1|riwa2|ar|en)(\/|$)/.test(row.source);
+      for (const h of row.headers.filter(h => h.key.startsWith("Content-Security-Policy"))) {
+        const script = h.value.split(";").find(s => s.trim().startsWith("script-src ")) || "";
+        for (const url of origins) assert.equal(script.split(/\s+/).includes(url), publicProduction, `${origin} ${row.source} ${url}`);
+        assert.ok(h.value.includes("object-src 'none'"));
+        assert.ok(h.value.includes("frame-ancestors 'none'"));
+      }
+    }
+  }
+});
