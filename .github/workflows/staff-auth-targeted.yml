@@ -1,0 +1,32 @@
+name: Targeted staff authentication verification
+on:
+  push:
+    branches: [qa/awaed-staff-recovery-20261214]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SUPABASE_URL: ''
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ''
+      AWAED_GA4_ENABLED: '0'
+      AWAED_MARKETING_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install --global npm@10.8.2
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - name: Recovery guard on desktop mobile and tablet
+        run: npx playwright test tests/e2e/admin-recovery.spec.ts --workers=1
+      - name: Invitation and password recovery with isolated fixture
+        run: npx playwright test --config=playwright.admin.config.ts --project=admin-desktop tests/admin/invitations.spec.ts tests/admin/recovery-flow.spec.ts --workers=1
