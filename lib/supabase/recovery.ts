@@ -40,7 +40,16 @@ export async function hasValidRecoveryProof(client?: Awaited<ReturnType<typeof c
   return Boolean(session && timingSafeEqual(signRecoveryProof(session.access_token, proof[1]), Buffer.from(proof[2], "hex")));
 }
 
-export async function requireRecoveryAdmin() {
-  if (!await hasValidRecoveryProof()) redirect("/admin/forgot-password?error=invalid-link");
-  return requireAdminIdentity();
+export async function requireRecoveryIdentity() {
+  const supabase = await createClient();
+  if (!await hasValidRecoveryProof(supabase)) redirect("/admin/forgot-password?error=invalid-link");
+  const {data:{user},error}=await supabase.auth.getUser();
+  if(error||!user) redirect("/admin/forgot-password?error=invalid-link");
+  const profile=await supabase.from("profiles").select("role").eq("id",user.id).maybeSingle();
+  if(profile.error) redirect("/admin/forgot-password?error=invalid-link");
+  if(profile.data?.role==="admin") return requireAdminIdentity();
+  // Password recovery is independent of membership activation.
+  const member=await supabase.from("sales_members").select("user_id").eq("user_id",user.id).maybeSingle();
+  if(member.error||!member.data) redirect("/admin/login?error=not-authorized");
+  return {supabase,user};
 }
