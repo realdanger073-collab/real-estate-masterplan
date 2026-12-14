@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { checkAdminRecoveryRateLimit } from "@/lib/rate-limit";
 import { getSiteUrl } from "@/lib/site-url";
-import { clearRecoveryProof, recoveryCallbackPath, requireRecoveryAdmin } from "@/lib/supabase/recovery";
+import { clearRecoveryProof, recoveryCallbackPath, requireRecoveryIdentity } from "@/lib/supabase/recovery";
 import { createClient } from "@/lib/supabase/server";
 
 export async function requestAdminPasswordReset(formData: FormData) {
@@ -32,7 +32,7 @@ export async function requestAdminPasswordReset(formData: FormData) {
 }
 
 export async function updateAdminPassword(formData: FormData) {
-  const { supabase } = await requireRecoveryAdmin();
+  const { supabase } = await requireRecoveryIdentity();
   const password = formData.get("password");
   const confirmation = formData.get("confirm-password");
   if (typeof password !== "string" || password.length < 12 || password.length > 72 || password !== confirmation) {
