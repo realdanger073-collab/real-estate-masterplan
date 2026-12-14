@@ -1,9 +1,9 @@
 /* Unified public-site grid. Scope to public pages; preserve admin, print, and map geometry. */
 .awaed-public {
-  --awaed-frame: min(100%, 200rem);
-  --awaed-gutter: clamp(16px, 3.4vw, 96px);
-  --awaed-header-logo: clamp(54px, calc(48px + 1.05vw), 80px);
-  --awaed-footer-logo: clamp(62px, calc(54px + 1.1vw), 94px);
+  --awaed-frame: 100%;
+  --awaed-gutter: clamp(16px, 3.4vw, 128px);
+  --awaed-header-logo: clamp(66px, calc(56px + 1.05vw), 84px);
+  --awaed-footer-logo: clamp(84px, calc(72px + 1.1vw), 96px);
   --awaed-public-gap: clamp(18px, 2.15vw, 48px);
 }
 .awaed-public .awaed-site-header > .awaed-header-inner,
