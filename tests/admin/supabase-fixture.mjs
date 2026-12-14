@@ -152,6 +152,7 @@ const server = createServer(async (request, response) => {
       return json(400, { code: "bad_code_verifier", message: "Invalid fixture recovery" });
     }
     db.recovery.challenge = null;
+    if (db.recovery.email === workspaceUser.email) return json(200, session("mock-workspace-sales", workspaceUser));
     return json(200, { access_token: "mock-admin", refresh_token: "test-refresh", expires_in: 3600, token_type: "bearer", user });
   }
   if (pathname === "/auth/v1/token") {
@@ -204,6 +205,10 @@ const server = createServer(async (request, response) => {
     return json(200,{...user,id:db.sales_members[0].user_id,email:db.sales_members[0].email});
   }
   if (pathname === "/auth/v1/user" && method === "PUT") {
+    if (isWorkspaceSales && body.password) {
+      db.passwordUpdated = true;
+      return json(200, workspaceUser);
+    }
     if (request.headers.authorization === "Bearer mock-admin" && body.password) {
       db.passwordUpdated = true;
       return json(200, user);
