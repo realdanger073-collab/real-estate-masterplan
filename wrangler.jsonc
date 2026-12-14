@@ -30,7 +30,8 @@
       "version_metadata": { "binding": "AWAED_PREVIEW_VERSION" },
       "workers_dev": true,
       "vars": {
-        "AWAED_RATE_LIMIT_BACKEND": "durable-object"
+        "AWAED_RATE_LIMIT_BACKEND": "durable-object",
+        "NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2": "1"
       },
       "durable_objects": {
         "bindings": [
