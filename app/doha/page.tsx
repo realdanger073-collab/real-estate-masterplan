@@ -1,3 +1,4 @@
+import { dohaAlternates } from "@/lib/canonical-navigation";
 import { Suspense } from "react";
 import { companyOffice } from "@/lib/company-identity";
 import { ProjectGallery } from "@/components/ProjectGallery";
@@ -23,7 +24,8 @@ import { getSiteUrl } from "@/lib/site-url";
 export const metadata: Metadata = {
   title: "الدوحة هيلز",
   description: "استكشف مشروع الدوحة هيلز شمال جدة ومخططه التفاعلي لدى عوايد العقارية.",
-  alternates: { canonical: new URL("/doha", getSiteUrl()) },
+  metadataBase: new URL(getSiteUrl()),
+  alternates: dohaAlternates("ar"),
   openGraph: { images: [new URL("/doha-hills/concept-overview.webp", getSiteUrl())] },
 };
 

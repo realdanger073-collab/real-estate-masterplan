@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { defaultLocale, locales } from "@/lib/i18n";
 import { resolveCampaignAlias } from "@/lib/campaign-short-links";
+import { homeRedirectPath } from "@/lib/canonical-navigation";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -10,6 +11,12 @@ export async function middleware(req: NextRequest) {
     const callback = req.nextUrl.clone();
     callback.pathname = "/admin/auth/recovery";
     return NextResponse.rewrite(callback);
+  }
+  const homePath = homeRedirectPath(pathname, req.nextUrl.searchParams.has("code"), req.method);
+  if (homePath) {
+    const target = req.nextUrl.clone();
+    target.pathname = homePath;
+    return NextResponse.redirect(target, 308);
   }
   const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/");
   const hasLocale = locales.some(

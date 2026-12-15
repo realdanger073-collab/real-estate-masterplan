@@ -1,3 +1,4 @@
+import { localeAlternates } from "@/lib/canonical-navigation";
 import { InquiryForm } from "@/components/InquiryForm";
 import { getDictionary } from "@/lib/dictionaries";
 import { companyIdentity, companyOffice } from "@/lib/company-identity";
@@ -17,7 +18,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
  const {locale}=await params;if(!isLocale(locale))return{};
  const title=locale==="ar"?"من نحن والتواصل":"About & Contact";
  const description=locale==="ar"?"تعرّف على الشركة ووسائل التواصل الرسمية.":"Learn about the company and find its official contact channels.";
- return {title,description,alternates:{canonical:`/${locale}/about`},openGraph:{title,description}};
+ return {title,description,alternates: localeAlternates(locale,"/about"),openGraph:{title,description}};
 }
 export default async function AboutPage({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params;if(!isLocale(locale))notFound();const ar=locale==="ar";

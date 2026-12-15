@@ -1,3 +1,4 @@
+import { localeAlternates } from "@/lib/canonical-navigation";
 import { InquiryForm } from "@/components/InquiryForm";
 import { getDictionary } from "@/lib/dictionaries";
 import { projectName } from "@/lib/parcel-plan";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!property) return { title: locale === "ar" ? "العقار غير موجود" : "Property not found" };
   const title = property.title || (locale === "ar" ? `قطعة ${property.plot_number}` : `Plot ${property.plot_number}`);
   const description = property.description?.slice(0, 160) || (locale === "ar" ? "تفاصيل العقار ومواصفاته وموقعه." : "Property details, specifications and location.");
-  return { title, description, alternates: { canonical: `/${locale}/properties/${id}` }, openGraph: { title, description, images: property.cover_image_url ? [property.cover_image_url] : [] } };
+  return { title, description, alternates: localeAlternates(locale, `/properties/${id}`), openGraph: { title, description, images: property.cover_image_url ? [property.cover_image_url] : [] } };
 }
 
 export default async function PropertyDetailsPage({ params }: { params: Promise<{ locale: string; id: string }> }) {

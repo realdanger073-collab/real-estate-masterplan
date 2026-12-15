@@ -1,3 +1,4 @@
+import { localeAlternates } from "@/lib/canonical-navigation";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n";
@@ -8,6 +9,10 @@ import { getFutureProjectImage, projectImages } from "@/lib/project-imagery";
 import { HeroPhoto } from "@/components/PublicHero";
 import { LabPageHeading, LabSectionHeading } from "@/components/design-lab/LabEditorial";
 
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}) {
+ const {locale}=await params;if(!isLocale(locale))return {};
+ return { title:locale==="ar"?"مشاريع عوايد العقارية":"Awaed real estate projects", alternates:localeAlternates(locale,"/projects") };
+}
 export default async function ProjectsPage({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params;if(!isLocale(locale))notFound();
  const ar=locale==="ar";const arrow=ar?"←":"→";

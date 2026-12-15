@@ -1,3 +1,4 @@
+import { localeAlternates } from "@/lib/canonical-navigation";
 import { LabPageHeading } from "@/components/design-lab/LabEditorial";
 import { isBashayerPublic } from "@/lib/projects";
 import Link from "next/link";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return {};
   const title = locale === "ar" ? "العقارات والأراضي" : "Properties & Land";
   const description = locale === "ar" ? "استعرض العقارات والأراضي وتفاصيلها وصورها ومواقعها." : "Explore properties and land, with details, photos and locations.";
-  return { title, description, alternates: { canonical: `/${locale}/properties` }, openGraph: { title, description } };
+  return { title, description, alternates: localeAlternates(locale,"/properties"), openGraph: { title, description } };
 }
 
 type Property = {

@@ -1,3 +1,4 @@
+import { localeAlternates } from "@/lib/canonical-navigation";
 import { LabPageHeading } from "@/components/design-lab/LabEditorial";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -9,7 +10,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
  const {locale}=await params;if(!isLocale(locale))return{};
  const title=locale==="ar"?"العروض العقارية":"Real Estate Offers";
  const description=locale==="ar"?"استعرض الفرص العقارية لدى عوايد.":"Explore Awaed real estate opportunities.";
- return {title,description,alternates:{canonical:`/${locale}/offers`},openGraph:{title,description}};
+ return {title,description,alternates: localeAlternates(locale,"/offers"),openGraph:{title,description}};
 }
 type Offer={id:string;title:string;description:string;image_url:string|null;starts_at:string|null;ends_at:string|null};
 export default async function OffersPage({params}:{params:Promise<{locale:string}>}){

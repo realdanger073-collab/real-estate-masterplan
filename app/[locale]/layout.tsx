@@ -25,17 +25,11 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const { meta } = getDictionary(locale);
   const index = isIndexingEnabled(process.env.NEXT_PUBLIC_SITE_URL, process.env.AWAED_INDEXING_ENABLED);
-  const canonicalPath = `/${locale}`;
-  const languages = { ar: "/ar", en: "/en" };
   const brandName = locale === "ar" ? "عوايد العقارية" : "Awaed Real Estate";
   return {
     metadataBase: new URL(getSiteUrl()),
     title: { default: meta.title, template: `%s | ${brandName}` },
     description: meta.description,
-    alternates: {
-      canonical: canonicalPath,
-      languages: { ar: languages.ar, en: languages.en, "x-default": "/ar" },
-    },
     openGraph: {
       type: "website",
       siteName: brandName,
@@ -43,7 +37,6 @@ export async function generateMetadata({
       description: meta.description,
       locale: locale === "ar" ? "ar_SA" : "en_US",
       alternateLocale: locale === "ar" ? ["en_US"] : ["ar_SA"],
-      url: canonicalPath,
     },
     twitter: { card: "summary", title: meta.title, description: meta.description },
     robots: { index, follow: index },

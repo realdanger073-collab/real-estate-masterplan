@@ -1,3 +1,4 @@
+import { localeAlternates } from "@/lib/canonical-navigation";
 import SpotlightCard from "@/components/design-lab/SpotlightCard";
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { LabPageHeading, LabSectionHeading } from "@/components/design-lab/LabEditorial";
@@ -17,7 +18,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
  const {locale}=await params;if(!isLocale(locale))return{};
  const title=locale==="ar"?"الخدمات العقارية":"Real Estate Services";
  const description=locale==="ar"?"تعرّف على خدمات الاستثمار والتطوير العقاري.":"Explore real estate investment and development services.";
- return {title,description,alternates:{canonical:`/${locale}/services`},openGraph:{title,description}};
+ return {title,description,alternates: localeAlternates(locale,"/services"),openGraph:{title,description}};
 }
 export default async function ServicesPage({params}:{params:Promise<{locale:string}>}){
  const {locale}=await params;if(!isLocale(locale))notFound();const ar=locale==="ar";

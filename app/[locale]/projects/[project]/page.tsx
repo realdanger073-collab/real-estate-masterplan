@@ -1,3 +1,4 @@
+import { dohaAlternates, localeAlternates } from "@/lib/canonical-navigation";
 import { CustomerRequestForm } from "@/components/CustomerRequestForm";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { DohaMediaGallery } from "@/components/DohaMediaGallery";
@@ -28,9 +29,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!project && key !== DOHA_PROJECT) return {};
   const title = project?.[`name_${locale}`] ?? (locale === "ar" ? "الدوحة هيلز" : "Doha Hills");
   const suffix = "/projects/" + key;
-  const path = "/" + locale + suffix;
+  const alternates = key === DOHA_PROJECT ? dohaAlternates(locale) : localeAlternates(locale, suffix);
+  const path = alternates.canonical;
   return { title,
-    alternates: { canonical: path, languages: { ar: "/ar" + suffix, en: "/en" + suffix, "x-default": "/ar" + suffix } },
+    alternates,
     openGraph: { title, url: path, images: getFutureProjectImage(key) ? [getFutureProjectImage(key)!.src] : [] } };
 }
 

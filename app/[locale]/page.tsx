@@ -1,3 +1,4 @@
+import { localeAlternates } from "@/lib/canonical-navigation";
 import { Suspense } from "react";
 import { companyIdentity, companyOffice } from "@/lib/company-identity";
 import { HeroPhoto, ViewportHeroPhoto } from "@/components/PublicHero";
@@ -15,7 +16,7 @@ import "../home-stacked.css";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: { absolute: getDictionary(locale).meta.title } };
+  return { title: { absolute: getDictionary(locale).meta.title }, alternates: localeAlternates(locale) };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
