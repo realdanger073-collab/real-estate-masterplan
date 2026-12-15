@@ -26,7 +26,7 @@ jobs:
       NEXT_TELEMETRY_DISABLED: '1'
       NEXT_PUBLIC_SUPABASE_URL: ''
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ''
-      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+      NEXT_PUBLIC_SITE_URL: https://awaed-real-estate-preview.realdanger073.workers.dev
       AWAED_GA4_ENABLED: '0'
       AWAED_INDEXING_ENABLED: '0'
     steps:
@@ -48,6 +48,7 @@ jobs:
         run: npx --no-install wrangler deploy --env preview --dry-run --outdir /tmp/awaed-cost-preview
       - name: Build official configuration with isolated fixtures only
         env:
+          NEXT_PUBLIC_SITE_URL: https://awaedreal.sa
           AWAED_PREVIEW_PIXEL_CSP: '0'
           AWAED_PREVIEW_GTM_QA: '0'
           AWAED_PREVIEW_QA_HARNESS: '0'
