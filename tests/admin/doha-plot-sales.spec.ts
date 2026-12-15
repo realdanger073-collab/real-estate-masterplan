@@ -20,10 +20,11 @@ test("Doha plot 25 opens the primary sales WhatsApp directly regardless of profi
     const href = new URL((await contact.getAttribute("href"))!);
     expect(href.origin + href.pathname).toBe("https://wa.me/966566874411");
     expect(href.searchParams.get("text")).toBe("السلام عليكم، أرغب بالاستفسار عن القطعة رقم 25 في مخطط الدوحة هيلز.");
+    const before = await (await request.get(fixture + "/__fixture/state")).json();
     await contact.click();
     await expect(page).toHaveURL(/https:\/\/wa\.me\/966566874411/);
     const db = await (await request.get(fixture + "/__fixture/state")).json();
-    expect(db.inquiries).toHaveLength(0);
+    expect(db.inquiries).toEqual(before.inquiries);
   }
 });
 

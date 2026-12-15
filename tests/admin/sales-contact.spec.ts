@@ -148,9 +148,10 @@ for (const locale of ["ar", "en"] as const) {
     expect(href.searchParams.get("text")).toBe(ar ? "السلام عليكم، أرغب بالاستفسار عن القطعة رقم 55 في مخطط الدوحة هيلز." : "Hello, I would like to enquire about plot 55 in Doha Hills.");
     await expect(plot.locator('input[name="name"]:visible')).toHaveCount(0);
     await expect(plot.locator('input[name="phone"]:visible')).toHaveCount(0);
+    const before = await (await request.get(fixture + "/__fixture/state")).json();
     await contact.click();
     await expect(page).toHaveURL(/https:\/\/wa\.me\/966566874411/);
     const db = await (await request.get(fixture + "/__fixture/state")).json();
-    expect(db.inquiries).toHaveLength(0);
+    expect(db.inquiries).toEqual(before.inquiries);
   });
 }

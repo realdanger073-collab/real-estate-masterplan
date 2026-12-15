@@ -165,7 +165,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
         <button type="button" autoFocus aria-label={t("إغلاق تفاصيل القطع", "Close plot details")} onClick={() => setDetailsOpen(false)} className="grid size-11 shrink-0 place-items-center rounded-lg text-xl hover:bg-[#F1F5F8] focus-visible:outline-2">×</button>
       </header>
       <div className="space-y-2 px-3 pb-3 pt-2">
-      <div className="grid gap-3">{selection.map((row) => <article key={row.number} className="space-y-2 rounded-lg border border-[#E0E7EC] p-3">
+      <div className="grid gap-3">{selection.map((row) => <article key={row.number} className="space-y-1 rounded-lg border border-[#E0E7EC] p-2.5">
         {detailsOpen && <PropertyView id={dohaDraftId(row.number)} />}
         <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-sm font-bold">{t("القطعة", "Plot")} {row.number} · {t("البلوك", "Block")} {row.block}</h3><span className="inline-flex items-center gap-1.5 rounded-full border border-stone bg-white px-2 py-1 text-xs font-semibold"><span aria-hidden="true" className="size-2 rounded-full" style={{background: parcelStatuses[statusFor(row)].color}} />{parcelStatuses[statusFor(row)][locale]}</span></div>
         <p className="text-sm">{t("المساحة المدونة", "Recorded area")} {fmt(row.area)} {t("م²", "m²")} · {fmt(row.rate)} {t("ر.س/م²", "SAR/m²")}</p>
