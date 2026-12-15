@@ -15,5 +15,5 @@ export function DohaProjectIntro({ locale, name, location, description }: { loca
 
 export function DohaProjectOverview({locale,name,location,description}:{locale:"ar"|"en";name:string;location?:string;description?:string}) {
   const ar=locale==="ar";
-  return <section id="overview" className="lab-project-overview"><div><p className="lab-page-kicker"><span/>{ar?"عن المشروع":"ABOUT THE PROJECT"}</p><h2>{name}</h2></div><p className="lab-overview-text whitespace-pre-line">{description||location}<br/><strong>{ar ? "نظام البناء أربعة أدوار وملحق" : "Building configuration: four floors and an annex"}</strong></p></section>;
+  return <section id="overview" className="lab-project-overview"><div><p className="lab-page-kicker"><span/>{ar?"عن المشروع":"ABOUT THE PROJECT"}</p><h2>{name}</h2></div><p className="lab-overview-text whitespace-pre-line">{description||location}<br/><strong>{ar ? "نظام البناء: ٤ أدوار وملحق، و٦ أدوار وملحق للقطع المحددة على الواجهة" : "Building system: 4 floors and an annex, or 6 floors and an annex for designated frontage plots"}</strong></p></section>;
 }

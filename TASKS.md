@@ -180,3 +180,9 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - Next gate: verify the resumed Preview deployment, bounded load, hosted map and customer journey before any acceptance. Keep external approvals open.
 
 - Hosted d51719f acceptance recorded. Bounded CPU-symptom tests, customer journey, maps and restricted performance pass. Keep live telemetry, physical devices, CRM operational acceptance, QA platform receipt and external approvals open; no production deployment.
+
+
+## Doha plot contact and building system — 2026-12-16
+- [x] Prepare direct primary sales WhatsApp links for Doha map cards without name/phone gate; keep separate inquiry form and consent-aware link tracking.
+- [x] Display owner-specified building system per plot: 6 floors + annex for 1, 27, 29, 31, 33, 35, 37, 55; 4 floors + annex for the remaining Doha plots. Keep prices, status and GIS unchanged.
+- [ ] Verify isolated regression checks and obtain explicit preview deployment approval.

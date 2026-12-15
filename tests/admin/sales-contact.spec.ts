@@ -132,70 +132,25 @@ test("contact inquiry keeps phone and message on failure, and validates before o
   expect(db.inquiries).toEqual(expect.arrayContaining([expect.objectContaining({name:"عميل اختبار",phone:"0500000005",message:expect.stringContaining("معكم عميل اختبار،")})]));
 });
 
-test("plot 53 message updates immediately when name is entered and edited", async ({page,request}) => {
-  await request.post(fixture + "/__fixture/reset");
-  await request.post(fixture + "/__fixture/doha-published");
-  await page.goto("/doha?plot=53");
-  await page.locator("dialog[open]").getByRole("button",{name:"واتساب",exact:true}).click();
-  const dialog = page.getByRole("dialog",{name:"تواصل مباشر مع المبيعات"});
-  const name = dialog.locator('input[name="name"]');
-  const message = dialog.locator('textarea[name="message"]');
-  await expect(message).toHaveValue(/53/);
-  await name.fill("محمد أحمد");
-  await expect(message).toHaveValue(/معكم محمد أحمد،/);
-  await message.fill((await message.inputValue()) + " — تفاصيل إضافية");
-  await name.fill("محمد علي");
-  await expect(message).toHaveValue(/معكم محمد علي،/);
-  await expect(message).toHaveValue(/تفاصيل إضافية/);
-  await expect(message).not.toHaveValue(/معكم محمد أحمد،/);
-  await expect(dialog.locator('a[href*="wa.me"]')).toHaveCount(0);
-});
-
-
 for (const locale of ["ar", "en"] as const) {
-  test(`plot 53 ${locale} saves exactly once before opening WhatsApp and allows a failed save to be retried`, async ({ page, request }) => {
-    test.setTimeout(120_000);
+  test(`Doha plot WhatsApp ${locale} navigates without asking for data or creating a lead`, async ({ page, request }) => {
     await request.post(fixture + "/__fixture/reset");
     await request.post(fixture + "/__fixture/doha-published");
     const ar = locale === "ar";
-    const name = ar ? "عميل اختبار عربي" : "Bilingual QA customer";
-    const phone = "0500000013";
-    const plotId = "da722001-0510-4000-8000-000000000053";
-    let handoff = false;
-    await page.route("https://wa.me/**", async route => {
-      const db = await (await request.get(fixture + "/__fixture/state")).json();
-      const rows = db.inquiries.filter((row: { name: string }) => row.name === name);
-      expect(rows).toHaveLength(1);
-      expect(rows[0]).toMatchObject({ name, phone, plot_id: plotId, email: null });
-      expect(new URL(route.request().url()).searchParams.get("text")).toContain("53");
-      handoff = true;
-      await route.fulfill({ body: "Isolated WhatsApp test destination", contentType: "text/plain" });
-    });
-    await page.goto("/" + locale + "/projects/doha-hills?plot=53");
-    const plot = page.locator("dialog[open]").filter({ has: page.getByRole("button", { name: ar ? "واتساب" : "WhatsApp", exact: true }) });
-    await plot.getByRole("button", { name: ar ? "واتساب" : "WhatsApp", exact: true }).click();
-    const dialog = page.getByRole("dialog", { name: ar ? "تواصل مباشر مع المبيعات" : "Contact sales directly", exact: true });
-    await dialog.locator('input[name="name"]').fill(name);
-    await dialog.locator('input[name="phone"]').fill(phone);
-    const message = dialog.locator('textarea[name="message"]');
-    await expect(message).toHaveValue(/53/);
-    const draft = await message.inputValue();
-    await page.waitForTimeout(1300);
-    await request.post(fixture + "/__fixture/fail?table=inquiries");
-    const submit = dialog.getByRole("button", { name: ar ? "متابعة إلى واتساب" : "Continue to WhatsApp", exact: true });
-    try {
-      await submit.click();
-      await expect(dialog.getByRole("alert")).toContainText(ar ? "تعذر حفظ البيانات مؤقتًا" : "We could not save your details right now");
-      await expect(dialog.locator('input[name="phone"]')).toHaveValue(phone);
-      await expect(message).toHaveValue(draft);
-      expect(handoff).toBe(false);
-      const failed = await (await request.get(fixture + "/__fixture/state")).json();
-      expect(failed.inquiries.filter((row: { name: string }) => row.name === name)).toHaveLength(0);
-    } finally {
-      await request.post(fixture + "/__fixture/fail");
-    }
-    await submit.click();
-    await expect(page).toHaveURL(/https:\/\/wa\.me\//);
-    expect(handoff).toBe(true);
+    await page.route("https://wa.me/**", route => route.fulfill({ body: "Isolated WhatsApp test destination" }));
+    await page.goto("/" + locale + "/projects/doha-hills?plot=55");
+    const plot = page.locator("dialog[open]");
+    const contact = plot.getByRole("link", { name: ar ? "واتساب" : "WhatsApp", exact: true });
+    await expect(contact).toBeVisible();
+    await expect(plot.getByText(ar ? "٦ أدوار وملحق" : "6 floors and an annex", { exact: true }).first()).toBeVisible();
+    const href = new URL((await contact.getAttribute("href"))!);
+    expect(href.pathname).toBe("/966566874411");
+    expect(href.searchParams.get("text")).toBe(ar ? "السلام عليكم، أرغب بالاستفسار عن القطعة رقم 55 في مخطط الدوحة هيلز." : "Hello, I would like to enquire about plot 55 in Doha Hills.");
+    await expect(plot.locator('input[name="name"]:visible')).toHaveCount(0);
+    await expect(plot.locator('input[name="phone"]:visible')).toHaveCount(0);
+    await contact.click();
+    await expect(page).toHaveURL(/https:\/\/wa\.me\/966566874411/);
+    const db = await (await request.get(fixture + "/__fixture/state")).json();
+    expect(db.inquiries).toHaveLength(0);
   });
 }

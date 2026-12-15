@@ -35,7 +35,7 @@ export default async function DohaPdfPage({ searchParams }: { searchParams: Prom
           <p className="mt-2 text-lg leading-relaxed text-white/85">حي قباء، شمال جدة</p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm leading-7 text-white/85">
             <span>71 قطعة سكنية</span>
-            <span>نظام البناء أربعة أدوار وملحق</span>
+            <span>نظام البناء: ٤ أدوار وملحق، و٦ أدوار وملحق للقطع المحددة على الواجهة</span>
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={`${dohaHref}#project-plan`} className="awaed-button awaed-button-gold min-h-11">استكشف المخطط</a>

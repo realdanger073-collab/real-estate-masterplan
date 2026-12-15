@@ -49,7 +49,7 @@ test("compact Doha dialog remains within mobile and desktop viewport",async({pag
   expect(box!.width).toBeLessThanOrEqual(369);
   expect(box!.height).toBeLessThanOrEqual((page.viewportSize()?.height??900)*.77);
   await expect(dialog.getByText("السعر",{exact:true})).toBeVisible();
-  await expect(dialog.getByRole("button",{name:"واتساب",exact:true})).toBeVisible();
+  await expect(dialog.getByRole("link",{name:"واتساب",exact:true})).toBeVisible();
   await page.screenshot({path:info.outputPath("compact-doha.png"),animations:"disabled"});
   await dialog.getByRole("button",{name:"إغلاق تفاصيل القطع"}).click();
   await expect(dialog).toBeHidden();

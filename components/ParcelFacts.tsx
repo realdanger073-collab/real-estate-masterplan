@@ -1,5 +1,6 @@
+import { dohaBuildingSystem } from "@/lib/doha-plot-contact";
 import { SalesLink } from "./PropertyInterest";
-import { parcelSalesLink, parcelStatuses, projectName, type Parcel } from "@/lib/parcel-plan";
+import { DOHA_PROJECT, parcelSalesLink, parcelStatuses, projectName, type Parcel } from "@/lib/parcel-plan";
 
 export function ParcelFacts({ parcel, locale, compact = false, extra = false, hideStatus = false }: { parcel: Parcel; locale: "ar" | "en"; compact?: boolean; extra?: boolean; hideStatus?: boolean }) {
   const ar = locale === "ar";
@@ -16,8 +17,9 @@ export function ParcelFacts({ parcel, locale, compact = false, extra = false, hi
     [ar ? "عرض الشارع" : "Street width", parcel.metadata.street_width_m ? `${parcel.metadata.street_width_m} ${ar ? "م" : "m"}` : null],
     [ar ? "الأبعاد" : "Dimensions", parcel.metadata.dimensions],
     [ar ? "الحدود" : "Boundaries", parcel.metadata.boundaries],
+    [ar ? "نظام البناء" : "Building system", parcel.project_key === DOHA_PROJECT ? dohaBuildingSystem(parcel.plot_number, locale) : null],
   ];
-  return <dl className={compact ? "grid grid-cols-2 gap-x-3 gap-y-2 text-sm" : "grid gap-x-4 gap-y-3 sm:grid-cols-2"}>{(extra ? fields.slice(10) : compact ? fields.slice(2,10) : fields).filter(([, value]) => value != null && value !== "").map(([label, value]) =>
+  return <dl className={compact ? "grid grid-cols-2 gap-x-3 gap-y-2 text-sm" : "grid gap-x-4 gap-y-3 sm:grid-cols-2"}>{(extra ? fields.slice(10) : compact ? [...fields.slice(2,10), fields[12]] : fields).filter(([, value]) => value != null && value !== "").map(([label, value]) =>
     <div key={label} className="min-w-0 border-b border-stone pb-2"><dt className="text-xs text-ink-soft">{label}</dt><dd className={`mt-1 break-words font-semibold ${label === (ar ? "السعر الإجمالي" : "Total price") ? (compact ? "text-lg font-bold tabular-nums text-sea" : "text-2xl lg:text-3xl font-bold tabular-nums text-sea") : label === (ar ? "سعر المتر" : "Price per m²") ? (compact ? "text-base tabular-nums" : "text-lg tabular-nums") : ""}`}>{value}</dd></div>
   )}</dl>;
 }

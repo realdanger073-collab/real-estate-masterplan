@@ -1,7 +1,6 @@
 "use client";
 
-import { SalesWhatsApp } from "./SalesWhatsApp";
-import { normalizeSalesPhone, primarySalesPhone } from "@/lib/sales-contacts";
+import { dohaBuildingSystem, dohaPlotWhatsApp } from "@/lib/doha-plot-contact";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -29,7 +28,7 @@ const DohaGeoPlan = dynamic(() => import("./DohaGeoPlan").then((module) => modul
   loading: () => <div className="h-[calc(100dvh-5rem)] min-h-96 bg-[#F7F3E9]" aria-busy="true" />,
 });
 
-export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = [], whatsapp = null, plots, inquiryLabels, origin, deferGeographic = false }: { deferGeographic?: boolean; locale: "ar" | "en"; initialPlot?: string; inventory?: Parcel[]; whatsapp?: string | null; plots: DohaPlot[]; origin: string; inquiryLabels: ReturnType<typeof getDictionary>["home"]["inquiryForm"] }) {
+export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = [], plots, inquiryLabels, deferGeographic = false }: { deferGeographic?: boolean; locale: "ar" | "en"; initialPlot?: string; inventory?: Parcel[]; whatsapp?: string | null; plots: DohaPlot[]; origin: string; inquiryLabels: ReturnType<typeof getDictionary>["home"]["inquiryForm"] }) {
   const ar = locale === "ar";
   const t = (a: string, b: string) => ar ? a : b;
   const [search, setSearch] = useState(initialPlot);
@@ -64,7 +63,6 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
   const visible = new Set(shown.map((row) => row.number));
   const selection = selected.flatMap((id) => plots.find((row) => row.number === id) ?? []);
   const total = residentialTotals(selection);
-  const salesPhone = normalizeSalesPhone(whatsapp ?? "") || primarySalesPhone;
   const referenceMode = mode === "engineering" || mode === "facilities";
   const inquiryPlot = selection.find((row) => row.number === inquiry);
   const inquiryMessage = (number: number) => t("أرغب في الاستفسار عن قطعة رقم ", "I would like to enquire about plot ") + number + t(" في مشروع الدوحة هيلز.", " at Doha Hills.");
@@ -75,7 +73,6 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
     if (!detailsOpen && dialog.open) dialog.close();
   }, [detailsOpen]);
   const fmt = (value: number) => value.toLocaleString(locale, { maximumFractionDigits: 2 });
-  const sharePlots = (rows: DohaPlot[]) => rows.map(row => inquiryMessage(row.number) + "\n" + t("\u0627\u0644\u0645\u0633\u0627\u062d\u0629", "Area") + ": " + fmt(row.area) + " m²\n" + origin + "/" + locale + "/projects/doha-hills?plot=" + row.number + "#project-plan").join("\n\n");
   function select(id: number) {
     setSelected((current) => [id, ...current.filter((value) => value !== id)].slice(0, 3));
     setInquiry(null);
@@ -172,10 +169,11 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
         {detailsOpen && <PropertyView id={dohaDraftId(row.number)} />}
         <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-sm font-bold">{t("القطعة", "Plot")} {row.number} · {t("البلوك", "Block")} {row.block}</h3><span className="inline-flex items-center gap-1.5 rounded-full border border-stone bg-white px-2 py-1 text-xs font-semibold"><span aria-hidden="true" className="size-2 rounded-full" style={{background: parcelStatuses[statusFor(row)].color}} />{parcelStatuses[statusFor(row)][locale]}</span></div>
         <p className="text-sm">{t("المساحة المدونة", "Recorded area")} {fmt(row.area)} {t("م²", "m²")} · {fmt(row.rate)} {t("ر.س/م²", "SAR/m²")}</p>
+        <p className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm"><span className="text-xs text-ink-soft">{t("نظام البناء", "Building system")}</span><strong>{dohaBuildingSystem(row.number, locale)}</strong></p>
         <p className="flex flex-wrap items-baseline justify-between gap-x-2 font-semibold"><span className="text-xs text-ink-soft">{t("السعر", "Price")}</span><span className="break-words text-lg font-bold tabular-nums text-[#042A46]">{fmt(row.priceHalalas / 100)} {t("ر.س", "SAR")}</span></p>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="min-h-11 flex-1 rounded-lg bg-[#042A46] px-2 py-2 text-sm font-semibold text-white" onClick={() => setInquiry(row.number)}>{t("استفسر عن القطعة", "Enquire about this plot")}</button>
-          {salesPhone && <SalesWhatsApp locale={locale} phone={salesPhone} message={sharePlots([row])} plotId={listing(row)?.id} label={t("واتساب", "WhatsApp")} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#042A46] px-2 py-2 text-sm font-semibold text-[#042A46]" onSaved={() => record(dohaDraftId(row.number), "whatsapp")} />}
+          <a href={dohaPlotWhatsApp([row.number], locale)} rel="noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#042A46] px-2 py-2 text-sm font-semibold text-[#042A46]" onClick={() => record(dohaDraftId(row.number), "whatsapp")}>{t("واتساب", "WhatsApp")}</a>
         </div>
         {inquiryPlot?.number === row.number && <details open className="mb-3 rounded-lg border bg-white p-3">
           <summary className="font-semibold">{t("نموذج الاستفسار", "Enquiry form")} · {row.number}</summary>
@@ -204,7 +202,7 @@ export function DohaResidentialExplorer({ locale, initialPlot = "", inventory = 
       </article>)}</div>
       {selection.length > 1 && <p>{t("مجموع المساحات والأسعار", "Combined area and price")} · {fmt(total.area / 100)} {t("م²", "m²")} · {fmt(total.price / 100)} {t("ر.س", "SAR")}</p>}
       <details className="text-sm"><summary className="flex min-h-11 cursor-pointer items-center font-semibold">{t("خيارات المخطط", "Plan options")}</summary><div className="space-y-2"><Link className="inline-block underline" href={"/" + locale + "/properties?project=doha-hills"}>{t("البحث في العقارات المنشورة", "Search published listings")}</Link>
-      {salesPhone && <SalesWhatsApp locale={locale} phone={salesPhone} message={sharePlots(selection)} label={t("استفسار عبر واتساب", "Ask via WhatsApp")} className="block underline" onSaved={() => { for (const id of selected) record(dohaDraftId(id), "whatsapp"); }} />}</div></details>
+      {selection.length > 0 && <a href={dohaPlotWhatsApp(selection.map(row => row.number), locale)} rel="noreferrer" className="block underline" onClick={() => { for (const id of selected) record(dohaDraftId(id), "whatsapp"); }}>{t("استفسار عبر واتساب", "Ask via WhatsApp")}</a>}</div></details>
       </div>
     </dialog>
     <details className="rounded-xl border border-stone px-4 py-3">

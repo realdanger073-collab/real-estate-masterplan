@@ -23,7 +23,7 @@ test("Doha campaign landing offers readable controls at 320px without replacing 
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://awaedreal.sa/doha_pdf");
   await expect(page.getByText("صورة توضيحية للتصميم المعماري المقترح.")).toBeVisible();
   await expect(page.getByText("71 قطعة سكنية", { exact: true })).toBeVisible();
-  await expect(page.getByText("نظام البناء أربعة أدوار وملحق", { exact: true })).toBeVisible();
+  await expect(page.getByText("نظام البناء: ٤ أدوار وملحق، و٦ أدوار وملحق للقطع المحددة على الواجهة", { exact: true })).toBeVisible();
   await expect(page.getByText(/4 أراضٍ تجارية|٤ أراضٍ تجارية/)).toHaveCount(0);
 
   const plan = page.getByRole("link", { name: "استكشف المخطط", exact: true });

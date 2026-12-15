@@ -108,5 +108,5 @@ export default async function DohaPage({ searchParams }: { searchParams: Promise
 async function DohaOverview({ fallback }: { fallback: string }) {
   const { projects } = await getPublishedProjects();
   const project = projects.find(({ key }) => key === DOHA_PROJECT);
-  return <p className="lab-overview-text whitespace-pre-line">{project?.description_ar || fallback}<br/><strong>نظام البناء أربعة أدوار وملحق</strong></p>;
+  return <p className="lab-overview-text whitespace-pre-line">{project?.description_ar || fallback}<br/><strong>نظام البناء: ٤ أدوار وملحق، و٦ أدوار وملحق للقطع المحددة على الواجهة</strong></p>;
 }
