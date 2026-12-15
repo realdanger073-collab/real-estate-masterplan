@@ -1,11 +1,9 @@
 import "server-only";
-import { createHash, createHmac } from "node:crypto";
+import { createHmac } from "node:crypto";
+import { consumeDurableRateLimit, type RateLimitResult, type DurableRateLimitBinding } from "./durable-rate-limit";
 import { headers } from "next/headers";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-type RateLimitResult =
-  | { allowed: true; configured: boolean }
-  | { allowed: false; configured: boolean; retryAfterSeconds: number };
 
 type RateLimitPolicy = {
   scope: "inquiry" | "admin-login" | "admin-recovery" | "property-interest" | "marketing" | "complaint";
@@ -13,11 +11,6 @@ type RateLimitPolicy = {
   maxRequests: number;
 };
 
-type PreviewRateLimitBinding = {
-  getByName(name: string): {
-    consume(windowSeconds: number, maxRequests: number): Promise<RateLimitResult>;
-  };
-};
 
 const INQUIRY_POLICY: RateLimitPolicy = {
   scope: "inquiry",
@@ -55,16 +48,22 @@ function getClientAddress(headerStore: Headers): string | null {
 
 async function checkRateLimit(policy: RateLimitPolicy): Promise<RateLimitResult> {
   if (process.env.AWAED_RATE_LIMIT_BACKEND === "durable-object") {
-    const { env } = getCloudflareContext();
-    const binding = (env as { PREVIEW_RATE_LIMITER?: PreviewRateLimitBinding }).PREVIEW_RATE_LIMITER;
-    if (!binding) throw new Error("Preview rate limit binding is unavailable");
-
-    const address = (await headers()).get("cf-connecting-ip")?.trim();
-    if (!address || address.length > 64) {
-      return { allowed: false, configured: true, retryAfterSeconds: policy.windowSeconds };
+    try {
+      const { env } = getCloudflareContext();
+      const bindings = env as {
+        RATE_LIMITER?: DurableRateLimitBinding;
+        PREVIEW_RATE_LIMITER?: DurableRateLimitBinding;
+      };
+      const binding = bindings.RATE_LIMITER ?? bindings.PREVIEW_RATE_LIMITER;
+      return await consumeDurableRateLimit({
+        address: getClientAddress(await headers()),
+        binding,
+        signingKey: process.env.AWAED_RECOVERY_SIGNING_KEY,
+      }, policy);
+    } catch {
+      // Never silently fall back to another counter or allow unprotected requests.
+      return { allowed: false, configured: false, retryAfterSeconds: policy.windowSeconds };
     }
-    const digest = createHash("sha256").update(address).digest("hex");
-    return binding.getByName(`${policy.scope}:${digest}`).consume(policy.windowSeconds, policy.maxRequests);
   }
 
   const url = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/$/, "");

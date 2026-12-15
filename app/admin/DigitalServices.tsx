@@ -48,9 +48,9 @@ const services = [
     "https://supabase.com/dashboard"
   ],
   [
-    "Snapchat Ads (Windsor.ai)",
+    "Snapchat Ads",
     "حساب «مسوق عقاري Self Service» معتمد للتقارير فقط",
-    "استبعاد الحسابات الأخرى دون تشغيل حملات إعلانية",
+    "مراجعة التقارير مباشرة من مدير الإعلانات دون تغيير الحملات",
     "https://ads.snapchat.com/"
   ]
 ];
