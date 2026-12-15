@@ -2,7 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "awaed-real-estate",
   "workers_dev": true,
-  "main": ".open-next/worker.js",
+  "main": "production-worker.mjs",
+  "durable_objects": {
+    "bindings": [{ "name": "RATE_LIMITER", "class_name": "AwaedRateLimiter" }]
+  },
+  "migrations": [{ "tag": "production-rate-limiter-v1", "new_sqlite_classes": ["AwaedRateLimiter"] }],
   "compatibility_date": "2026-11-28",
   "compatibility_flags": [
     "nodejs_compat",

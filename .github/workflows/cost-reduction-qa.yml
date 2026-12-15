@@ -1,0 +1,49 @@
+name: Cost reduction isolated QA
+on:
+  push:
+    branches: [integration/awaed-cost-reduction-20261215]
+    paths:
+      - 'lib/**'
+      - 'workers/**'
+      - 'tests/workers/**'
+      - 'production-worker.mjs'
+      - 'wrangler.jsonc'
+      - '.github/workflows/cost-reduction-qa.yml'
+      - '.github/workflows/deploy-production.yml'
+      - 'package*.json'
+      - 'app/admin/DigitalServices.tsx'
+permissions:
+  contents: read
+concurrency:
+  group: cost-reduction-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SUPABASE_URL: ''
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ''
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+      AWAED_GA4_ENABLED: '0'
+      AWAED_INDEXING_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install --global npm@10.8.2
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - name: Data and Durable Object regression tests
+        run: node --test tests/data/*.test.mjs tests/workers/*.test.mjs
+      - name: Build isolated preview
+        run: npm run build:cloudflare
+      - name: Validate production and preview bundles without upload
+        run: |
+          npx --no-install wrangler deploy --dry-run --outdir /tmp/awaed-cost-prod
+          npx --no-install wrangler deploy --env preview --dry-run --outdir /tmp/awaed-cost-preview

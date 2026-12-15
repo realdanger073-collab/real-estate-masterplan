@@ -13,6 +13,12 @@ on:
         required: true
         type: boolean
         default: false
+      rate_limit_backend:
+        description: Select validated Durable Objects or explicit Upstash rollback
+        type: choice
+        options: [durable-object, upstash]
+        default: durable-object
+        required: true
       approved_commit_sha:
         description: Full 40-character SHA of the reviewed production release candidate
         required: true
@@ -72,8 +78,10 @@ jobs:
       - name: Deploy official application Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          RATE_LIMIT_BACKEND: ${{ inputs.rate_limit_backend }}
         run: |
           set -euo pipefail
+          case "$RATE_LIMIT_BACKEND" in durable-object|upstash) ;; *) exit 1 ;; esac
           umask 077
           secrets_file="$(mktemp)"
           trap 'rm -f "$secrets_file"' EXIT
@@ -81,7 +89,7 @@ jobs:
           import { writeFileSync } from 'node:fs';
           writeFileSync(process.argv[2], JSON.stringify(Object.fromEntries(['NEXT_PUBLIC_SITE_URL','NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_ANON_KEY'].map(k=>[k,process.env[k]]))));
           JS
-          npx wrangler deploy --config wrangler.jsonc --secrets-file "$secrets_file" --keep-vars --var AWAED_INDEXING_ENABLED:1 --var AWAED_REQUIRE_ADMIN_MFA:1 --var AWAED_GA4_ENABLED:1 --var AWAED_PREVIEW_GTM_QA:0 --var AWAED_PREVIEW_PIXEL_CSP:0 --var AWAED_PREVIEW_QA_HARNESS:0 --var NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2:1
+          npx wrangler deploy --config wrangler.jsonc --secrets-file "$secrets_file" --keep-vars --var "AWAED_RATE_LIMIT_BACKEND:$RATE_LIMIT_BACKEND" --var AWAED_INDEXING_ENABLED:1 --var AWAED_REQUIRE_ADMIN_MFA:1 --var AWAED_GA4_ENABLED:1 --var AWAED_PREVIEW_GTM_QA:0 --var AWAED_PREVIEW_PIXEL_CSP:0 --var AWAED_PREVIEW_QA_HARNESS:0 --var NEXT_PUBLIC_AWAED_LEAD_TOUCH_V2:1
       - name: Smoke test production application before domain cutover
         env:
           SMOKE_BASE_URL: https://awaed-real-estate.realdanger073.workers.dev
