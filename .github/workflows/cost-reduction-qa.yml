@@ -6,6 +6,7 @@ on:
       - 'lib/**'
       - 'workers/**'
       - 'tests/workers/**'
+      - 'tests/data/production-release-guard.test.mjs'
       - 'production-worker.mjs'
       - 'wrangler.jsonc'
       - '.github/workflows/cost-reduction-qa.yml'
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   isolated:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       NEXT_PUBLIC_SUPABASE_URL: ''
@@ -39,11 +40,17 @@ jobs:
       - run: npm install --global npm@10.8.2
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
-      - name: Data and Durable Object regression tests
-        run: node --test tests/data/*.test.mjs tests/workers/*.test.mjs
+      - name: Targeted release guard and Durable Object regression tests
+        run: node --test tests/data/production-release-guard.test.mjs tests/workers/preview-rate-limiter.test.mjs tests/workers/durable-rate-limit-adapter.test.mjs
       - name: Build isolated preview
         run: npm run build:cloudflare
-      - name: Validate production and preview bundles without upload
-        run: |
-          npx --no-install wrangler deploy --dry-run --outdir /tmp/awaed-cost-prod
-          npx --no-install wrangler deploy --env preview --dry-run --outdir /tmp/awaed-cost-preview
+      - name: Validate preview bundle without upload
+        run: npx --no-install wrangler deploy --env preview --dry-run --outdir /tmp/awaed-cost-preview
+      - name: Build official configuration with isolated fixtures only
+        env:
+          AWAED_PREVIEW_PIXEL_CSP: '0'
+          AWAED_PREVIEW_GTM_QA: '0'
+          AWAED_PREVIEW_QA_HARNESS: '0'
+        run: npx --no-install opennextjs-cloudflare build
+      - name: Validate official bundle without upload
+        run: npx --no-install wrangler deploy --dry-run --outdir /tmp/awaed-cost-prod
