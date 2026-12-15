@@ -1,6 +1,12 @@
+import { localeAlternates } from "@/lib/canonical-navigation";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {legalPages,type LegalSlug} from "@/lib/rega-legal";
+export async function generateMetadata({params}:{params:Promise<{locale:string;policy:string}>}) {
+ const {locale,policy}=await params;
+ if((locale!=="ar"&&locale!=="en")||!Object.hasOwn(legalPages,policy))return {};
+ return {title:legalPages[policy as LegalSlug][locale].title,alternates:localeAlternates(locale,"/legal/"+policy)};
+}
 export default async function Page({params}:{params:Promise<{locale:string;policy:string}>}){
 const {locale,policy}=await params;
 if((locale!=="ar"&&locale!=="en")||!Object.hasOwn(legalPages,policy))notFound();

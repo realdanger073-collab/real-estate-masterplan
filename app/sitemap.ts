@@ -1,3 +1,4 @@
+import { legalPages } from "@/lib/rega-legal";
 import { SHOW_PUBLIC_MASTERPLAN } from "@/lib/public-navigation";
 import type { MetadataRoute } from "next";
 import { createPublicClient } from "@/lib/supabase/server";
@@ -18,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ar/about", "/en/about",
     "/ar/projects", "/en/projects",
     "/ar/gallery", "/en/gallery",
+    "/ar/complaints", "/en/complaints",
+    ...Object.keys(legalPages).flatMap(policy => ["/ar/legal/"+policy,"/en/legal/"+policy]),
     ...(SHOW_PUBLIC_MASTERPLAN ? ["/ar/masterplan", "/en/masterplan"] : []),
     ...(showBashayer ? ["/ar/stations/al-bashayer", "/en/stations/al-bashayer"] : []),
     "/ar/stations/dhahban", "/en/stations/dhahban",
@@ -52,14 +55,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.75,
       })),
     );
-    const projectEntries: MetadataRoute.Sitemap = projects.filter(project => project.key !== "doha-hills" && !isBashayer(project.key)).flatMap((project) => {
+    const projectEntries: MetadataRoute.Sitemap = projects.filter(project => !["doha-hills", "riwa-1", "riwa-2", "dhahban"].includes(project.key) && !isBashayer(project.key)).flatMap((project) => {
       const path = "/projects/" + project.key;
       const ar = baseUrl + "/ar" + path;
       const en = baseUrl + "/en" + path;
       return [ar, en].map((url) => ({ url, lastModified: project.updated_at,
         alternates: { languages: { ar, en, "x-default": ar } } }));
     });
-    return [...staticEntries, ...projectEntries, ...propertyEntries];
+    return [...new Map([...staticEntries, ...projectEntries, ...propertyEntries].map(entry => [entry.url, entry])).values()];
   } catch {
     return staticEntries;
   }

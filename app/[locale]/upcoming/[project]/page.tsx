@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props) {
     description,
     alternates: {
       canonical: projectRoute(locale, project),
-      languages: { ar: projectRoute("ar", project), en: projectRoute("en", project) },
+      languages: { ar: projectRoute("ar", project), en: projectRoute("en", project), "x-default": projectRoute("ar", project) },
     },
   };
 }

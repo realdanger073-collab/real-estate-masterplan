@@ -35,7 +35,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
-      { source: "/favicon.svg", destination: "/Awaed-logo2.png", permanent: true },
+      { source: "/favicon.svg", destination: "/awaed-icon-192.png", permanent: true },
+      { source: "/favicon.ico", destination: "/awaed-icon-192.png", permanent: true },
       { source: "/awaed-logo.svg", destination: "/Awaed-logo2.png", permanent: true },
     ];
   },

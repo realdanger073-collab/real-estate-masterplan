@@ -1,0 +1,40 @@
+name: Canonical SEO isolated QA
+on:
+  push:
+    branches: [integration/awaed-seo-canonical-20261215]
+permissions:
+  contents: read
+concurrency:
+  group: seo-canonical-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SUPABASE_URL: ''
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ''
+      AWAED_GA4_ENABLED: '0'
+      AWAED_INDEXING_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install --global npm@10.8.2
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: node --test tests/data/canonical-navigation.test.mjs
+      - run: npx playwright install --with-deps chromium
+      - name: Check redirects and canonical metadata without production data
+        run: npx playwright test tests/e2e/seo-canonical.spec.ts --project=chromium-desktop --workers=1
+      - name: Validate isolated preview bundle without upload
+        env:
+          NEXT_PUBLIC_SITE_URL: https://awaed-real-estate-preview.realdanger073.workers.dev
+        run: |
+          npm run build:cloudflare
+          npx --no-install wrangler deploy --env preview --dry-run --outdir /tmp/awaed-seo-preview
