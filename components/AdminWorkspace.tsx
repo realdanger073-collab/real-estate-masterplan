@@ -7,6 +7,7 @@ import { adminSections, type AdminSection } from "@/lib/admin-navigation";
 
 const icons: Record<AdminSection, string> = {
   complaints: "!",
+  licenses: "✓",
   projects: "▤",
   interest: "◉",
   marketing: "↗",
@@ -23,6 +24,7 @@ const icons: Record<AdminSection, string> = {
 
 const sectionPaths: Partial<Record<AdminSection, string>> = {
   complaints: "/admin/complaints",
+  licenses: "/admin/licenses",
   overview: "/admin",
   marketing: "/admin/campaigns",
   invitations: "/admin/invitations",
@@ -87,7 +89,7 @@ export function AdminWorkspace({ section, email, signOut, children }: {
           </button>
         </div>
         <nav id="admin-navigation" aria-label="أقسام لوحة الإدارة" className={`${mobileOpen ? "block" : "hidden"} space-y-1 px-3 pb-4 lg:block lg:flex-1 lg:overflow-y-auto`}>
-          {Object.entries(adminSections).filter(([id])=>id!=="marketing"||(process.env.NEXT_PUBLIC_SITE_URL==="https://awaed-real-estate-preview.realdanger073.workers.dev"||process.env.NEXT_PUBLIC_SITE_URL==="https://awaedreal.sa"||(process.env.NODE_ENV==="development"&&process.env.NEXT_PUBLIC_SITE_URL==="http://127.0.0.1:13100"))).map(([id, title]) => (
+          {Object.entries(adminSections).filter(([id])=>id!=="licenses"||process.env.NEXT_PUBLIC_SITE_URL==="https://awaed-real-estate-preview.realdanger073.workers.dev").filter(([id])=>id!=="marketing"||(process.env.NEXT_PUBLIC_SITE_URL==="https://awaed-real-estate-preview.realdanger073.workers.dev"||process.env.NEXT_PUBLIC_SITE_URL==="https://awaedreal.sa"||(process.env.NODE_ENV==="development"&&process.env.NEXT_PUBLIC_SITE_URL==="http://127.0.0.1:13100"))).map(([id, title]) => (
             <Link key={id} href={sectionPaths[id as AdminSection] ?? `/admin?section=${id}`}
               onClick={() => setMobileOpen(false)} aria-current={section === id ? "page" : undefined}
               title={collapsed ? title : undefined}

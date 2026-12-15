@@ -26,7 +26,8 @@ const routes = [
   { path: "/ar/about", expected: 200, label: "Arabic about" },
   { path: "/en/about", expected: 200, label: "English about" },
   ...["ar","en"].flatMap(locale=>["legal/privacy","legal/terms","legal/intellectual-property","complaints","advertisers"].map(path=>({path:`/${locale}/${path}`,expected:200,label:"Compliance page"}))),
-  ...(isHostedPreview?["ar","en"].map(locale=>({path:`/${locale}/regulator-review`,expected:200,label:"Isolated regulator review"})):[]),
+  ...(isHostedPreview?["ar","en"].flatMap(locale=>[{path:`/${locale}/regulator-review`,expected:200,label:"Isolated regulator review"},{path:`/${locale}/regulator-review/login`,expected:200,label:"Reviewer login",reviewerLogin:true},{path:`/${locale}/regulator-review/workspace`,accepts:status=>status===404||status===200,label:"Guest reviewer workspace denied",reviewerDenied:true}]):[]),
+  ...(isHostedPreview?[{path:"/admin/licenses",accepts:status=>status===200||status===307,label:"Guest license register denied",licenseDenied:true}]:[]),
   { path: "/doha", expected: 200, label: "standalone Doha Hills page" },
   { path: "/doha/opening", expected: 307, redirectTarget: "/doha", label: "legacy Doha link redirects to project" },
   { path: "/doha/opening?lang=en", expected: 307, redirectTarget: "/en/projects/doha-hills", label: "English legacy Doha link redirects to project" },
@@ -69,6 +70,22 @@ for (const route of routes) {
         ? new URL(response.headers.get("location") ?? "/", base).pathname === "/admin/login"
 : /NEXT_REDIRECT;replace;\/admin\/login(?:\?error=configuration)?;307;/.test(await response.text());
       if (!redirectsToLogin) throw new Error("Guests must be directed to the admin login.");
+    }
+
+    if (route.reviewerLogin) {
+      const body = await response.text();
+      if (!body.includes('name="email"') || !body.includes('name="password"') || !/noindex/i.test(response.headers.get("x-robots-tag") || "")) throw new Error("Reviewer login form or preview isolation missing");
+    }
+    if (route.reviewerDenied) {
+      const body = await response.text();
+      if (response.status !== 404 && !body.includes("NEXT_HTTP_ERROR_FALLBACK;404")) throw new Error("Unauthenticated reviewer workspace did not reject access");
+      if (body.includes('name="locale"') && body.includes("Isolated reviewer workspace")) throw new Error("Private reviewer workspace visible");
+    }
+    if (route.licenseDenied) {
+      const denied = response.status === 307
+        ? new URL(response.headers.get("location") ?? "/",base).pathname === "/admin/login"
+        : /NEXT_REDIRECT;replace;\/admin\/login(?:\?error=configuration)?;307;/.test(await response.text());
+      if (!denied) throw new Error("Guest reached license register without login");
     }
 
     if (route.redirectTarget) {
