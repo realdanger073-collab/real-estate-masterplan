@@ -18,7 +18,20 @@ test("official build does not select Preview environment or QA tags",()=>{
  }
  assert.match(workflow,/NEXT_PUBLIC_SITE_URL: https:\/\/awaedreal\.sa/);
  assert.match(workflow,/NEXT_PUBLIC_SUPABASE_URL: https:\/\/vactyvjgpemngcjnzadr\.supabase\.co/);
- assert.match(config,/"main": "\.open-next\/worker\.js"/);
+ const parsed=JSON.parse(config);
+ assert.equal(parsed.name,"awaed-real-estate");
+ assert.equal(parsed.main,"production-worker.mjs");
+ assert.deepEqual(parsed.durable_objects.bindings,[{name:"RATE_LIMITER",class_name:"AwaedRateLimiter"}]);
+ assert.equal(parsed.env.preview.main,"preview-worker.mjs");
+ assert.doesNotMatch(JSON.stringify(parsed.durable_objects),/PREVIEW_/);
+});
+test("official wrapper delegates unchanged request handling and exports only the production limiter",async()=>{
+ const source=await readFile(new URL("../../production-worker.mjs",import.meta.url),"utf8");
+ assert.match(source,/export \{ default \} from "\.\/\.open-next\/worker\.js";/);
+ assert.match(source,/export \{ PreviewRateLimiter as AwaedRateLimiter \} from "\.\/workers\/preview-rate-limiter\.mjs";/);
+ assert.doesNotMatch(source,/preview-worker|preview-public-documents|preview-landing-metrics|PREVIEW_/);
+ assert.match(workflow,/options: \[durable-object, upstash\]/);
+ assert.match(workflow,/--var "AWAED_RATE_LIMIT_BACKEND:\$RATE_LIMIT_BACKEND"/);
 });
 test("deployment still verifies inventory and refuses unreviewed code",()=>{
  assert.match(workflow,/rows\.length!==71/);
