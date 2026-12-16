@@ -16,3 +16,5 @@ supabase/.temp/
 /.next-admin-test/
 /.next-public-test/
 /.next-cache-probe/
+
+/.next-privacy-compact-test/

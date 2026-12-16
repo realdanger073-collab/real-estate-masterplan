@@ -186,3 +186,10 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 - [x] Prepare direct primary sales WhatsApp links for Doha map cards without name/phone gate; keep separate inquiry form and consent-aware link tracking.
 - [x] Display owner-specified building system per plot: 6 floors + annex for 1, 27, 29, 31, 33, 35, 37, 55; 4 floors + annex for the remaining Doha plots. Keep prices, status and GIS unchanged.
 - [ ] Verify isolated regression checks and obtain explicit preview deployment approval.
+
+
+## 16 ديسمبر — مربع تفضيلات الخصوصية المختصر
+
+- [x] ضبط واجهة `components/WebsiteAnalytics.tsx` فقط: نص عربي/إنجليزي مختصر، ثلاث اختيارات متساوية، رابط السياسة، هوامش متجاوبة؛ دون تغيير منطق الموافقات أو مفاتيح التتبع أو بيانات العملاء.
+- [x] نجح TypeScript على Node 24.24.0، واختبارا الموافقة والتتبع المعزولان، وأربعة اختبارات بصرية للعربية والإنجليزية على عرضَي 360 و1440 بكسل. روجعت اللقطات؛ ارتفاع المربع 179.5 و161.5 بكسل على الترتيب. لم تُغيّر معالجات الموافقة.
+- [ ] نشر المعاينة فقط بموافقة المالك الصريحة بتاريخ 16 ديسمبر عبر مسار النشر المعتمد، والتحقق من النتيجة دون نشر الإنتاج.

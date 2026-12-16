@@ -209,7 +209,19 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
     const target=document.getElementById("awaed-privacy-controls");
     return target?createPortal(<button type="button" className="text-start text-sm underline" onClick={()=>setEditing(true)}>{en?"Privacy preferences":"تفضيلات الخصوصية"}</button>,target):null;
   }
-  return <aside className="fixed bottom-4 left-4 z-50 max-w-xs rounded-lg border bg-white p-3 text-sm text-black shadow" dir={en?"ltr":"rtl"}>
-    {choice==="unset"||editing?<><p>{en?"Optional privacy preferences":"تفضيلات الخصوصية الاختيارية"}</p><p className="mt-1 text-xs">{en?"Analytics measures website use. Advertising measures campaign conversions through Snapchat and TikTok. You can decline or change your choice anytime.":"تساعدنا الإحصاءات على قياس استخدام الموقع، ويساعد التتبع الإعلاني على قياس الحملات وقد يخصص الإعلانات عبر Google وسناب وتيك توك. يمكنك الرفض أو تعديل اختيارك في أي وقت."}</p>{adsChoice==="snap-tiktok-v2"&&!qa&&<p className="mt-1 text-xs">{en?"Advertising consent also permits first/last campaign attribution, click identifiers and a 90-day first-party cookie. It does not authorize contact-data sharing with ad platforms.":"تشمل موافقة الإعلانات أيضًا حفظ مصدر الزيارة الأول والأخير ومعرّفات النقرات وملف ارتباط لمدة 90 يومًا. ولا تشمل مشاركة بيانات التواصل مع منصات الإعلانات."}</p>}<div className="mt-2 flex flex-wrap gap-3"><button type="button" onClick={()=>choose("yes")}>{en?"Analytics only":"الإحصاءات فقط"}</button><button type="button" onClick={()=>choose(qa?"all":adsChoice)}>{en?"Analytics and advertising":"الإحصاءات والإعلانات"}</button><button type="button" onClick={()=>choose("no")}>{en?"Decline":"رفض الكل"}</button></div></>:<button type="button" onClick={()=>setEditing(true)}>{en?"Privacy preferences":"تفضيلات الخصوصية"}</button>}
+  return <aside aria-label={en?"Privacy preferences":"تفضيلات الخصوصية"} className="fixed bottom-2 left-2 right-2 z-50 mx-auto max-w-sm rounded-lg border border-slate-200 bg-white p-2.5 text-slate-900 shadow-lg sm:bottom-4 sm:left-4 sm:right-auto sm:mx-0 sm:w-96" dir={en?"ltr":"rtl"}>
+    <div className="flex items-center justify-between gap-2">
+      <p className="text-sm font-semibold leading-tight text-[#042A46]">{en?"Optional privacy preferences":"تفضيلات الخصوصية"}</p>
+      <a href={en?"/en/legal/privacy":"/ar/legal/privacy"} className="shrink-0 text-xs font-medium text-[#042A46] underline underline-offset-2">{en?"Privacy policy":"سياسة الخصوصية"}</a>
+    </div>
+    <p className="mt-1 text-xs leading-normal">{en?"Analytics counts visits; ads measure campaigns (Google, Snapchat, TikTok).":"الإحصاءات لقياس الزيارات، والإعلانات لقياس الحملات (Google، سناب، تيك توك)."}
+      {adsChoice==="snap-tiktok-v2"&&!qa&&<>{" "}{en?"Ads consent stores first/last visit sources, click IDs and a 90-day cookie, without sharing contact data with ad platforms.":"موافقة الإعلانات تشمل مصدر أول وآخر زيارة ومعرّفات النقر وملف ارتباط 90 يومًا، دون مشاركة بيانات التواصل مع منصات الإعلانات."}</>}
+      {" "}{en?"You can decline or change your choice.":"يمكنك الرفض أو تغيير اختيارك."}
+    </p>
+    <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+      <button type="button" className="min-h-10 rounded-md border border-[#042A46] px-1 py-1 text-xs font-medium leading-tight text-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2" onClick={()=>choose("yes")}>{en?"Analytics only":"الإحصاءات فقط"}</button>
+      <button type="button" className="min-h-10 rounded-md border border-[#042A46] px-1 py-1 text-xs font-medium leading-tight text-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2" onClick={()=>choose(qa?"all":adsChoice)}>{en?"Analytics and advertising":"الإحصاءات والإعلانات"}</button>
+      <button type="button" className="min-h-10 rounded-md border border-[#042A46] px-1 py-1 text-xs font-medium leading-tight text-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2" onClick={()=>choose("no")}>{en?"Decline":"رفض الكل"}</button>
+    </div>
   </aside>;
 }
