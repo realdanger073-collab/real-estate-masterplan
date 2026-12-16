@@ -209,19 +209,19 @@ export function WebsiteAnalytics({enabled,previewEnabled=false}:{enabled:boolean
     const target=document.getElementById("awaed-privacy-controls");
     return target?createPortal(<button type="button" className="text-start text-sm underline" onClick={()=>setEditing(true)}>{en?"Privacy preferences":"تفضيلات الخصوصية"}</button>,target):null;
   }
-  return <aside aria-label={en?"Privacy preferences":"تفضيلات الخصوصية"} className="fixed bottom-2 left-2 right-2 z-50 mx-auto max-w-sm rounded-lg border border-slate-200 bg-white p-2.5 text-slate-900 shadow-lg sm:bottom-4 sm:left-4 sm:right-auto sm:mx-0 sm:w-96" dir={en?"ltr":"rtl"}>
-    <div className="flex items-center justify-between gap-2">
-      <p className="text-sm font-semibold leading-tight text-[#042A46]">{en?"Optional privacy preferences":"تفضيلات الخصوصية"}</p>
-      <a href={en?"/en/legal/privacy":"/ar/legal/privacy"} className="shrink-0 text-xs font-medium text-[#042A46] underline underline-offset-2">{en?"Privacy policy":"سياسة الخصوصية"}</a>
-    </div>
-    <p className="mt-1 text-xs leading-normal">{en?"Analytics counts visits; ads measure campaigns (Google, Snapchat, TikTok).":"الإحصاءات لقياس الزيارات، والإعلانات لقياس الحملات (Google، سناب، تيك توك)."}
-      {adsChoice==="snap-tiktok-v2"&&!qa&&<>{" "}{en?"Ads consent stores first/last visit sources, click IDs and a 90-day cookie, without sharing contact data with ad platforms.":"موافقة الإعلانات تشمل مصدر أول وآخر زيارة ومعرّفات النقر وملف ارتباط 90 يومًا، دون مشاركة بيانات التواصل مع منصات الإعلانات."}</>}
-      {" "}{en?"You can decline or change your choice.":"يمكنك الرفض أو تغيير اختيارك."}
-    </p>
-    <div className="mt-1.5 grid grid-cols-3 gap-1.5">
-      <button type="button" className="min-h-10 rounded-md border border-[#042A46] px-1 py-1 text-xs font-medium leading-tight text-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2" onClick={()=>choose("yes")}>{en?"Analytics only":"الإحصاءات فقط"}</button>
-      <button type="button" className="min-h-10 rounded-md border border-[#042A46] px-1 py-1 text-xs font-medium leading-tight text-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2" onClick={()=>choose(qa?"all":adsChoice)}>{en?"Analytics and advertising":"الإحصاءات والإعلانات"}</button>
-      <button type="button" className="min-h-10 rounded-md border border-[#042A46] px-1 py-1 text-xs font-medium leading-tight text-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2" onClick={()=>choose("no")}>{en?"Decline":"رفض الكل"}</button>
+  return <aside aria-label={en?"Privacy preferences":"تفضيلات الخصوصية"} className="fixed left-2 z-50 w-44 max-w-[calc(100vw-16px)] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-lg border border-slate-200 bg-white p-2 text-slate-900 shadow-lg sm:left-4" style={{bottom:"max(0.5rem, env(safe-area-inset-bottom))"}} dir={en?"ltr":"rtl"}>
+    <details>
+      <summary className="cursor-pointer text-xs font-semibold leading-tight text-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2">{en?"Analytics & ads":"الإحصاءات والإعلانات"}</summary>
+      <p className="mt-2 text-xs leading-normal">{en?"Analytics counts visits; ads measure campaigns (Google, Snapchat, TikTok).":"الإحصاءات لقياس الزيارات، والإعلانات لقياس الحملات (Google، سناب، تيك توك)."}
+        {adsChoice==="snap-tiktok-v2"&&!qa&&<>{" "}{en?"Ads consent stores first/last visit sources, click IDs and a 90-day cookie, without sharing contact data with ad platforms.":"موافقة الإعلانات تشمل مصدر أول وآخر زيارة ومعرّفات النقر وملف ارتباط 90 يومًا، دون مشاركة بيانات التواصل مع منصات الإعلانات."}</>}
+        {" "}{en?"You can decline or change your choice.":"يمكنك الرفض أو تغيير اختيارك."}
+      </p>
+      <a href={en?"/en/legal/privacy":"/ar/legal/privacy"} className="mt-1 block text-xs font-medium text-[#042A46] underline underline-offset-2">{en?"Privacy policy":"سياسة الخصوصية"}</a>
+      <button type="button" className="mt-2 min-h-10 w-full rounded-md border border-[#042A46] px-1 py-1 text-xs font-medium text-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2" onClick={()=>choose("yes")}>{en?"Analytics only":"الإحصاءات فقط"}</button>
+    </details>
+    <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+      <button type="button" aria-label={en?"Accept analytics and advertising":"قبول الإحصاءات والإعلانات"} className="min-h-10 rounded-md border border-[#042A46] px-1 py-1 text-xs font-medium text-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2" onClick={()=>choose(qa?"all":adsChoice)}>{en?"Accept":"قبول"}</button>
+      <button type="button" className="min-h-10 rounded-md border border-[#042A46] px-1 py-1 text-xs font-medium text-[#042A46] focus-visible:outline-2 focus-visible:outline-offset-2" onClick={()=>choose("no")}>{en?"Decline":"رفض"}</button>
     </div>
   </aside>;
 }

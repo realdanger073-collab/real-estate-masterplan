@@ -192,4 +192,6 @@ All other project work awaits a separate assignment. No broad audit, analytics p
 
 - [x] ضبط واجهة `components/WebsiteAnalytics.tsx` فقط: نص عربي/إنجليزي مختصر، ثلاث اختيارات متساوية، رابط السياسة، هوامش متجاوبة؛ دون تغيير منطق الموافقات أو مفاتيح التتبع أو بيانات العملاء.
 - [x] نجح TypeScript على Node 24.24.0، واختبارا الموافقة والتتبع المعزولان، وأربعة اختبارات بصرية للعربية والإنجليزية على عرضَي 360 و1440 بكسل. روجعت اللقطات؛ ارتفاع المربع 179.5 و161.5 بكسل على الترتيب. لم تُغيّر معالجات الموافقة.
-- [ ] نشر المعاينة فقط بموافقة المالك الصريحة بتاريخ 16 ديسمبر عبر مسار النشر المعتمد، والتحقق من النتيجة دون نشر الإنتاج.
+- [x] نُشر على المعاينة فقط بموافقة المالك بتاريخ 16 ديسمبر 04:53 بتوقيت جدة، commit `b30723a`، GitHub Actions `49695171246`، Cloudflare version `bcb76cab-1af4-4ea2-b78f-87a40c2eacfb` بنسبة 100%. نجحت المجموعات السحابية الست والبناء وفحص المسارات، والتحقق المباشر على المقاسات الأربعة (179.5/161.5 px) دون طلبات تتبع قبل الموافقة. إصدار الإنتاج `a4916c5f-0724-4e55-befd-dffdd3d63c00` لم يتغير.
+
+- 2026-12-16: Refined privacy prompt per owner feedback: fixed bottom-left 176 × 79 px, two-word heading and two equal Accept/Decline buttons; full disclosure and analytics-only choice are under expandable details. Typecheck passed; six AR/EN viewport tests (320, 390, 1440) passed and Arabic mobile/desktop screenshots visually reviewed. Preview-only CI deployment pending; do not alter production or business data.

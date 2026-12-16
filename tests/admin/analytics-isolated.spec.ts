@@ -55,7 +55,8 @@ async function events(page:Page, name:string) {
 test("consent, sanitized UTM, duplicate prevention and contact events",async({context,page})=>{
   const count=await isolated(context);
   await page.goto(fakeOfficial+"/en/about?utm_source=tiktok&utm_medium=paid_social&utm_campaign=awaed_marketing&ref=Ab12Cd34Ef56Gh78&email=synthetic%40example.test#contact");
-  const googleConsent=page.locator("aside").filter({hasText:"Optional privacy preferences"});
+  const googleConsent=page.getByRole("complementary",{name:"Privacy preferences",exact:true});
+  await googleConsent.locator("summary").click();
   await expect(googleConsent.getByRole("button",{name:"Analytics only",exact:true})).toBeVisible();
   expect(count()).toBe(0);
   expect(await page.evaluate(()=>sessionStorage.getItem("awaed-approved-campaign"))).toBeNull();
@@ -131,6 +132,7 @@ test("advertising opt-in, analytics-only, and withdrawal",async({context,page})=
  const count=await isolated(context);
  const updates=()=>page.evaluate(()=>((window as Window & {dataLayer?:unknown[]}).dataLayer??[]).flatMap(entry=>{const e=entry as ArrayLike<unknown>;return e?.[0]==="consent"&&e?.[1]==="update"?[e[2]]:[];}));
  await page.goto(fakeOfficial+"/en/about");
+ await page.getByRole("complementary",{name:"Privacy preferences",exact:true}).locator("summary").click();
  await expect(page.getByRole("button",{name:"Analytics only",exact:true})).toBeVisible();
  expect(count()).toBe(0);
  await page.getByRole("button",{name:"Analytics only",exact:true}).click();
@@ -138,7 +140,7 @@ test("advertising opt-in, analytics-only, and withdrawal",async({context,page})=
  await expect.poll(updates).toContainEqual({analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
  expect(await events(page,"awaed_ads_ready")).toHaveLength(0);
  await page.getByRole("button",{name:"Privacy preferences",exact:true}).click();
- await page.getByRole("button",{name:"Analytics and advertising",exact:true}).click();
+ await page.getByRole("button",{name:"Accept analytics and advertising",exact:true}).click();
  await expect.poll(()=>events(page,"awaed_ads_ready")).toHaveLength(1);
  // Official measurement consent does not authorize personalized advertising.
  await expect.poll(updates).toContainEqual({analytics_storage:"granted",ad_storage:"granted",ad_user_data:"granted",ad_personalization:"denied"});
@@ -147,6 +149,7 @@ test("advertising opt-in, analytics-only, and withdrawal",async({context,page})=
  expect(await events(page,"awaed_page_view")).toHaveLength(1);
  expect(count()).toBe(1);
  await page.getByRole("button",{name:"Privacy preferences",exact:true}).click();
+ await page.getByRole("complementary",{name:"Privacy preferences",exact:true}).locator("summary").click();
  await clickAndWaitForReload(page,"Analytics only");
  await expect.poll(count).toBe(2);
  await expect.poll(updates).toContainEqual({analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});

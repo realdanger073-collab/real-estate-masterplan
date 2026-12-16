@@ -30,12 +30,12 @@ test("normal visitors and unapproved origins never load the QA container",async(
     return route.abort();
   });
   await page.goto(origin+"/en/about");await page.waitForLoadState("networkidle");
-  await expect(page.getByRole("button",{name:"Analytics and advertising",exact:true})).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"Accept analytics and advertising",exact:true})).toHaveCount(0);
   await context.addInitScript(key=>sessionStorage.setItem(key,"1"),sessionKey);
   await page.goto(official+"/en/about");await page.waitForLoadState("networkidle");
-  await expect(page.getByRole("button",{name:"Analytics and advertising",exact:true})).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"Accept analytics and advertising",exact:true})).toHaveCount(0);
   await page.goto(origin+"/en/about?email=synthetic%40example.test");await page.waitForLoadState("networkidle");
-  await expect(page.getByRole("button",{name:"Analytics and advertising",exact:true})).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"Accept analytics and advertising",exact:true})).toHaveCount(0);
   expect(ids).toEqual([]);
 });
 test("explicit QA session loads only test GTM after consent, queues contacts once and withdraws",async({context,page})=>{
@@ -48,6 +48,7 @@ test("explicit QA session loads only test GTM after consent, queues contacts onc
     return route.abort();
   });
   await page.goto(origin+"/en/about");
+  await page.getByRole("complementary",{name:"Privacy preferences",exact:true}).locator("summary").click();
   await expect(page.getByRole("button",{name:"Analytics only",exact:true})).toBeVisible();
   expect(ids).toEqual([]);
   await page.getByRole("button",{name:"Analytics only",exact:true}).click();
@@ -55,7 +56,7 @@ test("explicit QA session loads only test GTM after consent, queues contacts onc
   await expect.poll(()=>layer(page,"awaed_page_view")).toHaveLength(1);
   expect(await layer(page,"awaed_ads_ready")).toHaveLength(0);
   await page.getByRole("button",{name:"Privacy preferences",exact:true}).click();
-  await page.getByRole("button",{name:"Analytics and advertising",exact:true}).click();
+  await page.getByRole("button",{name:"Accept analytics and advertising",exact:true}).click();
   await expect.poll(()=>layer(page,"awaed_ads_ready")).toHaveLength(1);
   await page.evaluate(()=>{for(const href of ["tel:0500000000","https://wa.me/966500000000?text=synthetic"]){const a=document.createElement("a");a.href=href;a.addEventListener("click",e=>e.preventDefault());document.body.appendChild(a);a.click()}});
   await expect.poll(()=>layer(page,"awaed_phone_click")).toHaveLength(1);
