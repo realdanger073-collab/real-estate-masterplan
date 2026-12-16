@@ -20,7 +20,12 @@ test("public footer uses anonymous RLS and reads only the site profile",async()=
 });
 
 test("documented Doha building configuration is consistent on both detail routes and campaign",async()=>{
-  const phrase="\u0646\u0638\u0627\u0645 \u0627\u0644\u0628\u0646\u0627\u0621 \u0623\u0631\u0628\u0639\u0629 \u0623\u062f\u0648\u0627\u0631 \u0648\u0645\u0644\u062d\u0642";
-  for(const path of ["app/doha/page.tsx","app/doha_pdf/page.tsx","components/DohaProjectIntro.tsx"]) assert.ok((await source(path)).includes(phrase),path);
-  assert.match(await source("components/DohaProjectIntro.tsx"),/four floors and an annex/);
+  const phrase="نظام البناء: ٤ أدوار وملحق، و٦ أدوار وملحق للقطع المحددة على الواجهة";
+  for(const path of ["app/doha/page.tsx","app/doha_pdf/page.tsx","components/DohaProjectIntro.tsx"]) {
+    const content=await source(path);
+    assert.ok(content.includes(phrase),path);
+  }
+  assert.ok((await source("components/DohaProjectIntro.tsx")).includes("Building system: 4 floors and an annex, or 6 floors and an annex for designated frontage plots"));
+  assert.match(await source("components/DohaResidentialExplorer.tsx"),/dohaBuildingSystem\(row\.number, locale\)/);
+  assert.match(await source("components/ParcelFacts.tsx"),/dohaBuildingSystem\(parcel\.plot_number, locale\)/);
 });
